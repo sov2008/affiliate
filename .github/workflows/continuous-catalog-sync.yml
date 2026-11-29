@@ -69,17 +69,21 @@ jobs:
 
       - name: 🔒 Setup Production SSH Key
         if: steps.check_changes.outputs.has_changes == 'true'
+        env:
+          DO_SSH_KEY: ${{ secrets.DO_SSH_KEY }}
         run: |
+          test -n "$DO_SSH_KEY" || { echo "DO_SSH_KEY is not configured" >&2; exit 1; }
           mkdir -p ~/.ssh
-          echo "${{ secrets.DO_SSH_KEY }}" > ~/.ssh/id_rsa
-          chmod 600 ~/.ssh/id_rsa
+          printf '%s\n' "$DO_SSH_KEY" > "$RUNNER_TEMP/promoradar_deploy_key"
+          chmod 600 "$RUNNER_TEMP/promoradar_deploy_key"
           ssh-keyscan -H ${{ secrets.DO_HOST || '178.128.199.28' }} >> ~/.ssh/known_hosts
 
       - name: 🚀 Atomically Deploy to DigitalOcean
         if: steps.check_changes.outputs.has_changes == 'true'
         env:
-          DO_HOST: ${{ secrets.DO_HOST || '178.128.199.28' }}
-          DO_USER: ${{ secrets.DO_USER || 'root' }}
+          DO_SSH_HOST: ${{ secrets.DO_HOST || '178.128.199.28' }}
+          DO_SSH_USER: ${{ secrets.DO_USER || 'root' }}
+          DO_SSH_KEY_PATH: ${{ runner.temp }}/promoradar_deploy_key
         run: |
           node scripts/direct_deploy_promoradar.cjs
 

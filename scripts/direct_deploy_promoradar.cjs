@@ -1,8 +1,22 @@
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 const { Client } = require('ssh2');
 
 const distDir = path.resolve(__dirname, '../deals-portal/dist');
+const deployHost = process.env.DO_SSH_HOST || process.env.DO_HOST || '178.128.199.28';
+const deployUser = process.env.DO_SSH_USER || process.env.DO_USER || 'root';
+const deployKeyPath = path.resolve(
+  process.env.DO_SSH_KEY_PATH || path.join(os.homedir(), '.ssh', 'id_rsa')
+);
+const tarPath = path.resolve(__dirname, '../deals-portal/dist.tar.gz');
+let remoteTarPath;
+
+if (!fs.existsSync(deployKeyPath)) {
+  console.error(`❌ SSH private key not found at ${deployKeyPath}`);
+  process.exit(1);
+}
+
 if (!fs.existsSync(distDir) || !fs.existsSync(path.join(distDir, 'index.html'))) {
   console.error('❌ deals-portal/dist/index.html does not exist! Please run npm run build first.');
   process.exit(1);
@@ -68,7 +82,6 @@ conn.on('ready', async () => {
     injectMissingCss(distDir);
 
     // 1. Tar local dist for ultra-fast single file streaming upload
-    const tarPath = path.resolve(__dirname, '../deals-portal/dist.tar.gz');
     console.log('📦 Archiving local dist to tar.gz...');
     const { execSync } = require('child_process');
     execSync(`tar -czf "${tarPath}" -C "${distDir}" .`, { stdio: 'inherit' });
@@ -76,8 +89,8 @@ conn.on('ready', async () => {
     console.log('📤 Uploading tar.gz to server...');
     const sftp = await new Promise((res, rej) => conn.sftp((err, s) => err ? rej(err) : res(s)));
     
-    const remoteTar = `/tmp/dist_${releaseId}.tar.gz`;
-    await new Promise((res, rej) => sftp.fastPut(tarPath, remoteTar, (err) => err ? rej(err) : res()));
+    remoteTarPath = `/tmp/dist_${releaseId}.tar.gz`;
+    await new Promise((res, rej) => sftp.fastPut(tarPath, remoteTarPath, (err) => err ? rej(err) : res()));
     console.log('✅ Archive uploaded successfully.');
 
     // 2. Unpack and configure remote release
@@ -85,8 +98,8 @@ conn.on('ready', async () => {
     await runCmd(`
       set -e
       mkdir -p "${remoteReleasePath}"
-      tar -xzf "${remoteTar}" -C "${remoteReleasePath}"
-      rm -f "${remoteTar}"
+      tar -xzf "${remoteTarPath}" -C "${remoteReleasePath}"
+      rm -f "${remoteTarPath}"
       
       # Verification tokens
       echo "dcaf1a95-f2a7-42c8-b67f-4a463294ee43" > "${remoteReleasePath}/dcaf1a95-f2a7-42c8-b67f-4a463294ee43.txt"
@@ -98,13 +111,18 @@ conn.on('ready', async () => {
 
       # Atomic symlink switch
       ln -sfn "${remoteReleasePath}" "${remoteCurrentSymlink}"
-      
-      # Prune older releases (keep 5 newest)
-      cd /var/www/promoradar.store/releases && ls -1dt * | tail -n +4 | xargs -r rm -rf
-      
+
       # Test and reload nginx
       nginx -t
       systemctl reload nginx
+
+      test "$(readlink -f "${remoteCurrentSymlink}")" = "${remoteReleasePath}"
+
+      # Retain only the release that is now live.
+      cd /var/www/promoradar.store/releases
+      for oldRelease in rel_*; do
+        [ "$oldRelease" = "${releaseId}" ] || rm -rf -- "$oldRelease"
+      done
     `);
     console.log('✅ Symlink switched to current release and Nginx reloaded!');
 
@@ -123,6 +141,25 @@ conn.on('ready', async () => {
     }
   } catch (err) {
     console.error('❌ Deploy failed:', err);
+    if (remoteTarPath) {
+      try {
+        await runCmd(`rm -f -- "${remoteTarPath}"`);
+      } catch (cleanupErr) {
+        console.error('Remote archive cleanup failed:', cleanupErr.message);
+      }
+    }
+    try {
+      await runCmd(`if [ "$(readlink -f "${remoteCurrentSymlink}")" != "${remoteReleasePath}" ]; then rm -rf -- "${remoteReleasePath}"; fi`);
+    } catch (cleanupErr) {
+      console.error('Incomplete release cleanup failed:', cleanupErr.message);
+    }
+    if (fs.existsSync(tarPath)) {
+      try {
+        fs.unlinkSync(tarPath);
+      } catch (cleanupErr) {
+        console.error('Local archive cleanup failed:', cleanupErr.message);
+      }
+    }
     conn.end();
     process.exit(1);
   }
@@ -130,10 +167,10 @@ conn.on('ready', async () => {
   console.error('SSH Connection Error:', err);
   process.exit(1);
 }).connect({
-  host: '178.128.199.28',
+  host: deployHost,
   port: 22,
-  username: 'root',
-  password: 'AffOps_Root_Secure_2026!k9P2w8',
+  username: deployUser,
+  privateKey: fs.readFileSync(deployKeyPath),
   readyTimeout: 30000
 });
 
