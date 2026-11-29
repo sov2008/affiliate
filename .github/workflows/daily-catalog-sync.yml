@@ -70,23 +70,22 @@ jobs:
             echo "⚡ Catalog updated with fresh affiliate offers. Proceeding to build and deploy."
           fi
 
+      - name: 🔒 Setup Production SSH Key
+        if: steps.check_changes.outputs.has_changes == 'true'
+        env:
+          DO_SSH_KEY: ${{ secrets.DO_SSH_KEY }}
+        run: |
+          node scripts/prepare_deploy_key.cjs "$RUNNER_TEMP/promoradar_deploy_key"
+          ssh-keygen -y -f "$RUNNER_TEMP/promoradar_deploy_key" >/dev/null
+          mkdir -p ~/.ssh
+          ssh-keyscan -H ${{ secrets.DO_HOST || '178.128.199.28' }} >> ~/.ssh/known_hosts
+
       - name: 🔨 Compile Production Static Build (Only on New Changes)
         if: steps.check_changes.outputs.has_changes == 'true'
         working-directory: deals-portal
         run: |
           echo "Compiling PromoRadar static bundle..."
           npm run build
-
-      - name: 🔒 Setup Production SSH Key
-        if: steps.check_changes.outputs.has_changes == 'true'
-        env:
-          DO_SSH_KEY: ${{ secrets.DO_SSH_KEY }}
-        run: |
-          test -n "$DO_SSH_KEY" || { echo "DO_SSH_KEY is not configured" >&2; exit 1; }
-          mkdir -p ~/.ssh
-          printf '%s\n' "$DO_SSH_KEY" > "$RUNNER_TEMP/promoradar_deploy_key"
-          chmod 600 "$RUNNER_TEMP/promoradar_deploy_key"
-          ssh-keyscan -H ${{ secrets.DO_HOST || '178.128.199.28' }} >> ~/.ssh/known_hosts
 
       - name: 🚀 Atomically Deploy to DigitalOcean (Only on New Changes)
         if: steps.check_changes.outputs.has_changes == 'true'

@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 const { Client } = require('ssh2');
+const { normalizePrivateKey } = require('./prepare_deploy_key.cjs');
 
 const distDir = path.resolve(__dirname, '../deals-portal/dist');
 const deployHost = process.env.DO_SSH_HOST || process.env.DO_HOST || '178.128.199.28';
@@ -170,7 +171,7 @@ conn.on('ready', async () => {
   host: deployHost,
   port: 22,
   username: deployUser,
-  privateKey: fs.readFileSync(deployKeyPath),
+  privateKey: normalizePrivateKey(fs.readFileSync(deployKeyPath)),
   readyTimeout: 30000
 });
 
