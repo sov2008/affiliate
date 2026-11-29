@@ -1,6 +1,6 @@
 # Unified Traffic & Search Visibility Report (PromoRadar & FlirtCheck)
 
-> **Generated:** `2026-11-29 16:09:41 UTC` (`2026-11-29 18:09:41 EET`)
+> **Generated:** `2026-11-29 16:17:29 UTC` (`2026-11-29 18:17:29 EET`)
 > **Infrastructure Node:** `178.128.199.28` (Ubuntu 24.04 LTS / Nginx / Node.js PM2)  
 > **Monitored Domains:**  
 > - **PromoRadar**: `https://promoradar.store` (GA4: `559398262` | GSC: `sc-domain:promoradar.store`)  
@@ -12,9 +12,9 @@
 
 | Metric | PromoRadar (24h) | PromoRadar (7d) | PromoRadar (28d) | FlirtCheck (24h) | FlirtCheck (7d) | FlirtCheck (28d) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Unique Human Visitors (Nginx)** | **0** | **932** | **4,970** | **0** | **827** | **3,935** |
-| **Valid Human Requests (Nginx 200/301/302)** | 0 | 9,053 | 32,734 | 0 | 1,173 | 8,803 |
-| **Total Valid Requests (Incl. Bots)** | 21 | 11,103 | 102,799 | 0 | 4,703 | 26,651 |
+| **Unique Human Visitors (Nginx)** | **1** | **932** | **4,970** | **1** | **827** | **3,935** |
+| **Valid Human Requests (Nginx 200/301/302)** | 2 | 9,055 | 32,736 | 4 | 1,177 | 8,807 |
+| **Total Valid Requests (Incl. Bots)** | 54 | 11,136 | 102,832 | 18 | 4,722 | 26,670 |
 | **GA4 Active Users** | 30 | 67 | 102 | 1 | 30 | 209 |
 | **GA4 Sessions** | 31 | 87 | 231 | 3 | 42 | 232 |
 | **GA4 Screen Pageviews** | 31 | 107 | 535 | 3 | 42 | 232 |
@@ -23,8 +23,7 @@
 | **Nginx Affiliate Click-Outs** | 0 | 181 | 1,243 | 0 | 442 | 2,343 |
 | **Cross-Referrals (FC -> PR)** | 0 | 3 | 31 | - | - | - |
 
-> **Latest Nginx log records (UTC):** PromoRadar `2026-11-29T13:56:26+00:00`; FlirtCheck `2026-11-25T23:05:16+00:00`.
-> **Data freshness warning:** FlirtCheck's latest Nginx record is over 24 hours old; its Nginx 24-hour counts under-report current traffic and must not be interpreted as zero live visits.
+> **Latest Nginx log records (UTC):** PromoRadar `2026-11-29T16:16:55+00:00`; FlirtCheck `2026-11-29T16:16:53+00:00`.
 
 > **Note on Nginx vs GA4 Discrepancy:**  
 > Nginx records 100% of network-level HTTP requests with status 200/301/302 (filtered from bot/spider User-Agents), capturing users with ad blockers, Brave Shields, Firefox Enhanced Tracking Protection, and disabled JavaScript. GA4 requires Google's tracking script execution and cookie consent, hence representing confirmed JavaScript-rendered client sessions.
@@ -98,7 +97,7 @@
 | Content URL | 7-Day Hits | 28-Day Hits |
 | :--- | :---: | :---: |
 | `/go` | **467** | 2,691 |
-| `/` | **251** | 1,914 |
+| `/` | **253** | 1,916 |
 | `/site.webmanifest` | **20** | 161 |
 | `/spotting-ai-generated-chat-messages-linguistic-tells/` | **11** | 54 |
 | `/about` | **6** | 29 |
