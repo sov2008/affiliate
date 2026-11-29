@@ -88,65 +88,25 @@ function sanitizeCopy(text = '', code = '') {
  * Intelligent deterministic fallback if API is unreachable
  */
 function getDeterministicFallback({ brand, category, discountBadge, code, rawTitle, rawDesc }) {
-  const isCode = Boolean(code && code.trim());
-  const promo = isCode ? code.trim() : '';
-  const dBadge = discountBadge || 'EXCLUSIVE DISCOUNT';
-
-  let title = `${dBadge}: Verified ${brand} Online Savings`;
-  let description = `Claim verified ${dBadge.toLowerCase()} on your next ${brand} order. Redeem guaranteed savings on eligible plans and products with instant checkout confirmation.`;
-  let terms = promo 
-    ? `Apply promo code ${promo} at cart checkout to claim discount.` 
-    : `Direct promotional pricing applied automatically at merchant checkout.`;
-
-  // Tailored category logic
-  if (category.includes('Privacy') || category.includes('Security')) {
-    title = `${dBadge} On ${brand} High-Speed Encryption & Privacy Protection`;
-    description = `Secure your connected devices with military-grade privacy and zero log guarantees. Enjoy verified ${dBadge.toLowerCase()} with quick setup and unconditional money-back guarantees.`;
-  } else if (category.includes('Hosting')) {
-    title = `${dBadge} On ${brand} High-Performance Cloud & WordPress Hosting`;
-    description = `Deploy high-speed websites with free SSL, automated backups, and 99.9% uptime reliability. Verified checkout markdown applies instantly to eligible hosting terms.`;
-  } else if (category.includes('Eyewear')) {
-    title = `${dBadge} On ${brand} Designer Frames & Prescription Lenses`;
-    description = `Order custom prescription eyeglasses, blue-light blockers, and durable frames directly from ${brand}. Verified markdown activates at online payment.`;
-  } else if (category.includes('Fashion')) {
-    title = `${dBadge} On ${brand} Seasonal Apparel & Trending Collections`;
-    description = `Refresh your wardrobe with authentic ${brand} clothing and accessories. Enjoy verified savings with easy worldwide delivery and hassle-free returns.`;
-  } else if (category.includes('Electronics')) {
-    title = `${dBadge} On ${brand} Certified Tech & Power Systems`;
-    description = `Get guaranteed manufacturer-backed hardware and smart accessories with direct warranty support. Apply this verified offer before checkout to save.`;
-  } else if (category.includes('Travel')) {
-    title = `${dBadge} On ${brand} Global Bookings & Travel Experiences`;
-    description = `Save on verified bookings, mobile eSIM data, and tour packages worldwide. Instant digital delivery straight to your email or smartphone.`;
-  } else if (category.includes('Kids')) {
-    title = `${dBadge} On ${brand} Educational Toys & Premium Kids Gear`;
-    description = `Shop tested, child-safe toys and learning essentials with fast doorstep delivery. Verified discount applied upon checkout.`;
-  } else if (category.includes('Beauty')) {
-    title = `${dBadge} On ${brand} Luxury Fragrances & Salon-Grade Care`;
-    description = `Discover 100% authentic designer scents, skincare, and beauty products. Verified promotion valid on official catalog inventory.`;
-  } else if (category.includes('Insurance')) {
-    title = `${dBadge} On ${brand} Certified Vehicle & Travel Policies`;
-    description = `Get legally verified insurance coverage with immediate digital policy issuance to your email and Diia state app. Instant partner validation.`;
-  } else if (category.includes('Wholesale') || category.includes('Commerce')) {
-    title = `${dBadge} On ${brand} Factory-Direct Catalog & Global Sourcing`;
-    description = `Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.`;
-  } else if (category.includes('Dating') || category.includes('Lifestyle')) {
-    title = `${dBadge} On ${brand} Premium Verified Matches & Subscriptions`;
-    description = `Connect with genuine, identity-verified profiles using intelligent matching filters and private messaging. Activate your premium membership perks with instant discount savings.`;
-  } else if (category.includes('Education') || category.includes('Learning')) {
-    title = `${dBadge} On ${brand} Career Certifications & Interactive Courses`;
-    description = `Master high-income tech, business, and creative disciplines with self-paced video lessons from industry mentors. Claim verified tuition savings with lifetime course access.`;
-  } else if (category.includes('Gaming') || category.includes('Entertainment')) {
-    title = `${dBadge} On ${brand} Digital Keys, Season Passes & Gaming Gear`;
-    description = `Save on trending game titles, digital activation keys, and premium gaming peripherals. Guaranteed authentic keys with instant delivery directly to your account.`;
-  } else if (category.includes('Home')) {
-    title = `${dBadge} On ${brand} Modern Home Accents & Smart Living Essentials`;
-    description = `Upgrade your living space with functional home gadgets, cookware, and designer furnishings. Enjoy guaranteed partner markdowns with secure checkout and hassle-free returns.`;
-  }
+  const merchant = String(brand || 'Merchant').trim();
+  const offer = String(discountBadge || 'partner offer').trim();
+  const promo = normalizePromoCode(code);
+  const sourceTitle = sanitizeCopy(String(rawTitle || '').trim(), promo);
+  const hasBoilerplate = RAW_NETWORK_STOP_PATTERNS.some(pattern => pattern.test(sourceTitle));
+  const title = sourceTitle && sourceTitle.length <= 65 && !hasBoilerplate
+    ? sourceTitle
+    : `${offer} at ${merchant}`.slice(0, 65).trim();
+  const description = promo
+    ? `Use code ${promo} at ${merchant} checkout for the listed ${offer} offer. Check the merchant page for eligibility and redemption details.`
+    : `Explore ${merchant}'s listed ${offer} offer. Check the merchant page for eligibility and redemption details before checkout.`;
+  const terms = promo
+    ? `Enter ${promo} at checkout and review the merchant page for offer eligibility.`
+    : `Review the merchant page for offer eligibility and redemption instructions.`;
 
   return {
-    title: sanitizeCopy(title),
-    description: sanitizeCopy(description),
-    terms: sanitizeCopy(terms)
+    title: sanitizeCopy(title, promo),
+    description: sanitizeCopy(description, promo).slice(0, 140),
+    terms: sanitizeCopy(terms, promo)
   };
 }
 
@@ -196,7 +156,7 @@ async function fetchWithRetry(prompt, retries = 3) {
  */
 async function generateCopy({ id, brand, category, discountBadge, code, rawTitle, rawDesc, brandContext }) {
   const cleanCode = normalizePromoCode(code);
-  const cacheKey = `${id}_${discountBadge}_${cleanCode}_${(rawTitle || '').slice(0, 30)}`;
+  const cacheKey = `grounded-v2_${id}_${discountBadge}_${cleanCode}_${(rawTitle || '').slice(0, 30)}`;
 
   if (copyCache[cacheKey]) {
     return copyCache[cacheKey];

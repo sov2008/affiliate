@@ -450,6 +450,7 @@ async function syncAndBuild() {
   // B. Ingest all live Coupons from network
   let admitadAdded = 0;
   for (const c of uniqueCoupons) {
+    const couponStatus = String(c.status || c.state || '').trim().toLowerCase();
     const rawDiscount = String(c.discount || '').trim();
     const promoCode = String(c.promocode || '').trim();
     const rawExpiry = String(c.date_end || '').trim();
@@ -468,6 +469,7 @@ async function syncAndBuild() {
 
     if (
       !c.id ||
+      couponStatus !== 'active' ||
       !(c.name || c.short_name) ||
       !rawDescription ||
       (!hasSpecificDiscount && !promoCode) ||
@@ -481,6 +483,10 @@ async function syncAndBuild() {
 
     const rawCampName = c.campaign ? c.campaign.name : '';
     const slug = mapCampaignToSlug(rawCampName);
+    if (!campaignMap.has(slug)) {
+      log(`Skipped coupon from a campaign without an active connection (source ID: ${c.id}).`);
+      continue;
+    }
     let store = storeMap.get(slug);
 
     if (isBannedRuByProgram(c) || isBannedRuByProgram(c.campaign) || (store && isBannedRuByProgram(store))) {
@@ -548,10 +554,9 @@ async function syncAndBuild() {
 
   // 4.7. Unified Catalog Validation & Audit (Rule 8 GEO Ban, Rule 2 Zero Demo Data, Rule 3 Domain & Deduplication)
   log(`🛡️ Running Unified Catalog Validator on ${storeMap.size} stores and ${generatedDeals.length} deals...`);
-  const activeStoreSlugs = new Set(generatedDeals.map(deal => deal.storeSlug));
-  const rawStoresArray = Array.from(storeMap.values()).filter(store => activeStoreSlugs.has(store.slug));
+  const rawStoresArray = Array.from(storeMap.values());
   if (rawStoresArray.length === 0) {
-    throw new Error('No curated store pages match the verified active coupons; refusing to replace the current catalog.');
+    throw new Error('No curated store pages remain after banned-store filtering; refusing to replace the current catalog.');
   }
   const validationResult = validateCatalog(rawStoresArray, generatedDeals);
   printValidationSummary(validationResult.stats, log);
