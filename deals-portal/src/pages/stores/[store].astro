@@ -6,7 +6,7 @@ import BrandLogo from '../../components/BrandLogo.astro';
 import PartnerBanners from '../../components/PartnerBanners.astro';
 import { STORES_DATA, COUPONS_DATA, type StoreProfile } from '../../data/couponsData';
 import allBrandsBannersMapRaw from '../../data/allBrandsBannersMap.json';
-import { resolveMerchantIdentity, isJunkTestOffer, extractSmartDiscountBadge, getUniqueCleanStores, getCanonicalStoreSlug, normalizeExpiryDate } from '../../utils/dealNormalizer';
+import { resolveMerchantIdentity, extractSmartDiscountBadge, getUniqueCleanStores, getStoreDealsBySlug, getCanonicalStoreSlug, normalizeExpiryDate } from '../../utils/dealNormalizer';
 
 import { getStoreDomain } from '../../data/storeDomains';
 import { getStorePolicy } from '../../data/storePolicies';
@@ -16,6 +16,7 @@ export const prerender = true;
 
 export async function getStaticPaths() {
   const cleanStores = getUniqueCleanStores(STORES_DATA, COUPONS_DATA);
+  const dealsByStore = getStoreDealsBySlug(cleanStores, COUPONS_DATA);
   const targetSlug = process.env.SURGICAL_STORE?.trim().toLowerCase();
 
   const filteredStores = targetSlug
@@ -24,16 +25,17 @@ export async function getStaticPaths() {
 
   return filteredStores.map(store => ({
     params: { store: store.slug },
-    props: { store, allCleanStores: cleanStores }
+    props: { store, allCleanStores: cleanStores, storeDeals: dealsByStore.get(store.slug) || [] }
   }));
 }
 
 interface Props {
   store: any;
   allCleanStores?: any[];
+  storeDeals?: (typeof COUPONS_DATA)[number][];
 }
 
-const { store, allCleanStores = getUniqueCleanStores(STORES_DATA, COUPONS_DATA) } = Astro.props;
+const { store, allCleanStores = getUniqueCleanStores(STORES_DATA, COUPONS_DATA), storeDeals: rawStoreDeals = [] } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 // Clean store identity
@@ -55,11 +57,7 @@ const PARTNER_BANNERS_MAP: Record<string, any[]> = allBrandsBannersMapRaw as Rec
 
 const storeBanners = PARTNER_BANNERS_MAP[storeCanonicalSlug] || PARTNER_BANNERS_MAP[store.slug] || PARTNER_BANNERS_MAP[store.originalSlug] || PARTNER_BANNERS_MAP[storeCanonicalSlug.replace(/-[a-z]{2}$/, '')] || [];
 
-const storeDeals = COUPONS_DATA.filter(deal => {
-  if (isJunkTestOffer(deal.storeName, deal.title)) return false;
-  const identity = resolveMerchantIdentity(deal);
-  return getCanonicalStoreSlug(identity.brand) === storeCanonicalSlug || deal.storeSlug === store.originalSlug || deal.storeSlug === store.slug;
-}).map(d => {
+const storeDeals = rawStoreDeals.map(d => {
   const identity = resolveMerchantIdentity(d);
   return {
     ...d,

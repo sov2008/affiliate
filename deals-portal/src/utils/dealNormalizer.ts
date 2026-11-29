@@ -149,6 +149,51 @@ export function getUniqueCleanStores(storesData = STORES_DATA, dealsData = COUPO
   }));
 }
 
+export function getStoreDealsBySlug(
+  stores: UniqueCleanStore[],
+  dealsData = COUPONS_DATA
+): Map<string, (typeof COUPONS_DATA)[number][]> {
+  const storesByAlias = new Map<string, Set<string>>();
+  const dealsByStore = new Map<string, (typeof COUPONS_DATA)[number][]>();
+
+  const addStoreAlias = (alias: string | undefined, storeSlug: string) => {
+    if (!alias) return;
+    let matchingStores = storesByAlias.get(alias);
+    if (!matchingStores) {
+      matchingStores = new Set<string>();
+      storesByAlias.set(alias, matchingStores);
+    }
+    matchingStores.add(storeSlug);
+  };
+
+  for (const store of stores) {
+    const storeSlug = store.slug || getCanonicalStoreSlug(store.canonicalBrand || store.name);
+    dealsByStore.set(storeSlug, []);
+    for (const alias of new Set([storeSlug, store.slug, store.originalSlug])) {
+      addStoreAlias(alias, storeSlug);
+    }
+  }
+
+  for (const deal of dealsData) {
+    if (isJunkTestOffer(deal.storeName, deal.title)) continue;
+
+    const brandSlug = getCanonicalStoreSlug(resolveMerchantIdentity(deal).brand);
+    const targetStores = new Set<string>();
+    for (const alias of [brandSlug, deal.storeSlug]) {
+      if (!alias) continue;
+      for (const storeSlug of storesByAlias.get(alias) || []) {
+        targetStores.add(storeSlug);
+      }
+    }
+
+    for (const storeSlug of targetStores) {
+      dealsByStore.get(storeSlug)?.push(deal);
+    }
+  }
+
+  return dealsByStore;
+}
+
 /**
  * Smart Category Re-Classification (De-bloat catch-all categories)
  */

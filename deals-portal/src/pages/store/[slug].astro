@@ -4,7 +4,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import BrandLogo from '../../components/BrandLogo.astro';
 import { STORES_DATA, COUPONS_DATA, type StoreProfile } from '../../data/couponsData';
-import { resolveMerchantIdentity, isJunkTestOffer, extractSmartDiscountBadge, getUniqueCleanStores, getCanonicalStoreSlug, normalizeExpiryDate } from '../../utils/dealNormalizer';
+import { resolveMerchantIdentity, extractSmartDiscountBadge, getUniqueCleanStores, getStoreDealsBySlug, getCanonicalStoreSlug, normalizeExpiryDate } from '../../utils/dealNormalizer';
 
 import { getStoreDomain } from '../../data/storeDomains';
 import { getStorePolicy } from '../../data/storePolicies';
@@ -14,6 +14,7 @@ export const prerender = true;
 
 export async function getStaticPaths() {
   const cleanStores = getUniqueCleanStores(STORES_DATA, COUPONS_DATA);
+  const dealsByStore = getStoreDealsBySlug(cleanStores, COUPONS_DATA);
   const targetSlug = process.env.SURGICAL_STORE?.trim().toLowerCase();
 
   const filteredStores = targetSlug
@@ -22,16 +23,17 @@ export async function getStaticPaths() {
 
   return filteredStores.map(store => ({
     params: { slug: store.slug },
-    props: { store, allCleanStores: cleanStores }
+    props: { store, allCleanStores: cleanStores, storeDeals: dealsByStore.get(store.slug) || [] }
   }));
 }
 
 interface Props {
   store: any;
   allCleanStores?: any[];
+  storeDeals?: (typeof COUPONS_DATA)[number][];
 }
 
-const { store, allCleanStores = getUniqueCleanStores(STORES_DATA, COUPONS_DATA) } = Astro.props;
+const { store, allCleanStores = getUniqueCleanStores(STORES_DATA, COUPONS_DATA), storeDeals: rawStoreDeals = [] } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 // Clean store identity
@@ -44,11 +46,7 @@ const now = new Date();
 const currentMonth = now.toLocaleString('en-US', { month: 'long' });
 const currentYear = now.getFullYear();
 
-const storeDeals = COUPONS_DATA.filter(deal => {
-  if (isJunkTestOffer(deal.storeName, deal.title)) return false;
-  const identity = resolveMerchantIdentity(deal);
-  return getCanonicalStoreSlug(identity.brand) === storeCanonicalSlug || deal.storeSlug === store.originalSlug || deal.storeSlug === store.slug;
-}).map(d => {
+const storeDeals = rawStoreDeals.map(d => {
   const identity = resolveMerchantIdentity(d);
   return {
     ...d,
