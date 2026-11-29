@@ -3,8 +3,8 @@
  * 
  * Orchestrates continuous onboarding and catalog integration across all connected CPA networks:
  * 1. Admitad (API & Auto-Applier)
- * 2. CJ Affiliate (REST API & Joined Expander)
- * 3. Awin (REST API 21,500+ programmes & Scored Opportunities)
+ * 2. CJ Affiliate (active offers only)
+ * 3. Unified catalog integrity validation
  * 
  * Complies with:
  * - AGENTS.md Rule 2 (Strict Zero Demo Data Rule)
@@ -14,12 +14,10 @@
  * - AGENTS.md Rule 10 (Non-Stop Autonomous Expansion)
  */
 
-const fs = require('fs');
-const path = require('path');
 const { execSync } = require('child_process');
 
 console.log('================================================================');
-console.log('🚀 MULTI-NETWORK CPA AUTONOMOUS SYNCHRONIZER & CATALOG EXPANDER');
+console.log('PROMORADAR VERIFIED ADMITAD CATALOG SYNCHRONIZER');
 console.log('================================================================');
 
 async function runStep(label, fn) {
@@ -30,44 +28,23 @@ async function runStep(label, fn) {
     console.log(`✅ [DONE] ${label} finished in ${((Date.now() - start) / 1000).toFixed(1)}s`);
   } catch (err) {
     console.error(`⚠️ [WARN] ${label} encountered an issue: ${err.message}`);
+    throw err;
   }
 }
 
 async function main() {
   // 1. Admitad: Sync approved active campaigns and coupons
   await runStep('Admitad Real-Time Catalog Sync', async () => {
-    try {
-      execSync('node scripts/promoradar_catalog_sync.cjs', { stdio: 'inherit' });
-    } catch (e) {
-      console.warn('Admitad catalog sync reported non-zero exit, continuing to other networks...');
-    }
+    execSync('node scripts/promoradar_catalog_sync.cjs', { stdio: 'inherit' });
   });
 
-  // 2. CJ Affiliate: Sync joined advertisers and active offers
-  await runStep('CJ Affiliate Continuous Expander', async () => {
-    try {
-      execSync('node scripts/cj_continuous_expander.cjs', { stdio: 'inherit' });
-    } catch (e) {
-      console.warn('CJ Expander reported non-zero exit, continuing to other networks...');
-    }
-  });
-
-  // 3. High-Scale CPA Catalog Expander (Awin & Multi-Network batch onboarding)
-  await runStep('High-Scale CPA Catalog Expander (Tier-1 & Tier-2)', async () => {
-    try {
-      execSync('node scripts/high_scale_catalog_expander.cjs', { stdio: 'inherit' });
-    } catch (e) {
-      console.warn('High-Scale expander reported non-zero exit:', e.message);
-    }
-  });
-
-  // 4. Validate resulting catalog
+  // 2. Validate resulting catalog
   await runStep('Unified Catalog Integrity & Rule Compliance Audit', async () => {
     execSync('node scripts/catalog_validator.cjs', { stdio: 'inherit' });
   });
 
   console.log('\n================================================================');
-  console.log('🎉 ALL CPA NETWORKS SYNCED AND VALIDATED SUCCESSFULLY');
+  console.log('Verified Admitad catalog sync and validation completed.');
   console.log('================================================================');
 }
 

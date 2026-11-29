@@ -3,7 +3,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { COUPONS_DATA, STORES_DATA } from '../../data/couponsData';
-import { getDealLivePulse } from '../../data/pulseEngine';
 import BrandLogo from '../../components/BrandLogo.astro';
 import { resolveMerchantIdentity, isJunkTestOffer, resolveSmartCategory, extractSmartDiscountBadge, getUniqueCleanStores, getCanonicalStoreSlug } from '../../utils/dealNormalizer';
 
@@ -472,8 +471,6 @@ const breadcrumbs = [
             const expiryBadge = getExpiryBadge(deal.expiryDate);
             const discountNum = parseDiscountValue(deal.discountBadge || deal.badge);
             const expiryTs = deal.expiryDate ? new Date(deal.expiryDate).getTime() : 4102444800000;
-            const pulse = getDealLivePulse(deal.id, deal.storeSlug, deal.successRate);
-
             return (
               <article
                 class={`cat-deal-card bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 card-hover shadow-sm flex flex-col justify-between dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] ${isTopDeal ? 'ring-1 ring-amber-400/30' : ''}`}
@@ -603,42 +600,10 @@ const breadcrumbs = [
                 <div class="space-y-2.5 pt-3.5 border-t border-slate-100 dark:border-slate-800/80">
                   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
-                      <button
-                        type="button"
-                        data-open-pulse-modal
-                        data-pulse-store={deal.storeName}
-                        data-pulse-title={deal.title}
-                        data-pulse-code={deal.code}
-                        data-pulse-badge={deal.discountBadge}
-                        data-pulse-time={pulse.timeText}
-                        data-pulse-stability={pulse.stabilityBadge}
-                        data-pulse-url={deal.affiliateUrl}
-                        class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-500/30 text-[10px] font-bold hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition cursor-pointer"
-                        title="Inspect Live Health Pulse & Cart Simulation"
-                      >
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                        <span>Pulse: {pulse.timeText}</span>
-                      </button>
-                      <span>•</span>
-                      <button
-                        type="button"
-                        data-open-verification-guarantee
-                        data-store-name={deal.storeName}
-                        data-store-slug={deal.storeSlug}
-                        data-deal-title={deal.title}
-                        data-deal-code={deal.code}
-                        class="font-bold text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition cursor-pointer"
-                        title="Inspect PromoRadar QA Proof"
-                      >
-                        <span>Success: <strong class="text-slate-800 dark:text-slate-200">{pulse.stabilityBadge}</strong></span>
-                      </button>
                       {deal.terms && (
-                        <>
-                          <span>•</span>
-                          <button type="button" class="deal-terms-toggle text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 underline underline-offset-2 font-medium cursor-pointer">
-                            Terms ▾
-                          </button>
-                        </>
+                        <button type="button" class="deal-terms-toggle text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 underline underline-offset-2 font-medium cursor-pointer">
+                          Terms ▾
+                        </button>
                       )}
                     </div>
 
@@ -655,7 +620,6 @@ const breadcrumbs = [
                           storeSlug: deal.storeSlug,
                           badge: deal.discountBadge || deal.badge,
                           affiliateUrl: deal.affiliateUrl,
-                          successRate: deal.successRate || '99%'
                         })}
                       >
                         <span>Get Code</span>
@@ -676,7 +640,6 @@ const breadcrumbs = [
                           storeSlug: deal.storeSlug,
                           badge: deal.discountBadge || deal.badge,
                           affiliateUrl: deal.affiliateUrl,
-                          successRate: deal.successRate || '99%'
                         })}
                       >
                         <span>Reveal &amp; Activate ↗</span>

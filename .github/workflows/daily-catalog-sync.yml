@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   sync-catalog-and-deploy:
-    name: 🔄 Daily Sync Admitad & CJ Catalog
+    name: 🔄 Daily Sync Admitad Catalog
     runs-on: ubuntu-latest
 
     steps:
@@ -36,22 +36,12 @@ jobs:
       - name: 🚀 Run Admitad Live Catalog Sync
         env:
           ADMITAD_CLIENT_ID: ${{ secrets.ADMITAD_CLIENT_ID }}
-          ADMITAD_CLIENT_SECRET: ${{ secrets.ADMITAD_CLIENT_SECRET }}
           ADMITAD_BASE64_HEADER: ${{ secrets.ADMITAD_BASE64_HEADER }}
-          ADMITAD_WEBSITE_ID: ${{ secrets.ADMITAD_WEBSITE_ID }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           echo "Syncing Admitad campaigns and coupons..."
           node scripts/promoradar_catalog_sync.cjs
-
-      - name: 🚀 Run CJ Affiliate Continuous Expander
-        env:
-          CJ_API_TOKEN: ${{ secrets.CJ_API_TOKEN }}
-          CJ_KEY: ${{ secrets.CJ_KEY }}
-        run: |
-          echo "Expanding CJ high-EPC advertisers..."
-          node scripts/cj_continuous_expander.cjs
 
       - name: 🛡️ Validate Unified Catalog Integrity (Rule 2 & Rule 8)
         run: |

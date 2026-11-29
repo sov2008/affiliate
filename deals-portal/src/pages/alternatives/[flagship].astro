@@ -4,7 +4,6 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { STORES_DATA, COUPONS_DATA } from '../../data/couponsData';
 import { getUniqueCleanStores, resolveMerchantIdentity, extractSmartDiscountBadge, getCanonicalStoreSlug } from '../../utils/dealNormalizer';
-import { getDealLivePulse } from '../../data/pulseEngine';
 
 export const prerender = true;
 
@@ -388,8 +387,7 @@ const pageSchemas = [itemListSchema, breadcrumbSchema];
                         storeSlug: deal.canonicalSlug || deal.storeSlug,
                         domain: deal.cleanDomain,
                         badge: deal.cleanBadge,
-                        affiliateUrl: deal.affiliateUrl,
-                        successRate: deal.successRate
+                        affiliateUrl: deal.affiliateUrl
                       })}
                     >
                       <span>{isCode ? 'Copy Code' : 'Redeem Offer'}</span>

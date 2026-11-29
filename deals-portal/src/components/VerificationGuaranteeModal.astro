@@ -1,6 +1,6 @@
 ---
 // deals-portal/src/components/VerificationGuaranteeModal.astro
-// PromoRadar Editorial Trust Seal & 3-Tier Code Accuracy Guarantee Modal
+// Partner listing details and local issue-reporting modal
 ---
 
 <div
@@ -27,24 +27,24 @@
         <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
         </svg>
-        <span class="text-[8px] font-black uppercase tracking-tighter mt-0.5 leading-none">VERIFIED</span>
+        <span class="text-[8px] font-black uppercase tracking-tighter mt-0.5 leading-none">OFFER</span>
       </div>
 
       <div>
         <div class="flex items-center gap-2 flex-wrap mb-1">
           <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/90 dark:bg-amber-400/15 dark:text-amber-300 dark:border-amber-400/30">
-            PROMORADAR EDITORIAL SEAL
+            PARTNER LISTING
           </span>
           <span class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-            Tested for {new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+            Checkout terms are set by the merchant
           </span>
         </div>
         <h2 id="qaModalTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-tight">
-          3-Tier Code Accuracy Guarantee
+          Offer Details &amp; Issue Reporting
         </h2>
         <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-          How our editorial desk validates vouchers, eliminates dead links, and guarantees genuine checkout savings.
+          Offers are sourced from partner listings. PromoRadar does not claim that every code has been tested in a live checkout.
         </p>
       </div>
     </div>
@@ -53,14 +53,11 @@
     <div id="qaModalStoreContext" class="hidden mb-4 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 flex items-center justify-between text-xs">
       <div class="flex items-center gap-2">
         <span class="font-bold text-slate-900 dark:text-white" id="qaModalStoreName">Store</span>
-        <span class="text-[11px] text-slate-500 dark:text-slate-400">• Direct Merchant Partner Feed</span>
+        <span class="text-[11px] text-slate-500 dark:text-slate-400">• Check eligibility at merchant checkout</span>
       </div>
-      <span class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/15 px-2 py-0.5 rounded-md border border-emerald-200/60 dark:border-emerald-500/30">
-        99% Cart Success
-      </span>
     </div>
 
-    <!-- 3-Tier Verification Protocol Cards -->
+    <!-- Offer source and checkout guidance -->
     <div class="space-y-3 mb-5">
       <!-- Tier 1 -->
       <div class="p-3.5 rounded-2xl bg-indigo-50/60 dark:bg-slate-800/80 border border-indigo-100 dark:border-slate-700/80 flex items-start gap-3">
@@ -69,10 +66,10 @@
         </div>
         <div>
           <h3 class="text-xs font-bold text-slate-900 dark:text-white mb-0.5">
-            Live Merchant Basket Checkout Testing
+            Partner Feed Details
           </h3>
           <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-            Our editors manually add qualified products to store carts and apply promo codes to verify discount calculations, basket minimum thresholds, and exclusions before publishing.
+            Offer titles, codes, and expiry dates are based on information supplied through partner feeds. A listing does not guarantee a code will work for every basket.
           </p>
         </div>
       </div>
@@ -84,10 +81,10 @@
         </div>
         <div>
           <h3 class="text-xs font-bold text-slate-900 dark:text-white mb-0.5">
-            Direct Affiliate Network API Synchronization
+            Merchant Checkout Terms
           </h3>
           <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-            PromoRadar is directly integrated with Admitad and CJ Affiliate partner feeds. When an advertiser updates commission rules or ends a campaign, expired vouchers are updated instantly.
+            The merchant determines eligibility, exclusions, and the final price. Review those details before completing a purchase.
           </p>
         </div>
       </div>
@@ -99,10 +96,10 @@
         </div>
         <div>
           <h3 class="text-xs font-bold text-slate-900 dark:text-white mb-0.5">
-            Real-Time Shopper Feedback &amp; Fast Demotion
+            Issue Reports
           </h3>
           <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-            Every user vote (👍 Works / 👎 Didn't work) feeds our live reliability algorithm. If a code receives negative signals, it is flagged for urgent human QA and demoted automatically.
+            Submitting this form saves the report in this browser only. It is not sent to PromoRadar.
           </p>
         </div>
       </div>
@@ -162,17 +159,17 @@
           id="qaReportSubmitBtn"
           class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-rose-500 to-rose-600 hover:from-rose-400 hover:to-rose-500 text-white font-bold text-xs shadow-md transition cursor-pointer flex items-center justify-center gap-1.5 active:scale-95"
         >
-          <span>Submit Verification Ticket</span>
+          <span>Save Report on This Device</span>
         </button>
       </form>
 
       <div id="qaReportSuccess" class="hidden p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-500/40 text-xs text-emerald-800 dark:text-emerald-300 space-y-1">
         <div class="font-extrabold flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span>Verification Ticket Logged!</span>
+          <span>Report saved on this device</span>
         </div>
         <p class="text-[11px] leading-relaxed">
-          Thank you! Our editorial QA desk will re-test this merchant's cart parameters within 24 hours.
+          This report is stored locally in this browser and has not been sent to PromoRadar.
         </p>
       </div>
     </div>

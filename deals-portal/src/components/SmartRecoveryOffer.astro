@@ -33,7 +33,7 @@
     <!-- Header Badge -->
     <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 mb-4">
       <span class="animate-pulse">⚡</span>
-      <span id="recoveryBadgeText">WAIT! TOP PICK FOR YOUR REGION</span>
+      <span id="recoveryBadgeText">A PARTNER OFFER TO CONSIDER</span>
     </div>
 
     <!-- Merchant Info Row -->
@@ -44,11 +44,11 @@
       <div class="min-w-0">
         <div class="flex items-center gap-2">
           <h3 id="recoveryStoreName" class="text-lg font-black text-white truncate">Store Name</h3>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Verified</span>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Partner listing</span>
         </div>
         <p class="text-xs text-slate-400 flex items-center gap-1.5 mt-0.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-          <span>99.6% Checkout Success</span>
+          <span>Confirm terms at checkout</span>
         </p>
       </div>
     </div>
@@ -56,20 +56,11 @@
     <!-- Discount Headline & Description -->
     <div class="bg-slate-800/80 rounded-2xl p-4 border border-slate-700/60 mb-5">
       <div id="recoveryDiscountBadge" class="text-xl sm:text-2xl font-black text-amber-400 tracking-tight mb-1">
-        81% OFF + 4 Months Free
+        Partner offer
       </div>
       <p id="recoveryDealTitle" class="text-xs text-slate-300 leading-relaxed line-clamp-2">
-        Instant verified checkout discount available right now.
+        View current offer details and terms on the merchant page.
       </p>
-    </div>
-
-    <!-- Urgency Countdown Banner -->
-    <div class="flex items-center justify-between text-xs text-slate-400 mb-5 px-1 font-mono">
-      <span class="flex items-center gap-1.5 text-amber-300 font-bold">
-        <span>⏳</span>
-        <span>Verified code reserved for:</span>
-      </span>
-      <span id="recoveryCountdownTimer" class="font-bold text-amber-400">04:59</span>
     </div>
 
     <!-- Primary CTA Button -->
@@ -98,9 +89,9 @@
     <div class="min-w-0 flex-1">
       <div class="flex items-center gap-1.5">
         <span id="mobileRecoveryStoreName" class="text-xs font-black truncate text-white">Store</span>
-        <span id="mobileRecoveryBadge" class="text-[9px] font-black px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 shrink-0">50% OFF</span>
+        <span id="mobileRecoveryBadge" class="text-[9px] font-black px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 shrink-0">Offer</span>
       </div>
-      <p id="mobileRecoveryTitle" class="text-[11px] text-slate-300 truncate mt-0.5">Verified savings deal</p>
+      <p id="mobileRecoveryTitle" class="text-[11px] text-slate-300 truncate mt-0.5">Offer details from partner listing</p>
     </div>
 
     <!-- Right Action & Close -->
@@ -161,8 +152,7 @@
               storeSlug: parsed.storeSlug,
               canonicalSlug: parsed.storeSlug,
               domain: parsed.domain,
-              affiliateUrl: parsed.affiliateUrl,
-              successRate: parsed.successRate
+              affiliateUrl: parsed.affiliateUrl
             });
           }
         }
@@ -217,33 +207,11 @@
     }
 
     let isShown = false;
-    let countdownInterval: any = null;
-
-    // Start 5-minute countdown timer
-    function startCountdown() {
-      let secondsRemaining = 299; // 04:59
-      const timerEl = document.getElementById('recoveryCountdownTimer');
-      if (!timerEl) return;
-
-      countdownInterval = setInterval(() => {
-        secondsRemaining--;
-        if (secondsRemaining <= 0) {
-          clearInterval(countdownInterval);
-          timerEl.textContent = '00:00';
-          return;
-        }
-        const m = Math.floor(secondsRemaining / 60);
-        const s = secondsRemaining % 60;
-        timerEl.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-      }, 1000);
-    }
-
     // Trigger Desktop Modal
     function showDesktopModal() {
       if (isShown || !canShowRecovery() || window.innerWidth < 768) return;
       isShown = true;
       recordRecoveryShown();
-      startCountdown();
 
       if (desktopOverlay && desktopCard) {
         desktopOverlay.classList.remove('hidden');

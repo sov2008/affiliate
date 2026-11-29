@@ -99,7 +99,7 @@
       reportSuccess?.classList.remove('hidden');
 
       if (window.showPromoToast) {
-        window.showPromoToast('✓ Verification ticket submitted to PromoRadar QA desk');
+        window.showPromoToast('Report saved in this browser');
       }
     });
 

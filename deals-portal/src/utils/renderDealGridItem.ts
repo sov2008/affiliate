@@ -16,7 +16,6 @@ export interface EnrichedDealItem {
   description: string;
   code?: string;
   affiliateUrl: string;
-  successRate?: string;
   expiryDate?: string;
 }
 
@@ -165,8 +164,7 @@ export function renderDealCardHtml(deal: EnrichedDealItem, idx: number, base: st
     storeSlug: targetSlug,
     domain: brandDomain,
     badge: cleanBadge,
-    affiliateUrl: deal.affiliateUrl,
-    successRate: deal.successRate || '99.5%'
+    affiliateUrl: deal.affiliateUrl
   };
 
   const escapedRevealJson = escapeHtml(JSON.stringify(revealPayload));

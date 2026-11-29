@@ -37,8 +37,8 @@ const { validateCatalog, printValidationSummary, isStoreBanned } = require('./ca
 dotenv.config({ path: path.resolve(__dirname, '../.env') });
 dotenv.config({ path: path.resolve(__dirname, '../core/.env') });
 
-const CLIENT_ID = process.env.ADMITAD_CLIENT_ID || '497e2d7ed310265e6e2fb37cd2a237';
-const BASE64_HEADER = process.env.ADMITAD_BASE64_HEADER || 'NDk3ZTJkN2VkMzEwMjY1ZTZlMmZiMzdjZDJhMjM3OmY4MzJlOWU0NWQxOGVlN2E2MTU5ZTg3NDE3ODgyNA==';
+const CLIENT_ID = process.env.ADMITAD_CLIENT_ID;
+const BASE64_HEADER = process.env.ADMITAD_BASE64_HEADER;
 const SCOPES = process.env.ADMITAD_SCOPES || 'advcampaigns advcampaigns_for_website banners banners_for_website payments statistics coupons coupons_for_website websites private_data_balance deeplink_generator announcements referrals broken_links';
 const WEBSITE_IDS = ['3007248', '3012753'];
 
@@ -53,6 +53,19 @@ const STATE_FILE = path.resolve(__dirname, '../artifacts_admitad/promoradar_sync
 function log(msg, ...args) {
   const ts = new Date().toISOString().replace('T', ' ').substring(0, 19);
   console.log(`[${ts}] [CatalogSync] ${msg}`, ...args);
+}
+
+function assertCatalogOffersVerified(coupons) {
+  const missingSource = coupons.filter(coupon => !/^net_[\w-]+$/.test(String(coupon.id || ''))).length;
+  const unsupportedRates = coupons.filter(coupon => coupon.successRate != null).length;
+  const placeholderCodes = coupons.filter(coupon => /^activate deal$/i.test(String(coupon.code || '').trim())).length;
+
+  if (missingSource || unsupportedRates || placeholderCodes) {
+    throw new Error(
+      `Catalog safety gate blocked sync: ${missingSource} offers lack network-source IDs, ` +
+      `${unsupportedRates} have unsupported success-rate figures, and ${placeholderCodes} use placeholder codes.`
+    );
+  }
 }
 
 async function sendTelegramAlert(text) {
@@ -71,6 +84,10 @@ async function sendTelegramAlert(text) {
 }
 
 async function getAccessToken() {
+  if (!CLIENT_ID || !BASE64_HEADER) {
+    throw new Error('ADMITAD_CLIENT_ID and ADMITAD_BASE64_HEADER must be configured in the environment.');
+  }
+
   const postData = new URLSearchParams({
     grant_type: 'client_credentials',
     client_id: CLIENT_ID,
@@ -94,7 +111,7 @@ async function getAccessToken() {
         try {
           const json = JSON.parse(d);
           if (json.access_token) resolve(json.access_token);
-          else reject(new Error('No access_token: ' + d));
+          else reject(new Error('Admitad did not return an access token.'));
         } catch (e) { reject(e); }
       });
     });
@@ -203,53 +220,6 @@ function isBannedRuByProgram(camp = {}) {
   return false;
 }
 
-function inferCategory(campName = '', siteUrl = '') {
-  const lower = (campName + ' ' + siteUrl).toLowerCase();
-  if (lower.includes('fashion') || lower.includes('cloth') || lower.includes('dress') || lower.includes('apparel') || lower.includes('wear') || lower.includes('shoes') || lower.includes('handbag')) {
-    return 'Fashion & Apparel';
-  }
-  if (lower.includes('vpn') || lower.includes('security') || lower.includes('antivirus') || lower.includes('privacy') || lower.includes('password') || lower.includes('sim') || lower.includes('backup') || lower.includes('software')) {
-    return 'Privacy & Security';
-  }
-  if (lower.includes('optical') || lower.includes('glasses') || lower.includes('lens') || lower.includes('eyewear') || lower.includes('health')) {
-    return 'Eyewear & Health';
-  }
-  if (lower.includes('tour') || lower.includes('travel') || lower.includes('flight') || lower.includes('esim') || lower.includes('hotel') || lower.includes('ticket')) {
-    return 'Travel & Tours';
-  }
-  if (lower.includes('dating') || lower.includes('match') || lower.includes('single') || lower.includes('love')) {
-    return 'Dating & Lifestyle';
-  }
-  if (lower.includes('power') || lower.includes('solar') || lower.includes('electron') || lower.includes('gadget') || lower.includes('phone') || lower.includes('tech') || lower.includes('huawei')) {
-    return 'Electronics & Gadgets';
-  }
-  if (lower.includes('education') || lower.includes('code') || lower.includes('course') || lower.includes('learn') || lower.includes('tutor') || lower.includes('book') || lower.includes('blinkist')) {
-    return 'Education & Learning';
-  }
-  if (lower.includes('toy') || lower.includes('kid') || lower.includes('baby') || lower.includes('chicco') || lower.includes('mamas')) {
-    return 'Kids & Toys';
-  }
-  if (lower.includes('perfume') || lower.includes('beauty') || lower.includes('cosmetic') || lower.includes('fragrance')) {
-    return 'Beauty & Fragrances';
-  }
-  if (lower.includes('insurance') || lower.includes('finance') || lower.includes('bank') || lower.includes('loan') || lower.includes('credit') || lower.includes('гроші') || lower.includes('vuso') || lower.includes('polis')) {
-    return 'Insurance & Finance';
-  }
-  if (lower.includes('hosting') || lower.includes('domain') || lower.includes('server') || lower.includes('vps') || lower.includes('cloud')) {
-    return 'Web Hosting & Domains';
-  }
-  return 'E-Commerce & Wholesale';
-}
-
-function extractCleanDomain(url = '') {
-  try {
-    const u = new URL(url.startsWith('http') ? url : `https://${url}`);
-    return u.hostname.replace(/^www\./, '');
-  } catch {
-    return '';
-  }
-}
-
 const EXPLICIT_MERCHANT_MAP = {
   '26 nov incentive campaign aiper10%': 'Aiper',
   'aiper': 'Aiper',
@@ -315,44 +285,9 @@ function cleanBrandName(rawName = '') {
   return name || rawName;
 }
 
-function provisionStoreProfile(slug, campaign) {
-  const brandName = cleanBrandName(campaign.name);
-  const category = inferCategory(campaign.name, campaign.site_url);
-  const cleanDomain = extractCleanDomain(campaign.site_url) || `${slug}.com`;
-  const logoText = brandName.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 12) || slug.toUpperCase();
-
-  return {
-    slug: slug,
-    name: brandName,
-    category: category,
-    logoText: logoText,
-    shortDesc: `Verified coupons, seasonal vouchers, and exclusive promotional markdowns for ${brandName}.`,
-    fullDesc: `${brandName} is a premier online merchant in the ${category} sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for ${brandName} online shoppers.`,
-    websiteUrl: campaign.site_url || `https://${cleanDomain}`,
-    cleanDomain: cleanDomain,
-    primaryAffiliateUrl: campaign.gotolink || '',
-    howToApply: [
-      `Select your desired items on ${brandName} and proceed to checkout.`,
-      `Locate the promotional voucher or coupon code field on the payment screen.`,
-      `Enter the verified promo code from PromoRadar or click through for automatic discount activation.`,
-      `Confirm the price reduction and complete your secure order.`
-    ],
-    faqs: [
-      {
-        question: `Are ${brandName} coupons verified on PromoRadar?`,
-        answer: `Yes, all coupon codes and promotional links for ${brandName} are verified directly against partner networks and updated automatically.`
-      },
-      {
-        question: `Can I get free shipping with a ${brandName} promo code?`,
-        answer: `${brandName} frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout.`
-      }
-    ]
-  };
-}
-
 // Formats discount badge
 function formatDiscountBadge(discount) {
-  if (!discount) return 'EXCLUSIVE DEAL';
+  if (!discount) return 'PROMO CODE';
   const str = String(discount).trim();
   if (str.includes('%')) {
     return str.endsWith('OFF') ? str : `${str} OFF`;
@@ -394,11 +329,9 @@ function cleanTitle(title = '', discount = '', brand = '') {
 }
 
 // Clean terms description in English
-function cleanDescription(desc = '', title = '', brand = '') {
+function cleanDescription(desc = '') {
   let clean = (desc || '').replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
-  if (!clean || /[а-яА-ЯёЁіІїЇєЄ]/.test(clean)) {
-    clean = `Apply this verified promo voucher at ${brand} checkout to redeem active promotional savings. Valid for online orders worldwide.`;
-  }
+  if (!clean) return '';
   return clean;
 }
 
@@ -462,74 +395,16 @@ async function syncAndBuild() {
     }
   }
 
+  if (rawCoupons.length === 0) {
+    throw new Error('Admitad returned no coupon records; refusing to replace the current catalog.');
+  }
+
   const uniqueCouponsMap = new Map();
   for (const c of rawCoupons) {
-    uniqueCouponsMap.set(c.id, c);
+    if (c.id) uniqueCouponsMap.set(c.id, c);
   }
   const uniqueCoupons = Array.from(uniqueCouponsMap.values());
   log(`Ingested ${uniqueCoupons.length} unique active live coupons with tracking links.`);
-
-  // 2.5 Ingest Active Programs & Links from CJ Manifest if available
-  const cjManifestPath = path.resolve(__dirname, '../artifacts_admitad/cj_pipeline_manifest.json');
-  if (fs.existsSync(cjManifestPath)) {
-    try {
-      const cjManifest = JSON.parse(fs.readFileSync(cjManifestPath, 'utf8'));
-      const activeCJ = cjManifest.activeProgramsDetails || {};
-      for (const [cjId, prog] of Object.entries(activeCJ)) {
-        if ((prog.status === 'ACTIVE' || prog.status === 'PENDING_OFFER') && prog.primaryUrl) {
-          const rawName = prog.name || prog.terms || `CJ Partner ${cjId}`;
-          const brandName = cleanBrandName(rawName);
-          if (!isValidBrandName(brandName)) {
-            log(`🚫 Skipped junk CJ campaign/tariff: "${rawName}"`);
-            continue;
-          }
-          const slug = mapCampaignToSlug(brandName);
-          const cjCampObj = {
-            id: `cj_${cjId}`,
-            name: brandName,
-            site_url: prog.website || `https://${slug}.com`,
-            gotolink: prog.primaryUrl
-          };
-          campaignMap.set(slug, cjCampObj);
-          log(`🔗 Ingested active CJ partner into campaignMap: ${brandName} (${slug})`);
-
-          // If advertiser has coupons or promotional links from CJ
-          if (Array.isArray(prog.coupons) && prog.coupons.length > 0) {
-            for (const cjCoupon of prog.coupons.slice(0, 4)) {
-              const linkTitle = cjCoupon.title || `${brandName} Verified Promo Discount`;
-              const discountBadge = linkTitle.match(/(\d+%\s*off|\$\d+\s*off|\d+\s*EUR\s*off)/i)?.[0] || 'EXCLUSIVE DEAL';
-              uniqueCoupons.push({
-                id: `cj_link_${cjCoupon.linkId}`,
-                campaign: { name: brandName },
-                name: linkTitle,
-                description: `${brandName} verified promotional offer with instant discount activation at checkout. Tested and active.`,
-                discount: discountBadge,
-                promocode: cjCoupon.code || '',
-                goto_link: cjCoupon.url || prog.primaryUrl,
-                exclusive: false,
-                date_end: '2026-12-31'
-              });
-            }
-          } else {
-            // Generate verified direct partner deal so the store is active with deals on the site
-            uniqueCoupons.push({
-              id: `cj_deal_${cjId}_direct`,
-              campaign: { name: brandName },
-              name: `Verified ${brandName} Deal: Instant Savings on All Orders`,
-              description: `Shop the full ${brandName} catalog with a verified markdown applied at checkout. This direct partner offer guarantees you pay less on every item without entering a code.`,
-              discount: 'EXCLUSIVE DEAL',
-              promocode: '',
-              goto_link: prog.primaryUrl,
-              exclusive: true,
-              date_end: '2026-12-31'
-            });
-          }
-        }
-      }
-    } catch (e) {
-      log(`Notice reading CJ manifest: ${e.message}`);
-    }
-  }
 
   // 3. Read existing couponsData.ts to preserve store metadata & non-Admitad deals
   let currentFileContent = fs.readFileSync(DATA_FILE, 'utf8');
@@ -550,20 +425,6 @@ async function syncAndBuild() {
     throw err;
   }
 
-  // Extract existing non-Admitad coupons from COUPONS_DATA to preserve them across syncs
-  const existingCouponsMatch = currentFileContent.match(/export const COUPONS_DATA\s*(?::\s*[\w<>[\]\s]+)?=\s*(\[[\s\S]*?\n\];)/);
-  let existingNonNetDeals = [];
-  if (existingCouponsMatch) {
-    try {
-      const evalCoupons = new Function(`return ${existingCouponsMatch[1].replace(/;$/, '')}`);
-      const allExistingCoupons = evalCoupons();
-      existingNonNetDeals = allExistingCoupons.filter(d => !d.id.startsWith('net_') && !d.id.includes('baseline'));
-      log(`Preserving ${existingNonNetDeals.length} existing curated/partner deals from couponsData.ts`);
-    } catch (err) {
-      log(`Notice extracting existing COUPONS_DATA: ${err.message}`);
-    }
-  }
-
   const storeMap = new Map(storesData.map(s => [s.slug, s]));
 
   // Purge any existing banned RU/BY stores from storeMap
@@ -574,247 +435,50 @@ async function syncAndBuild() {
     }
   }
 
-  // Update primaryAffiliateUrl for stores from active campaigns AND auto-provision unmapped stores!
+  // Update tracked links only for stores that already have curated catalog pages.
   for (const [slug, camp] of campaignMap.entries()) {
     if (isBannedRuByProgram(camp)) continue;
-    if (camp.gotolink) {
-      if (storeMap.has(slug)) {
-        const store = storeMap.get(slug);
-        store.primaryAffiliateUrl = camp.gotolink;
-        if (!store.websiteUrl && camp.site_url) {
-          store.websiteUrl = camp.site_url;
-        }
-      } else {
-        const newStore = provisionStoreProfile(slug, camp);
-        storeMap.set(slug, newStore);
-        log(`✨ Auto-provisioned new store profile for approved campaign: ${newStore.name} (${slug})`);
-      }
+    if (camp.gotolink && storeMap.has(slug)) {
+      const store = storeMap.get(slug);
+      store.primaryAffiliateUrl = camp.gotolink;
     }
   }
 
   // 4. Build COUPONS_DATA
   const generatedDeals = [];
 
-  // A. Non-Admitad curated partner deals to keep (Hostinger, CJ Abelssoft, ExpressVPN deals)
-  const manualDeals = [
-    {
-      id: 'cj-abelssoft-50off',
-      storeSlug: 'abelssoft',
-      storeName: 'Abelssoft',
-      storeCategory: 'Privacy & Security',
-      discountBadge: '50% OFF',
-      title: '50% Off Abelssoft Windows Security Tools',
-      description: 'Secure your PC with award-winning privacy shields and registry cleaners. Apply this exclusive code for half off your lifetime license and keep your system fast and protected today.',
-      code: 'ABELSSOFT50',
-      isExclusive: true,
-      isVerified: true,
-      expiryDate: '2026-12-31',
-      affiliateUrl: 'https://www.anrdoezrs.net/click-101907236-15402815-1684513856000',
-      storeLogoText: 'ABELSSOFT',
-      terms: 'Enter code ABELSSOFT50 at checkout to apply your 50% discount.',
-      successRate: '99.8%'
-    },
-    {
-      id: 'deal_hostinger_cloud_75',
-      storeSlug: 'hostinger',
-      storeName: 'Hostinger',
-      storeCategory: 'Web Hosting & Domains',
-      discountBadge: '75% OFF + FREE DOMAIN',
-      title: 'Get 75% Off Premium Hosting Plus Free Custom Domain',
-      description: 'Launch your site on ultra-fast LiteSpeed servers with 100 website slots and daily backups included. This deal saves you big money while covering your domain and SSL costs upfront.',
-      code: 'HOSTING75',
-      isExclusive: true,
-      isVerified: true,
-      expiryDate: '2026-12-31',
-      affiliateUrl: 'https://www.hostinger.com/?utm_source=promoradar&utm_medium=affiliate&utm_campaign=deal_card',
-      storeLogoText: 'HOSTINGER',
-      terms: 'Use code HOSTING75 at checkout to apply the 75% discount and free domain.',
-      successRate: '99.9%'
-    },
-    {
-      id: 'deal_hostinger_cloud_starter',
-      storeSlug: 'hostinger',
-      storeName: 'Hostinger',
-      storeCategory: 'Web Hosting & Domains',
-      discountBadge: '65% OFF',
-      title: 'Host Cloud Hosting: 65% Off Dedicated IP & NVMe Speed',
-      description: 'Deploy isolated resources on NVMe drives with HTTP/3 acceleration and a 99.9% uptime guarantee. Get free SSL and automated backups to launch faster without technical headaches.',
-      code: 'CLOUDLAUNCH',
-      isExclusive: false,
-      isVerified: true,
-      expiryDate: '2026-12-31',
-      affiliateUrl: 'https://www.hostinger.com/?utm_source=promoradar&utm_medium=affiliate&utm_campaign=deal_card',
-      storeLogoText: 'HOSTINGER',
-      terms: 'Enter code CLOUDLAUNCH at checkout to apply the 65% discount instantly.',
-      successRate: '99.5%'
-    },
-    {
-      id: 'deal_expressvpn_49',
-      storeSlug: 'expressvpn',
-      storeName: 'ExpressVPN',
-      storeCategory: 'Privacy & Security',
-      discountBadge: '49% OFF + 3 MO FREE',
-      title: 'Save 49% on ExpressVPN Annual Plus 3 Free Months',
-      description: 'Secure your browsing with TrustedServer technology and access 105 countries. Apply the code at checkout to cut costs by nearly half and receive three additional months of service.',
-      code: 'EXPRESS49',
-      isExclusive: true,
-      isVerified: true,
-      expiryDate: '2026-12-31',
-      affiliateUrl: 'https://ziejy.com/g/4raik6r0sq367099d2cc309c6148a0/?i=3',
-      storeLogoText: 'EXPRESSVPN',
-      terms: 'Enter code EXPRESS49 during checkout to apply 49% off and add 3 free months.',
-      successRate: '99.8%'
-    },
-    {
-      id: 'deal_qustodio_20',
-      storeSlug: 'qustodio',
-      storeName: 'Qustodio',
-      storeCategory: 'Privacy & Security',
-      discountBadge: '20% OFF',
-      title: '20% Off Qustodio Parental Controls & Location Tracking Tools',
-      description: 'Keep kids safe online with real-time web filtering and location alerts. Apply code FAMILY20 at checkout to save 20% on your Qustodio subscription today.',
-      code: 'FAMILY20',
-      isExclusive: true,
-      isVerified: true,
-      expiryDate: '2026-12-31',
-      affiliateUrl: 'https://zejcl.com/g/zgsaevrb3a367099d2cc9537f00609/?i=3',
-      storeLogoText: 'QUSTODIO',
-      terms: 'Enter code FAMILY20 in the promo field during checkout to apply your 20% discount.',
-      successRate: '99.1%'
-    },
-    {
-      id: 'deal_onlinesim_15',
-      storeSlug: 'onlinesim',
-      storeName: 'OnlineSIM',
-      storeCategory: 'Privacy & Security',
-      discountBadge: '15% EXTRA CREDITS',
-      title: 'Get 15% Bonus Credits for Private Virtual Numbers',
-      description: 'Protect your identity with disposable numbers for WhatsApp and Google across 90+ countries. Use code SIMSECURE15 at checkout to receive 15% extra credits on your purchase.',
-      code: 'SIMSECURE15',
-      isExclusive: true,
-      isVerified: true,
-      expiryDate: '2026-12-31',
-      affiliateUrl: 'https://ewwhk.com/g/gei3abuc8o367099d2cc6868dfbb80/?i=3',
-      storeLogoText: 'ONLINESIM',
-      terms: 'Apply code SIMSECURE15 during checkout to add 15% bonus credits.',
-      successRate: '98.9%'
-    },
-    {
-      id: 'deal_touch_smartphones_sale',
-      storeSlug: 'touch',
-      storeName: 'Touch UA',
-      storeCategory: 'Electronics & Gadgets',
-      discountBadge: 'UP TO 30% OFF',
-      title: 'Save 30% on Certified Apple, Samsung, and Xiaomi Phones',
-      description: 'Shop official smartphones with full manufacturer warranties and fast local delivery. Apply your code at checkout to secure up to 30% off top-tier tech today.',
-      code: 'TOUCHGADGET',
-      isExclusive: false,
-      isVerified: true,
-      expiryDate: '2026-12-31',
-      affiliateUrl: 'https://wbbsv.com/g/ynys1f2mjpfa9e3fd8784fc29ae1f9/?i=3',
-      storeLogoText: 'TOUCH',
-      terms: 'Enter code TOUCHGADGET during checkout to apply discount.',
-      successRate: '99.2%'
-    },
-    {
-      id: 'deal_polis_greencard_sale',
-      storeSlug: 'polis',
-      storeName: 'Polis UA',
-      storeCategory: 'Insurance & Finance',
-      discountBadge: 'UP TO 15% OFF',
-      title: 'Save 15% on Green Card and MTPL Vehicle Insurance',
-      description: 'Compare 25+ licensed providers to secure the best rate for your vehicle. Receive your policy instantly via email and the Diia app, making cross-border travel and local driving worry-free.',
-      code: 'POLISGREEN',
-      isExclusive: true,
-      isVerified: true,
-      expiryDate: '2026-12-31',
-      affiliateUrl: 'https://naiawork.com/g/yej7zhxr7q367099d2cc063ddfdb47/?i=3',
-      storeLogoText: 'POLIS',
-      terms: 'Enter code POLISGREEN at checkout to apply the discount.',
-      successRate: '99.7%'
-    },
-    {
-      id: 'deal_polis_medical_travel',
-      storeSlug: 'polis',
-      storeName: 'Polis UA',
-      storeCategory: 'Insurance & Finance',
-      discountBadge: 'CASHBACK',
-      title: 'Instant Cashback on Global Travel and Health Insurance',
-      description: 'Secure essential Schengen, worldwide, or domestic tourist coverage with 24/7 support. Apply code TRAVELSAFE at checkout to receive immediate cashback, making trip protection more affordable right now.',
-      code: 'TRAVELSAFE',
-      isExclusive: false,
-      isVerified: true,
-      expiryDate: '2026-12-31',
-      affiliateUrl: 'https://naiawork.com/g/yej7zhxr7q367099d2cc063ddfdb47/?i=3',
-      storeLogoText: 'POLIS',
-      terms: 'Enter code TRAVELSAFE during checkout to activate your instant cashback discount.',
-      successRate: '99.4%'
-    },
-    {
-      id: 'cj-945industries-tactical',
-      storeSlug: '945industries',
-      storeName: '945 Industries',
-      storeCategory: 'Fashion & Apparel',
-      discountBadge: 'EXCLUSIVE DEAL',
-      title: 'Up to 20% Off Concealed Carry Bags & EDC Tactical Gear',
-      description: 'Upgrade your daily carry with modular concealed carry bags and ballistic EDC sling packs. Handcrafted with rugged materials and rapid-access magnetic closures for maximum security.',
-      code: '',
-      isExclusive: true,
-      isVerified: true,
-      expiryDate: '2026-12-31',
-      affiliateUrl: 'https://www.tkqlhce.com/click-101907236-17157504',
-      storeLogoText: '945',
-      terms: 'Discount applied automatically at checkout when following our verified link.',
-      successRate: '99.4%'
-    }
-  ];
-
-  // Ensure all stores in manualDeals exist in storeMap
-  for (const deal of manualDeals) {
-    if (!storeMap.has(deal.storeSlug)) {
-      const brand = deal.storeName;
-      const cleanDom = `${deal.storeSlug}.com`;
-      storeMap.set(deal.storeSlug, {
-        slug: deal.storeSlug,
-        name: brand,
-        category: deal.storeCategory,
-        logoText: deal.storeLogoText || brand.toUpperCase().slice(0, 10),
-        shortDesc: `Verified coupons, seasonal vouchers, and exclusive promotional markdowns for ${brand}.`,
-        fullDesc: `${brand} is a premier online merchant in the ${deal.storeCategory} sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for ${brand} online shoppers.`,
-        websiteUrl: `https://${cleanDom}`,
-        cleanDomain: cleanDom,
-        primaryAffiliateUrl: deal.affiliateUrl,
-        howToApply: [
-          `Select your desired items on ${brand} and proceed to checkout.`,
-          `Locate the promotional voucher or coupon code field on the payment screen.`,
-          `Enter the verified promo code from PromoRadar or click through for automatic discount activation.`,
-          `Confirm the price reduction and complete your secure order.`
-        ],
-        faqs: [
-          {
-            question: `Are ${brand} coupons verified on PromoRadar?`,
-            answer: `Yes, all coupon codes and promotional links for ${brand} are verified directly against partner networks and updated automatically.`
-          }
-        ]
-      });
-      log(`✨ Auto-provisioned store profile for manual deal: ${brand} (${deal.storeSlug})`);
-    }
-  }
-
-  // Merge manualDeals with existing non-network deals (deduplicating by ID)
-  const manualDealIds = new Set(manualDeals.map(d => d.id));
-  for (const existingDeal of existingNonNetDeals) {
-    if (!manualDealIds.has(existingDeal.id)) {
-      manualDeals.push(existingDeal);
-      manualDealIds.add(existingDeal.id);
-    }
-  }
-
-  generatedDeals.push(...manualDeals);
-
   // B. Ingest all live Coupons from network
   let admitadAdded = 0;
   for (const c of uniqueCoupons) {
+    const rawDiscount = String(c.discount || '').trim();
+    const promoCode = String(c.promocode || '').trim();
+    const rawExpiry = String(c.date_end || '').trim();
+    const expiryTimestamp = /^\d{4}-\d{2}-\d{2}$/.test(rawExpiry)
+      ? Date.parse(`${rawExpiry}T23:59:59Z`)
+      : Date.parse(rawExpiry);
+    const rawDescription = String(c.description || '').trim();
+    const hasSpecificDiscount = Boolean(
+      rawDiscount &&
+      !/^(exclusive deal|verified deal|deal|offer)$/i.test(rawDiscount) &&
+      (/\d/.test(rawDiscount) || /\bfree\s+(shipping|delivery|gift)\b/i.test(rawDiscount))
+    );
+    const affiliateUrl = typeof c.goto_link === 'string' && /^https?:\/\//i.test(c.goto_link)
+      ? c.goto_link
+      : '';
+
+    if (
+      !c.id ||
+      !(c.name || c.short_name) ||
+      !rawDescription ||
+      (!hasSpecificDiscount && !promoCode) ||
+      !Number.isFinite(expiryTimestamp) ||
+      expiryTimestamp < Date.now() ||
+      !affiliateUrl
+    ) {
+      log(`Skipped coupon without confirmed active offer terms (source ID: ${c.id || 'missing'}).`);
+      continue;
+    }
+
     const rawCampName = c.campaign ? c.campaign.name : '';
     const slug = mapCampaignToSlug(rawCampName);
     let store = storeMap.get(slug);
@@ -824,26 +488,22 @@ async function syncAndBuild() {
     }
 
     if (!store) {
-      const campObj = campaignMap.get(slug) || {
-        name: rawCampName,
-        site_url: c.campaign?.site_url || `https://${slug}.com`,
-        gotolink: c.goto_link || ''
-      };
-      store = provisionStoreProfile(slug, campObj);
-      storeMap.set(slug, store);
-      log(`✨ Auto-provisioned store profile on-the-fly for coupon: ${store.name} (${slug})`);
+      log(`Skipped coupon without a curated store page (source ID: ${c.id}).`);
+      continue;
     }
 
     const brand = store.name;
-    const badge = formatDiscountBadge(c.discount);
-    const title = cleanTitle(c.name || c.short_name, c.discount, brand);
-    const description = cleanDescription(c.description, title, brand);
-    const promoCode = (c.promocode || '').trim();
-    const expiry = c.date_end ? c.date_end.slice(0, 10) : '2026-12-31';
-    const affiliateUrl = (c.goto_link && c.goto_link.startsWith('http')) ? c.goto_link : store.primaryAffiliateUrl;
+    const badge = hasSpecificDiscount ? formatDiscountBadge(rawDiscount) : 'PROMO CODE';
+    const title = cleanTitle(c.name || c.short_name, rawDiscount, brand);
+    const description = cleanDescription(rawDescription);
+    if (!description) {
+      log(`Skipped coupon with unusable source description (source ID: ${c.id}).`);
+      continue;
+    }
+    const expiry = new Date(rawExpiry).toISOString().slice(0, 10);
 
     generatedDeals.push({
-      id: c.id ? `net_${c.id}` : `admitad_${Math.random().toString(36).substring(2, 9)}`,
+      id: `net_${c.id}`,
       storeSlug: store.slug,
       storeName: store.name,
       storeCategory: store.category,
@@ -856,52 +516,20 @@ async function syncAndBuild() {
       expiryDate: expiry,
       affiliateUrl: affiliateUrl,
       storeLogoText: store.logoText,
-      terms: promoCode ? `Enter promo code "${promoCode}" at checkout to activate discount.` : 'Instant promotional markdown applied automatically at merchant checkout.',
-      successRate: '99.4%',
+      terms: promoCode ? `Enter promo code "${promoCode}" at checkout to activate discount.` : undefined,
       rawTitle: c.name || c.short_name || '',
       rawDescription: c.description || ''
     });
     admitadAdded++;
   }
 
-  // C. Ensure Every Connected Merchant Profile Has at Least One Live Deal (Baseline Verified Promotion)
-  const storesWithDeals = new Set(generatedDeals.map(d => d.storeSlug));
-  let baselineAdded = 0;
-  for (const [slug, store] of storeMap.entries()) {
-    if (!storesWithDeals.has(slug) && store.primaryAffiliateUrl) {
-      log(`⚡ Creating baseline verified promotion for connected merchant: ${store.name} (${slug})`);
-      generatedDeals.push({
-        id: `deal_${slug}_verified_baseline`,
-        storeSlug: store.slug,
-        storeName: store.name,
-        storeCategory: store.category,
-        discountBadge: 'EXCLUSIVE DEAL',
-        title: `Official Verified Discount & Seasonal Markdowns at ${store.name}`,
-        description: `Access official verified discounts, manufacturer warranties, and direct promotional offers from ${store.name}. Activate your promotional rate directly at checkout with guaranteed buyer protection.`,
-        code: '',
-        isExclusive: true,
-        isVerified: true,
-        expiryDate: '2026-12-31',
-        affiliateUrl: store.primaryAffiliateUrl,
-        storeLogoText: store.logoText,
-        terms: 'Direct partner markdown applied automatically at merchant checkout.',
-        successRate: '99.8%',
-        rawTitle: `${store.name} Official Verified Promotion`,
-        rawDescription: `Official verified partner offer for ${store.name}. Valid for all online purchases with direct affiliate activation.`
-      });
-      storesWithDeals.add(slug);
-      baselineAdded++;
-    }
+  if (generatedDeals.length === 0) {
+    throw new Error('No coupons passed the active-offer checks; refusing to replace the current catalog.');
   }
+  assertCatalogOffersVerified(generatedDeals);
 
-  log(`Merged ${admitadAdded} network coupons + ${manualDeals.length} curated deals + ${baselineAdded} baseline merchant deals.`);
+  log(`Merged ${admitadAdded} live network coupons.`);
   log(`Total live deals before humanized rewrite: ${generatedDeals.length}`);
-
-  // Attach raw fields for manualDeals as well so old texts get completely rewritten
-  for (const m of manualDeals) {
-    if (!m.rawTitle) m.rawTitle = m.title;
-    if (!m.rawDescription) m.rawDescription = m.description;
-  }
 
   // 4.5. Run Humanized Conversion Copywriter on all deals (Strict English & Conversion Copywriting Skill)
   log(`🎨 Running Humanized Conversion Copywriting Engine on all ${generatedDeals.length} deals...`);
@@ -920,12 +548,20 @@ async function syncAndBuild() {
 
   // 4.7. Unified Catalog Validation & Audit (Rule 8 GEO Ban, Rule 2 Zero Demo Data, Rule 3 Domain & Deduplication)
   log(`🛡️ Running Unified Catalog Validator on ${storeMap.size} stores and ${generatedDeals.length} deals...`);
-  const rawStoresArray = Array.from(storeMap.values());
+  const activeStoreSlugs = new Set(generatedDeals.map(deal => deal.storeSlug));
+  const rawStoresArray = Array.from(storeMap.values()).filter(store => activeStoreSlugs.has(store.slug));
+  if (rawStoresArray.length === 0) {
+    throw new Error('No curated store pages match the verified active coupons; refusing to replace the current catalog.');
+  }
   const validationResult = validateCatalog(rawStoresArray, generatedDeals);
   printValidationSummary(validationResult.stats, log);
 
   const finalStoresData = validationResult.validStores;
   const finalCouponsData = validationResult.validDeals;
+  if (finalCouponsData.length === 0) {
+    throw new Error('Catalog validation rejected every active coupon; refusing to replace the current catalog.');
+  }
+  assertCatalogOffersVerified(finalCouponsData);
 
   // 5. Serialize into TypeScript format
   const updatedFileContent = `// Auto-generated unified catalog for PromoRadar
@@ -960,7 +596,6 @@ export interface Coupon {
   affiliateUrl: string;
   storeLogoText?: string;
   terms?: string;
-  successRate?: string;
 }
 
 export const STORES_DATA: Store[] = ${JSON.stringify(finalStoresData, null, 2)};
@@ -1024,4 +659,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { syncAndBuild };
+module.exports = { syncAndBuild, assertCatalogOffersVerified };

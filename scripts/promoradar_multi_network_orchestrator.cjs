@@ -1,47 +1,16 @@
 /**
- * PromoRadar Universal Multi-Network Autonomous Orchestrator
- * Continuously coordinates and ingests verified affiliate programs from:
- * 1. Awin API (21,500+ scored global merchants, 100/cycle)
- * 2. CJ Affiliate API v3 (186 confirmed high-EPC joined advertisers, 30/cycle)
- * 3. Admitad API (148 confirmed active programs and daily coupons)
- * 4. LosPollos (High-EPC lifestyle & dating smartlinks)
- * 
- * Enforces Hygiene Gate, triggers Astro incremental compilation,
- * uploads direct tar.gz release to production server, and pings IndexNow.
+ * The advertiser-only Awin and CJ feeds do not contain verified active offer terms.
+ * They must not be used to create coupon entries.
  */
-
-const { execSync } = require('child_process');
-const path = require('path');
-const fs = require('fs');
 
 const { ingestCjAdvertisers } = require('./cj_continuous_expander.cjs');
 const { runExpansionBatch } = require('./awin_continuous_expander.cjs');
 
 async function runContinuousOrchestrationCycle() {
-  console.log('================================================================');
-  console.log('🚀 PROMORADAR MULTI-NETWORK EXPANSION ORCHESTRATOR');
-  console.log(`⏰ Timestamp: ${new Date().toISOString()}`);
-  console.log('================================================================');
-
-  // Step 1: CJ Affiliate Expansion
-  console.log('\n[Orchestrator] --- Step 1: Ingesting top CJ Affiliate Advertisers ---');
-  let cjAdded = 0;
-  try {
-    cjAdded = ingestCjAdvertisers(25);
-  } catch (err) {
-    console.error('CJ Ingestion error:', err.message);
-  }
-
-  // Step 2: Awin Stream Expansion
-  console.log('\n[Orchestrator] --- Step 2: Ingesting top Awin Advertisers ---');
-  let awinAdded = 0;
-  try {
-    awinAdded = runExpansionBatch(50);
-  } catch (err) {
-    console.error('Awin Ingestion error:', err.message);
-  }
-
-  console.log(`\n🎉 Cycle Intake Finished: Added ${cjAdded} CJ and ${awinAdded} Awin merchants.`);
+  console.log('[Orchestrator] Checking affiliate feeds for verified active offer terms.');
+  const cjAdded = ingestCjAdvertisers();
+  const awinAdded = runExpansionBatch();
+  console.log(`[Orchestrator] No advertiser-only records were added (${cjAdded + awinAdded} entries).`);
 }
 
 if (require.main === module) {

@@ -30,7 +30,6 @@ export interface CandidateDeal {
   smartCategory?: string;
   storeCategory?: string;
   affiliateUrl: string;
-  successRate?: string;
   isTopPick?: boolean;
 }
 

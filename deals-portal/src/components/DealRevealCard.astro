@@ -7,7 +7,6 @@ export interface Props {
   couponCode: string;
   offerSlug?: 'vip-trial' | 'verified-match' | 'discreet-local' | 'deep-lookup';
   verifiedUsesToday?: number;
-  successRate?: string;
   isExclusive?: boolean;
   className?: string;
 }
@@ -20,14 +19,11 @@ const {
   couponCode,
   offerSlug = 'vip-trial',
   verifiedUsesToday,
-  successRate = '99.1% Working',
   isExclusive = true,
   className = ''
 } = Astro.props;
 
-const maskedCode = couponCode.length > 4 
-  ? `••••${couponCode.slice(-4)}`
-  : '••••2026';
+const maskedCode = couponCode ? `••••${couponCode.slice(-4)}` : 'NO CODE';
 
 const platformSlug = platformName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 const outboundUrl = `https://flirtcheck.site/go/${offerSlug}?src=deals_portal&ctx=${encodeURIComponent(platformSlug)}&intent=coupon_unlock`;
@@ -97,11 +93,11 @@ const cardId = `deal-reveal-${Math.random().toString(36).slice(2, 9)}`;
           <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor">
             <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
           </svg>
-          {successRate}
+          Partner offer
         </span>
         <span>·</span>
         <span class="text-slate-500 font-mono text-[10px]">
-          Verified Checkout Offer
+          Confirm final terms at merchant checkout
         </span>
       </div>
 
@@ -111,7 +107,7 @@ const cardId = `deal-reveal-${Math.random().toString(36).slice(2, 9)}`;
         class="reveal-trigger inline-flex items-center justify-center gap-2 px-5 py-3 bg-slate-900 hover:bg-rose-700 active:bg-rose-800 text-white font-mono font-bold text-xs uppercase tracking-wider transition-all border border-slate-900 shadow-[3px_3px_0px_0px_#0f172a] hover:shadow-none active:translate-x-0.5 active:translate-y-0.5 cursor-pointer shrink-0"
       >
         <span class="text-amber-300 font-mono tracking-widest">{maskedCode}</span>
-        <span class="border-l border-slate-700 pl-2">REVEAL CODE &amp; ACTIVATE ↗</span>
+        <span class="border-l border-slate-700 pl-2">{couponCode ? 'REVEAL CODE & ACTIVATE ↗' : 'VIEW OFFER ↗'}</span>
       </button>
     </div>
 

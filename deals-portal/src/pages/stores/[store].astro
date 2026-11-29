@@ -10,7 +10,6 @@ import { resolveMerchantIdentity, extractSmartDiscountBadge, getUniqueCleanStore
 
 import { getStoreDomain } from '../../data/storeDomains';
 import { getStorePolicy } from '../../data/storePolicies';
-import { getDealLivePulse } from '../../data/pulseEngine';
 
 export const prerender = true;
 
@@ -117,24 +116,6 @@ const otherStores = allCleanStores.filter((s: any) => s.slug !== store.slug).sli
 const categoryAlternatives = allCleanStores.filter((s: any) => s.slug !== store.slug && s.category === store.category);
 const similarStores = categoryAlternatives.length > 0 ? categoryAlternatives : otherStores;
 
-// Known comparison pairs in /compare/[pair].astro
-const KNOWN_COMPARE_PAIRS = [
-  'expressvpn-vs-purevpn',
-  'airalo-vs-allpowers',
-  'keepersecurity-vs-qustodio',
-  'chicme-vs-vogacloset',
-  'alibaba-vs-thedealoutlet',
-  'vperfumes-vs-jashanmal'
-];
-
-function getComparePageUrl(slug1: string, slug2: string): string | null {
-  const direct = `${slug1}-vs-${slug2}`;
-  const reverse = `${slug2}-vs-${slug1}`;
-  if (KNOWN_COMPARE_PAIRS.includes(direct)) return `${base}/compare/${direct}/`;
-  if (KNOWN_COMPARE_PAIRS.includes(reverse)) return `${base}/compare/${reverse}/`;
-  return null;
-}
-
 // Safe fallbacks for store metadata properties
 const storeHowToApply = store.howToApply || [
   `Visit the official ${storeCleanBrand} website and add your selected products to the cart.`,
@@ -163,7 +144,6 @@ const currentStoreMetrics = {
   dealsCount: storeDeals.length,
   codesCount,
   bestDiscount: store.bestDiscount || (storeDeals[0]?.discountBadge || 'Verified Deal'),
-  successRate: storeDeals[0]?.successRate || '99%',
   compareUrl: null
 };
 
@@ -193,8 +173,7 @@ const topCategoryCompetitors = (categoryAlternatives.length >= 2
     dealsCount: deals.length,
     codesCount: compCodesCount,
     bestDiscount: best,
-    successRate: deals[0]?.successRate || '98%',
-    compareUrl: getComparePageUrl(store.slug, comp.slug)
+    compareUrl: null
   };
 });
 
@@ -529,66 +508,27 @@ const pageSeoDescription = `Get verified ${storeCleanBrand} coupons & promo code
             </div>
           </div>
 
-          <!-- Verification Metrics -->
+          <!-- Offer Snapshot -->
           <div class="bg-white dark:bg-slate-900/90 rounded-3xl p-6 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-5">
             <h3 class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
               <svg class="w-4 h-4 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
               </svg>
-              <span>Store Verification Metrics</span>
+              <span>Current Offer Snapshot</span>
             </h3>
             <div class="grid grid-cols-2 gap-3 text-center">
               <div class="bg-slate-50 dark:bg-slate-800/70 rounded-2xl p-3.5 border border-slate-200/70 dark:border-slate-700/60 shadow-inner">
-                <div class="text-xl font-black text-amber-500 dark:text-amber-400 flex items-center justify-center gap-0.5">
-                  <span>4.9</span>
-                  <span class="text-amber-400">★</span>
-                </div>
-                <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-0.5">Shopper Rating</div>
+                <div class="text-xl font-black text-slate-900 dark:text-white">{storeDeals.length}</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-0.5">Partner Offers</div>
               </div>
               <div class="bg-slate-50 dark:bg-slate-800/70 rounded-2xl p-3.5 border border-slate-200/70 dark:border-slate-700/60 shadow-inner">
-                <div class="text-xl font-black text-emerald-600 dark:text-emerald-400">99%</div>
-                <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-0.5">Code Success Rate</div>
+                <div class="text-xl font-black text-slate-900 dark:text-white">{codesCount}</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-0.5">Promo Codes</div>
               </div>
             </div>
-            <div class="text-xs text-slate-600 dark:text-slate-400 space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800/80">
-              <div class="flex justify-between items-center">
-                <span class="text-slate-500 dark:text-slate-400">Offer Source:</span>
-                <span class="font-semibold text-slate-900 dark:text-slate-200">Direct Partner Feed</span>
-              </div>
-              <div class="flex justify-between items-center">
-                <span class="text-slate-500 dark:text-slate-400">Last Tested:</span>
-                <span class="font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                  Today, Active
-                </span>
-              </div>
-              <div class="flex justify-between items-center">
-                <span class="text-slate-500 dark:text-slate-400">Category:</span>
-                <span class="font-semibold text-slate-900 dark:text-slate-200">{store.category}</span>
-              </div>
-            </div>
-
-            <div class="p-3.5 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-500/30 text-xs space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="font-extrabold text-amber-900 dark:text-amber-300 flex items-center gap-1.5">
-                  <span class="text-amber-600 dark:text-amber-400">🛡️</span>
-                  <span>Accuracy Guarantee</span>
-                </span>
-                <span class="text-[10px] font-bold text-amber-700 dark:text-amber-400 bg-amber-100 dark:bg-amber-900/60 px-1.5 py-0.5 rounded">3-Tier QA</span>
-              </div>
-              <p class="text-[11px] text-amber-900/80 dark:text-amber-200/80 leading-relaxed">
-                Codes tested in live checkout carts. Zero spam, zero dead links.
-              </p>
-              <button
-                type="button"
-                data-open-verification-guarantee
-                data-store-name={store.name}
-                data-store-slug={store.slug}
-                class="w-full py-1.5 px-3 rounded-xl bg-amber-200/70 hover:bg-amber-300/80 dark:bg-amber-400/20 dark:hover:bg-amber-400/30 text-amber-950 dark:text-amber-200 font-extrabold text-[11px] transition text-center cursor-pointer"
-              >
-                Inspect Testing Protocol →
-              </button>
-            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-400 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+              Offer details come from partner listings. Confirm eligibility and the final price at merchant checkout.
+            </p>
           </div>
 
           <!-- How to Apply Guide -->
@@ -812,7 +752,6 @@ const pageSeoDescription = `Get verified ${storeCleanBrand} coupons & promo code
                 const expiryBadge = getExpiryBadge(deal.expiryDate);
                 const discountNum = parseDiscountValue(deal.discountBadge);
                 const expiryTs = deal.expiryDate ? new Date(deal.expiryDate).getTime() : 4102444800000;
-                const pulse = getDealLivePulse(deal.id, store.slug, deal.successRate);
                 return (
                   <article
                     data-deal-card
@@ -911,42 +850,10 @@ const pageSeoDescription = `Get verified ${storeCleanBrand} coupons & promo code
                     <div class="space-y-2.5 pt-3.5 border-t border-slate-100 dark:border-slate-800/80">
                       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
-                          <button
-                            type="button"
-                            data-open-pulse-modal
-                            data-pulse-store={store.name}
-                            data-pulse-title={deal.title}
-                            data-pulse-code={deal.code}
-                            data-pulse-badge={deal.discountBadge}
-                            data-pulse-time={pulse.timeText}
-                            data-pulse-stability={pulse.stabilityBadge}
-                            data-pulse-url={deal.affiliateUrl}
-                            class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-500/30 text-[10px] font-bold hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition cursor-pointer"
-                            title="Inspect Live Health Pulse & Cart Simulation"
-                          >
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                            <span>Pulse: {pulse.timeText}</span>
-                          </button>
-                          <span>•</span>
-                          <button
-                            type="button"
-                            data-open-verification-guarantee
-                            data-store-name={store.name}
-                            data-store-slug={store.slug}
-                            data-deal-title={deal.title}
-                            data-deal-code={deal.code}
-                            class="font-bold text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition cursor-pointer"
-                            title="Inspect PromoRadar QA Proof"
-                          >
-                            <span>Success: <strong class="text-slate-800 dark:text-slate-200">{pulse.stabilityBadge}</strong></span>
-                          </button>
                           {deal.terms && (
-                            <>
-                              <span>•</span>
-                              <button type="button" class="deal-terms-toggle text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 underline underline-offset-2 font-medium cursor-pointer">
-                                Terms ▾
-                              </button>
-                            </>
+                            <button type="button" class="deal-terms-toggle text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 underline underline-offset-2 font-medium cursor-pointer">
+                              Terms ▾
+                            </button>
                           )}
                         </div>
 
@@ -964,7 +871,6 @@ const pageSeoDescription = `Get verified ${storeCleanBrand} coupons & promo code
                               storeSlug: store.slug,
                               badge: deal.discountBadge,
                               affiliateUrl: deal.affiliateUrl,
-                              successRate: deal.successRate
                             })}
                           >
                             <span class="truncate">Get Code</span>
@@ -985,7 +891,6 @@ const pageSeoDescription = `Get verified ${storeCleanBrand} coupons & promo code
                               storeSlug: store.slug,
                               badge: deal.discountBadge,
                               affiliateUrl: deal.affiliateUrl,
-                              successRate: deal.successRate
                             })}
                           >
                             <span>Activate Deal ↗</span>
@@ -1057,7 +962,7 @@ const pageSeoDescription = `Get verified ${storeCleanBrand} coupons & promo code
               <div>
                 <div class="flex items-center gap-2 mb-1">
                   <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/80 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-500/30">
-                    Head-to-Head Matrix
+                    Current Offer Snapshot
                   </span>
                   <span class="text-xs text-slate-400 dark:text-slate-500">•</span>
                   <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">
@@ -1068,14 +973,14 @@ const pageSeoDescription = `Get verified ${storeCleanBrand} coupons & promo code
                   How {store.name} Compares to Top {store.category} Competitors
                 </h3>
                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  Compare verified maximum discount depth, active coupon counts, and checkout reliability scores.
+                  Browse current partner offers and available promo codes.
                 </p>
               </div>
               <a
                 href={`${base}/compare/`}
                 class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300 transition shrink-0 self-start sm:self-auto"
               >
-                <span>All Comparisons</span>
+                <span>Browse Offers</span>
                 <span>→</span>
               </a>
             </div>
@@ -1089,8 +994,7 @@ const pageSeoDescription = `Get verified ${storeCleanBrand} coupons & promo code
                     <th class="py-3 px-3">Max Discount</th>
                     <th class="py-3 px-3">Active Offers</th>
                     <th class="py-3 px-3">Code Availability</th>
-                    <th class="py-3 px-3">Checkout Success</th>
-                    <th class="py-3 px-4 text-right">Action / Head-to-Head</th>
+                    <th class="py-3 px-4 text-right">Store Page</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800/60 text-xs">
@@ -1171,14 +1075,6 @@ const pageSeoDescription = `Get verified ${storeCleanBrand} coupons & promo code
                           )}
                         </td>
 
-                        <!-- Checkout Success -->
-                        <td class="py-3.5 px-3">
-                          <div class="flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                            <span class="font-bold text-slate-800 dark:text-slate-200">{item.successRate}</span>
-                          </div>
-                        </td>
-
                         <!-- Actions & Head-to-Head Link -->
                         <td class="py-3.5 px-4 text-right">
                           <div class="flex items-center justify-end gap-2">
@@ -1254,17 +1150,10 @@ const pageSeoDescription = `Get verified ${storeCleanBrand} coupons & promo code
                       </span>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-2 text-xs py-2 border-y border-slate-200/60 dark:border-slate-700/60 mb-3">
+                    <div class="grid grid-cols-1 gap-2 text-xs py-2 border-y border-slate-200/60 dark:border-slate-700/60 mb-3">
                       <div>
                         <span class="text-slate-400 dark:text-slate-500 text-[11px] block">Active Offers</span>
-                        <span class="font-bold text-slate-800 dark:text-slate-200">{item.dealsCount} verified deals</span>
-                      </div>
-                      <div>
-                        <span class="text-slate-400 dark:text-slate-500 text-[11px] block">Checkout Success</span>
-                        <span class="font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                          {item.successRate}
-                        </span>
+                        <span class="font-bold text-slate-800 dark:text-slate-200">{item.dealsCount} partner offers</span>
                       </div>
                     </div>
 

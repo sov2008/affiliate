@@ -1,11 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { Store, Search, ExternalLink, Tag, ShieldCheck, ArrowRight, Grid, Award, Layers, Star, Clock, BadgeCheck } from 'lucide-astro';
+import { Store, Search, ExternalLink, Tag, ShieldCheck, ArrowRight, Grid, Award, Layers, BadgeCheck, Star } from 'lucide-astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import BrandLogo from '../../components/BrandLogo.astro';
 import { STORES_DATA, COUPONS_DATA } from '../../data/couponsData';
-import { resolveMerchantIdentity, isJunkTestOffer, resolveSmartCategory, getUniqueCleanStores, getCanonicalStoreSlug } from '../../utils/dealNormalizer';
+import { resolveMerchantIdentity, isJunkTestOffer, resolveSmartCategory, getUniqueCleanStores, getCanonicalStoreSlug, isValidPromoCode } from '../../utils/dealNormalizer';
 
 export const prerender = true;
 
@@ -47,15 +47,31 @@ const storeCategories = Array.from(new Set(cleanStores.map(s => s.category))).fi
 // Alphabet letters A-Z that exist
 const alphabetLetters = ['ALL', '#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')];
 
-// Featured Store of the Month (ExpressVPN)
-const featuredStore = cleanStores.find(s => s.canonicalBrand.toLowerCase().includes('expressvpn')) || cleanStores[0];
+const today = new Date().toISOString().slice(0, 10);
+const featuredOffer = COUPONS_DATA.find(offer =>
+  offer.id.startsWith('net_') &&
+  offer.expiryDate >= today &&
+  Boolean(offer.affiliateUrl)
+);
+
+if (!featuredOffer) {
+  throw new Error('No current network-backed offer is available for the store directory feature.');
+}
+
+const featuredStore = cleanStores.find(store => store.slug === featuredOffer.storeSlug);
+if (!featuredStore) {
+  throw new Error(`Featured offer references an unknown store: ${featuredOffer.storeSlug}`);
+}
 const featuredCanonKey = featuredStore.canonicalBrand.toLowerCase().replace(/[^a-z0-9]/g, '');
-const featuredCoupons = storeCouponsMap[featuredCanonKey] || [];
+const featuredCoupons = (storeCouponsMap[featuredCanonKey] || []).filter(offer => offer.expiryDate >= today);
+const featuredMaxDiscount = getMaxDiscount(featuredCanonKey);
+const featuredCode = isValidPromoCode(featuredOffer.code) ? featuredOffer.code : '';
+const featuredMaskedCode = featuredCode ? `••• ${featuredCode.slice(-3)}` : 'NO CODE';
 ---
 
 <BaseLayout
-  title={`Browse All Partner Stores & Merchant Hubs (${totalStores}) — PromoRadar`}
-  description={`Access 45+ hand-verified partner storefronts. Automated API syndication with direct checkout codes across privacy, cloud tech, international retail, and travel.`}
+  title={`Browse ${totalStores} Partner Stores & Merchant Hubs — PromoRadar`}
+  description={`Browse ${totalStores} merchant stores and ${totalOffers} partner-listed offers across privacy, software, retail, and travel.`}
   activePath="/stores"
 >
   <Header activePath="/stores" />
@@ -68,27 +84,22 @@ const featuredCoupons = storeCouponsMap[featuredCanonKey] || [];
         <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
           <div class="flex items-center gap-1.5 font-mono text-xs text-badge-verified-text bg-badge-verified-fill px-3.5 py-1.5 rounded-full border border-emerald-200">
             <BadgeCheck class="w-4 h-4 text-emerald-500" />
-            <span class="font-bold tracking-tight">DIRECT AFFILIATE API TELEMETRY • {totalStores} ACTIVE MERCHANT HUBS</span>
+            <span class="font-bold tracking-tight">PARTNER STORE DIRECTORY • {totalStores} STORES • {totalOffers} OFFERS</span>
           </div>
           <div class="flex items-center gap-3 font-mono text-xs text-on-surface-variant">
-            <span class="flex items-center gap-1.5">
-              <span class="h-2 w-2 rounded-full bg-badge-verified-text animate-pulse"></span>
-              99.4% Checkout Validity
-            </span>
-            <span>•</span>
-            <span>Updated: {new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</span>
+            <span>{totalOffers} offers from partner feeds</span>
           </div>
         </div>
 
         <!-- Main Headline & Subtitle -->
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
           <div class="max-w-3xl">
-            <span class="font-mono text-xs uppercase tracking-wider text-primary font-bold mb-1.5 block">Verified Partner Network Index</span>
+            <span class="font-mono text-xs uppercase tracking-wider text-primary font-bold mb-1.5 block">Partner Network Index</span>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-on-surface tracking-tight leading-tight">
               Browse All Partner Stores &amp; Merchant Hubs
             </h1>
             <p class="text-sm sm:text-base text-on-surface-variant mt-2 leading-relaxed">
-              Access {totalStores}+ hand-verified partner storefronts. Automated API syndication with direct checkout codes across privacy, cloud tech, international retail, and travel.
+              Browse {totalStores} merchant storefronts and {totalOffers} current partner-listed offers across privacy, software, retail, and travel.
             </p>
           </div>
 
@@ -103,8 +114,8 @@ const featuredCoupons = storeCouponsMap[featuredCanonKey] || [];
               <span class="text-2xl font-black text-on-surface">{totalOffers}</span>
             </div>
             <div class="text-center px-3 py-1">
-              <span class="font-mono text-[11px] text-discount-rose block uppercase">Max Cut</span>
-              <span class="text-2xl font-black text-discount-rose">81%</span>
+              <span class="font-mono text-[11px] text-discount-rose block uppercase">Featured Offer</span>
+              <span class="text-base font-black text-discount-rose">{featuredOffer.discountBadge}</span>
             </div>
           </div>
         </div>
@@ -120,7 +131,7 @@ const featuredCoupons = storeCouponsMap[featuredCanonKey] || [];
               id="storeSearchField"
               type="text"
               autocomplete="off"
-              placeholder={`Search ${totalStores} partner stores by name, niche, or discount (e.g., 'ExpressVPN', 'Apparel', '80%')...`}
+              placeholder={`Search ${totalStores} partner stores by name, niche, or discount (e.g., '${featuredStore.name}', 'Apparel', '${featuredOffer.discountBadge}')...`}
               class="w-full pl-12 pr-28 py-3 bg-surface-container-low rounded-xl text-sm font-medium text-on-surface placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-primary/20 transition-all border border-transparent focus:border-primary/30"
             />
             <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
@@ -170,7 +181,7 @@ const featuredCoupons = storeCouponsMap[featuredCanonKey] || [];
           </div>
         </div>
 
-        <!-- Featured Merchant of the Month Spotlight Banner (ExpressVPN) -->
+        <!-- Featured current partner offer -->
         <div class="relative overflow-hidden rounded-3xl bg-canvas-dark text-white p-6 sm:p-8 shadow-xl mb-12 border border-white/10">
           <div class="absolute -right-24 -top-24 w-96 h-96 bg-primary/20 rounded-full blur-3xl pointer-events-none"></div>
           <div class="absolute right-1/4 -bottom-20 w-80 h-80 bg-tertiary-fixed-dim/10 rounded-full blur-2xl pointer-events-none"></div>
@@ -181,15 +192,11 @@ const featuredCoupons = storeCouponsMap[featuredCanonKey] || [];
               <div class="flex flex-wrap items-center gap-2">
                 <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-urgency-amber text-slate-950 font-extrabold flex items-center gap-1">
                   <Star class="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-                  FEATURED MERCHANT OF THE MONTH
+                  FEATURED PARTNER OFFER
                 </span>
                 <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-badge-verified-fill text-badge-verified-text font-bold flex items-center gap-1">
                   <BadgeCheck class="w-3.5 h-3.5 text-emerald-500" />
-                  Verified Partner Sync
-                </span>
-                <span class="font-mono text-[11px] text-tertiary-fixed-dim flex items-center gap-1">
-                  <Clock class="w-3.5 h-3.5 text-slate-400" />
-                  Resets in 14h 22m
+                  Current catalog listing
                 </span>
               </div>
 
@@ -200,26 +207,21 @@ const featuredCoupons = storeCouponsMap[featuredCanonKey] || [];
                 <div>
                   <div class="flex items-center gap-2">
                     <h2 class="text-xl sm:text-2xl font-extrabold text-white">{featuredStore.name}</h2>
-                    <span class="font-mono text-xs bg-slate-800 text-amber-300 px-2 py-0.5 rounded-lg border border-white/10">★ 4.9 Top Pick</span>
                   </div>
-                  <p class="text-xs text-slate-400 mt-0.5">{featuredStore.category} • Official Direct Partner</p>
+                  <p class="text-xs text-slate-400 mt-0.5">{featuredStore.category}</p>
                 </div>
               </div>
 
               <h3 class="text-base sm:text-lg font-bold text-white leading-snug">
-                81% Off 2-Year Privacy Shield Plan + 4 Free Months Included
+                {featuredOffer.title}
               </h3>
               <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl">
-                {featuredStore.shortDesc} Maximum savings via verified partner link with high-speed Lightway protocols and 30-day money-back guarantee.
+                {featuredOffer.description}
               </p>
 
               <div class="flex flex-wrap items-center gap-4 pt-2 font-mono text-xs text-slate-400">
-                <div class="flex items-center gap-1.5 text-tertiary-fixed-dim">
-                  <span class="h-2 w-2 rounded-full bg-tertiary-fixed-dim animate-pulse"></span>
-                  Active Live Checkout Ping
-                </div>
-                <div>Success Rate: <strong class="text-white">99.4%</strong></div>
-                <div>Offers in Hub: <strong class="text-white">{featuredCoupons.length} Active Deals</strong></div>
+                <div>Offers in Store: <strong class="text-white">{featuredCoupons.length}</strong></div>
+                <div>Partner offer: <strong class="text-white">{featuredOffer.discountBadge}</strong></div>
               </div>
             </div>
 
@@ -227,19 +229,19 @@ const featuredCoupons = storeCouponsMap[featuredCanonKey] || [];
             <div class="lg:col-span-5 bg-slate-900/90 backdrop-blur-md p-6 rounded-2xl flex flex-col justify-between gap-4 border border-white/10 shadow-2xl">
               <div class="flex items-center justify-between">
                 <div>
-                  <span class="font-mono text-xs text-slate-400 block uppercase">Peak Discount</span>
-                  <span class="text-3xl font-black text-discount-rose">81% OFF</span>
+                  <span class="font-mono text-xs text-slate-400 block uppercase">Offer Discount</span>
+                  <span class="text-3xl font-black text-discount-rose">{featuredOffer.discountBadge}</span>
                 </div>
                 <div class="text-right">
                   <span class="font-mono text-xs text-slate-400 block">Voucher Code</span>
                   <span class="font-mono text-xs font-bold text-tertiary-fixed-dim bg-emerald-950/70 px-2.5 py-1 rounded border border-emerald-500/30">
-                    ••• d20
+                    {featuredMaskedCode}
                   </span>
                 </div>
               </div>
 
               <p class="text-xs text-slate-300">
-                1-click instant coupon activation. Direct merchant handshake applies maximum available discount at checkout automatically.
+                View the offer details and activation terms on the merchant page.
               </p>
 
               <div class="flex flex-col sm:flex-row items-center gap-2.5">
@@ -247,7 +249,7 @@ const featuredCoupons = storeCouponsMap[featuredCanonKey] || [];
                   href={`${base}/stores/${featuredStore.slug}/`}
                   class="w-full sm:flex-1 py-3 px-4 rounded-xl bg-primary hover:bg-primary-container text-white text-xs font-bold text-center transition-all shadow-md flex items-center justify-center gap-1.5"
                 >
-                  <span>Explore ExpressVPN Hub ({featuredCoupons.length} Deals)</span>
+                  <span>View {featuredStore.name} offers ({featuredCoupons.length})</span>
                   <ArrowRight class="w-4 h-4" />
                 </a>
               </div>
@@ -258,7 +260,7 @@ const featuredCoupons = storeCouponsMap[featuredCanonKey] || [];
         <!-- Store Cards Master Grid Section -->
         <div class="mb-6 flex items-center justify-between">
           <div class="flex items-center gap-2">
-            <h2 class="text-xl sm:text-2xl font-extrabold text-on-surface">Verified Merchant Directory</h2>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-on-surface">Partner Store Directory</h2>
             <span class="font-mono text-xs bg-surface-container px-3 py-1 rounded-full text-primary font-bold">
               <span id="visibleStoresCount">{totalStores}</span> of {totalStores} Stores
             </span>
@@ -297,8 +299,7 @@ const featuredCoupons = storeCouponsMap[featuredCanonKey] || [];
                           {store.canonicalBrand}
                         </h3>
                         <div class="flex items-center gap-1.5 font-mono text-[11px] text-on-surface-variant">
-                          <span class="text-urgency-amber">★ 4.9</span>
-                          <span>Verified Partner</span>
+                          <span>{coupons.length} offers</span>
                         </div>
                       </div>
                     </div>
@@ -313,7 +314,7 @@ const featuredCoupons = storeCouponsMap[featuredCanonKey] || [];
                     </span>
                     <span class="text-[11px] font-semibold bg-badge-verified-fill text-badge-verified-text px-2 py-0.5 rounded-full flex items-center gap-1">
                       <BadgeCheck class="w-3.5 h-3.5 text-emerald-500" />
-                      Tested Live
+                      Partner listing
                     </span>
                   </div>
 

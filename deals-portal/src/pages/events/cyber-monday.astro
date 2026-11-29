@@ -5,7 +5,6 @@ import Footer from '../../components/Footer.astro';
 import { COUPONS_DATA, STORES_DATA } from '../../data/couponsData';
 import { resolveMerchantIdentity, isJunkTestOffer, extractSmartDiscountBadge, getUniqueCleanStores, getCanonicalStoreSlug } from '../../utils/dealNormalizer';
 import { getStoreAllowedRegions, detectDealCountryFlag, detectDealLanguage } from '../../data/storeRegions';
-import { getDealLivePulse } from '../../data/pulseEngine';
 
 export const prerender = true;
 
@@ -190,7 +189,6 @@ const pageSchemas = [eventSchema, breadcrumbSchema];
         {bfDeals.map((deal) => {
           const isCode = deal.code && deal.code.trim().length > 0;
           const initials = deal.cleanBrand.split(' ').map((w: string) => w[0]).join('').slice(0, 2).toUpperCase() || 'PR';
-          const pulse = getDealLivePulse(deal.id, deal.storeSlug, deal.successRate);
 
           return (
             <article class="deal-grid-card rounded-2xl p-4 flex flex-col justify-between gap-3 bg-slate-800/90 border border-slate-700 hover:border-indigo-500/80 transition-all hover:-translate-y-0.5 shadow-lg group relative overflow-hidden">
@@ -268,8 +266,7 @@ const pageSchemas = [eventSchema, breadcrumbSchema];
                     storeSlug: deal.canonicalSlug || deal.storeSlug,
                     domain: deal.cleanDomain,
                     badge: deal.cleanBadge,
-                    affiliateUrl: deal.affiliateUrl,
-                    successRate: deal.successRate
+                    affiliateUrl: deal.affiliateUrl
                   })}
                 >
                   <span>{isCode ? 'Copy Voucher Code' : 'Claim Cyber Monday Deal'}</span>

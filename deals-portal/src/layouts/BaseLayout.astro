@@ -4,7 +4,6 @@ import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 import CouponRevealModal from '../components/CouponRevealModal.astro';
 import VerificationGuaranteeModal from '../components/VerificationGuaranteeModal.astro';
 import MobileQRModal from '../components/MobileQRModal.astro';
-import CouponPulseModal from '../components/CouponPulseModal.astro';
 import BookmarkletModal from '../components/BookmarkletModal.astro';
 import SmartRecoveryOffer from '../components/SmartRecoveryOffer.astro';
 import PagePreloader from '../components/PagePreloader.astro';
@@ -146,7 +145,6 @@ const resolvedOgImage = ogImage ? (ogImage.startsWith('http') ? ogImage : `${sit
     <CouponRevealModal storeDealsMap={storeDealsMap} />
     <VerificationGuaranteeModal />
     <MobileQRModal />
-    <CouponPulseModal />
     <BookmarkletModal />
     <SmartRecoveryOffer />
     <SavedDealsModal />

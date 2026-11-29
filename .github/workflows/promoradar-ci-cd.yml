@@ -67,7 +67,7 @@ jobs:
   deploy:
     name: 🚀 Deploy to DigitalOcean (178.128.199.28)
     needs: build-and-test
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    if: github.ref == 'refs/heads/promoradar-portal' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
 
     steps:
@@ -78,11 +78,29 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: promoradar-dist
-          path: dist-artifact
+          path: deals-portal/dist
 
-      # Step skipped if DO_SSH_KEY is not defined, or deploy script handled atomically via direct_deploy_promoradar.cjs
-      # To prevent creating empty release directories if artifacts are not transferred via scp, we disable the raw ssh-action step
-      - name: ℹ️ Droplet Deployment Notice
+      - name: 🟢 Setup Node.js 22.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: 📦 Install Deploy Dependencies
+        run: npm ci
+
+      - name: 🔒 Prepare and Validate Production SSH Key
+        env:
+          DO_SSH_KEY: ${{ secrets.DO_SSH_KEY }}
         run: |
-          echo "ℹ️ Direct deployment is securely managed by scripts/direct_deploy_promoradar.cjs and local/remote deploy runner."
-          echo "✅ PromoRadar artifacts successfully built, validated, and archived."
+          node scripts/prepare_deploy_key.cjs "$RUNNER_TEMP/promoradar_deploy_key"
+          ssh-keygen -y -f "$RUNNER_TEMP/promoradar_deploy_key" >/dev/null
+
+      - name: 🚀 Atomically Deploy to DigitalOcean
+        env:
+          DO_SSH_HOST: ${{ secrets.DO_HOST || '178.128.199.28' }}
+          DO_SSH_USER: ${{ secrets.DO_USER || 'root' }}
+          DO_SSH_KEY_PATH: ${{ runner.temp }}/promoradar_deploy_key
+        run: |
+          test -f deals-portal/dist/index.html
+          node scripts/direct_deploy_promoradar.cjs

@@ -8,10 +8,8 @@ import PartnerBannerRotator from '../components/PartnerBannerRotator.astro';
 import homeRotatorBanners from '../data/homeRotatorBanners.json';
 import { cleanBrandName, normalizeDiscountBadge, extractSmartDiscountBadge, isJunkTestOffer, resolveMerchantIdentity, diversifyDealsFeed, getBrandGradient, getUniqueCleanStores, getCanonicalStoreSlug, resolveSmartCategory, normalizeExpiryDate, isValidPromoCode } from '../utils/dealNormalizer';
 import { getStoreAllowedRegions, detectDealLanguage } from '../utils/regionFilter';
-import { HERO_MULTI_GEO_DEALS, HERO_SAVINGS_BY_ID } from '../data/heroDealsMultiGeo';
 import { COUPONS_DATA, STORES_DATA } from '../data/couponsData';
 import { STORE_DOMAINS_MAP } from '../data/storeDomains';
-import { getDealLivePulse } from '../data/pulseEngine';
 import { Zap, ShieldCheck, Flame, Clock, BadgeCheck, LockOpen, Filter, ArrowUpRight, Globe, Shield, Gamepad2, Home, Shirt, Plane, Laptop, Car, Coffee, Package, Check, Handshake, Server, Sparkles, Glasses, HeartHandshake, GraduationCap, Baby, Heart } from 'lucide-astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -217,99 +215,22 @@ for (const s of STORES_DATA) {
   }
 }
 
-// Curated rotation pool of 100% authentic merchant deals for Hero Deal of the Day card
-const HERO_ROTATING_DEALS = [
-  {
-    id: 'deal_expressvpn_49',
-    storeName: 'ExpressVPN',
-    storeSlug: 'expressvpn',
-    storeCategory: 'Privacy & Security',
-    discountBadge: '49% OFF',
-    discountSub: '+ 3 Months Free',
-    savingsValue: 'Save $79.80 / yr',
-    title: '49% Off ExpressVPN Annual Plan Plus Three Free Months',
-    description: 'Save 49% with 3 bonus months of verified RAM-only high-speed encryption across 105 countries with Keys password manager and 30-day money-back guarantee.',
-    code: 'EXPRESS49',
-    maskedCode: '••• S49',
-    successRate: '99.8%',
-    affiliateUrl: 'https://ziejy.com/g/4raik6r0sq367099d2cc954d043f6e/',
-    domain: 'expressvpn.com',
-    timerEnds: '14h 22m',
-    auditedAgo: '12m ago'
-  },
-  {
-    id: 'deal_hostinger_cloud_75',
-    storeName: 'Hostinger',
-    storeSlug: 'hostinger',
-    storeCategory: 'Web Hosting & Domains',
-    discountBadge: '75% OFF',
-    discountSub: '+ Free Domain Included',
-    savingsValue: 'Save $108+ / yr',
-    title: 'Host 100 Websites: 75% Off Premium Web Hosting',
-    description: 'Deploy on ultra-fast NVMe LiteSpeed servers with 100 website slots, complimentary domain name, unmetered bandwidth, and automated daily backups.',
-    code: 'HOSTING75',
-    maskedCode: '••• G75',
-    successRate: '99.9%',
-    affiliateUrl: 'https://www.hostinger.com/?utm_source=promoradar&utm_medium=affiliate&utm_campaign=hero_slider',
-    domain: 'hostinger.com',
-    timerEnds: '08h 45m',
-    auditedAgo: '8m ago'
-  },
-  {
-    id: 'cj-abelssoft-50off',
-    storeName: 'Abelssoft',
-    storeSlug: 'abelssoft',
-    storeCategory: 'Privacy & Security',
-    discountBadge: '50% OFF',
-    discountSub: 'Lifetime License Deal',
-    savingsValue: 'Save €30+',
-    title: '50% Off Abelssoft Windows Tuning & System Security Software',
-    description: 'Optimize and shield your PC with award-winning registry cleaners, privacy guards, and real-time disk acceleration utilities with lifetime upgrades.',
-    code: 'ABELSSOFT50',
-    maskedCode: '••• T50',
-    successRate: '99.8%',
-    affiliateUrl: 'https://www.anrdoezrs.net/click-101907236-15402815-1684513856000',
-    domain: 'abelssoft.de',
-    timerEnds: '19h 10m',
-    auditedAgo: '15m ago'
-  },
-  {
-    id: 'net_849211',
-    storeName: 'Airalo eSIM',
-    storeSlug: 'airalo',
-    storeCategory: 'Travel & Tours',
-    discountBadge: '10% OFF',
-    discountSub: 'Global Travel Data',
-    savingsValue: 'Save $15+',
-    title: 'Save 10% on Airalo Global Travel eSIM Data Packages',
-    description: 'Skip roaming fees and connect in 200+ countries instantly upon landing. Verified checkout coupon works on local and regional eSIM data passes.',
-    code: 'ADM',
-    maskedCode: '••• ADM',
-    successRate: '99.4%',
-    affiliateUrl: 'https://dhwnh.com/g/7rvld26bcl367099d2cc0471e42028/?i=3',
-    domain: 'airalo.com',
-    timerEnds: '11h 30m',
-    auditedAgo: '5m ago'
-  },
-  {
-    id: 'net_899182',
-    storeName: 'Alibaba',
-    storeSlug: 'alibaba',
-    storeCategory: 'E-Commerce & Wholesale',
-    discountBadge: '$20 OFF',
-    discountSub: 'Direct Factory Sourcing',
-    savingsValue: 'Save $20+',
-    title: '$20 OFF On Alibaba Verified Global Catalog Orders',
-    description: 'Source trending consumer tech, gadgets, and lifestyle gear directly from verified manufacturers with volume tier discounts and tracked global delivery.',
-    code: 'HH12',
-    maskedCode: '••• H12',
-    successRate: '99.4%',
-    affiliateUrl: 'https://rzekl.com/g/384usiqcl3367099d2cc219aa26f6f/?i=3',
-    domain: 'alibaba.com',
-    timerEnds: '16h 05m',
-    auditedAgo: '18m ago'
-  }
-];
+const today = new Date().toISOString().slice(0, 10);
+const featuredOffer = COUPONS_DATA.find(offer =>
+  offer.id.startsWith('net_') &&
+  offer.isVerified &&
+  offer.expiryDate >= today &&
+  Boolean(offer.affiliateUrl) &&
+  Boolean(STORES_MAP[offer.storeSlug])
+);
+
+if (!featuredOffer) {
+  throw new Error('No current network-backed offer is available for the homepage feature.');
+}
+
+const featuredStore = STORES_MAP[featuredOffer.storeSlug];
+const featuredCode = isValidPromoCode(featuredOffer.code) ? featuredOffer.code : '';
+const featuredMaskedCode = featuredCode ? `••• ${featuredCode.slice(-3)}` : 'NO CODE';
 
 // Distinct high-urgency offers for "Deals Expiring Soon" (Fix #3: no duplication with top grid cards)
 const TARGET_EXPIRING_SLUGS = [
@@ -817,8 +738,8 @@ const homeSchemas = [
                   <Check class="w-3.5 h-3.5 stroke-[2.5]" />
                 </span>
                 <div class="min-w-0 text-left">
-                  <div class="text-xs font-bold text-slate-900 dark:text-slate-200 whitespace-nowrap">100% Tested Codes</div>
-                  <div class="text-[11px] text-slate-600 dark:text-slate-600 dark:text-slate-300">Manual QA on checkout</div>
+                  <div class="text-xs font-bold text-slate-900 dark:text-slate-200 whitespace-nowrap">Current Partner Offers</div>
+                  <div class="text-[11px] text-slate-600 dark:text-slate-600 dark:text-slate-300">Terms from network feeds</div>
                 </div>
               </div>
 
@@ -829,8 +750,8 @@ const homeSchemas = [
                   <Zap class="w-3.5 h-3.5 fill-amber-500/20" />
                 </span>
                 <div class="min-w-0 text-left">
-                  <div class="text-xs font-bold text-slate-900 dark:text-slate-200 whitespace-nowrap">No Signup Needed</div>
-                  <div class="text-[11px] text-slate-600 dark:text-slate-600 dark:text-slate-300">1-click instant access</div>
+                  <div class="text-xs font-bold text-slate-900 dark:text-slate-200 whitespace-nowrap">Browse Without an Account</div>
+                  <div class="text-[11px] text-slate-600 dark:text-slate-600 dark:text-slate-300">Open offers directly</div>
                 </div>
               </div>
 
@@ -841,8 +762,8 @@ const homeSchemas = [
                   <Handshake class="w-3.5 h-3.5" />
                 </span>
                 <div class="min-w-0 text-left">
-                  <div class="text-xs font-bold text-slate-900 dark:text-slate-200 whitespace-nowrap">Official Partner</div>
-                  <div class="text-[11px] text-slate-600 dark:text-slate-600 dark:text-slate-300">Direct Partner links</div>
+                  <div class="text-xs font-bold text-slate-900 dark:text-slate-200 whitespace-nowrap">Partner Links</div>
+                  <div class="text-[11px] text-slate-600 dark:text-slate-600 dark:text-slate-300">Tracked merchant links</div>
                 </div>
               </div>
             </div>
@@ -857,22 +778,12 @@ const homeSchemas = [
                 <div class="deal-fire-text-group inline-flex items-center gap-2 select-none">
                   <Flame class="deal-fire-icon w-4.5 h-4.5 shrink-0" />
                   <h2 class="deal-fire-text font-mono text-xs sm:text-sm font-black uppercase tracking-wider leading-none m-0">
-                    Deal of the Day
+                    Featured Partner Offer
                   </h2>
                 </div>
 
-                <!-- Vintage Split-Flap Flip Clock Countdown Timer -->
-                <div class="inline-flex items-center gap-2 font-mono text-xs shrink-0 select-none">
-                  <span class="text-xs font-bold text-amber-700 dark:text-amber-400/90 tracking-wide uppercase">Ends in:</span>
-                  
-                  <!-- Retro Split-Flap Digits -->
-                  <div id="heroFlipClock" class="inline-flex items-center gap-1 font-mono font-bold text-sm">
-                    <span id="flipHours" class="flip-card-unit">14</span>
-                    <span class="text-amber-500 font-black text-sm leading-none animate-pulse">:</span>
-                    <span id="flipMinutes" class="flip-card-unit">22</span>
-                    <span class="text-amber-500 font-black text-sm leading-none animate-pulse">:</span>
-                    <span id="flipSeconds" class="flip-card-unit text-amber-400">45</span>
-                  </div>
+                <div class="text-xs font-mono text-slate-500 dark:text-slate-400 shrink-0">
+                  Expires {featuredOffer.expiryDate}
                 </div>
               </div>
 
@@ -881,15 +792,13 @@ const homeSchemas = [
                 <!-- Merchant info -->
                 <div class="deal-stagger-item flex items-center gap-3 py-1 relative z-10 shrink-0">
                   <div id="heroDealLogoBox" class="deal-logo-box w-10 h-10 sm:w-11 sm:h-11 bg-transparent flex items-center justify-center p-0 shrink-0 overflow-hidden">
-                    {STORES_MAP['expressvpn'] && (
-                      <BrandLogo store={STORES_MAP['expressvpn']} size="sm" />
-                    )}
+                    <BrandLogo store={featuredStore} size="sm" />
                   </div>
                   <div class="min-w-0">
                     <div class="flex items-center gap-2">
-                      <span id="heroDealStoreName" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white tracking-tight leading-snug truncate">ExpressVPN</span>
+                      <span id="heroDealStoreName" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white tracking-tight leading-snug truncate">{featuredOffer.storeName}</span>
                     </div>
-                    <span id="heroDealStoreCat" class="text-xs text-slate-500 dark:text-slate-600 dark:text-slate-300 block truncate">Privacy &amp; Security</span>
+                    <span id="heroDealStoreCat" class="text-xs text-slate-500 dark:text-slate-600 dark:text-slate-300 block truncate">{featuredOffer.storeCategory}</span>
                   </div>
                 </div>
 
@@ -902,8 +811,8 @@ const homeSchemas = [
 
                     <!-- 1. Left Stub Section: Verified Discount Badge & Promo Tier -->
                     <div class="ps-1 pe-3 text-start min-w-0">
-                      <div id="heroDealBadge" class="text-2xl sm:text-3xl font-black text-emerald-400 tracking-tight leading-none whitespace-nowrap drop-shadow-sm font-sans">49% OFF</div>
-                      <span id="heroDealBadgeSub" class="block font-sans text-[11px] sm:text-xs text-slate-300 font-medium mt-1 tracking-normal whitespace-nowrap">+ 3 Months Free</span>
+                      <div id="heroDealBadge" class="text-2xl sm:text-3xl font-black text-emerald-400 tracking-tight leading-none whitespace-nowrap drop-shadow-sm font-sans">{featuredOffer.discountBadge}</div>
+                      <span id="heroDealBadgeSub" class="block font-sans text-[11px] sm:text-xs text-slate-300 font-medium mt-1 tracking-normal whitespace-nowrap">{featuredCode ? 'Coupon code' : 'Partner offer'}</span>
                     </div>
 
                     <!-- 2. Right Body Section: Perforated Tear-Line & Pure Savings Badge -->
@@ -913,7 +822,7 @@ const homeSchemas = [
                       <div class="absolute -bottom-3.5 -start-2 w-4 h-4 rounded-full bg-white dark:bg-surface-dark border border-emerald-500/30 z-10"></div>
 
                       <div class="flex items-center justify-center whitespace-nowrap">
-                        <span id="heroDealSavingsValue" class="text-xl sm:text-2xl font-extrabold text-emerald-300 tracking-tight leading-none drop-shadow-sm">{HERO_ROTATING_DEALS[0].savingsValue}</span>
+                        <span id="heroDealSavingsValue" class="text-xl sm:text-2xl font-extrabold text-emerald-300 tracking-tight leading-none drop-shadow-sm">NETWORK OFFER</span>
                       </div>
                     </div>
                   </div>
@@ -921,10 +830,10 @@ const homeSchemas = [
 
                 <div class="deal-stagger-item flex-1 flex flex-col justify-center py-0.5">
                   <h3 id="heroDealTitle" class="text-base font-bold text-slate-900 dark:text-white relative z-10 leading-snug line-clamp-2 min-h-[2.75rem]">
-                    49% Off ExpressVPN Annual Plan Plus Three Free Months
+                    {featuredOffer.title}
                   </h3>
                   <p id="heroDealDesc" class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed relative z-10 line-clamp-4 min-h-[64px]">
-                    Save 49% with 3 bonus months of verified RAM-only high-speed encryption across 105 countries with Keys password manager and 30-day money-back guarantee.
+                    {featuredOffer.description}
                   </p>
                 </div>
 
@@ -935,21 +844,21 @@ const homeSchemas = [
                     id="openFeaturedDealBtn"
                     class="flex-1 w-full flex items-stretch rounded-xl overflow-hidden shadow-[0_0_25px_rgba(249,115,22,0.35)] group cursor-pointer border border-orange-500/40 hover:border-orange-400 transition-all"
                     data-reveal-deal={JSON.stringify({
-                      id: "deal_expressvpn_49",
-                      title: "49% Off ExpressVPN Annual Plan Plus Three Free Months",
-                      desc: "Save 49% on ExpressVPN with 3 bonus months and verified checkout voucher.",
-                      code: "EXPRESS49",
-                      storeName: "ExpressVPN",
-                      storeSlug: "expressvpn",
-                      domain: "expressvpn.com",
-                      badge: "49% OFF",
-                      affiliateUrl: "https://ziejy.com/g/4raik6r0sq367099d2cc954d043f6e/"
+                      id: featuredOffer.id,
+                      title: featuredOffer.title,
+                      desc: featuredOffer.description,
+                      code: featuredCode,
+                      storeName: featuredOffer.storeName,
+                      storeSlug: featuredOffer.storeSlug,
+                      domain: STORE_DOMAINS[featuredOffer.storeSlug],
+                      badge: featuredOffer.discountBadge,
+                      affiliateUrl: featuredOffer.affiliateUrl
                     })}
                   >
                     <!-- Left Coupon Body (Indigo -> Violet -> Orange gradient) -->
                     <div class="bg-gradient-to-r from-indigo-600 via-violet-600 to-orange-500 hover:brightness-110 text-white px-4 py-3 font-bold text-xs flex items-center justify-center gap-2 flex-1 transition-all">
                       <span class="text-sm">✂</span>
-                      <span id="heroDealClaimText">Claim 49% Voucher</span>
+                      <span id="heroDealClaimText">{featuredCode ? 'Reveal Code & Shop' : 'View Partner Offer'}</span>
                     </div>
 
                     <!-- Vertical Perforation Tear-Line with Notch Cutouts -->
@@ -960,78 +869,9 @@ const homeSchemas = [
 
                     <!-- Right Stub (Dark Masked Code) -->
                     <div id="heroDealMaskedCode" class="bg-slate-950 text-amber-300 px-3.5 py-3 font-mono text-xs font-black flex items-center justify-center tracking-wider">
-                      ••• S49
+                      {featuredMaskedCode}
                     </div>
                   </button>
-                </div>
-              </div>
-
-              <!-- Progress Line as divider right above bottom controls -->
-              <div class="relative w-full h-[3px] bg-slate-200/90 dark:bg-white/10 rounded-full overflow-hidden mt-3 z-10 shrink-0">
-                <div id="heroDealTimerBar" class="h-full bg-gradient-to-r from-indigo-500 via-rose-500 to-amber-500 w-full origin-left rounded-full" style="transform: scaleX(0); will-change: transform;"></div>
-              </div>
-
-              <!-- Controls bar: Unified Bottom Slider Control Dock -->
-              <div class="deal-stagger-item pt-2.5 pb-0.5 flex items-center justify-center font-mono text-[11px] relative z-10 shrink-0">
-                <div class="inline-flex items-center gap-2.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-white/10 px-3.5 py-1.5 shadow-lg">
-                  <!-- Play / Pause Toggle Button -->
-                  <button
-                    id="heroDealPlayPauseBtn"
-                    type="button"
-                    class="w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center transition cursor-pointer"
-                    title="Pause Rotation"
-                    aria-label="Pause Rotation"
-                  >
-                    <!-- Pause Icon (Default) -->
-                    <svg id="heroDealPauseIcon" class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor">
-                      <rect x="6" y="4" width="4" height="16" rx="1"></rect>
-                      <rect x="14" y="4" width="4" height="16" rx="1"></rect>
-                    </svg>
-                    <!-- Play Icon (When paused) -->
-                    <svg id="heroDealPlayIcon" class="w-3 h-3 hidden ml-0.5" viewBox="0 0 24 24" fill="currentColor">
-                      <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                    </svg>
-                  </button>
-
-                  <div class="h-3 w-px bg-white/15"></div>
-
-                  <!-- Pagination dots (Dynamically generated by script) -->
-                  <div class="flex items-center gap-1.5" id="heroDealDots">
-                    <button
-                      type="button"
-                      data-hero-deal-index="0"
-                      class="hero-deal-dot w-5 h-6 inline-flex items-center justify-center cursor-pointer focus:outline-none"
-                      aria-label="Switch to Deal 1"
-                    >
-                      <span class="hero-dot-inner block h-2 rounded-full transition-all duration-300 bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.5)] w-5"></span>
-                    </button>
-                  </div>
-
-                  <div class="h-3 w-px bg-white/15"></div>
-
-                  <!-- Arrow Controls Group (Prev + Next together) -->
-                  <div class="flex items-center gap-1">
-                    <!-- Prev button -->
-                    <button
-                      id="heroDealPrevBtn"
-                      type="button"
-                      class="w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center text-sm font-bold transition cursor-pointer"
-                      title="Previous Deal"
-                      aria-label="Previous Deal"
-                    >
-                      ‹
-                    </button>
-                    <!-- Next button -->
-                    <button
-                      id="heroDealNextBtn"
-                      type="button"
-                      class="w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center text-sm font-bold transition cursor-pointer"
-                      title="Next Deal"
-                      aria-label="Next Deal"
-                    >
-                      ›
-                    </button>
-                  </div>
                 </div>
               </div>
 
@@ -1200,8 +1040,6 @@ const homeSchemas = [
           const totalStoreDeals = storeCouponCounts[cleanName] || 1;
           const isTopDeal = topStoreDealIds.has(deal.id);
           const expiryBadge = getExpiryBadge(deal.expiryDate);
-          const pulse = getDealLivePulse(deal.id, deal.storeSlug, deal.successRate);
-          
           return (<article
               data-deal-card
               data-deal-slug={deal.canonicalSlug || deal.storeSlug}
@@ -1317,8 +1155,7 @@ const homeSchemas = [
                       storeSlug: deal.canonicalSlug || deal.storeSlug,
                       domain: brandDomain,
                       badge: cleanBadge,
-                      affiliateUrl: deal.affiliateUrl,
-                      successRate: deal.successRate
+                      affiliateUrl: deal.affiliateUrl
                     })}
                   >
                     <span class="truncate">Copy Code</span>
@@ -1339,8 +1176,7 @@ const homeSchemas = [
                       storeSlug: deal.canonicalSlug || deal.storeSlug,
                       domain: brandDomain,
                       badge: cleanBadge,
-                      affiliateUrl: deal.affiliateUrl,
-                      successRate: deal.successRate
+                      affiliateUrl: deal.affiliateUrl
                     })}
                   >
                     <span>Activate Deal</span><ArrowUpRight class="w-4 h-4" />
@@ -1460,154 +1296,44 @@ const homeSchemas = [
         </button>
       </div>
 
-      <!-- Editorial Comparison Spotlight (Slickdeals / Honey Inspiration) -->
-      <section class="mt-16 pt-10 border-t border-slate-200 dark:border-slate-800">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+      <!-- Current offers sourced from active partner feeds -->
+      <section class="mt-16 border-t border-slate-200 pt-10 dark:border-slate-800">
+        <div class="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
-              <h2 id="comparisonsSectionHeading" class="text-xl font-extrabold tracking-tight">Head-to-Head Brand Comparisons</h2>
-            </div>
-            <p id="comparisonsSectionSubtitle" class="text-xs mt-1">Can’t decide between top merchants? Compare checkout savings side-by-side.</p>
+            <h2 class="text-xl font-extrabold tracking-tight">Current partner offers</h2>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">Browse offers currently supplied by active partner feeds.</p>
           </div>
-          <a href={`${base}/compare/`} class="text-xs font-bold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300 flex items-center gap-1">
-            <span>Explore All 6 Comparisons</span>
-            <span>→</span>
+          <a href={`${base}/compare/`} class="text-xs font-bold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400">
+            Browse all offers →
           </a>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <!-- Card 1: ExpressVPN vs PureVPN -->
-          <div class="comparison-spotlight-card p-6 transition flex flex-col justify-between relative">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="comparison-category-pill text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">PRIVACY &amp; SECURITY</span>
-                <span class="text-xs font-black text-rose-600 dark:text-rose-400">Save 81%</span>
-              </div>
-
-              <!-- Brand Logos with VS Badge -->
-              <div class="flex items-center justify-center gap-3 py-2 mb-4">
-                <div class="brand-logo-container w-11 h-11 rounded-xl bg-transparent border-0 p-1 flex items-center justify-center shrink-0">
-                  <img
-                    src="/logos/expressvpn.png" alt="ExpressVPN logo" width="48" height="48"
-                    class="w-full h-full object-contain"
-                    loading="lazy"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                  />
-                  <span class="hidden w-full h-full rounded-lg bg-rose-600 text-white font-black text-xs items-center justify-center">EX</span>
-                </div>
-
-                <span class="comparison-vs-badge w-7 h-7 rounded-full text-[10px] font-black flex items-center justify-center shadow-sm shrink-0">
-                  VS
-                </span>
-
-                <div class="brand-logo-container w-11 h-11 rounded-xl bg-transparent border-0 p-1 flex items-center justify-center shrink-0">
-                  <img
-                    src="/logos/purevpn.png" alt="PureVPN logo" width="48" height="48"
-                    class="w-full h-full object-contain"
-                    loading="lazy"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                  />
-                  <span class="hidden w-full h-full rounded-lg bg-emerald-600 text-white font-black text-xs items-center justify-center">PV</span>
-                </div>
-              </div>
-
-              <h3 class="comparison-card-title text-base mb-2 text-center">ExpressVPN vs PureVPN</h3>
-              <p class="comparison-card-desc text-xs leading-relaxed mb-4 text-center">Side-by-side audit of Lightway speeds, RAM-only privacy shields, and active voucher discounts.</p>
-            </div>
-            <a href={`${base}/compare/expressvpn-vs-purevpn/`} class="comparison-cta-btn font-bold rounded-xl py-2.5 px-4 w-full text-xs text-center transition shadow-sm cursor-pointer">
-              Compare Offers →
-            </a>
-          </div>
-
-          <!-- Card 2: ChicMe vs VogaCloset -->
-          <div class="comparison-spotlight-card p-6 transition flex flex-col justify-between relative">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="comparison-category-pill text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">FASHION &amp; APPAREL</span>
-                <span class="text-xs font-black text-rose-600 dark:text-rose-400">Save 80%</span>
-              </div>
-
-              <!-- Brand Logos with VS Badge -->
-              <div class="flex items-center justify-center gap-3 py-2 mb-4">
-                <div class="brand-logo-container w-11 h-11 rounded-xl bg-white border border-slate-200 p-1.5 flex items-center justify-center shadow-sm shrink-0">
-                  <img
-                    src="https://www.google.com/s2/favicons?domain=chicme.com&sz=128" alt="ChicMe logo" width="48" height="48"
-                    class="w-full h-full object-contain"
-                    loading="lazy"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                  />
-                  <span class="hidden w-full h-full rounded-lg bg-pink-600 text-white font-black text-xs items-center justify-center">CM</span>
-                </div>
-
-                <span class="comparison-vs-badge w-7 h-7 rounded-full text-[10px] font-black flex items-center justify-center shadow-sm shrink-0">
-                  VS
-                </span>
-
-                <div class="brand-logo-container w-11 h-11 rounded-xl bg-white border border-slate-200 p-1.5 flex items-center justify-center shadow-sm shrink-0">
-                  <img
-                    src="https://www.google.com/s2/favicons?domain=vogacloset.com&sz=128" alt="VogaCloset logo" width="48" height="48"
-                    class="w-full h-full object-contain"
-                    loading="lazy"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                  />
-                  <span class="hidden w-full h-full rounded-lg bg-purple-600 text-white font-black text-xs items-center justify-center">VC</span>
-                </div>
-              </div>
-
-              <h3 class="comparison-card-title text-base mb-2 text-center">ChicMe vs VogaCloset</h3>
-              <p class="comparison-card-desc text-xs leading-relaxed mb-4 text-center">Compare international delivery times, returns policy, and stackable checkout coupons.</p>
-            </div>
-            <a href={`${base}/compare/chicme-vs-vogacloset/`} class="comparison-cta-btn font-bold rounded-xl py-2.5 px-4 w-full text-xs text-center transition shadow-sm cursor-pointer">
-              Compare Offers →
-            </a>
-          </div>
-
-          <!-- Card 3: RaynaTours vs Airalo eSIM -->
-          <div class="comparison-spotlight-card p-6 transition flex flex-col justify-between relative">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="comparison-category-pill text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">TRAVEL &amp; ROAMING</span>
-                <span class="text-xs font-black text-indigo-600 dark:text-indigo-400">Roaming vs Tours</span>
-              </div>
-
-              <!-- Brand Logos with VS Badge -->
-              <div class="flex items-center justify-center gap-3 py-2 mb-4">
-                <div class="brand-logo-container w-11 h-11 rounded-xl bg-white border border-slate-200 p-1.5 flex items-center justify-center shadow-sm shrink-0">
-                  <img
-                    src="https://www.google.com/s2/favicons?domain=raynatours.com&sz=128" alt="RaynaTours logo" width="48" height="48"
-                    class="w-full h-full object-contain"
-                    loading="lazy"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                  />
-                  <span class="hidden w-full h-full rounded-lg bg-blue-600 text-white font-black text-xs items-center justify-center">RT</span>
-                </div>
-
-                <span class="comparison-vs-badge w-7 h-7 rounded-full text-[10px] font-black flex items-center justify-center shadow-sm shrink-0">
-                  VS
-                </span>
-
-                <div class="brand-logo-container w-11 h-11 rounded-xl bg-white border border-slate-200 p-1.5 flex items-center justify-center shadow-sm shrink-0">
-                  <img
-                    src="https://www.google.com/s2/favicons?domain=airalo.com&sz=128" alt="Airalo eSIM logo" width="48" height="48"
-                    class="w-full h-full object-contain"
-                    loading="lazy"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                  />
-                  <span class="hidden w-full h-full rounded-lg bg-amber-600 text-white font-black text-xs items-center justify-center">AI</span>
-                </div>
-              </div>
-
-              <h3 class="comparison-card-title text-base mb-2 text-center">RaynaTours vs Airalo eSIM</h3>
-              <p class="comparison-card-desc text-xs leading-relaxed mb-4 text-center">Compare Dubai desert tours &amp; attractions with 200+ country instant eSIM data packages.</p>
-            </div>
-            <a href={`${base}/compare/`} class="comparison-cta-btn font-bold rounded-xl py-2.5 px-4 w-full text-xs text-center transition shadow-sm cursor-pointer">
-              Compare Offers →
-            </a>
-          </div>
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+          {STORES_DATA
+            .filter(store => COUPONS_DATA.some(deal => deal.storeSlug === store.slug))
+            .slice(0, 3)
+            .map(store => {
+              const offer = COUPONS_DATA.find(deal => deal.storeSlug === store.slug);
+              if (!offer) return null;
+              return (
+                <article class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                  <div class="mb-4 flex items-center gap-3">
+                    <BrandLogo store={store} size="md" />
+                    <div>
+                      <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">{store.name}</h3>
+                      <p class="text-xs text-slate-500 dark:text-slate-400">{store.category}</p>
+                    </div>
+                  </div>
+                  <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">{offer.title}</p>
+                  <p class="mt-2 text-xs font-bold text-indigo-600 dark:text-indigo-400">{offer.discountBadge}</p>
+                  <a href={`${base}/stores/${store.slug}/`} class="mt-4 inline-flex text-xs font-bold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400">
+                    View current offers →
+                  </a>
+                </article>
+              );
+            })}
         </div>
       </section>
-
       <!-- The PromoRadar 3-Tier Code Accuracy Guarantee (Offers.com / VoucherCodes / Brad's Deals Standard) -->
       <section class="mt-14 pt-10 border-t border-slate-200 dark:border-slate-800" id="editorialGuaranteeSection">
         <div class="max-w-6xl mx-auto">

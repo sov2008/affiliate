@@ -1,4 +1,4 @@
-name: Continuous Multi-Network CPA Catalog Ingestion & Deploy
+name: Continuous Verified Admitad Catalog Sync & Deploy
 
 on:
   schedule:
@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   sync-and-deploy:
-    name: 🔄 Multi-Network CPA Sync (Admitad, CJ, Awin)
+    name: 🔄 Admitad Catalog Sync (verified coupons only)
     runs-on: ubuntu-latest
 
     steps:
@@ -36,13 +36,7 @@ jobs:
       - name: 🚀 Run Multi-Network CPA Autonomous Sync & Intake
         env:
           ADMITAD_CLIENT_ID: ${{ secrets.ADMITAD_CLIENT_ID }}
-          ADMITAD_CLIENT_SECRET: ${{ secrets.ADMITAD_CLIENT_SECRET }}
           ADMITAD_BASE64_HEADER: ${{ secrets.ADMITAD_BASE64_HEADER }}
-          ADMITAD_WEBSITE_ID: ${{ secrets.ADMITAD_WEBSITE_ID }}
-          CJ_API_TOKEN: ${{ secrets.CJ_API_TOKEN }}
-          CJ_KEY: ${{ secrets.CJ_KEY }}
-          AWIN_API_TOKEN: ${{ secrets.AWIN_API_TOKEN }}
-          AWIN_PUBLISHER_ID: ${{ secrets.AWIN_PUBLISHER_ID }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |

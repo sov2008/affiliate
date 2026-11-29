@@ -1,4 +1,13 @@
 const { Client } = require('ssh2');
+const { normalizePrivateKey } = require('./prepare_deploy_key.cjs');
+
+let privateKey;
+try {
+  privateKey = normalizePrivateKey(process.env.DO_SSH_KEY);
+} catch (error) {
+  console.error(error.message);
+  process.exit(1);
+}
 
 const conn = new Client();
 conn.on('ready', () => {
@@ -12,10 +21,7 @@ conn.on('ready', () => {
 # 2. Admitad Auto-Applier (Every 30 mins: :10, :40)
 10,40 * * * * cd /var/www/affiliate && node scripts/admitad_auto_applier.cjs >> /var/log/admitad_auto_applier.log 2>&1
 
-# 3. Awin Continuous 50-Store Stream Expander & Direct Deploy (Every 30 mins: :15, :45)
-15,45 * * * * cd /var/www/affiliate && node scripts/awin_continuous_expander.cjs >> /var/log/awin_expansion.log 2>&1
-
-# 4. Core Database Backup (Daily at 03:00)
+# 3. Core Database Backup (Daily at 03:00)
 0 3 * * * cd /var/www/affiliate/core && npm run db:backup >> /var/log/affiliate_backup.log 2>&1
 `;
 
@@ -39,6 +45,6 @@ conn.on('ready', () => {
   host: '178.128.199.28',
   port: 22,
   username: 'root',
-  password: process.env.SSH_ROOT_PASSWORD || 'AffOps_Root_Secure_2026!k9P2w8'
+  privateKey
 });
 
