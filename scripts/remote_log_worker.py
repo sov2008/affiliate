@@ -1,4 +1,5 @@
 import glob, gzip, re, json, datetime
+from urllib.parse import parse_qs, urlsplit
 from collections import Counter
 
 now = datetime.datetime.now(datetime.timezone.utc)
@@ -13,7 +14,7 @@ BOT_PATTERNS = [
     'discordbot', 'slackbot', 'twitterbot', 'pinterest'
 ]
 
-# Strict valid affiliate slug regex: /go/hostinger or /go/hostinger/ (strictly alphanumeric + hyphens)
+# Affiliate redirect paths: /go/hostinger or /go?offer=hostinger
 GO_AFFILIATE_REGEX = re.compile(r'^/go/([a-z0-9][a-z0-9-]*)/?$')
 
 # Suspicious/scanner keywords to exclude from landing pages
@@ -24,6 +25,7 @@ SCANNER_PATTERNS = [
 
 def analyze_logs(file_patterns, domain_name):
     files = sorted(glob.glob(file_patterns))
+    latest_log_timestamp = None
     windows = {
         '24h': {'hits': 0, 'human_hits': 0, 'human_ips': set(), 'all_ips': set(), 'landing_pages': Counter(), 'stores': Counter(), 'go_clicks': Counter(), 'referrers': Counter(), 'cross_referrals': 0},
         '7d':  {'hits': 0, 'human_hits': 0, 'human_ips': set(), 'all_ips': set(), 'landing_pages': Counter(), 'stores': Counter(), 'go_clicks': Counter(), 'referrers': Counter(), 'cross_referrals': 0},
@@ -41,6 +43,11 @@ def analyze_logs(file_patterns, domain_name):
                     if not m:
                         continue
                     ip, date_str, time_str, method, path, status, ref, ua = m.groups()
+                    log_timestamp = datetime.datetime.strptime(
+                        f'{date_str} {time_str}', '%d/%b/%Y %H:%M:%S'
+                    ).replace(tzinfo=datetime.timezone.utc)
+                    if latest_log_timestamp is None or log_timestamp > latest_log_timestamp:
+                        latest_log_timestamp = log_timestamp
                     
                     in_24h = date_str in [now.strftime('%d/%b/%Y'), date_24h]
                     in_7d = date_str in date_7d
@@ -64,6 +71,7 @@ def analyze_logs(file_patterns, domain_name):
 
                     clean_path = path.split('?')[0]
                     go_match = GO_AFFILIATE_REGEX.match(clean_path)
+                    is_go_offer = clean_path.rstrip('/') == '/go'
 
                     is_scanner_path = any(s in clean_path.lower() for s in SCANNER_PATTERNS)
 
@@ -88,8 +96,12 @@ def analyze_logs(file_patterns, domain_name):
                             
                             # Click-outs strictly via regex
                             if go_match:
-                                go_target = go_match.group(1)
+                                go_target = f'route:/go/{go_match.group(1)}'
                                 win['go_clicks'][go_target] += 1
+                            elif is_go_offer:
+                                offer = parse_qs(urlsplit(path).query).get('offer', [''])[0]
+                                if offer:
+                                    win['go_clicks'][f'offer:{offer}'] += 1
 
                             # Cross-referrals (flirtcheck -> promoradar)
                             if 'flirtcheck' in ref.lower():
@@ -114,7 +126,9 @@ def analyze_logs(file_patterns, domain_name):
             'top_landing_pages': win['landing_pages'].most_common(10),
             'top_stores': win['stores'].most_common(10),
             'top_go_clickouts': win['go_clicks'].most_common(10),
+            'total_go_clickouts': sum(win['go_clicks'].values()),
             'top_referrers': win['referrers'].most_common(10),
+            'latest_log_timestamp_utc': latest_log_timestamp.isoformat() if latest_log_timestamp else None,
         }
     return results
 

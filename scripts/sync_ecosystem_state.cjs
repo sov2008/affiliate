@@ -23,6 +23,7 @@ const { Client } = require('ssh2');
 
 const ROOT_FOLDER_ID = '1XFVlk8CUeiHCJZJsRAc0Shbw3z-fFw7_';
 const TOKEN_PATH = 'C:/Users/user/.gemini/antigravity/plugin_data/gdrive/token.json';
+const SSH_KEY_PATH = path.resolve(process.env.DO_SSH_KEY_PATH || 'D:/keys/antigravity_digitalocean_ubuntu');
 
 // --- Helper: HTTPS Checker ---
 function checkHttp(url) {
@@ -254,10 +255,10 @@ except Exception as e:
     }).on('error', (err) => {
       resolve({ error: err.message });
     }).connect({
-      host: '178.128.199.28',
+      host: process.env.DO_SSH_HOST || '178.128.199.28',
       port: 22,
-      username: 'root',
-      password: process.env.SSH_PASSWORD || 'AffOps_Root_Secure_2026!k9P2w8'
+      username: process.env.DO_SSH_USER || 'root',
+      privateKey: fs.readFileSync(SSH_KEY_PATH)
     });
   });
 

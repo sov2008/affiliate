@@ -12,6 +12,7 @@ import AuthorCard from '../components/AuthorCard.astro';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 import OfferEndorsementBox from '../components/OfferEndorsementBox.astro';
 import VerifiedSafetyToolsBox from '../components/VerifiedSafetyToolsBox.astro';
+import DossierContextBox from '../components/DossierContextBox.astro';
 import { getCollection } from 'astro:content';
 import { CATEGORIES_METADATA, CategoryEnum, type Category } from '../content.config';
 
@@ -676,6 +677,7 @@ const secondaryOffer = SECONDARY_OFFER_CONFIG[endorsementType] || SECONDARY_OFFE
               [&_hr]:border-slate-200 [&_hr]:my-8"
           >
             <slot />
+            <DossierContextBox source="article_top_cta" includeTrigger={false} />
             <!-- Mid-article quiz repositioned dynamically by JS into mid-article flow -->
             <div id="mid-quiz-container" class="hidden my-8 not-prose">
               <InlineQuiz
@@ -831,6 +833,33 @@ const secondaryOffer = SECONDARY_OFFER_CONFIG[endorsementType] || SECONDARY_OFFE
             </div>
           </section>
 
+          <section class="mt-10 not-prose" aria-labelledby="related-verification-guides">
+            <div class="mb-3 flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-widest text-slate-500">
+              <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-rose-700"></span>
+              <h2 id="related-verification-guides" class="font-mono text-[10px] font-bold uppercase tracking-widest text-slate-700">
+                Related Verification Guides
+              </h2>
+            </div>
+            <nav class="grid grid-cols-1 gap-3 sm:grid-cols-2" aria-label="Related verification guides">
+              <a href="/dating-scam-verification-guide-2026/" class="border border-slate-300 bg-white p-4 transition-colors hover:border-rose-500">
+                <span class="block font-serif text-base font-bold text-slate-900">Dating Scam Verification Guide</span>
+                <span class="mt-1 block text-sm leading-relaxed text-slate-600">A practical checklist for checking profiles, spotting warning signs, and protecting your privacy.</span>
+              </a>
+              <a href="/spotting-ai-generated-chat-messages-linguistic-tells/" class="border border-slate-300 bg-white p-4 transition-colors hover:border-rose-500">
+                <span class="block font-serif text-base font-bold text-slate-900">Spotting AI-Generated Chat Messages</span>
+                <span class="mt-1 block text-sm leading-relaxed text-slate-600">Learn which language patterns can warrant a closer look in an online conversation.</span>
+              </a>
+              <a href="/bumble-travel-mode-telemetry-how-location-shifts-alter-queue/" class="border border-slate-300 bg-white p-4 transition-colors hover:border-rose-500">
+                <span class="block font-serif text-base font-bold text-slate-900">Bumble Travel Mode and Location Changes</span>
+                <span class="mt-1 block text-sm leading-relaxed text-slate-600">Understand how location changes affect discovery and what the travel-mode badge means.</span>
+              </a>
+              <a href="/is-he-flirting-with-me-over-text/" class="border border-slate-300 bg-white p-4 transition-colors hover:border-rose-500">
+                <span class="block font-serif text-base font-bold text-slate-900">Is He Flirting With Me Over Text?</span>
+                <span class="mt-1 block text-sm leading-relaxed text-slate-600">Read conversational signals in context without mistaking friendliness for intent.</span>
+              </a>
+            </nav>
+          </section>
+
         </div>
         <!-- end main content column -->
       </div>
@@ -897,6 +926,16 @@ const secondaryOffer = SECONDARY_OFFER_CONFIG[endorsementType] || SECONDARY_OFFE
           li.appendChild(a);
           tocList.appendChild(li);
         });
+      }
+
+      // ─── Quick Verification CTA (after the second article paragraph) ───
+      function injectQuickVerificationCta() {
+        const article = document.getElementById('articleContent');
+        const cta = document.getElementById('quick-verification-cta');
+        if (!article || !cta) return;
+
+        const paragraphs = Array.from(article.querySelectorAll('p')).filter((paragraph) => !cta.contains(paragraph));
+        if (paragraphs.length >= 2) paragraphs[1].after(cta);
       }
 
       // ─── Mid-article Quiz Injection (Centered in Reading Flow) ───
@@ -989,6 +1028,7 @@ const secondaryOffer = SECONDARY_OFFER_CONFIG[endorsementType] || SECONDARY_OFFE
 
       document.addEventListener('DOMContentLoaded', () => {
         buildToc();
+        injectQuickVerificationCta();
         injectMidArticleQuiz();
         setupArticleEvidence();
         initSidebarAndTocCtas();

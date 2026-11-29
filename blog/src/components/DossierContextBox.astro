@@ -4,32 +4,50 @@ interface Props {
   source?: string;
   trigger?: string;
   offer?: string;
+  includeTrigger?: boolean;
 }
 
 const {
   source = 'article_editorial_note',
   trigger = 'in_text_note',
-  offer = 'admitad_spokeo'
+  offer = 'admitad_spokeo',
+  includeTrigger = true
 } = Astro.props;
+
+const verificationParams = new URLSearchParams({
+  offer,
+  source,
+  intent: 'verify_match'
+});
+if (includeTrigger && trigger) verificationParams.set('trigger', trigger);
 ---
 
 <aside
-  class="editorial-footnote not-prose my-8 p-4 sm:p-5 bg-slate-50 border-l-4 border-slate-700 rounded-r-lg text-slate-800 text-sm font-sans"
-  role="note"
-  aria-label="Editorial Verification Note"
+  id="quick-verification-cta"
+  class="not-prose my-8 border border-rose-200 bg-rose-50 p-5 sm:p-6 font-sans"
+  aria-label="Quick Verification"
 >
-  <div class="space-y-2">
-    <p class="leading-relaxed font-sans text-slate-700">
-      <strong class="text-slate-900 font-semibold font-serif italic">Note:</strong> If you are investigating a profile operating under these behavioral patterns, cross-check their registered domain, phone exchange, or photo signatures against our <a
-        href={`/go?offer=${offer}&source=${source}&trigger=${trigger}&intent=verify_match`}
-        rel="nofollow sponsored"
-        target="_blank"
-        class="dossier-box-cta font-medium text-slate-900 underline decoration-slate-400 hover:decoration-rose-600 hover:text-rose-600 transition-colors"
-      >centralized verification registry &rarr;</a>
-    </p>
-    <div class="text-[11px] text-slate-500 font-mono">
-      Independent telemetry: identity verification, reverse metadata lookup & bot signature screening.
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="max-w-xl">
+      <div class="mb-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-rose-800">
+        Quick Verification
+      </div>
+      <div class="font-serif text-lg font-bold leading-snug text-slate-950">
+        Check the profile before you act on its claims.
+      </div>
+      <div class="mt-1.5 text-sm leading-relaxed text-slate-700">
+        Run a focused verification lookup using the details you already have.
+      </div>
     </div>
+    <a
+      href={`/go?${verificationParams.toString()}`}
+      rel="nofollow sponsored"
+      target="_blank"
+      class="dossier-box-cta inline-flex min-h-11 shrink-0 items-center justify-center bg-slate-950 px-5 py-3 text-center font-mono text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:bg-rose-800"
+    >Verify this match ↗</a>
+  </div>
+  <div class="mt-3 text-[10px] font-mono text-slate-500">
+    External verification service · Opens in a new tab
   </div>
 </aside>
 

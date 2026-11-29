@@ -4,6 +4,15 @@ const { execSync } = require('child_process');
 const { Client } = require('ssh2');
 
 const distDir = path.resolve(__dirname, '../blog/dist');
+const deployHost = process.env.DO_SSH_HOST || process.env.DO_HOST || process.env.DROPLET_IP || '178.128.199.28';
+const deployUser = process.env.DO_SSH_USER || 'root';
+const deployKeyPath = path.resolve(process.env.DO_SSH_KEY_PATH || 'D:/keys/antigravity_digitalocean_ubuntu');
+
+if (!fs.existsSync(deployKeyPath)) {
+  console.error(`❌ SSH private key not found at ${deployKeyPath}`);
+  process.exit(1);
+}
+
 if (!fs.existsSync(distDir) || !fs.existsSync(path.join(distDir, 'index.html'))) {
   console.error('❌ blog/dist/index.html does not exist! Please run npm run build inside blog/ first.');
   process.exit(1);
@@ -66,7 +75,7 @@ conn.on('ready', async () => {
       # Atomic symlink switch
       ln -sfn "${remoteReleasePath}" "${remoteCurrentSymlink}"
 
-      # Prune older releases (keep 5 newest)
+      # Prune older releases (keep the 3 newest)
       cd /var/www/flirtcheck.site/releases && ls -1dt * | tail -n +4 | xargs -r rm -rf
 
       # Test and reload nginx
@@ -89,10 +98,10 @@ conn.on('ready', async () => {
   console.error('SSH Connection Error:', err);
   process.exit(1);
 }).connect({
-  host: '178.128.199.28',
+  host: deployHost,
   port: 22,
-  username: 'root',
-  password: 'AffOps_Root_Secure_2026!k9P2w8',
+  username: deployUser,
+  privateKey: fs.readFileSync(deployKeyPath),
   readyTimeout: 30000
 });
 

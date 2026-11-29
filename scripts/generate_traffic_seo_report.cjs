@@ -39,54 +39,47 @@ async function fetchRemoteNginxStats() {
   console.log('📡 [1/3] Fetching Nginx Access Log telemetry from server (178.128.199.28)...');
   
   if (!fs.existsSync(SSH_KEY_PATH)) {
-    console.warn('⚠️ [Nginx] SSH key not found. Skipping remote log analysis.');
-    return null;
+    throw new Error(`Nginx telemetry SSH key not found at ${SSH_KEY_PATH}`);
   }
 
   const pythonScript = fs.readFileSync(path.resolve(__dirname, 'remote_log_worker.py'), 'utf8');
+  const encodedScript = Buffer.from(pythonScript, 'utf8').toString('base64');
 
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     const conn = new Client();
     conn.on('ready', () => {
-      conn.sftp((err, sftp) => {
-        if (err) {
-          console.error('⚠️ [SFTP Error]:', err.message);
+      const command = `python3 -c "import base64; exec(base64.b64decode('${encodedScript}'))"`;
+      conn.exec(command, (execErr, stream) => {
+        if (execErr) {
           conn.end();
-          return resolve(null);
+          reject(execErr);
+          return;
         }
-        const writeStream = sftp.createWriteStream('/tmp/remote_log_worker.py');
-        writeStream.write(pythonScript);
-        writeStream.end();
-        writeStream.on('close', () => {
-          conn.exec('python3 /tmp/remote_log_worker.py', (execErr, stream) => {
-            if (execErr) {
-              console.error('⚠️ [Exec Error]:', execErr.message);
-              conn.end();
-              return resolve(null);
+
+        let out = '';
+        let errOut = '';
+        stream.on('data', d => out += d);
+        stream.stderr.on('data', d => errOut += d);
+        stream.on('close', code => {
+          conn.end();
+          if (code !== 0) {
+            reject(new Error(`Remote Nginx telemetry exited with ${code}: ${errOut.trim()}`));
+            return;
+          }
+
+          try {
+            const data = JSON.parse(out);
+            if (!data.promoradar || !data.flirtcheck) {
+              throw new Error('Nginx telemetry response is missing a site report.');
             }
-            let out = '', errOut = '';
-            stream.on('data', d => out += d);
-            stream.stderr.on('data', d => errOut += d);
-            stream.on('close', (code) => {
-              conn.end();
-              if (code !== 0) {
-                console.error(`⚠️ [Python exit ${code}]:`, errOut);
-                return resolve(null);
-              }
-              try {
-                const data = JSON.parse(out);
-                resolve(data);
-              } catch (parseErr) {
-                console.error('⚠️ [JSON Parse Error]:', parseErr.message);
-                resolve(null);
-              }
-            });
-          });
+            resolve(data);
+          } catch {
+            reject(new Error(`Remote Nginx telemetry returned invalid JSON (${Buffer.byteLength(out)} bytes).`));
+          }
         });
       });
-    }).on('error', (connErr) => {
-      console.error('⚠️ [SSH Conn Error]:', connErr.message);
-      resolve(null);
+    }).on('error', connErr => {
+      reject(connErr);
     }).connect({
       host: '178.128.199.28',
       username: 'root',
@@ -305,9 +298,14 @@ async function fetchAllGSCStats() {
 function buildMarkdownReport(nginxData, ga4Data, gscData) {
   const nowUtc = new Date().toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
   const nowEet = new Date(Date.now() + 2 * 3600 * 1000).toISOString().replace('T', ' ').slice(0, 19) + ' EET';
+  const formatClickoutTarget = target => {
+    if (target.startsWith('route:')) return target.slice('route:'.length);
+    if (target.startsWith('offer:')) return `offer=${target.slice('offer:'.length)}`;
+    return target;
+  };
 
   let md = `# Unified Traffic & Search Visibility Report (PromoRadar & FlirtCheck)\n\n`;
-  md += `> **Generated:** \`${nowUtc}\` (\`${nowEet}\`)  \n`;
+  md += `> **Generated:** \`${nowUtc}\` (\`${nowEet}\`)\n`;
   md += `> **Infrastructure Node:** \`178.128.199.28\` (Ubuntu 24.04 LTS / Nginx / Node.js PM2)  \n`;
   md += `> **Monitored Domains:**  \n`;
   md += `> - **PromoRadar**: \`https://promoradar.store\` (GA4: \`${PROMORADAR_GA4_PROPERTY}\` | GSC: \`${gscData?.promoradar?.siteUrl || 'sc-domain:promoradar.store'}\`)  \n`;
@@ -344,7 +342,14 @@ function buildMarkdownReport(nginxData, ga4Data, gscData) {
   md += `| **GA4 Screen Pageviews** | ${fmt(prGa24.pageviews)} | ${fmt(prGa7.pageviews)} | ${fmt(prGa28.pageviews)} | ${fmt(fcGa24.pageviews)} | ${fmt(fcGa7.pageviews)} | ${fmt(fcGa28.pageviews)} |\n`;
   md += `| **GA4 Bounce Rate** | ${prGa24.bounceRate || 'N/A'} | ${prGa7.bounceRate || 'N/A'} | ${prGa28.bounceRate || 'N/A'} | ${fcGa24.bounceRate || 'N/A'} | ${fcGa7.bounceRate || 'N/A'} | ${fcGa28.bounceRate || 'N/A'} |\n`;
   md += `| **Avg Session Duration** | ${prGa24.avgDurationSec || 0}s | ${prGa7.avgDurationSec || 0}s | ${prGa28.avgDurationSec || 0}s | ${fcGa24.avgDurationSec || 0}s | ${fcGa7.avgDurationSec || 0}s | ${fcGa28.avgDurationSec || 0}s |\n`;
+  md += `| **Nginx Affiliate Click-Outs** | ${fmt(prNginx24.total_go_clickouts)} | ${fmt(prNginx7.total_go_clickouts)} | ${fmt(prNginx28.total_go_clickouts)} | ${fmt(fcNginx24.total_go_clickouts)} | ${fmt(fcNginx7.total_go_clickouts)} | ${fmt(fcNginx28.total_go_clickouts)} |\n`;
   md += `| **Cross-Referrals (FC -> PR)** | ${prNginx24.cross_referrals_from_flirtcheck || 0} | ${prNginx7.cross_referrals_from_flirtcheck || 0} | ${prNginx28.cross_referrals_from_flirtcheck || 0} | - | - | - |\n\n`;
+  md += `> **Latest Nginx log records (UTC):** PromoRadar \`${prNginx24.latest_log_timestamp_utc || 'none'}\`; FlirtCheck \`${fcNginx24.latest_log_timestamp_utc || 'none'}\`.\n`;
+  const flirtcheckLogTimestamp = Date.parse(fcNginx24.latest_log_timestamp_utc || '');
+  if (Number.isFinite(flirtcheckLogTimestamp) && Date.now() - flirtcheckLogTimestamp > 24 * 60 * 60 * 1000) {
+    md += `> **Data freshness warning:** FlirtCheck's latest Nginx record is over 24 hours old; its Nginx 24-hour counts under-report current traffic and must not be interpreted as zero live visits.\n`;
+  }
+  md += `\n`;
 
   md += `> **Note on Nginx vs GA4 Discrepancy:**  
 > Nginx records 100% of network-level HTTP requests with status 200/301/302 (filtered from bot/spider User-Agents), capturing users with ad blockers, Brave Shields, Firefox Enhanced Tracking Protection, and disabled JavaScript. GA4 requires Google's tracking script execution and cookie consent, hence representing confirmed JavaScript-rendered client sessions.\n\n`;
@@ -352,12 +357,13 @@ function buildMarkdownReport(nginxData, ga4Data, gscData) {
 
   // --- 1. PromoRadar Detailed Analytics ---
   md += `## 1. PromoRadar (\`promoradar.store\`) Detailed Analytics\n\n`;
-  md += `### A. Top Click-Outs & Monetization Routing (\`/go/[slug]\`)\n`;
+  md += `### A. Top Click-Outs & Monetization Routing (\`/go/[slug]\` and \`/go?offer=...\`)\n`;
   if (prNginx7.top_go_clickouts && prNginx7.top_go_clickouts.length > 0) {
-    md += `| Target Slug / Offer | 7-Day Click-Outs | 28-Day Click-Outs |\n| :--- | :---: | :---: |\n`;
+    md += `| Target Route / Offer | 24-Hour Click-Outs | 7-Day Click-Outs | 28-Day Click-Outs |\n| :--- | :---: | :---: | :---: |\n`;
+    const map24 = new Map(prNginx24.top_go_clickouts || []);
     const map28 = new Map(prNginx28.top_go_clickouts || []);
     for (const [target, count] of prNginx7.top_go_clickouts) {
-      md += `| \`/go/${target}\` | **${fmt(count)}** | ${fmt(map28.get(target) || count)} |\n`;
+      md += `| \`${formatClickoutTarget(target)}\` | ${fmt(map24.get(target) || 0)} | **${fmt(count)}** | ${fmt(map28.get(target) || count)} |\n`;
     }
   } else {
     md += `*No 7-day affiliate click-outs recorded directly via Nginx log during this period.*\n`;
@@ -410,10 +416,11 @@ function buildMarkdownReport(nginxData, ga4Data, gscData) {
 
   md += `\n### B. Top Affiliate Click-Outs (\`/go\` TDS)\n`;
   if (fcNginx7.top_go_clickouts && fcNginx7.top_go_clickouts.length > 0) {
-    md += `| TDS Route / Intent | 7-Day Click-Outs | 28-Day Click-Outs |\n| :--- | :---: | :---: |\n`;
+    md += `| TDS Route / Offer | 24-Hour Click-Outs | 7-Day Click-Outs | 28-Day Click-Outs |\n| :--- | :---: | :---: | :---: |\n`;
+    const map24 = new Map(fcNginx24.top_go_clickouts || []);
     const map28 = new Map(fcNginx28.top_go_clickouts || []);
     for (const [target, count] of fcNginx7.top_go_clickouts) {
-      md += `| \`/go/${target}\` | **${fmt(count)}** | ${fmt(map28.get(target) || count)} |\n`;
+      md += `| \`${formatClickoutTarget(target)}\` | ${fmt(map24.get(target) || 0)} | **${fmt(count)}** | ${fmt(map28.get(target) || count)} |\n`;
     }
   }
 
@@ -541,7 +548,10 @@ async function run() {
 }
 
 if (require.main === module) {
-  run().catch(console.error);
+  run().catch(err => {
+    console.error('❌ Traffic & SEO report generation failed:', err);
+    process.exitCode = 1;
+  });
 }
 
 module.exports = { run };
