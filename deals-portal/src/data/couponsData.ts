@@ -1,5 +1,5 @@
 // Auto-generated unified catalog for PromoRadar
-// Generated on: 2026-11-30T07:49:11.345Z
+// Generated on: 2026-11-30T12:30:29.749Z
 
 export interface Store {
   slug: string;
@@ -5756,7 +5756,7 @@ export const STORES_DATA: Store[] = [
     "fullDesc": "VectorStock is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for VectorStock online shoppers.",
     "websiteUrl": "https://www.vectorstock.com/",
     "cleanDomain": "vectorstock.com",
-    "primaryAffiliateUrl": "https://grfpr.com/g/e8s706m24bfa9e3fd87869ba13f9ec/",
+    "primaryAffiliateUrl": "https://tjzuh.com/g/e8s706m24bfa9e3fd87869ba13f9ec/",
     "howToApply": [
       "Select your desired items on VectorStock and proceed to checkout.",
       "Locate the promotional voucher or coupon code field on the payment screen.",
