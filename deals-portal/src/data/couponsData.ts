@@ -1,5 +1,5 @@
 // Auto-generated unified catalog for PromoRadar
-// Generated on: 2026-11-29T23:19:50.645Z
+// Generated on: 2026-11-30T07:49:11.345Z
 
 export interface Store {
   slug: string;
@@ -83575,7 +83575,7 @@ export const COUPONS_DATA: Coupon[] = [
     "code": "BOGO50",
     "isExclusive": false,
     "isVerified": true,
-    "expiryDate": "2026-12-31",
+    "expiryDate": "2027-01-01",
     "affiliateUrl": "https://ntzgd.com/g/zjfjm79j01fa9e3fd87845cfa0a3aa/?i=3",
     "storeLogoText": "CORSAIR",
     "terms": "Enter BOGO50 at checkout and review the merchant page for offer eligibility."
