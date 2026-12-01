@@ -1,6 +1,6 @@
 ---
 title: "How to Test If Your Tinder Account Is Shadowbanned: 5 Signal Indicators (2026)"
-description: "Investigative protocol on how to test tinder shadowban 2026 by Arthur Vance (Cheltenham Bureau). Field telemetry and technical verification rules."
+description: "Getting zero matches on Tinder? Learn how to know if you're shadowbanned on Tinder in 2026 with 5 verified signal tests and recovery steps."
 pubDate: "2026-09-23"
 category: "algo-mechanics"
 caseId: "FC-221-ALG"
