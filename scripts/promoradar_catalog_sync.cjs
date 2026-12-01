@@ -552,6 +552,43 @@ async function syncAndBuild() {
   log(`🛡️ Running Strict Quality Gate to verify 0 raw network boilerplate leaks across all ${generatedDeals.length} deals...`);
   enforceConversionQualityGate(generatedDeals);
 
+  // 4.6.5. SAFE MERGE MODE: Preserve existing active non-expired coupons from other networks (CJ, Awin, Direct)
+  try {
+    const existingRaw = fs.readFileSync(COUPONS_TS_PATH, 'utf8');
+    const cMarker = 'export const COUPONS_DATA';
+    const cIdx = existingRaw.indexOf(cMarker);
+    if (cIdx !== -1) {
+      const eqIdx = existingRaw.indexOf('=', cIdx);
+      const sb = existingRaw.indexOf('[', eqIdx);
+      let d = 0, inS = false, sc = '', esc = false, eb = -1;
+      for (let i = sb; i < existingRaw.length; i++) {
+        const ch = existingRaw[i];
+        if (esc) { esc = false; continue; }
+        if (ch === '\\') { esc = true; continue; }
+        if (inS) { if (ch === sc) inS = false; continue; }
+        if (ch === '"' || ch === "'" || ch === '`') { inS = true; sc = ch; continue; }
+        if (ch === '[') d++;
+        if (ch === ']') { d--; if (d === 0) { eb = i + 1; break; } }
+      }
+      if (eb !== -1) {
+        const prevDeals = eval('(' + existingRaw.slice(sb, eb) + ')');
+        const newIds = new Set(generatedDeals.map(x => x.id));
+        const nowTs = Date.now();
+        let preserved = 0;
+        for (const pd of prevDeals) {
+          if (!newIds.has(pd.id)) {
+            if (pd.endDate && !isNaN(Date.parse(pd.endDate)) && Date.parse(pd.endDate) < nowTs) continue;
+            generatedDeals.push(pd);
+            preserved++;
+          }
+        }
+        log(`🛡️ [Safe Merge Mode] Preserved ${preserved} existing active coupons from other networks.`);
+      }
+    }
+  } catch (mergeErr) {
+    log(`⚠️ [Safe Merge Mode] Warning: ${mergeErr.message}`);
+  }
+
   // 4.7. Unified Catalog Validation & Audit (Rule 8 GEO Ban, Rule 2 Zero Demo Data, Rule 3 Domain & Deduplication)
   log(`🛡️ Running Unified Catalog Validator on ${storeMap.size} stores and ${generatedDeals.length} deals...`);
   const rawStoresArray = Array.from(storeMap.values());
