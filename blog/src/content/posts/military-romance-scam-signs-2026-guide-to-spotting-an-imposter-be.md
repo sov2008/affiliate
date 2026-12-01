@@ -113,3 +113,9 @@ Did you know that over 30% of dating-app profiles are still unverified? It's a s
 When you’ve cleared the checklist, move the conversation to a trusted environment. Our FlirtCheck Forensic Archive runs real-time ID verification, cross-checks military records, and flags suspicious language automatically. Likewise, the /r/dating subreddit’s moderation team provides community-driven vetting and a safe space for sharing red-flag experiences.
 
 > *“I love the idea of meeting a real hero—just make sure the hero’s ID is as solid as his service record.”*
+
+
+## Frequently Asked Questions (FAQ)
+
+### How can you tell if someone is a military scammer?
+Watch for refusal to video chat due to "classified deployments," requests for gift cards or wire transfers for leave/equipment, and inconsistencies in military rank, base location, or official `.mil` email verification.

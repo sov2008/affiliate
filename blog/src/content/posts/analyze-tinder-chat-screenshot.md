@@ -118,3 +118,9 @@ Yes. Bot accounts typically exhibit rigid response latencies, repetitive punctua
 
 ### Are my Tinder photos and personal details exposed when I upload a screenshot?
 No. FlirtCheck's client-side privacy pipeline masks names, photos, and personal information before analyzing the conversational text and geometry.
+
+
+## Frequently Asked Questions (FAQ)
+
+### Can Tinder detect screenshots?
+No, Tinder does not notify the other person when you take a screenshot of a profile or chat conversation. However, always protect personal privacy and avoid sharing sensitive details publicly.

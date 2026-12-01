@@ -129,3 +129,9 @@ Often it does not. The ban is tied to the device fingerprint and, in some cases,
 The duration varies. Empirical observations suggest a window of 7‑14 days for a first‑time offence, extending to several weeks for repeated infractions. Monitoring the five indicators weekly will tell you when normalcy returns.
 
 ---
+
+
+## Frequently Asked Questions (FAQ)
+
+### How to know if you're shadowbanned on Tinder?
+If your match rate drops to zero overnight, likes stop registering, and resetting your discovery radius yields no new profiles, your account may be suppressed. Check if deleting and recreating your account or testing with a fresh Boost changes visibility.

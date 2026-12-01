@@ -120,3 +120,9 @@ Scams that involve financial loss fall under the UK’s Fraud Act 2006. Reportin
 
 ### Related Forensic Investigation
 * Inspect scoring metrics and standout feeds: [Hinge Algorithm Most Compatible Calculation 2026: Inside the Matching Engine](/hinge-algorithm-unmasked-standouts-most-compatible-scoring/).
+
+
+## Frequently Asked Questions (FAQ)
+
+### What is Hinge Most Compatible and is it mutual?
+Hinge Most Compatible is an algorithmically paired daily recommendation based on Gale-Shapley preference matching. Yes, in most cases both users see each other as Most Compatible on the same day.

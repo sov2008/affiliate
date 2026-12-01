@@ -123,3 +123,9 @@ Distance shifts are caused by Bumble’s fallback to cell‑tower location and i
 ---  
 
 *Love is a quiet exchange of signals, yet in the digital age we habitually scan the invisible timestamps of strangers, hoping the glow of a “last seen” will confirm sincerity before the heart even beats.*
+
+
+## Frequently Asked Questions (FAQ)
+
+### Does Bumble show when you're online?
+Bumble does not display a real-time "Online Now" green dot to matches, though it may show general activity indicators or distance updates when the app is actively used.

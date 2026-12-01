@@ -307,6 +307,10 @@ export const STORES_DATA: Store[] = [
     ],
     "faqs": [
       {
+        "question": "How do I apply an Airalo discount code 2026 at checkout?",
+        "answer": "Copy a verified Airalo promo code from PromoRadar, open the Airalo app or website, select your regional eSIM data plan, and paste the code into the \"Airmoney / Voucher\" field before completing payment."
+      },
+      {
         "question": "Are Airalo eSIM coupons verified on PromoRadar?",
         "answer": "Yes, all coupon codes and promotional links for Airalo eSIM are verified directly against partner networks and updated automatically."
       },
@@ -559,6 +563,10 @@ export const STORES_DATA: Store[] = [
     ],
     "faqs": [
       {
+        "question": "Where can I find a working Keeper Security promo code or discount code in 2026?",
+        "answer": "PromoRadar verifies active Keeper Security promo codes and annual subscription discounts directly through official partner feeds, helping you save on Personal, Family, and Business password manager plans."
+      },
+      {
         "question": "Are Keeper Security coupons verified on PromoRadar?",
         "answer": "Yes, all coupon codes and promotional links for Keeper Security are verified directly against partner networks and updated automatically."
       },
@@ -594,6 +602,10 @@ export const STORES_DATA: Store[] = [
       "Confirm the price reduction and complete your secure order."
     ],
     "faqs": [
+      {
+        "question": "Is there an active Qustodio coupon code 2026 for family plans?",
+        "answer": "Yes, PromoRadar tracks verified Qustodio discount codes and seasonal bundle offers for Basic and Complete parental control plans, updated directly from partner channels."
+      },
       {
         "question": "Are Qustodio coupons verified on PromoRadar?",
         "answer": "Yes, all coupon codes and promotional links for Qustodio are verified directly against partner networks and updated automatically."
@@ -918,6 +930,10 @@ export const STORES_DATA: Store[] = [
       "Confirm the price reduction and complete your secure order."
     ],
     "faqs": [
+      {
+        "question": "How can I get a Huawei discount code for laptops and wearables?",
+        "answer": "Check PromoRadar for verified Huawei Store promo codes, student discounts, and seasonal flash-sale vouchers applicable to MateBook laptops, Watch GT series, and tablets."
+      },
       {
         "question": "Are Huawei coupons verified on PromoRadar?",
         "answer": "Yes, all coupon codes and promotional links for Huawei are verified directly against partner networks and updated automatically."
