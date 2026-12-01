@@ -5,7 +5,7 @@ require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
 
 const AWIN_LOGIN = process.env.AWIN_LOGIN;
 const AWIN_PASS = process.env.AWIN_PASS;
-const PUBLISHER_ID = process.env.AWIN_PUBLISHER_ID || '1146787';
+const PUBLISHER_ID = process.env.AWIN_PUBLISHER_ID || '3148787';
 const STATE_DIR = path.resolve(__dirname, '../artifacts_awin');
 const STATE_FILE = path.join(STATE_DIR, 'awin_state.json');
 
@@ -39,28 +39,34 @@ async function runAwinAutoApplier() {
   const page = await context.newPage();
 
   try {
-    // 1. Проверка авторизации на странице приглашений
-    const invitationsUrl = `https://ui.awin.com/merchant-directory/index/publisherId/${PUBLISHER_ID}/tab/invitations`;
-    log(`Navigating to ${invitationsUrl}...`);
-    await page.goto(invitationsUrl, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    // 1. Проверка авторизации на актуальной странице My Programmes
+    const myProgrammesUrl = `https://ui.awin.com/awin/publisher/${PUBLISHER_ID}/advertisers/my-programmes`;
+    log(`Navigating to ${myProgrammesUrl}...`);
+    await page.goto(myProgrammesUrl, { waitUntil: 'domcontentloaded', timeout: 45000 });
     await page.waitForTimeout(3000);
 
     // Если перекинуло на страницу логина
-    if (page.url().includes('login') || page.url().includes('idp.awin.com') || (await page.locator('input[type="password"]').count()) > 0) {
+    if (page.url().includes('login') || page.url().includes('idp') || (await page.locator('input[type="password"]').count()) > 0) {
       log('🔑 Session expired or not logged in. Logging into Awin...');
       const emailInput = page.locator('input[type="email"], input[name="email"], input[id="email"]').first();
       if (await emailInput.isVisible({ timeout: 5000 }).catch(() => false)) {
         await emailInput.fill(AWIN_LOGIN);
+        const nextBtn = page.locator('button[type="submit"], button:has-text("Next"), button:has-text("Continue")').first();
+        if (await nextBtn.isVisible({ timeout: 2000 }).catch(() => false) && (await page.locator('input[type="password"]').count()) === 0) {
+          await nextBtn.click();
+          await page.waitForTimeout(2000);
+        }
       }
       const passInput = page.locator('input[type="password"]').first();
-      await passInput.fill(AWIN_PASS);
+      if (await passInput.isVisible({ timeout: 5000 }).catch(() => false)) {
+        await passInput.fill(AWIN_PASS);
+        const submitBtn = page.locator('button[type="submit"], input[type="submit"], button:has-text("Log in")').first();
+        await submitBtn.click();
+        await page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {});
+        await page.waitForTimeout(4000);
+      }
 
-      const submitBtn = page.locator('button[type="submit"], input[type="submit"], button:has-text("Log in")').first();
-      await submitBtn.click();
-      await page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {});
-      await page.waitForTimeout(4000);
-
-      if (page.url().includes('login') || page.url().includes('2fa') || page.url().includes('mfa')) {
+      if (page.url().includes('login') || page.url().includes('2fa') || page.url().includes('mfa') || page.url().includes('idp')) {
         log(`⚠️ Stopped at URL: ${page.url()} (may require 2FA/captcha verification).`);
         await browser.close();
         return;
@@ -74,8 +80,11 @@ async function runAwinAutoApplier() {
     }
 
     // 2. Принятие приглашений (Invitations)
-    await page.goto(invitationsUrl, { waitUntil: 'domcontentloaded', timeout: 45000 });
-    await page.waitForTimeout(3000);
+    const invTab = page.locator('a:has-text("Invitations"), button:has-text("Invitations")').first();
+    if (await invTab.isVisible({ timeout: 5000 }).catch(() => false)) {
+      await invTab.click();
+      await page.waitForTimeout(3000);
+    }
 
     let acceptedInvites = 0;
     const acceptButtons = page.locator('button:has-text("Accept"), a:has-text("Accept")');
@@ -88,7 +97,6 @@ async function runAwinAutoApplier() {
         if (await btn.isVisible()) {
           await btn.click();
           await page.waitForTimeout(1500);
-          // Подтверждение модалки если есть
           const confirmBtn = page.locator('button:has-text("Confirm"), button:has-text("Yes"), button:has-text("Join")').first();
           if (await confirmBtn.isVisible({ timeout: 2000 }).catch(() => false)) {
             await confirmBtn.click();
@@ -103,10 +111,12 @@ async function runAwinAutoApplier() {
     log(`✅ Accepted ${acceptedInvites} invitations.`);
 
     // 3. Подача заявок в Not Joined (максимум 10 за проход)
-    const notJoinedUrl = `https://ui.awin.com/merchant-directory/index/publisherId/${PUBLISHER_ID}/tab/notJoined`;
-    log(`Navigating to ${notJoinedUrl}...`);
-    await page.goto(notJoinedUrl, { waitUntil: 'domcontentloaded', timeout: 45000 });
-    await page.waitForTimeout(4000);
+    const notJoinedTab = page.locator('a:has-text("Not Joined"), button:has-text("Not Joined")').first();
+    if (await notJoinedTab.isVisible({ timeout: 5000 }).catch(() => false)) {
+      await notJoinedTab.click();
+      await page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {});
+      await page.waitForTimeout(4000);
+    }
 
     let appliedCount = 0;
     const rows = page.locator('table tbody tr');
