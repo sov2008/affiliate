@@ -129107,9 +129107,9 @@ export const COUPONS_DATA: Coupon[] = [
     "terms": "Enter code ADMITAD at checkout for eligible frames."
   },
   {
-    "id": "net_971543",
-    "storeSlug": "camp-david-soccx-cz",
-    "storeName": "Camp David | Soccx CZ",
+    "id": "net_971250",
+    "storeSlug": "barcelo-mx-br",
+    "storeName": "Barcelo MX/BR",
     "storeCategory": "E-Commerce & Wholesale",
     "discountBadge": "50% OFF",
     "title": "50% OFF On Camp David | Soccx CZ Factory-Direct Catalog & Global Sourcing",
@@ -133389,7 +133389,7 @@ export const COUPONS_DATA: Coupon[] = [
     "code": "BOGO50",
     "isExclusive": false,
     "isVerified": true,
-    "expiryDate": "2026-12-31",
+    "expiryDate": "2027-01-01",
     "affiliateUrl": "https://ntzgd.com/g/zjfjm79j01fa9e3fd87845cfa0a3aa/?i=3",
     "storeLogoText": "CORSAIR",
     "terms": "Enter BOGO50 at checkout and review the merchant page for offer eligibility."
