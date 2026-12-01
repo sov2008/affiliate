@@ -34,6 +34,28 @@ export interface Coupon {
 
 export const STORES_DATA: Store[] = [
   {
+    "slug": "tornado-watches",
+    "name": "Tornado Watches",
+    "category": "Fashion & Accessories",
+    "logoText": "TORNADO",
+    "shortDesc": "Precision-engineered chronographs and modern everyday timepieces with direct manufacturer pricing.",
+    "fullDesc": "Tornado Watches crafts durable, precision-engineered wristwatches built for everyday wear and outdoor performance. PromoRadar partners directly with Tornado Watches via Awin to bring shoppers verified seasonal markdowns, bundle savings, and complimentary shipping offers.",
+    "websiteUrl": "https://tornadowatches.com/",
+    "cleanDomain": "tornadowatches.com",
+    "primaryAffiliateUrl": "https://tornadowatches.com/?utm_source=promoradar&utm_medium=affiliate",
+    "howToApply": [
+      "Browse the Tornado Watches collection and add your preferred timepiece to the cart.",
+      "Proceed to the checkout page and locate the promo code or gift card box.",
+      "Paste the verified PromoRadar discount code and click Apply to lock in your savings."
+    ],
+    "faqs": [
+      {
+        "question": "Are Tornado Watches promo codes verified?",
+        "answer": "Yes, all Tornado Watches deals on PromoRadar are sourced through official partner channels and checked for active checkout validity."
+      }
+    ]
+  },
+  {
     "slug": "trip-com",
     "name": "Trip.com",
     "category": "Travel & Tours",
@@ -82412,6 +82434,48 @@ export const STORES_DATA: Store[] = [
 ];
 
 export const COUPONS_DATA: Coupon[] = [
+  {
+    "id": "tornado-watches-welcome-2026",
+    "storeSlug": "tornado-watches",
+    "storeName": "Tornado Watches",
+    "title": "Save Up to 25% on Precision Chronographs & Everyday Watches",
+    "description": "Upgrade your wristwear with durable sapphire-crystal watches and enjoy direct partner savings on featured collections.",
+    "discount": "25% OFF",
+    "code": "NO CODE NEEDED",
+    "type": "deal",
+    "category": "Fashion & Accessories",
+    "affiliateUrl": "https://tornadowatches.com/?utm_source=promoradar&utm_medium=affiliate",
+    "verified": true,
+    "featured": false,
+    "endDate": "2026-12-31T23:59:59Z",
+    "regions": [
+      "Global",
+      "GB",
+      "US",
+      "EU"
+    ]
+  },
+  {
+    "id": "sharaf-dg-uae-national-day-2026",
+    "storeSlug": "sharafdg",
+    "storeName": "SharafDG",
+    "title": "UAE National Day Sale: Up to 50% Off Electronics & Home Appliances",
+    "description": "Celebrate the 55th Eid Al Etihad with verified markdowns across smartphones, 4K TVs, laptops, and kitchen appliances at Sharaf DG UAE.",
+    "discount": "Up to 50% OFF",
+    "code": "NO CODE NEEDED",
+    "type": "deal",
+    "category": "Electronics & Tech",
+    "affiliateUrl": "https://qwpeg.com/g/9daxl1yk10fa9e3fd87865c829fe6a/",
+    "verified": true,
+    "featured": true,
+    "endDate": "2026-12-10T23:59:59Z",
+    "regions": [
+      "AE",
+      "SA",
+      "KW",
+      "QA"
+    ]
+  },
   {
     "id": "cj-abelssoft-50off",
     "storeSlug": "abelssoft",
