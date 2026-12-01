@@ -111,42 +111,36 @@ async function runAwinAutoApplier() {
     log(`✅ Accepted ${acceptedInvites} invitations.`);
 
     // 3. Подача заявок в Not Joined (максимум 10 за проход)
-    const notJoinedTab = page.locator('a:has-text("Not Joined"), button:has-text("Not Joined")').first();
-    if (await notJoinedTab.isVisible({ timeout: 5000 }).catch(() => false)) {
+    const notJoinedTab = page.locator('[role="tab"]:has-text("Not Joined"), a:has-text("Not Joined"), button:has-text("Not Joined")').first();
+    if (await notJoinedTab.isVisible({ timeout: 8000 }).catch(() => false)) {
       await notJoinedTab.click();
-      await page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {});
-      await page.waitForTimeout(4000);
+      await page.waitForLoadState('networkidle', { timeout: 25000 }).catch(() => {});
+      await page.waitForSelector('button:has-text("Join")', { timeout: 15000 }).catch(() => {});
+      await page.waitForTimeout(2000);
     }
 
     let appliedCount = 0;
-    const rows = page.locator('table tbody tr');
-    const rowCount = await rows.count();
-    log(`🔍 Scanning ${rowCount} candidate programmes in Not Joined...`);
+    const joinButtons = page.locator('button:has-text("Join")');
+    const joinBtnCount = await joinButtons.count();
+    log(`🔍 Scanning ${joinBtnCount} Join buttons in Not Joined...`);
 
-    for (let i = 0; i < rowCount && appliedCount < 10; i++) {
+    for (let i = 0; i < joinBtnCount && appliedCount < 10; i++) {
       try {
-        const row = rows.nth(i);
-        const rowText = (await row.innerText()).trim();
-        if (BANNED_GEO_REGEX.test(rowText)) {
-          continue;
-        }
-        const joinBtn = row.locator('button:has-text("Join"), a:has-text("Join")').first();
+        const joinBtn = joinButtons.nth(i);
         if (await joinBtn.isVisible({ timeout: 1000 }).catch(() => false)) {
-          const brandName = rowText.split('\n')[0] || `Row ${i}`;
           await joinBtn.click();
           await page.waitForTimeout(1500);
 
-          // Если открылось окно подтверждения условий
-          const confirmBtn = page.locator('button:has-text("Join Programme"), button:has-text("Confirm"), button:has-text("Submit")').first();
+          const confirmBtn = page.locator('button:has-text("Join Programme"), button:has-text("Confirm"), button:has-text("Submit"), button:has-text("Accept")').first();
           if (await confirmBtn.isVisible({ timeout: 2500 }).catch(() => false)) {
             await confirmBtn.click();
             await page.waitForTimeout(1500);
           }
           appliedCount++;
-          log(`⭐ Applied to: ${brandName}`);
+          log(`⭐ Applied to programme #${appliedCount}`);
         }
       } catch (e) {
-        log(`Warning applying row ${i}: ${e.message}`);
+        log(`Warning applying #${i}: ${e.message}`);
       }
     }
 
