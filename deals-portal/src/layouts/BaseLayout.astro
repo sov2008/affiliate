@@ -170,13 +170,48 @@ const resolvedOgImage = ogImage ? (ogImage.startsWith('http') ? ogImage : `${sit
     <script>
       import { initClientI18n } from '../i18n/client';
       import { initRecommendationListeners } from '../utils/recommendationEngine';
-      import { initUserStore } from '../stores/userStore';
+      import { initUserStore, toggleSavedDeal, toggleWatchlistStore } from '../stores/userStore';
       initClientI18n();
       initRecommendationListeners();
       initUserStore((window as any).__PR_USER__ || null);
 
-      document.addEventListener('click', (e) => {
-        const link = (e.target as HTMLElement | null)?.closest('a[href*="/go/"]') as HTMLAnchorElement | null;
+      document.addEventListener('click', async (e) => {
+        const target = e.target as HTMLElement | null;
+
+        const saveBtn = target?.closest('.pr-save-deal-btn') as HTMLElement | null;
+        if (saveBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          const dealSlug = saveBtn.dataset.prSaveDeal || '';
+          const merchantSlug = saveBtn.dataset.prMerchant || '';
+          if (dealSlug && merchantSlug) {
+            const saved = await toggleSavedDeal(dealSlug, merchantSlug);
+            const icon = saveBtn.querySelector('.pr-save-icon');
+            const label = saveBtn.querySelector('.pr-save-label');
+            if (icon) icon.textContent = saved ? '★' : '☆';
+            if (label) label.textContent = saved ? 'Saved' : 'Save';
+            saveBtn.classList.toggle('border-indigo-500', saved);
+            saveBtn.classList.toggle('text-indigo-600', saved);
+          }
+          return;
+        }
+
+        const followBtn = target?.closest('.pr-follow-store-btn') as HTMLElement | null;
+        if (followBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          const merchantSlug = followBtn.dataset.prFollowStore || '';
+          if (merchantSlug) {
+            const following = await toggleWatchlistStore(merchantSlug);
+            const label = followBtn.querySelector('.pr-follow-label');
+            if (label) label.textContent = following ? 'Following ✓' : '+ Follow Store';
+            followBtn.classList.toggle('bg-indigo-600', following);
+            followBtn.classList.toggle('text-white', following);
+          }
+          return;
+        }
+
+        const link = target?.closest('a[href*="/go/"]') as HTMLAnchorElement | null;
         if (link && (window as any).__PR_USER__) {
           const match = link.getAttribute('href')?.match(/\/go\/([^/?#]+)/);
           if (match?.[1]) {
@@ -184,7 +219,7 @@ const resolvedOgImage = ogImage ? (ogImage.startsWith('http') ? ogImage : `${sit
             navigator.sendBeacon?.('/api/user/history/track', new Blob([payload], { type: 'application/json' }));
           }
         }
-      }, { passive: true });
+      });
     </script>
   </body>
 </html>

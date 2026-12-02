@@ -16,7 +16,8 @@ export const POST: APIRoute = async (context) => {
   if (!user) return jsonResponse({ error: 'Unauthorized' }, 401);
 
   try {
-    const body = TrackSchema.parse(await context.request.json());
+    const rawText = await context.request.text();
+    const body = TrackSchema.parse(JSON.parse(rawText));
     const db = getUsersDb();
 
     db.prepare(
@@ -30,3 +31,4 @@ export const POST: APIRoute = async (context) => {
     return jsonResponse({ error: err?.message || 'Track failed' }, 400);
   }
 };
+

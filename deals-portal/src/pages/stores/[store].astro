@@ -394,6 +394,13 @@ const pageSeoDescription = `Get verified ${storeCleanBrand} coupons & promo code
                   </span>
                   <button
                     type="button"
+                    class="pr-follow-store-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border border-indigo-200 dark:border-indigo-700 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-600 hover:text-white transition"
+                    data-pr-follow-store={storeCanonicalSlug}
+                  >
+                    <span class="pr-follow-label">+ Follow Store</span>
+                  </button>
+                  <button
+                    type="button"
                     data-open-verification-guarantee
                     data-store-name={store.name}
                     data-store-slug={store.slug}
