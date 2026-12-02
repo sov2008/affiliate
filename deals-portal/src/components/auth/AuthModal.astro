@@ -123,7 +123,7 @@ const googleClientId = process.env.GOOGLE_CLIENT_ID || process.env.PUBLIC_GOOGLE
   });
 
   (window as any).handlePrGoogleCredential = async (response: { credential: string }) => {
-    const res = await fetch('/api/auth/google', {
+    const res = await fetch('/api/auth/google/', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ idToken: response.credential })
@@ -135,7 +135,7 @@ const googleClientId = process.env.GOOGLE_CLIENT_ID || process.env.PUBLIC_GOOGLE
   emailForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!emailInput) return;
-    const res = await fetch('/api/auth/otp/request', {
+    const res = await fetch('/api/auth/otp/request/', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: emailInput.value })
@@ -173,7 +173,7 @@ const googleClientId = process.env.GOOGLE_CLIENT_ID || process.env.PUBLIC_GOOGLE
     e.preventDefault();
     const code = digits.map((d) => d.value).join('');
     if (code.length !== 6 || !emailInput) return showError('Enter all 6 digits.');
-    const res = await fetch('/api/auth/otp/verify', {
+    const res = await fetch('/api/auth/otp/verify/', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: emailInput.value, code })

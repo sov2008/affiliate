@@ -94,6 +94,11 @@ conn.on('ready', async () => {
     await new Promise((res, rej) => sftp.fastPut(tarPath, remoteTarPath, (err) => err ? rej(err) : res()));
     console.log('✅ Archive uploaded successfully.');
 
+    const pkgPath = path.resolve(__dirname, '../deals-portal/package.json');
+    const lockPath = path.resolve(__dirname, '../deals-portal/package-lock.json');
+    if (fs.existsSync(pkgPath)) await new Promise((res, rej) => sftp.fastPut(pkgPath, '/var/www/promoradar.store/ssr/package.json', (e) => e ? rej(e) : res()));
+    if (fs.existsSync(lockPath)) await new Promise((res, rej) => sftp.fastPut(lockPath, '/var/www/promoradar.store/ssr/package-lock.json.new', (e) => e ? rej(e) : res()));
+
     // 2. Unpack and configure remote SSR release (preserving /var/lib/promoradar/.env & users.db)
     console.log('🔨 Unpacking SSR release on server...');
     await runCmd(`
@@ -101,31 +106,18 @@ conn.on('ready', async () => {
       mkdir -p /var/www/promoradar.store/ssr
       tar -xzf "${remoteTarPath}" -C /var/www/promoradar.store/ssr
       rm -f "${remoteTarPath}"
+      cd /var/www/promoradar.store/ssr
+      if [ ! -d node_modules ] || ! cmp -s package-lock.json package-lock.json.new; then
+        mv -f package-lock.json.new package-lock.json
+        npm ci --omit=dev
+      else
+        rm -f package-lock.json.new
+      fi
       ln -sfn /var/lib/promoradar/.env /var/www/promoradar.store/ssr/.env
       pm2 startOrReload /var/www/promoradar.store/ecosystem.config.cjs --update-env && pm2 save
       rm -rf /var/cache/nginx/promoradar/* && nginx -t && systemctl reload nginx
     `);
-
-      # Also sync to /var/www/affiliate/deals-portal/dist for legacy vhosts
-      mkdir -p /var/www/affiliate/deals-portal/dist
-      cp -rf "${remoteReleasePath}/"* /var/www/affiliate/deals-portal/dist/
-
-      # Atomic symlink switch
-      ln -sfn "${remoteReleasePath}" "${remoteCurrentSymlink}"
-
-      # Test and reload nginx
-      nginx -t
-      systemctl reload nginx
-
-      test "$(readlink -f "${remoteCurrentSymlink}")" = "${remoteReleasePath}"
-
-      # Retain only the release that is now live.
-      cd /var/www/promoradar.store/releases
-      for oldRelease in rel_*; do
-        [ "$oldRelease" = "${releaseId}" ] || rm -rf -- "$oldRelease"
-      done
-    `);
-    console.log('✅ Symlink switched to current release and Nginx reloaded!');
+    console.log('✅ SSR bundle deployed, PM2 reloaded, and Nginx microcache purged!');
 
     // Cleanup local tar
     if (fs.existsSync(tarPath)) fs.unlinkSync(tarPath);

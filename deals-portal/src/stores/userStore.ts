@@ -60,7 +60,7 @@ export function initUserStore(ssrUser: UserState['user'] = null): void {
 export async function syncGuestDataToServer(): Promise<void> {
   if (!state.user) return;
   try {
-    const res = await fetch('/api/user/sync', {
+    const res = await fetch('/api/user/sync/', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -92,7 +92,7 @@ export async function toggleSavedDeal(dealSlug: string, merchantSlug: string): P
   notify();
 
   if (state.user) {
-    await fetch('/api/user/deals/toggle', {
+    await fetch('/api/user/deals/toggle/', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ dealSlug, merchantSlug })
@@ -111,7 +111,7 @@ export async function toggleWatchlistStore(merchantSlug: string): Promise<boolea
   notify();
 
   if (state.user) {
-    await fetch('/api/user/watchlist/toggle', {
+    await fetch('/api/user/watchlist/toggle/', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ merchantSlug })
@@ -125,3 +125,4 @@ export async function toggleWatchlistStore(merchantSlug: string): Promise<boolea
 export function getUserState(): UserState {
   return state;
 }
+

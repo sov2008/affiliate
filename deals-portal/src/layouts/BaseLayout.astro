@@ -216,7 +216,7 @@ const resolvedOgImage = ogImage ? (ogImage.startsWith('http') ? ogImage : `${sit
           const match = link.getAttribute('href')?.match(/\/go\/([^/?#]+)/);
           if (match?.[1]) {
             const payload = JSON.stringify({ dealSlug: match[1], merchantSlug: match[1] });
-            navigator.sendBeacon?.('/api/user/history/track', new Blob([payload], { type: 'application/json' }));
+            navigator.sendBeacon?.('/api/user/history/track/', new Blob([payload], { type: 'application/json' }));
           }
         }
       });

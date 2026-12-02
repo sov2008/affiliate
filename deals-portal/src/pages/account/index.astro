@@ -165,7 +165,8 @@ const verifiedVotes = historyRows.filter((h) => h.status === 'worked' || h.statu
 
 <script>
   document.getElementById('pr-logout-btn')?.addEventListener('click', async () => {
-    await fetch('/api/auth/logout', { method: 'POST' });
+    await fetch('/api/auth/logout/', { method: 'POST' });
     window.location.href = '/';
   });
 </script>
+
