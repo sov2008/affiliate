@@ -2,6 +2,7 @@
 import { STORES_DATA } from '../data/couponsData';
 import { getUniqueCleanStores } from '../utils/dealNormalizer';
 import { LOCALES, DEFAULT_LOCALE, getTranslation } from '../i18n/ui';
+import AccountDrawer from './account/AccountDrawer.astro';
 import { Flame, Store, Shapes, ArrowLeftRight, HelpCircle, ChevronDown, Sun, Moon, Heart, Globe, Sparkles, Shield, Zap, Home, Shirt, Plane, Gamepad2, Coffee, Car, ShoppingBag, ArrowRight, Compass, Percent, Layers, HeartHandshake, Glasses, Menu, X, Tag, BookOpen } from 'lucide-astro';
 
 interface Props {
@@ -728,6 +729,7 @@ const storesByCategory: Record<string, typeof uniqueStores> = {
       <HelpCircle class="w-4 h-4" />
       <span data-i18n="faq">FAQ</span>
     </a>
+    <AccountDrawer />
   </div>
 </header>
 

@@ -9,6 +9,7 @@ import SmartRecoveryOffer from '../components/SmartRecoveryOffer.astro';
 import PagePreloader from '../components/PagePreloader.astro';
 import SavedDealsModal from '../components/SavedDealsModal.astro';
 import CookieBanner from '../components/CookieBanner.astro';
+import AuthModal from '../components/auth/AuthModal.astro';
 
 interface Props {
   title: string;
@@ -160,13 +161,30 @@ const resolvedOgImage = ogImage ? (ogImage.startsWith('http') ? ogImage : `${sit
       <span id="globalToastMessage">Notification message</span>
     </div>
 
+    <AuthModal />
+    <script is:inline define:vars={{ ssrUser: Astro.locals.user || null }}>
+      window.__PR_USER__ = ssrUser;
+    </script>
     <script is:inline defer src="/scripts/smooth-images.js"></script>
     <script is:inline defer src="/scripts/webmcp-bridge.js"></script>
     <script>
       import { initClientI18n } from '../i18n/client';
       import { initRecommendationListeners } from '../utils/recommendationEngine';
+      import { initUserStore } from '../stores/userStore';
       initClientI18n();
       initRecommendationListeners();
+      initUserStore((window as any).__PR_USER__ || null);
+
+      document.addEventListener('click', (e) => {
+        const link = (e.target as HTMLElement | null)?.closest('a[href*="/go/"]') as HTMLAnchorElement | null;
+        if (link && (window as any).__PR_USER__) {
+          const match = link.getAttribute('href')?.match(/\/go\/([^/?#]+)/);
+          if (match?.[1]) {
+            const payload = JSON.stringify({ dealSlug: match[1], merchantSlug: match[1] });
+            navigator.sendBeacon?.('/api/user/history/track', new Blob([payload], { type: 'application/json' }));
+          }
+        }
+      }, { passive: true });
     </script>
   </body>
 </html>

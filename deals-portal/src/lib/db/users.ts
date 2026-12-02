@@ -7,12 +7,11 @@ let dbInstance: Database.Database | null = null;
 export function getUsersDb(): Database.Database {
   if (dbInstance) return dbInstance;
 
-  const dataDir = path.resolve(process.cwd(), 'data');
+  const dbPath = path.resolve(process.cwd(), process.env.USERS_DB_PATH || './data/users.db');
+  const dataDir = path.dirname(dbPath);
   if (!fs.existsSync(dataDir)) {
     fs.mkdirSync(dataDir, { recursive: true });
   }
-
-  const dbPath = path.join(dataDir, 'users.db');
   const db = new Database(dbPath);
 
   db.pragma('journal_mode = WAL');
@@ -90,3 +89,4 @@ function runMigrations(db: Database.Database): void {
     CREATE INDEX IF NOT EXISTS idx_history_user ON deal_history(user_id);
   `);
 }
+

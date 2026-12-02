@@ -82,3 +82,6 @@ deals-portal/.astro/
 *_b64.txt
 artifacts_admitad/*.png
 
+
+data/*.db*
+deals-portal/data/*.db*

@@ -9,7 +9,7 @@ import { resolveMerchantIdentity, extractSmartDiscountBadge, getUniqueCleanStore
 import { getStoreDomain } from '../../data/storeDomains';
 import { getStorePolicy } from '../../data/storePolicies';
 
-export const prerender = true;
+export const prerender = false;
 
 export async function getStaticPaths() {
   const cleanStores = getUniqueCleanStores(STORES_DATA, COUPONS_DATA);
