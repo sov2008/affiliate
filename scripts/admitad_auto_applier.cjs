@@ -193,7 +193,7 @@ async function dismissOverlays(page) {
   } catch {}
 }
 
-async function runAutoApplier(maxApplications = 25) {
+async function runAutoApplier(maxApplications = 200) {
   log('================================================================');
   log(`🚀 STARTING GEO-WEIGHTED ADMITAD AUTO-APPLIER (WEBSITE: ${WEBSITE_ID})`);
   log('================================================================');
