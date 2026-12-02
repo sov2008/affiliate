@@ -193,7 +193,7 @@ async function dismissOverlays(page) {
   } catch {}
 }
 
-async function runAutoApplier(maxApplications = 5) {
+async function runAutoApplier(maxApplications = 25) {
   log('================================================================');
   log(`🚀 STARTING GEO-WEIGHTED ADMITAD AUTO-APPLIER (WEBSITE: ${WEBSITE_ID})`);
   log('================================================================');
@@ -293,10 +293,24 @@ async function runAutoApplier(maxApplications = 5) {
     return;
   }
 
-  // Sort by Rule 9 Composite Opportunity Score descending
-  candidates.sort((a, b) => calculateGeoOpportunityScore(b) - calculateGeoOpportunityScore(a));
+  // Filter out recently attempted IDs so we never get stuck on the same 5 pending offers
+  const attemptedFile = path.resolve(__dirname, '../artifacts_admitad/attempted_applications.json');
+  let attemptedIds = new Set();
+  if (fs.existsSync(attemptedFile)) {
+    try { attemptedIds = new Set(JSON.parse(fs.readFileSync(attemptedFile, 'utf8'))); } catch {}
+  }
+  const freshCandidates = candidates.filter(c => !attemptedIds.has(String(c.id)));
+  const pool = freshCandidates.length > 0 ? freshCandidates : candidates;
 
-  const batch = candidates.slice(0, maxApplications);
+  // Sort by Rule 9 Composite Opportunity Score descending
+  pool.sort((a, b) => calculateGeoOpportunityScore(b) - calculateGeoOpportunityScore(a));
+
+  const batch = pool.slice(0, maxApplications);
+  batch.forEach(b => attemptedIds.add(String(b.id)));
+  try {
+    fs.mkdirSync(path.dirname(attemptedFile), { recursive: true });
+    fs.writeFileSync(attemptedFile, JSON.stringify(Array.from(attemptedIds), null, 2));
+  } catch {}
   log(`Selected top ${batch.length} campaigns for application:`);
   batch.forEach(b => {
     const score = calculateGeoOpportunityScore(b).toFixed(1);
