@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { getUsersDb } from '../../lib/db/users';
+import { COUPONS_DATA, STORES_DATA } from '../../data/couponsData';
+
+export const prerender = false;
+
+const user = Astro.locals.user;
+if (!user) {
+  return Astro.redirect('/?auth=required', 302);
+}
+
+const db = getUsersDb();
+const savedRows = db
+  .prepare('SELECT deal_slug, merchant_slug, created_at FROM saved_deals WHERE user_id = ? ORDER BY created_at DESC')
+  .all(user.id) as { deal_slug: string; merchant_slug: string; created_at: number }[];
+
+const watchlistRows = db
+  .prepare('SELECT merchant_slug, created_at FROM watchlist_stores WHERE user_id = ? ORDER BY created_at DESC')
+  .all(user.id) as { merchant_slug: string; created_at: number }[];
+
+const historyRows = db
+  .prepare('SELECT deal_slug, merchant_slug, status, updated_at FROM deal_history WHERE user_id = ? ORDER BY updated_at DESC LIMIT 50')
+  .all(user.id) as { deal_slug: string; merchant_slug: string; status: string; updated_at: number }[];
+
+const dealMap = new Map(COUPONS_DATA.map((d) => [d.id, d]));
+const storeMap = new Map(STORES_DATA.map((s) => [s.slug, s]));
+const now = Date.now();
+
+const savedDeals = savedRows.map((row) => {
+  const deal = dealMap.get(row.deal_slug);
+  const expired = deal?.endDate ? Date.parse(deal.endDate) < now : false;
+  return { ...row, deal, expired };
+});
+
+const watchlistStores = watchlistRows.map((row) => {
+  const store = storeMap.get(row.merchant_slug);
+  const activeCount = COUPONS_DATA.filter((d) => d.storeSlug === row.merchant_slug).length;
+  return { ...row, store, activeCount };
+});
+
+const verifiedVotes = historyRows.filter((h) => h.status === 'worked' || h.status === 'expired').length;
+---
+
+<BaseLayout title="PromoRadar Personal Hub | My Account" description="Manage your saved coupons, watched brands, and deal history.">
+  <Header />
+  <main class="mx-auto max-w-6xl px-4 py-8 space-y-8">
+    <!-- Header Bento Bar -->
+    <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="h-14 w-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-xl font-bold">
+          {(user.display_name || user.email).slice(0, 2).toUpperCase()}
+        </div>
+        <div>
+          <h1 class="text-xl font-bold text-slate-900 dark:text-white">
+            Welcome back, {user.display_name || user.email.split('@')[0]}
+          </h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">{user.email}</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-3 text-center">
+        <div class="rounded-xl bg-slate-50 dark:bg-slate-800 px-4 py-2">
+          <div class="text-lg font-bold text-slate-900 dark:text-white">{savedDeals.length}</div>
+          <div class="text-[11px] text-slate-500">Saved Deals</div>
+        </div>
+        <div class="rounded-xl bg-slate-50 dark:bg-slate-800 px-4 py-2">
+          <div class="text-lg font-bold text-slate-900 dark:text-white">{watchlistStores.length}</div>
+          <div class="text-[11px] text-slate-500">Watched Stores</div>
+        </div>
+        <div class="rounded-xl bg-slate-50 dark:bg-slate-800 px-4 py-2">
+          <div class="text-lg font-bold text-slate-900 dark:text-white">{verifiedVotes}</div>
+          <div class="text-[11px] text-slate-500">Verified Votes</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 1: Saved Deals -->
+    <section class="space-y-4">
+      <h2 class="text-lg font-bold text-slate-900 dark:text-white">Saved Deals (Ticket Vault)</h2>
+      {savedDeals.length === 0 ? (
+        <div class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center">
+          <p class="text-sm text-slate-500 dark:text-slate-400 mb-3">No saved deals yet. Bookmark any coupon to keep it ready for checkout.</p>
+          <a href="/stores/" class="inline-block rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white">Browse Verified Stores</a>
+        </div>
+      ) : (
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {savedDeals.map((item) => (
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between text-xs mb-1">
+                  <span class="font-semibold text-indigo-600 dark:text-indigo-400">{item.deal?.storeName || item.merchant_slug}</span>
+                  {item.expired && <span class="rounded bg-rose-100 text-rose-700 px-1.5 py-0.5 text-[10px]">Expired</span>}
+                </div>
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white line-clamp-2">{item.deal?.title || item.deal_slug}</h3>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-dashed border-slate-200 dark:border-slate-800">
+                <span class="font-mono text-xs font-bold text-slate-700 dark:text-slate-200">{item.deal?.code || 'DEAL'}</span>
+                <a href={`/go/${item.merchant_slug}/`} target="_blank" rel="nofollow sponsored" class="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white">
+                  Claim Deal ↗
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
+
+    <!-- Tab 2: Radar Watchlist -->
+    <section class="space-y-4">
+      <h2 class="text-lg font-bold text-slate-900 dark:text-white">Radar Watchlist</h2>
+      {watchlistStores.length === 0 ? (
+        <div class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-6 text-center text-sm text-slate-500">
+          You are not following any stores yet.
+        </div>
+      ) : (
+        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {watchlistStores.map((w) => (
+            <a href={`/stores/${w.merchant_slug}/`} class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-indigo-500 transition">
+              <div class="font-bold text-sm text-slate-900 dark:text-white">{w.store?.name || w.merchant_slug}</div>
+              <div class="text-xs text-slate-500 mt-1">{w.activeCount} active deals</div>
+            </a>
+          ))}
+        </div>
+      )}
+    </section>
+
+    <!-- Tab 3: Deal Ledger & Preferences -->
+    <section class="grid gap-6 md:grid-cols-2">
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3">
+        <h2 class="text-base font-bold text-slate-900 dark:text-white">Deal Ledger (Recent Clicks)</h2>
+        {historyRows.length === 0 ? (
+          <p class="text-xs text-slate-500">No recent click history yet.</p>
+        ) : (
+          <ul class="space-y-2 text-xs">
+            {historyRows.slice(0, 8).map((h) => (
+              <li class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-1.5">
+                <span class="font-medium text-slate-800 dark:text-slate-200">{h.merchant_slug}</span>
+                <span class="rounded bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[10px] uppercase">{h.status}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
+        <h2 class="text-base font-bold text-slate-900 dark:text-white">Radar Preferences</h2>
+        <div class="space-y-2 text-xs text-slate-600 dark:text-slate-300">
+          <div>Digest Frequency: <strong class="uppercase">{user.digest_freq}</strong></div>
+          <div>Theme Preference: <strong class="uppercase">{user.theme}</strong></div>
+        </div>
+        <button
+          type="button"
+          id="pr-logout-btn"
+          class="rounded-xl border border-rose-300 dark:border-rose-800 px-4 py-2 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40"
+        >
+          Sign Out
+        </button>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<script>
+  document.getElementById('pr-logout-btn')?.addEventListener('click', async () => {
+    await fetch('/api/auth/logout', { method: 'POST' });
+    window.location.href = '/';
+  });
+</script>
