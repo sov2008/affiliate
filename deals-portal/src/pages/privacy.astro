@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+export const prerender = true;
+---
+
+<BaseLayout title="Privacy Policy | PromoRadar" description="Privacy Policy for PromoRadar (promoradar.store) covering Google OAuth sign-in, email OTP, cookies, and affiliate link disclosures.">
+  <Header />
+  <main class="mx-auto max-w-4xl px-4 py-12 space-y-6 text-slate-700 dark:text-slate-300">
+    <h1 class="text-3xl font-extrabold text-slate-900 dark:text-white">Privacy Policy</h1>
+    <p class="text-xs text-slate-500">Last updated: December 2, 2026</p>
+
+    <section class="space-y-2">
+      <h2 class="text-lg font-bold text-slate-900 dark:text-white">1. Information We Collect</h2>
+      <p class="text-sm leading-relaxed">
+        When you sign in to PromoRadar Personal Hub using Google OAuth or a 6-digit email verification code (OTP), we store your email address, display name, profile avatar URL (if provided by Google), and your saved deals or followed stores.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-lg font-bold text-slate-900 dark:text-white">2. How We Use Your Data</h2>
+      <p class="text-sm leading-relaxed">
+        Your account data is used strictly to synchronize your saved coupons, store watchlist, and deal preferences across devices. We do not sell or rent your personal email address to third-party marketers.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-lg font-bold text-slate-900 dark:text-white">3. Cookies &amp; Analytics</h2>
+      <p class="text-sm leading-relaxed">
+        We use an essential <code>pr_session</code> cookie (HttpOnly, Secure, SameSite=Lax) to keep you signed in, as well as Google Analytics 4 to measure aggregate site performance.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-lg font-bold text-slate-900 dark:text-white">4. Affiliate Disclosure</h2>
+      <p class="text-sm leading-relaxed">
+        PromoRadar participates in affiliate marketing programs. Clicking outbound merchant links (<code>/go/[slug]</code>) may earn us a commission at no additional cost to you.
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-lg font-bold text-slate-900 dark:text-white">5. Contact</h2>
+      <p class="text-sm leading-relaxed">
+        For privacy or data deletion requests, contact us at <a href="mailto:support@promoradar.store" class="text-indigo-600 dark:text-indigo-400 underline">support@promoradar.store</a>.
+      </p>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
