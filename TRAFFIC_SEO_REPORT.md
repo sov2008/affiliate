@@ -1,6 +1,6 @@
 # Unified Traffic & Search Visibility Report (PromoRadar & FlirtCheck)
 
-> **Generated:** `2026-11-29 16:17:29 UTC` (`2026-11-29 18:17:29 EET`)
+> **Generated:** `2026-12-01 15:05:58 UTC` (`2026-12-01 17:05:58 EET`)
 > **Infrastructure Node:** `178.128.199.28` (Ubuntu 24.04 LTS / Nginx / Node.js PM2)  
 > **Monitored Domains:**  
 > - **PromoRadar**: `https://promoradar.store` (GA4: `559398262` | GSC: `sc-domain:promoradar.store`)  
@@ -12,18 +12,18 @@
 
 | Metric | PromoRadar (24h) | PromoRadar (7d) | PromoRadar (28d) | FlirtCheck (24h) | FlirtCheck (7d) | FlirtCheck (28d) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Unique Human Visitors (Nginx)** | **1** | **932** | **4,970** | **1** | **827** | **3,935** |
-| **Valid Human Requests (Nginx 200/301/302)** | 2 | 9,055 | 32,736 | 4 | 1,177 | 8,807 |
-| **Total Valid Requests (Incl. Bots)** | 54 | 11,136 | 102,832 | 18 | 4,722 | 26,670 |
-| **GA4 Active Users** | 30 | 67 | 102 | 1 | 30 | 209 |
-| **GA4 Sessions** | 31 | 87 | 231 | 3 | 42 | 232 |
-| **GA4 Screen Pageviews** | 31 | 107 | 535 | 3 | 42 | 232 |
-| **GA4 Bounce Rate** | 100.0% | 80.5% | 64.9% | 100.0% | 92.9% | 95.7% |
-| **Avg Session Duration** | 1s | 121s | 626s | 0s | 37s | 21s |
-| **Nginx Affiliate Click-Outs** | 0 | 181 | 1,243 | 0 | 442 | 2,343 |
-| **Cross-Referrals (FC -> PR)** | 0 | 3 | 31 | - | - | - |
+| **Unique Human Visitors (Nginx)** | **1,462** | **1,856** | **6,137** | **428** | **782** | **3,742** |
+| **Valid Human Requests (Nginx 200/301/302)** | 4,550 | 8,147 | 36,933 | 733 | 1,254 | 8,315 |
+| **Total Valid Requests (Incl. Bots)** | 7,002 | 13,339 | 110,712 | 2,018 | 4,072 | 26,018 |
+| **GA4 Active Users** | 12 | 99 | 140 | 0 | 17 | 202 |
+| **GA4 Sessions** | 17 | 124 | 261 | 4 | 31 | 225 |
+| **GA4 Screen Pageviews** | 17 | 133 | 525 | 4 | 30 | 226 |
+| **GA4 Bounce Rate** | 82.4% | 87.1% | 70.5% | 100.0% | 96.8% | 96.4% |
+| **Avg Session Duration** | 6s | 68s | 513s | 0s | 29s | 14s |
+| **Nginx Affiliate Click-Outs** | 89 | 143 | 1,334 | 149 | 278 | 2,182 |
+| **Cross-Referrals (FC -> PR)** | 3 | 4 | 34 | - | - | - |
 
-> **Latest Nginx log records (UTC):** PromoRadar `2026-11-29T16:16:55+00:00`; FlirtCheck `2026-11-29T16:16:53+00:00`.
+> **Latest Nginx log records (UTC):** PromoRadar `2026-12-01T15:04:45+00:00`; FlirtCheck `2026-12-01T15:05:08+00:00`.
 
 > **Note on Nginx vs GA4 Discrepancy:**  
 > Nginx records 100% of network-level HTTP requests with status 200/301/302 (filtered from bot/spider User-Agents), capturing users with ad blockers, Brave Shields, Firefox Enhanced Tracking Protection, and disabled JavaScript. GA4 requires Google's tracking script execution and cookie consent, hence representing confirmed JavaScript-rendered client sessions.
@@ -35,58 +35,58 @@
 ### A. Top Click-Outs & Monetization Routing (`/go/[slug]` and `/go?offer=...`)
 | Target Route / Offer | 24-Hour Click-Outs | 7-Day Click-Outs | 28-Day Click-Outs |
 | :--- | :---: | :---: | :---: |
-| `/go/booking-com` | 0 | **7** | 7 |
-| `/go/nike` | 0 | **7** | 7 |
-| `/go/kaspersky` | 0 | **7** | 7 |
-| `/go/corsair` | 0 | **7** | 7 |
-| `/go/decathlon` | 0 | **6** | 18 |
-| `/go/under-armour` | 0 | **6** | 18 |
-| `/go/puma` | 0 | **6** | 6 |
-| `/go/reebok` | 0 | **6** | 18 |
-| `/go/adidas` | 0 | **6** | 18 |
-| `/go/vogacloset` | 0 | **6** | 6 |
+| `/go/corsair` | 2 | **5** | 19 |
+| `/go/miravia-es-pt` | 3 | **5** | 5 |
+| `/go/aliexpress` | 2 | **4** | 21 |
+| `/go/lenovo` | 2 | **4** | 4 |
+| `/go/honor-uae` | 1 | **3** | 3 |
+| `/go/adguard` | 0 | **3** | 3 |
+| `/go/nordvpn` | 0 | **3** | 19 |
+| `/go/prohoster` | 0 | **3** | 18 |
+| `/go/booking-com` | 0 | **3** | 3 |
+| `/go/nike` | 0 | **3** | 3 |
 
 ### B. Top Merchant Store Pages (`/stores/[slug]`)
 | Merchant Slug | 7-Day Page Requests | 28-Day Page Requests |
 | :--- | :---: | :---: |
-| [`nordvpn`](https://promoradar.store/stores/nordvpn/) | **160** | 522 |
-| [`hostinger`](https://promoradar.store/stores/hostinger/) | **158** | 521 |
-| [`abelssoft`](https://promoradar.store/stores/abelssoft/) | **155** | 518 |
-| [`chicme`](https://promoradar.store/stores/chicme/) | **154** | 510 |
-| [`aliexpress`](https://promoradar.store/stores/aliexpress/) | **12** | 35 |
-| [`surfshark`](https://promoradar.store/stores/surfshark/) | **11** | 28 |
-| [`booking-com`](https://promoradar.store/stores/booking-com/) | **10** | 10 |
-| [`vogacloset`](https://promoradar.store/stores/vogacloset/) | **10** | 27 |
-| [`under-armour`](https://promoradar.store/stores/under-armour/) | **9** | 9 |
-| [`adidas`](https://promoradar.store/stores/adidas/) | **9** | 28 |
+| [`abelssoft`](https://promoradar.store/stores/abelssoft/) | **90** | 557 |
+| [`nordvpn`](https://promoradar.store/stores/nordvpn/) | **86** | 557 |
+| [`chicme`](https://promoradar.store/stores/chicme/) | **85** | 545 |
+| [`hostinger`](https://promoradar.store/stores/hostinger/) | **83** | 554 |
+| [`carpuride`](https://promoradar.store/stores/carpuride/) | **8** | 8 |
+| [`dhgate`](https://promoradar.store/stores/dhgate/) | **8** | 32 |
+| [`shein`](https://promoradar.store/stores/shein/) | **8** | 8 |
+| [`b12`](https://promoradar.store/stores/b12/) | **8** | 8 |
+| [`trip-com`](https://promoradar.store/stores/trip-com/) | **8** | 8 |
+| [`surfshark`](https://promoradar.store/stores/surfshark/) | **7** | 33 |
 
 ### C. GA4 Traffic Sources & Geography (Last 7 Days)
 | Channel / Source Medium | Sessions | Users |
 | :--- | :---: | :---: |
-| `(direct) / (none)` | 63 | 62 |
-| `google / organic` | 18 | 1 |
-| `members.cj.com / referral` | 4 | 3 |
+| `(direct) / (none)` | 92 | 91 |
+| `google / organic` | 23 | 1 |
+| `members.cj.com / referral` | 5 | 5 |
+| `ui.awin.com / referral` | 3 | 2 |
 | `(not set) / (not set)` | 1 | 1 |
-| `ui.awin.com / referral` | 1 | 1 |
 
 **Top GEOs (Last 7 Days):**
 | Country | Active Users | Sessions |
 | :--- | :---: | :---: |
-| 🌍 Singapore | **27** | 27 |
-| 🌍 United States | **14** | 15 |
+| 🌍 Singapore | **61** | 62 |
+| 🌍 United States | **12** | 13 |
 | 🌍 Finland | **4** | 4 |
+| 🌍 India | **3** | 3 |
 | 🌍 Netherlands | **3** | 3 |
-| 🌍 Ukraine | **3** | 21 |
-| 🌍 (not set) | **2** | 2 |
+| 🌍 Ukraine | **3** | 26 |
 
 **Top Events (Last 7 Days):**
 | Event Name | Event Count | Total Users |
 | :--- | :---: | :---: |
-| `page_view` | **107** | 68 |
-| `session_start` | **86** | 68 |
-| `first_visit` | **65** | 65 |
-| `user_engagement` | **42** | 17 |
-| `scroll` | **5** | 5 |
+| `page_view` | **133** | 100 |
+| `session_start` | **123** | 100 |
+| `first_visit` | **97** | 97 |
+| `user_engagement` | **36** | 16 |
+| `scroll` | **9** | 9 |
 | `form_start` | **2** | 2 |
 
 ---
@@ -96,45 +96,41 @@
 ### A. Top Content Pages (Last 7 Days Nginx)
 | Content URL | 7-Day Hits | 28-Day Hits |
 | :--- | :---: | :---: |
-| `/go` | **467** | 2,691 |
-| `/` | **253** | 1,916 |
-| `/site.webmanifest` | **20** | 161 |
-| `/spotting-ai-generated-chat-messages-linguistic-tells/` | **11** | 54 |
-| `/about` | **6** | 29 |
-| `/about/` | **6** | 30 |
-| `/the-48-hour-whatsapp-move-crypto-dating-funnel-anatomy/` | **5** | 5 |
-| `/move-from-match-to-real-date/` | **5** | 5 |
-| `/contact` | **4** | 4 |
-| `/dating-app-burnout-syndrome-the-neurological-cost-of-the-infinite/` | **4** | 4 |
+| `/go` | **337** | 2,538 |
+| `/` | **279** | 1,856 |
+| `/site.webmanifest` | **9** | 161 |
+| `/deeptrace` | **7** | 7 |
+| `/spotting-ai-generated-chat-messages-linguistic-tells/` | **7** | 52 |
+| `/2026-ultimate-dating-safety-playbook-verify-optimize-outsmart-sca/` | **7** | 30 |
+| `/contact` | **6** | 25 |
+| `/the-ghosting-algorithm-how-dating-app-weight-drops-before-inactivity/` | **6** | 6 |
+| `/dating-app-burnout-syndrome-the-neurological-cost-of-the-infinite/` | **6** | 6 |
+| `/love-bombing-vs-healthy-enthusiasm-the-14-day-timeline-breakdown/` | **6** | 6 |
 
 ### B. Top Affiliate Click-Outs (`/go` TDS)
 | TDS Route / Offer | 24-Hour Click-Outs | 7-Day Click-Outs | 28-Day Click-Outs |
 | :--- | :---: | :---: | :---: |
-| `offer=admitad_191148` | 0 | **215** | 1,130 |
-| `offer=admitad_49070` | 0 | **204** | 1,073 |
-| `offer=admitad_18183` | 0 | **17** | 108 |
-| `offer=onlinesim` | 0 | **2** | 9 |
-| `offer=elitedate` | 0 | **2** | 5 |
-| `/go/discreet-local` | 0 | **1** | 2 |
-| `/go/verified-match` | 0 | **1** | 2 |
+| `offer=admitad_49070` | 75 | **131** | 1,005 |
+| `offer=admitad_191148` | 67 | **131** | 1,048 |
+| `offer=admitad_18183` | 7 | **13** | 101 |
+| `offer=onlinesim` | 0 | **1** | 7 |
+| `/go/verified-match` | 0 | **1** | 3 |
+| `offer=admitad_spokeo` | 0 | **1** | 1 |
 
 ### C. GA4 Acquisition & Geography (Last 7 Days)
 | Channel / Source Medium | Sessions | Users |
 | :--- | :---: | :---: |
-| `(direct) / (none)` | 38 | 27 |
-| `mastodon / social` | 2 | 2 |
-| `bing / organic` | 1 | 1 |
+| `(direct) / (none)` | 30 | 17 |
 | `telegram / social_snippet` | 1 | 0 |
 
 **Top GEOs (Last 7 Days):**
 | Country | Active Users | Sessions |
 | :--- | :---: | :---: |
-| 🌍 Singapore | **11** | 11 |
-| 🌍 United States | **8** | 8 |
-| 🌍 Ukraine | **3** | 15 |
+| 🌍 Singapore | **10** | 10 |
+| 🌍 Ukraine | **3** | 17 |
+| 🌍 United States | **2** | 2 |
 | 🌍 Brazil | **1** | 1 |
-| 🌍 Colombia | **1** | 1 |
-| 🌍 Ecuador | **1** | 1 |
+| 🌍 United Kingdom | **1** | 1 |
 
 ---
 
@@ -144,25 +140,26 @@
 
 | Time Window | Total Clicks | Total Impressions | Average CTR | Average Position |
 | :--- | :---: | :---: | :---: | :---:: |
-| **Last 7 Days** | **0** | **134** | 0.0% | 10.2 |
-| **Previous 7 Days** | 0 | 112 | 0.0% | 9.2 |
-| **Last 28 Days** | **1** | **289** | 0.3% | 9.1 |
+| **Last 7 Days** | **0** | **162** | 0.0% | 9.4 |
+| **Previous 7 Days** | 0 | 108 | 0.0% | 8.6 |
+| **Last 28 Days** | **0** | **323** | 0.0% | 8.9 |
 
 **Top Search Queries (Last 28 Days):**
 
 | Query | Impressions | Clicks | CTR | Position |
 | :--- | :---: | :---: | :---: | :---: |
 | `"ashleymadison.com"` | **6** | 0 | 0.0% | 3.5 |
-| `posh paws insolvency -site:x.com -site:twitter.com -site:facebook.com ` | **6** | 0 | 0.0% | 3.3 |
 | `"cheapoair.com" -site:cheapoair.com -site:fareportal.com -site:faceboo` | **4** | 0 | 0.0% | 8.5 |
 | `"tata neu credit" -site:tatadigital.com -site:facebook.com -site:insta` | **4** | 0 | 0.0% | 6.8 |
 | `cecil gmbh insolvency -site:x.com -site:twitter.com -site:facebook.com` | **3** | 0 | 0.0% | 11.7 |
-| `promoradar` | **2** | 1 | 50.0% | 13.5 |
+| `etam insolvency -site:x.com -site:twitter.com -site:facebook.com -site` | **3** | 0 | 0.0% | 10.7 |
+| `m&co trading ltd. insolvency -site:x.com -site:twitter.com -site:faceb` | **3** | 0 | 0.0% | 3.0 |
 | `"mozillion"` | **2** | 0 | 0.0% | 50.0 |
 | `-site:facebook.com -site:fb.me -site:youtube.com -site:youtu.be -site:` | **2** | 0 | 0.0% | 10.0 |
+| `avon cosmetics ltd. insolvency -site:x.com -site:twitter.com -site:fac` | **2** | 0 | 0.0% | 16.5 |
 | `carrefour buhl` | **2** | 0 | 0.0% | 11.0 |
-| `m&co trading ltd. insolvency -site:x.com -site:twitter.com -site:faceb` | **2** | 0 | 0.0% | 2.5 |
 | `naturadika` | **2** | 0 | 0.0% | 28.0 |
+| `pepe jeans sl insolvency -site:x.com -site:twitter.com -site:facebook.` | **2** | 0 | 0.0% | 1.0 |
 | `"known nutrition" mushroom or gummies or creatine or magnesium or glyc` | **1** | 0 | 0.0% | 21.0 |
 | `"oliver's travels"` | **1** | 0 | 0.0% | 31.0 |
 | `"raum goods"` | **1** | 0 | 0.0% | 5.0 |
@@ -170,36 +167,35 @@
 | `"wearefeel"` | **1** | 0 | 0.0% | 7.0 |
 | `aootek` | **1** | 0 | 0.0% | 8.0 |
 | `carrefour express buhl` | **1** | 0 | 0.0% | 6.0 |
-| `elitedate` | **1** | 0 | 0.0% | 21.0 |
-| `etam insolvency -site:x.com -site:twitter.com -site:facebook.com -site` | **1** | 0 | 0.0% | 10.0 |
+| `cecil gmbh credit rating -site:x.com -site:twitter.com -site:facebook.` | **1** | 0 | 0.0% | 17.0 |
 
 **Top Performing Landing Pages (Last 28 Days):**
 
 | Landing Page | Impressions | Clicks | CTR | Position |
 | :--- | :---: | :---: | :---: | :---: |
-| [`https://promoradar.store/stores/abelssoft/`](https://promoradar.store/stores/abelssoft/) | **215** | 0 | 0.0% | 9.1 |
-| [`https://promoradar.store/`](https://promoradar.store/) | **21** | 1 | 4.8% | 15.5 |
+| [`https://promoradar.store/stores/abelssoft/`](https://promoradar.store/stores/abelssoft/) | **253** | 0 | 0.0% | 8.8 |
+| [`https://promoradar.store/`](https://promoradar.store/) | **18** | 0 | 0.0% | 16.9 |
 | [`https://promoradar.store/stores/jashanmal/`](https://promoradar.store/stores/jashanmal/) | **13** | 0 | 0.0% | 4.1 |
 | [`https://promoradar.store/stores/kodland/`](https://promoradar.store/stores/kodland/) | **9** | 0 | 0.0% | 5.3 |
 | [`https://promoradar.store/stores/elitedate/`](https://promoradar.store/stores/elitedate/) | **8** | 0 | 0.0% | 5.4 |
 | [`https://promoradar.store/stores/airalo/`](https://promoradar.store/stores/airalo/) | **4** | 0 | 0.0% | 5.0 |
-| [`https://promoradar.store/about/`](https://promoradar.store/about/) | **3** | 0 | 0.0% | 3.7 |
-| [`https://promoradar.store/categories/`](https://promoradar.store/categories/) | **2** | 0 | 0.0% | 4.0 |
-| [`https://promoradar.store/compare/`](https://promoradar.store/compare/) | **2** | 0 | 0.0% | 3.0 |
-| [`https://promoradar.store/stores/`](https://promoradar.store/stores/) | **2** | 0 | 0.0% | 1.5 |
-| [`https://promoradar.store/stores/aovica/`](https://promoradar.store/stores/aovica/) | **2** | 0 | 0.0% | 7.5 |
 | [`https://promoradar.store/stores/bliss-club-in/`](https://promoradar.store/stores/bliss-club-in/) | **2** | 0 | 0.0% | 7.5 |
-| [`https://promoradar.store/stores/chicme/`](https://promoradar.store/stores/chicme/) | **2** | 0 | 0.0% | 8.5 |
-| [`https://promoradar.store/stores/dabdoob/`](https://promoradar.store/stores/dabdoob/) | **2** | 0 | 0.0% | 7.0 |
 | [`https://promoradar.store/stores/expressvpn/`](https://promoradar.store/stores/expressvpn/) | **2** | 0 | 0.0% | 3.0 |
+| [`https://promoradar.store/about/`](https://promoradar.store/about/) | **1** | 0 | 0.0% | 5.0 |
+| [`https://promoradar.store/categories/`](https://promoradar.store/categories/) | **1** | 0 | 0.0% | 4.0 |
+| [`https://promoradar.store/categories/electronics-gadgets/`](https://promoradar.store/categories/electronics-gadgets/) | **1** | 0 | 0.0% | 6.0 |
+| [`https://promoradar.store/categories/insurance-finance/`](https://promoradar.store/categories/insurance-finance/) | **1** | 0 | 0.0% | 10.0 |
+| [`https://promoradar.store/compare/`](https://promoradar.store/compare/) | **1** | 0 | 0.0% | 3.0 |
+| [`https://promoradar.store/compare/expressvpn-vs-purevpn/`](https://promoradar.store/compare/expressvpn-vs-purevpn/) | **1** | 0 | 0.0% | 9.0 |
+| [`https://promoradar.store/stores/`](https://promoradar.store/stores/) | **1** | 0 | 0.0% | 1.0 |
 
 ### B. FlirtCheck (`sc-domain:flirtcheck.site`)
 
 | Time Window | Total Clicks | Total Impressions | Average CTR | Average Position |
 | :--- | :---: | :---: | :---: | :---: |
-| **Last 7 Days** | **0** | **24** | 0.0% | 82.4 |
-| **Previous 7 Days** | 0 | 1 | 0.0% | 52.0 |
-| **Last 28 Days** | **0** | **27** | 0.0% | 75.6 |
+| **Last 7 Days** | **0** | **22** | 0.0% | 83.0 |
+| **Previous 7 Days** | 0 | 3 | 0.0% | 68.0 |
+| **Last 28 Days** | **0** | **26** | 0.0% | 78.1 |
 
 **Top Search Queries (Last 28 Days):**
 
@@ -219,15 +215,15 @@
 
 | Landing Page | Impressions | Clicks | CTR | Position |
 | :--- | :---: | :---: |
-| [`https://flirtcheck.site/`](https://flirtcheck.site/) | **27** | 0 | 0.0% | 75.6 |
+| [`https://flirtcheck.site/`](https://flirtcheck.site/) | **26** | 0 | 0.0% | 78.1 |
 
 ---
 
 ## 4. Growth & Funnel Observations for Gemini Agents
 1. **PromoRadar Retention & Engagement**:
-   - PromoRadar exhibits strong engagement on GA4: **102 active users** across 28 days with an average session duration of **626 seconds (~10.4 minutes)**.
-   - Google Search visibility: **134 impressions (last 7d)** and **289 impressions / 1 clicks (28d)**, showing rapid momentum across high-intent brand coupon queries.
+   - PromoRadar exhibits strong engagement on GA4: **140 active users** across 28 days with an average session duration of **513 seconds (~8.6 minutes)**.
+   - Google Search visibility: **162 impressions (last 7d)** and **323 impressions / 0 clicks (28d)**, showing rapid momentum across high-intent brand coupon queries.
 2. **FlirtCheck Organic Footprint**:
-   - FlirtCheck is indexed in Google Search Console (**27 impressions**) with organic rank on intent queries such as `dating app reputation check`.
+   - FlirtCheck is indexed in Google Search Console (**26 impressions**) with organic rank on intent queries such as `dating app reputation check`.
 3. **Cross-Funnel Synergy**:
-   - The FlirtCheck -> PromoRadar bridge registered **31 cross-referrals** in the last 28 days, confirming that audience protection guides successfully drive shoppers to verified deal pages.
+   - The FlirtCheck -> PromoRadar bridge registered **34 cross-referrals** in the last 28 days, confirming that audience protection guides successfully drive shoppers to verified deal pages.

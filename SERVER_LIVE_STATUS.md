@@ -1,26 +1,28 @@
 # PromoRadar & FlirtCheck — Production Server Live Status Snapshot
-*Generated automatically by `sync_ecosystem_state.cjs` at: 2026-11-29T16:17:35.728Z*
+*Generated automatically by `sync_ecosystem_state.cjs` at: 2026-12-01T15:40:57.917Z*
 
 ---
 
 ## 1. High-Level System Architecture & Live Releases
 - **Target Host:** DigitalOcean Droplet `178.128.199.28` (Frankfurt / Ubuntu 24.04 LTS)
-- **Active Git Commit:** `bf4d8098832624d607243685dc88faaa1f76d6e1` (Branch: `promoradar-portal`)
-- **PromoRadar Active Release:** `/var/www/promoradar.store/releases/rel_1795611523`
+- **Active Git Commit:** `201106655675080bd93f402413862c0bc64db710` (Branch: `promoradar-portal`)
+- **PromoRadar Active Release:** `/var/www/promoradar.store/releases/rel_1796131788931`
 - **FlirtCheck Active Release:** `/var/www/flirtcheck.site/releases/rel_1795968904594`
 - **Local Working Tree:** `M CONTEXT.md
  M SERVER_LIVE_STATUS.md
- M TRAFFIC_SEO_REPORT.md`
+ M TRAFFIC_SEO_REPORT.md
+ M scripts/gsc_seo_faq_autopilot.cjs
+ M scripts/promoradar_catalog_sync.cjs`
 
 ---
 
 ## 2. HTTPS Availability & Latency Matrix
 | Service | Target URL | HTTP Status | Response Time | Content Size |
 |---|---|:---:|:---:|:---:|
-| **PromoRadar** | `https://promoradar.store/` | **200** | 500ms | 553.6 KB |
-| **PromoRadar** | `https://promoradar.store/llms.txt` | **200** | 218ms | 6.7 KB |
-| **FlirtCheck** | `https://flirtcheck.site/` | **200** | 447ms | 355.5 KB |
-| **FlirtCheck** | `https://flirtcheck.site/llms.txt` | **200** | 233ms | 26.6 KB |
+| **PromoRadar** | `https://promoradar.store/` | **200** | 477ms | 538.8 KB |
+| **PromoRadar** | `https://promoradar.store/llms.txt` | **200** | 174ms | 6.8 KB |
+| **FlirtCheck** | `https://flirtcheck.site/` | **200** | 433ms | 355.5 KB |
+| **FlirtCheck** | `https://flirtcheck.site/llms.txt` | **200** | 232ms | 26.6 KB |
 
 ---
 
@@ -28,14 +30,14 @@
 ### RAM Allocation (`free -m`)
 ```text
 total        used        free      shared  buff/cache   available
-Mem:            3915        1216         154          11        2846        2699
-Swap:           2047         437        1610
+Mem:            3915        1389         750          46        2112        2526
+Swap:           2047          21        2026
 ```
 
 ### Disk Usage (`df -h /`)
 ```text
 Filesystem      Size  Used Avail Use% Mounted on
-/dev/vda1        24G   23G  365M  99% /
+/dev/vda1        24G   16G  8.2G  65% /
 ```
 
 ---
@@ -43,43 +45,43 @@ Filesystem      Size  Used Avail Use% Mounted on
 ## 4. PM2 Daemon Fleet Status
 | Daemon Name | Status | Uptime | Restarts | Memory | CPU |
 |---|:---:|:---:|:---:|:---:|:---:|
-| `pm2-logrotate` | **ONLINE** | 23615m | 0 | 47.8MB | 0.3% |
-| `affiliate-dashboard` | **ONLINE** | 14564m | 3 | 123.2MB | 0.4% |
-| `affiliate-scheduler` | **ONLINE** | 21376m | 1 | 84.7MB | 0.3% |
-| `affiliate-health-monitor` | **ONLINE** | 23615m | 0 | 37.2MB | 0.4% |
-| `affiliate-telegram-bot` | **ONLINE** | 23615m | 0 | 61.7MB | 0.1% |
-| `affiliate-autopilot` | **ONLINE** | 22230m | 1 | 61.6MB | 0.3% |
-| `affiliate-pinterest-publisher` | **ONLINE** | 23615m | 0 | 107.5MB | 0.1% |
-| `affiliate-twitter-publisher` | **ONLINE** | 21352m | 2 | 99.7MB | 0.3% |
-| `affiliate-support-monitor` | **STOPPED** | 34896m | 0 | 0MB | 0% |
-| `affiliate-admitad-daemon` | **STOPPED** | 34896m | 0 | 0MB | 0% |
-| `affiliate-autonomous-agent` | **ONLINE** | 22230m | 1 | 163.1MB | 0.3% |
-| `affiliate-reddit-scout` | **STOPPED** | 53846m | 20 | 0MB | 0% |
-| `affiliate-fleet-commander` | **STOPPED** | 34896m | 0 | 0MB | 0% |
-| `cj-promoradar-sync` | **STOPPED** | 34896m | 0 | 0MB | 0% |
-| `promoradar-reporter-daemon` | **ONLINE** | 20312m | 0 | 18.4MB | 0% |
-| `affiliate-gemini-bridge` | **ONLINE** | 20301m | 0 | 58.8MB | 0.3% |
+| `pm2-logrotate` | **ONLINE** | 1985m | 0 | 84.7MB | 0.7% |
+| `affiliate-dashboard` | **ONLINE** | 1138m | 0 | 150.8MB | 0.4% |
+| `affiliate-scheduler` | **ONLINE** | 1138m | 0 | 120.7MB | 0.3% |
+| `affiliate-health-monitor` | **ONLINE** | 1138m | 0 | 83.4MB | 0.1% |
+| `affiliate-telegram-bot` | **ONLINE** | 1138m | 0 | 96.5MB | 0.3% |
+| `affiliate-autopilot` | **ONLINE** | 1138m | 0 | 70.8MB | 0.3% |
+| `affiliate-pinterest-publisher` | **ONLINE** | 31m | 14 | 269.3MB | 0.4% |
+| `affiliate-twitter-publisher` | **ONLINE** | 1138m | 0 | 138.3MB | 0.1% |
+| `affiliate-support-monitor` | **STOPPED** | 37740m | 0 | 0MB | 0% |
+| `affiliate-admitad-daemon` | **STOPPED** | 37740m | 0 | 0MB | 0% |
+| `affiliate-autonomous-agent` | **ONLINE** | 1138m | 0 | 134.8MB | 0.3% |
+| `affiliate-reddit-scout` | **STOPPED** | 56689m | 20 | 0MB | 0% |
+| `affiliate-fleet-commander` | **STOPPED** | 37740m | 0 | 0MB | 0% |
+| `cj-promoradar-sync` | **STOPPED** | 37740m | 0 | 0MB | 0% |
+| `promoradar-reporter-daemon` | **ERRORED** | 1138m | 994954 | 0MB | 0% |
+| `affiliate-gemini-bridge` | **ONLINE** | 1138m | 0 | 68.0MB | 0.3% |
 
 ---
 
 ## 5. SQLite Content Queue Telemetry (`content_queue_v2`)
-- **Queue Metrics:** `TOTAL:3820;DIRTY_MARKDOWN:0;STATUS:{'APPROVED': 91, 'CANCELLED': 43, 'DISPATCHED': 3643, 'POSTED': 43}`
+- **Queue Metrics:** `TOTAL:3852;DIRTY_MARKDOWN:0;STATUS:{'APPROVED': 89, 'CANCELLED': 43, 'DISPATCHED': 3677, 'POSTED': 43}`
 - **Markdown Bold Sanity Check:** 0 raw `**` in Twitter feeds.
 
 ---
 
 ## 6. Recent Git Commits on `promoradar-portal`
 ```text
-bf4d809 Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
-a3ea697 feat(blog): add verification CTA and refresh telemetry
-16561bd feat(blog): publish autonomous investigative articles & forensic assets [skip ci]
-7bbd122 chore(catalog): automated daily admitad & cj catalog sync [skip ci]
-fad40e9 chore(catalog): automated continuous CPA multi-network catalog sync [skip ci]
-dc146a0 feat(blog): publish autonomous investigative articles & forensic assets [skip ci]
-140ac0e chore(catalog): automated continuous CPA multi-network catalog sync [skip ci]
-14d8558 feat(blog): publish autonomous investigative articles & forensic assets [skip ci]
-4f6f4e2 chore(catalog): automated daily admitad & cj catalog sync [skip ci]
-06e717a fix(ci): disable incomplete ssh deployment step in github actions to prevent blank releases
+2011066 seo(ctr): optimize meta description for top-2 GSC Tinder shadowban post
+ad07e52 feat(seo): add automated 20-filter GSC regex SEO opportunity harvester
+d9c7937 seo(faq): inject high-impression GSC question FAQs into FlirtCheck posts and PromoRadar stores
+14530a5 fix(awin): update publisher ID 3148787 and my-programmes URL in awin_auto_applier.cjs
+036746c feat(automation): add Awin Playwright auto-applier for invitations and new programmes
+941da1b feat(catalog): add Tornado Watches (Awin) and Sharaf DG UAE National Day Sale (CJ)
+06f3588 Merge branch 'promoradar-portal' of https://github.com/sov2008/affiliate into promoradar-portal
+d0d7623 chore: update admitad sync state
+4b4843f fix(catalog): restore 3516 active coupons across 3168 stores
+1ab1c25 chore(catalog): automated continuous CPA multi-network catalog sync [skip ci]
 ```
 
 ---

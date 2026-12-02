@@ -182,7 +182,7 @@ function mapCampaignToSlug(name = '') {
   if (lower.includes('proton')) return 'proton';
   if (lower.includes('fite fashion') || lower.includes('fite')) return 'fitefashion';
   if (lower.includes('lilysilk')) return 'lilysilk';
-  
+
   return lower
     .replace(/\b(ww|many geos|ua|ae|sa|gcc|offline|codes|links|tracking|cpl|cps)\b/gi, '')
     .trim()
@@ -651,7 +651,7 @@ export const COUPONS_DATA: Coupon[] = ${JSON.stringify(finalCouponsData, null, 2
   // 6. Update state
   let state = { knownCouponIds: [], lastSync: null };
   if (fs.existsSync(STATE_FILE)) {
-    try { state = JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')); } catch {}
+    try { state = JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')); } catch { }
   }
   state.knownCouponIds = uniqueCoupons.map(c => c.id);
   state.lastSync = new Date().toISOString();
