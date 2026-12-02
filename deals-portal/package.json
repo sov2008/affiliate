@@ -15,6 +15,7 @@
     "ci:build": "npm run test:hygiene && astro build"
   },
   "dependencies": {
+    "@astrojs/node": "^11.1.15",
     "@astrojs/sitemap": "^3.7.4",
     "@lucide/astro": "^1.52.0",
     "@tailwindcss/vite": "^4.3.3",

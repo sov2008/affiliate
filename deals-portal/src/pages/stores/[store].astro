@@ -11,30 +11,25 @@ import { resolveMerchantIdentity, extractSmartDiscountBadge, getUniqueCleanStore
 import { getStoreDomain } from '../../data/storeDomains';
 import { getStorePolicy } from '../../data/storePolicies';
 
-export const prerender = true;
-
-export async function getStaticPaths() {
-  const cleanStores = getUniqueCleanStores(STORES_DATA, COUPONS_DATA);
-  const dealsByStore = getStoreDealsBySlug(cleanStores, COUPONS_DATA);
-  const targetSlug = process.env.SURGICAL_STORE?.trim().toLowerCase();
-
-  const filteredStores = targetSlug
-    ? cleanStores.filter(s => s.slug === targetSlug || s.originalSlug === targetSlug)
-    : cleanStores;
-
-  return filteredStores.map(store => ({
-    params: { store: store.slug },
-    props: { store, allCleanStores: cleanStores, storeDeals: dealsByStore.get(store.slug) || [] }
-  }));
-}
+export const prerender = false;
 
 interface Props {
-  store: any;
+  store?: any;
   allCleanStores?: any[];
   storeDeals?: (typeof COUPONS_DATA)[number][];
 }
 
-const { store, allCleanStores = getUniqueCleanStores(STORES_DATA, COUPONS_DATA), storeDeals: rawStoreDeals = [] } = Astro.props;
+const cleanStoresSSR = getUniqueCleanStores(STORES_DATA, COUPONS_DATA);
+const dealsByStoreSSR = getStoreDealsBySlug(cleanStoresSSR, COUPONS_DATA);
+const paramSlug = (Astro.params.store || '').toLowerCase();
+const matchedStoreSSR = cleanStoresSSR.find(s => s.slug === paramSlug || s.originalSlug === paramSlug);
+if (!matchedStoreSSR) {
+  return Astro.redirect('/stores/', 302);
+}
+
+const store = Astro.props?.store || matchedStoreSSR;
+const allCleanStores = Astro.props?.allCleanStores || cleanStoresSSR;
+const rawStoreDeals = Astro.props?.storeDeals || dealsByStoreSSR.get(store.slug) || [];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 // Clean store identity
