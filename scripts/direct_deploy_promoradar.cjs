@@ -94,17 +94,17 @@ conn.on('ready', async () => {
     await new Promise((res, rej) => sftp.fastPut(tarPath, remoteTarPath, (err) => err ? rej(err) : res()));
     console.log('✅ Archive uploaded successfully.');
 
-    // 2. Unpack and configure remote release
-    console.log('🔨 Unpacking release on server...');
+    // 2. Unpack and configure remote SSR release (preserving /var/lib/promoradar/.env & users.db)
+    console.log('🔨 Unpacking SSR release on server...');
     await runCmd(`
       set -e
-      mkdir -p "${remoteReleasePath}"
-      tar -xzf "${remoteTarPath}" -C "${remoteReleasePath}"
+      mkdir -p /var/www/promoradar.store/ssr
+      tar -xzf "${remoteTarPath}" -C /var/www/promoradar.store/ssr
       rm -f "${remoteTarPath}"
-      
-      # Verification tokens
-      echo "dcaf1a95-f2a7-42c8-b67f-4a463294ee43" > "${remoteReleasePath}/dcaf1a95-f2a7-42c8-b67f-4a463294ee43.txt"
-      echo "fa9e3fd878" > "${remoteReleasePath}/admitad-verification.txt"
+      ln -sfn /var/lib/promoradar/.env /var/www/promoradar.store/ssr/.env
+      pm2 startOrReload /var/www/promoradar.store/ecosystem.config.cjs --update-env && pm2 save
+      rm -rf /var/cache/nginx/promoradar/* && nginx -t && systemctl reload nginx
+    `);
 
       # Also sync to /var/www/affiliate/deals-portal/dist for legacy vhosts
       mkdir -p /var/www/affiliate/deals-portal/dist

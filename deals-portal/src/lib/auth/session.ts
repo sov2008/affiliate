@@ -41,12 +41,14 @@ export function createSessionForUser(context: APIContext, userId: string): void 
   const userAgent = context.request.headers.get('user-agent') || 'unknown';
 
   const db = getUsersDb();
+  db.prepare('DELETE FROM otp_codes WHERE expires_at < ?').run(now);
+  db.prepare('DELETE FROM sessions WHERE expires_at < ?').run(now);
   db.prepare(
     `INSERT INTO sessions (token_hash, user_id, user_agent, expires_at, created_at)
      VALUES (?, ?, ?, ?, ?)`
   ).run(tokenHash, userId, userAgent, expiresAt, now);
 
-  const isProd = context.url.protocol === 'https:';
+  const isProd = process.env.NODE_ENV === 'production' || import.meta.env.PROD || context.url.protocol === 'https:';
   context.cookies.set('pr_session', rawToken, {
     httpOnly: true,
     secure: isProd,
@@ -96,3 +98,4 @@ export function jsonResponse(data: unknown, status = 200): Response {
     headers: { 'Content-Type': 'application/json' }
   });
 }
+

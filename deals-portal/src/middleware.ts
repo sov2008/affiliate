@@ -47,5 +47,22 @@ export const onRequest = defineMiddleware(async (context, next) => {
     });
   }
 
-  return next();
+  const response = await next();
+
+  // Ensure public unauthenticated GET pages are microcacheable by Nginx
+  if (
+    !locals.user &&
+    (context.request.method === 'GET' || context.request.method === 'HEAD') &&
+    !url.pathname.startsWith('/account') &&
+    !url.pathname.startsWith('/api/') &&
+    !url.pathname.startsWith('/go/') &&
+    response.status === 200
+  ) {
+    response.headers.set('Cache-Control', 'public, max-age=60');
+  } else if (url.pathname.startsWith('/account') || url.pathname.startsWith('/api/') || locals.user) {
+    response.headers.set('Cache-Control', 'private, no-store');
+  }
+
+  return response;
 });
+

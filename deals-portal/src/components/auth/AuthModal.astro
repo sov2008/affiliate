@@ -1,9 +1,10 @@
 ---
-const googleClientId = process.env.PUBLIC_GOOGLE_CLIENT_ID || import.meta.env.PUBLIC_GOOGLE_CLIENT_ID || '';
+const googleClientId = process.env.GOOGLE_CLIENT_ID || process.env.PUBLIC_GOOGLE_CLIENT_ID || '';
 ---
 
 <div
   id="pr-auth-modal"
+  data-google-client-id={googleClientId}
   class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4"
   aria-hidden="true"
 >
@@ -184,3 +185,4 @@ const googleClientId = process.env.PUBLIC_GOOGLE_CLIENT_ID || import.meta.env.PU
     }
   });
 </script>
+
