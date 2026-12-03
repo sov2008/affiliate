@@ -50,7 +50,7 @@ export function resolveMerchantIdentity(deal: any): { brand: string; domain: str
     if (regex.test(combined)) return info;
   }
 
-  // 2. Clean rawBrand without destroying legitimate brands that contain numbers (like 915Gear, 945 Industries, 1Password)
+  // 2. Clean rawBrand without destroying legitimate brands that contain numbers (like 915Gear and 1Password)
   let name = rawBrand
     .replace(/^\d+(\.\d+)?\s*(%|percents?)\s*(commission|off|cpa|cps|revshare)?\s*[-–—:•|]?\s*/i, '')
     .replace(/^(commission|cpa|cps|cpl|revshare)\s*\d*(\.\d+)?%?\s*[-–—:•|]?\s*/i, '')

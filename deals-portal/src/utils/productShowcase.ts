@@ -6,12 +6,9 @@ export interface ProductShowcaseCandidate {
 }
 
 const RESTRICTED_PRODUCT_COPY =
-  /\b(?:945[\s-]*industries|weapon|weapons|firearm|firearms|gun|guns|pistol|pistols|rifle|rifles|ammo|ammunition|knife|knives|blade|blades|sword|swords|crossbow|crossbows|taser|holster|holsters|concealed[\s-]*carry|concealment|kydex|tactical[\s-]+(?:bag|bags|pack|packs|sling|carry|gear))\b/i;
+  /\b(?:weapon|weapons|firearm|firearms|gun|guns|pistol|pistols|rifle|rifles|ammo|ammunition|knife|knives|blade|blades|sword|swords|crossbow|crossbows|taser|holster|holsters|concealed[\s-]*carry|concealment|kydex|tactical[\s-]+(?:bag|bags|pack|packs|sling|carry|gear))\b/i;
 
 export function isBrandSafeProduct(product: ProductShowcaseCandidate): boolean {
-  const storeKey = (product.storeSlug || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-  if (storeKey === '945industries') return false;
-
   const copy = `${product.title || ''} ${product.description || ''}`;
   return !RESTRICTED_PRODUCT_COPY.test(copy);
 }

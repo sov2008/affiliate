@@ -2,7 +2,6 @@ import re
 
 files = [
     ('/var/www/affiliate/deals-portal/dist/stores/nordvpn-standard-term/index.html', 'NordVPN Official Hub'),
-    ('/var/www/affiliate/deals-portal/dist/stores/945industries/index.html', '945 Industries Tactical EDC'),
     ('/var/www/affiliate/deals-portal/dist/stores/mylead-dating/index.html', 'MyLead Dating & Verified Match'),
     ('/var/www/affiliate/deals-portal/dist/stores/mylead-private-vpn/index.html', 'MyLead UltraShield VPN'),
     ('/var/www/affiliate/deals-portal/dist/stores/creality-default-terms/index.html', 'Creality 3D Printing Hub'),

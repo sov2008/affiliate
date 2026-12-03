@@ -364,7 +364,6 @@ export const STORE_GEOS: Record<string, string[]> = {
   'spokeo': ['US'],
   'hostinger': ['GLOBAL', 'US', 'EU', 'UA', 'GCC'],
   'abelssoft': ['GLOBAL', 'EU', 'US'],
-  '945industries': ['US', 'GLOBAL', 'EU']
 };
 
 /**

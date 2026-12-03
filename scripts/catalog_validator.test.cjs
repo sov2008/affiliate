@@ -2,7 +2,9 @@ const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const {
   getExpiryTimestamp,
+  isStoreBanned,
   isCatalogOfferActive,
+  validateCatalog,
   validateDeal
 } = require('./catalog_validator.cjs');
 
@@ -26,6 +28,21 @@ test('normalizes pseudo-codes into non-code deals', () => {
   assert.deepEqual(validateDeal(deal, validStore), { valid: true });
   assert.equal(deal.type, 'deal');
   assert.equal(deal.code, '');
+});
+
+test('blocks removed merchants in store and feed records', () => {
+  const store = {
+    slug: '945-industries',
+    name: '945 Industries',
+    websiteUrl: 'https://www.945industries.com'
+  };
+  const deal = makeDeal({ storeSlug: '945industries', storeName: '945 Industries' });
+
+  assert.equal(isStoreBanned(store).reason, 'blocked_merchant');
+  assert.equal(validateDeal(deal, store).reason, 'rule8_store_blocked_merchant');
+  const result = validateCatalog([store], [deal], { storeDomainsMap: {} });
+  assert.equal(result.validStores.length, 0);
+  assert.equal(result.validDeals.length, 0);
 });
 
 test('rejects missing, invalid, expired, and inactive offer dates or statuses', () => {

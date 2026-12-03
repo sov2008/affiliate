@@ -62,6 +62,9 @@ jobs:
         working-directory: deals-portal
         run: npm run test:hygiene
 
+      - name: 🧪 Test catalog validator policies
+        run: node --test scripts/catalog_validator.test.cjs
+
       - name: 🔨 Build Astro SSR output
         working-directory: deals-portal
         run: npm run build

@@ -10,16 +10,19 @@ const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
 
-const CJ_TOKEN = 'iTOZ5YSaULmdycZWAbA4ce0N1w';
+const CJ_TOKEN = process.env.CJ_API_TOKEN;
 const COMPANY_ID = '8102806';
 const WEBSITE_ID = '101907236';
+
+if (!CJ_TOKEN) {
+  throw new Error('CJ_API_TOKEN must be configured before running the product sync.');
+}
 
 const PRODUCTS_FILE = path.resolve(__dirname, '../deals-portal/src/data/productsData.ts');
 const SYNC_LOG = path.resolve(__dirname, '../artifacts_admitad/product_sync.log');
 
 // Target partner programs with verified high EPC & deep-linking
 const TARGET_PARTNERS = [
-  { id: '7709572', slug: '945industries', name: '945 Industries', defaultBadge: 'Best Seller' },
   { id: '7958531', slug: 'whokeys', name: 'Whokeys', defaultBadge: 'Top Rated' },
   { id: '7997220', slug: 'carpuride', name: 'Carpuride', defaultBadge: 'Verified Hardware' },
   { id: '7971085', slug: 'pure-genius-protein', name: 'Pure Genius Protein', defaultBadge: 'Staff Pick' },

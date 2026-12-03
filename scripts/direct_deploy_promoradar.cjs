@@ -148,12 +148,15 @@ conn.on('ready', async () => {
     conn.end();
     console.log('🎉 DIRECT DEPLOY COMPLETED SUCCESSFULLY!');
 
-    // Trigger IndexNow SEO Ping
-    try {
-      const { pingIndexNow } = require('./seo_index_pinger.cjs');
-      await pingIndexNow();
-    } catch (indexErr) {
-      console.warn('⚠️ IndexNow ping warning:', indexErr.message);
+    if (process.env.PROMORADAR_INDEXNOW_ON_DEPLOY === 'true') {
+      try {
+        const { pingIndexNow } = require('./seo_index_pinger.cjs');
+        await pingIndexNow();
+      } catch (indexErr) {
+        console.warn('⚠️ IndexNow ping warning:', indexErr.message);
+      }
+    } else {
+      console.log('ℹ️ IndexNow submission skipped; set PROMORADAR_INDEXNOW_ON_DEPLOY=true to enable.');
     }
   } catch (err) {
     console.error('❌ Deploy failed:', err);

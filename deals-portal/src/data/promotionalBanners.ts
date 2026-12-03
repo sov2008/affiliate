@@ -45,20 +45,6 @@ export const PROMOTIONAL_BANNERS: PromoBanner[] = [
     accentGradient: 'from-blue-600 via-indigo-700 to-slate-900'
   },
   {
-    id: 'banner-945-cordura',
-    storeSlug: '945-industries',
-    storeName: '945 Industries',
-    headline: 'QAPS Cordura® Tactical Concealment Bag with IWB Adapter',
-    subheadline: 'Low-profile desert sand EDC bag engineered with ballistic Cordura fabric for maximum durability.',
-    badge: 'FALL MARKDOWN $77.99',
-    seasonTag: 'FALL_SALE',
-    imageUrl: 'https://cdn.shopify.com/s/files/1/0660/8909/1258/files/QAPSsand1.jpg?v=1773075528',
-    ctaText: 'Shop Tactical Gear ↗',
-    affiliateUrl: 'https://www.jdoqocy.com/click-101907236-17157463-1759456272000',
-    category: 'Fashion & Apparel',
-    accentGradient: 'from-amber-700 via-stone-800 to-slate-950'
-  },
-  {
     id: 'banner-rexing-c2',
     storeSlug: 'rexing',
     storeName: 'Rexing Dash Cams',

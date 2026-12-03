@@ -12,10 +12,10 @@ if (!fs.existsSync(outputDir)) {
 }
 
 // Ingest stores and domains
-const storesMatch = content.match(/export const STORES_DATA: StoreProfile\[\] = (\[[\s\S]*?\]);\s*export const COUPONS_DATA/);
+const storesMatch = content.match(/export const STORES_DATA: Store\[\] = (\[[\s\S]*?\n\]);\s*export const COUPONS_DATA:/);
 const storesData = eval(storesMatch[1]);
 
-const couponsMatch = content.match(/export const COUPONS_DATA: CouponDeal\[\] = (\[[\s\S]*?\]);/);
+const couponsMatch = content.match(/export const COUPONS_DATA: Coupon\[\] = (\[[\s\S]*?\n\]);/);
 const couponsList = eval(couponsMatch[1]);
 
 console.log('Stores count:', storesData.length, 'Coupons count:', couponsList.length);

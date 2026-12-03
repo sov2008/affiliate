@@ -60,7 +60,6 @@ export const STORE_REGIONS_MAP: Record<string, string[]> = {
   'polis': ['UA', 'EU'],
   'hostinger': ['GLOBAL', 'US', 'EU', 'UA', 'GCC'],
   'abelssoft': ['GLOBAL', 'EU', 'US'],
-  '945industries': ['US', 'GLOBAL', 'EU'],
   'parallels': ['GLOBAL', 'EU', 'US', 'UA', 'GCC'],
   'lenovo': ['GLOBAL', 'EU', 'US', 'UA', 'GCC'],
   'wondershare': ['GLOBAL', 'EU', 'US', 'UA', 'GCC'],

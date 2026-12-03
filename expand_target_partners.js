@@ -4,7 +4,6 @@ const FILE_PATH = '/var/www/affiliate/scripts/autonomous_product_sync.cjs';
 let content = fs.readFileSync(FILE_PATH, 'utf8');
 
 const expandedPartners = `const TARGET_PARTNERS = [
-  { id: '7709572', slug: '945industries', name: '945 Industries', defaultBadge: 'Best Seller' },
   { id: '7958531', slug: 'whokeys', name: 'Whokeys', defaultBadge: 'Top Rated' },
   { id: '7997220', slug: 'carpuride', name: 'Carpuride', defaultBadge: 'Verified Hardware' },
   { id: '7971085', slug: 'pure-genius-protein', name: 'Pure Genius Protein', defaultBadge: 'Staff Pick' },

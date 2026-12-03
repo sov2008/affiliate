@@ -175,7 +175,6 @@ function mapCampaignToSlug(name = '') {
   if (lower.includes('polis')) return 'polis';
   if (lower.includes('hostinger')) return 'hostinger';
   if (lower.includes('abelssoft')) return 'abelssoft';
-  if (lower.includes('945') || lower.includes('industries')) return '945industries';
   if (lower.includes('blinkist')) return 'blinkist';
   if (lower.includes('street-one') || lower.includes('street one')) return 'streetone';
   if (lower.includes('level shoes')) return 'levelshoes';
@@ -201,6 +200,8 @@ function mapCampaignToSlug(name = '') {
  * Categorically bans any campaigns, stores, or coupons associated with Russia or Belarus
  */
 function isBannedRuByProgram(camp = {}) {
+  if (isStoreBanned(camp).banned) return true;
+
   const name = String(camp.name || '').trim();
   const site = String(camp.site_url || camp.websiteUrl || '').trim();
   const slug = String(camp.slug || '').trim();
@@ -282,9 +283,6 @@ function cleanBrandName(rawName = '') {
     .replace(/\s+/g, ' ')
     .trim();
 
-  if (name.toLowerCase() === '945industries' || name.toLowerCase() === '945 industries') {
-    return '945 Industries';
-  }
   if (name.toLowerCase() === 'abelssoft') {
     return 'Abelssoft';
   }
@@ -584,6 +582,10 @@ async function syncAndBuild() {
         const nowTs = Date.now();
         let preserved = 0;
         for (const pd of prevDeals) {
+          if (isStoreBanned(pd).banned) {
+            log(`🚫 Dropped blocked merchant deal during legacy merge: ${pd.id || 'unknown'}`);
+            continue;
+          }
           if (!newIds.has(pd.id) && isCatalogOfferActive(pd, nowTs)) {
             generatedDeals.push(pd);
             preserved++;

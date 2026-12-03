@@ -24,6 +24,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const BLOCKED_MERCHANT_SLUGS = new Set(['945industries']);
 const PLACEHOLDER_CODE_TOKENS = new Set(
   require('../deals-portal/src/data/promoCodePlaceholders.json')
     .map(token => token.trim().toUpperCase().replace(/[_\s]+/g, ' '))
@@ -167,12 +168,25 @@ function loadStoreDomainsMap() {
  * Validates whether a store violates Rule 8 (RU/BY/KZ Ban)
  */
 function isStoreBanned(store = {}) {
-  const name = String(store.name || '').trim();
-  const slug = String(store.slug || '').trim();
-  const siteUrl = String(store.websiteUrl || store.site_url || '').trim();
+  const name = String(store.name || store.storeName || '').trim();
+  const slug = String(store.slug || store.storeSlug || '').trim();
+  const siteUrl = String(store.websiteUrl || store.site_url || store.cleanDomain || store.domain || '').trim();
   const affUrl = String(store.primaryAffiliateUrl || store.gotolink || store.affiliateUrl || '').trim();
   const desc = String(store.shortDesc || store.fullDesc || store.description || '').trim();
   const regs = Array.isArray(store.regions) ? store.regions.map(r => typeof r === 'string' ? r : r.region) : [];
+  const normalizedSlug = slug.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const normalizedName = name.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const normalizedDesc = desc.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const siteHost = siteUrl.toLowerCase().replace(/^https?:\/\//, '').split(/[/?#:]/, 1)[0].replace(/^www\./, '');
+
+  if (
+    BLOCKED_MERCHANT_SLUGS.has(normalizedSlug) ||
+    normalizedName.includes('945industries') ||
+    normalizedDesc.includes('945industries') ||
+    siteHost === '945industries.com'
+  ) {
+    return { banned: true, reason: 'blocked_merchant' };
+  }
 
   // TLD check
   if (BANNED_TLD_REGEX.test(siteUrl) || BANNED_TLD_REGEX.test(affUrl)) {
@@ -491,6 +505,11 @@ if (require.main === module) {
   if (fs.existsSync(couponsFile)) {
     try {
       const { COUPONS_DATA, STORES_DATA } = require(couponsFile);
+      const blockedMerchantFound = [...(STORES_DATA || []), ...(COUPONS_DATA || [])]
+        .some(record => isStoreBanned(record).reason === 'blocked_merchant');
+      if (blockedMerchantFound) {
+        throw new Error('Blocked merchant record remains in the source catalog.');
+      }
       const res = validateCatalog(STORES_DATA || [], COUPONS_DATA || []);
       printValidationSummary(res.stats);
       const distValid = validateDistLlmsFiles();

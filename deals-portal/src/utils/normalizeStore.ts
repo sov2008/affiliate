@@ -50,7 +50,6 @@ export const EXPLICIT_MERCHANT_MAP: Array<[RegExp, { brand: string; domain: stri
   [/oyo(?:\s*rooms)?/i, { brand: 'OYO', domain: 'oyorooms.com' }],
   [/wristband\s*express/i, { brand: 'Wristband Express', domain: 'wristbandexpress.com' }],
   [/whokeys/i, { brand: 'WhoKeys', domain: 'whokeys.com' }],
-  [/945\s*industries/i, { brand: '945 Industries', domain: '945industries.com' }],
   [/tactical\s+edc\s+gear|915\s*gear/i, { brand: '915Gear', domain: '915gear.com' }],
   [/chinavasion/i, { brand: 'Chinavasion', domain: 'chinavasion.com' }],
   [/eharmony/i, { brand: 'eharmony', domain: 'eharmony.com' }],
@@ -175,7 +174,7 @@ export function isValidBrandName(name = ''): boolean {
   // Reject raw slug-like technical strings with tariff / geo suffixes
   if (/(?:-default-term|-program-term|-flat-rate|-commission-)/i.test(s)) return false;
 
-  // Must contain at least one letter (allowing numbers like 945 Industries, 915Gear, 1Password)
+  // Must contain at least one letter (allowing numeric brand names like 915Gear and 1Password)
   if (!/[a-zA-Z]/.test(s)) return false;
 
   return true;

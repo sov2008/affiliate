@@ -28,63 +28,6 @@ export const STORE_PRODUCTS: Record<string, StoreProduct[]> = {
     }
   ],
 
-  "945industries": [
-    {
-      "id": "HOLSTER-KYDEX-VELCRO-NO_LIGHT-TOPO_FOG",
-      "storeSlug": "945industries",
-      "title": "KYDEX HOLSTER WITH VELCRO® HOOK ATTACHMENT PANEL (NO LIGHT/LASER) TOPO FOG",
-      "description": "MADE IN USA Minimalist Design for Versatile ConcealmentThe GripTac Velcro holster by 945 Industries combines sleek, minimalist design with ultimate versatility. Ideal for concealed...",
-      "price": "$74.99",
-      "currency": "USD",
-      "imageUrl": "https://cdn.shopify.com/s/files/1/0660/8909/1258/files/TOPO_FOG_1_R.jpg?v=1737590454",
-      "productUrl": "https://www.jdoqocy.com/click-101907236-17157504?url=https%3A%2F%2F945industries.com%2Fproducts%2Fkydex-holster-with-velcro-hook-attachment-panel-no-light-laser-topo-fog%3Fvariant%3Dgid%3A%2F%2Fshopify%2FProductVariant%2F44473815335098",
-      "badge": "Best Seller"
-    },
-    {
-      "id": "BAG-SUMMIT-S-COYOTE-BROWN",
-      "storeSlug": "945industries",
-      "title": "QAPS UltraGrid® Coyote Brown Concealment Bag",
-      "description": "945 Industries SUMMIT (S) Modular Bag – UltraGrid™ Minimalist Carry System Lightweight. Low-profile. Purpose-built. Introducing the SUMMIT (S) from 945 Industries — a compact conce...",
-      "price": "$78.00",
-      "currency": "USD",
-      "imageUrl": "https://cdn.shopify.com/s/files/1/0660/8909/1258/files/SummitSultragrid1.jpg?v=1773073812",
-      "productUrl": "https://www.jdoqocy.com/click-101907236-17157504?url=https%3A%2F%2F945industries.com%2Fproducts%2Fsummit-s-ultragrid-coyote-brown-concealment-bag%3Fvariant%3Dgid%3A%2F%2Fshopify%2FProductVariant%2F45096643559610",
-      "badge": "Verified Stock"
-    },
-    {
-      "id": "BAG-SPIRE-XL-DEEP-BLUE-HOLSTER",
-      "storeSlug": "945industries",
-      "title": "QAPX LOW PROFILE X-Pac® Deep Blue Concealment Bag (X-LARGE) WITH KYDEX HOLSTER - Default T",
-      "description": "Built for maximum compatibility and discreet carry, the SPIRE (XL) is the expanded version of the original SPIRE — offering increased capacity while maintaining a sleek, low-profil...",
-      "price": "$171.99",
-      "currency": "USD",
-      "imageUrl": "https://cdn.shopify.com/s/files/1/0660/8909/1258/files/SpireXLblue1.jpg?v=1772844946",
-      "productUrl": "https://www.jdoqocy.com/click-101907236-17157504?url=https%3A%2F%2F945industries.com%2Fproducts%2Fqapx-low-profile-x-pac-deep-blue-concealment-x-large-bag-with-kydex-holster%3Fvariant%3Dgid%3A%2F%2Fshopify%2FProductVariant%2F44933174886586",
-      "badge": "Verified Stock"
-    },
-    {
-      "id": "BAG-SPIRE-S-SLATE",
-      "storeSlug": "945industries",
-      "title": "QAPS X-Pac® Slate Concealment Bag",
-      "description": "SPIRE (S) Modular Bag — by 945 Industries Streamlined. Minimal. Ready When You Are. The SPIRE (S) is a purpose-built compact bag for those who carry light and move fast. Designed a...",
-      "price": "$78.00",
-      "currency": "USD",
-      "imageUrl": "https://cdn.shopify.com/s/files/1/0660/8909/1258/files/SpireSslate1.jpg?v=1773074741",
-      "productUrl": "https://www.jdoqocy.com/click-101907236-17157504?url=https%3A%2F%2F945industries.com%2Fproducts%2Fspire-s-x-pac-slate-concealment-bag%3Fvariant%3Dgid%3A%2F%2Fshopify%2FProductVariant%2F45097604448442",
-      "badge": "Verified Stock"
-    },
-    {
-      "id": "BAG-QAPL-MIDNIGHT-BLUE-3724013754",
-      "storeSlug": "945industries",
-      "title": "QAPL CORDURA® CONCEALMENT BAG (LARGE) MIDNIGHT BLUE Bag Only",
-      "description": "945 Industries Concealed Carry Q.A.P.L. Modular Bag, specifically designed for compact pistols, with compatibility for select full-sized pistols without additional accessories. Thi...",
-      "price": "$98.00",
-      "currency": "USD",
-      "imageUrl": "https://cdn.shopify.com/s/files/1/0660/8909/1258/files/QAPLblue1_1.jpg?v=1772841869",
-      "productUrl": "https://www.jdoqocy.com/click-101907236-17157504?url=https%3A%2F%2F945industries.com%2Fproducts%2Fqapl-cordura%C2%AE-concealment-bag-large-midnight-blue-bag-only%3Fvariant%3Dgid%3A%2F%2Fshopify%2FProductVariant%2F45803724013754",
-      "badge": "Verified Stock"
-    }
-  ],
   "whokeys": [
     {
       "id": "248874",

@@ -3,7 +3,6 @@ import re
 files = [
     '/var/www/affiliate/deals-portal/dist/stores/rexing/index.html',
     '/var/www/affiliate/deals-portal/dist/stores/mylead-dating/index.html',
-    '/var/www/affiliate/deals-portal/dist/stores/945industries/index.html',
     '/var/www/affiliate/deals-portal/dist/stores/fufugaga/index.html'
 ]
 

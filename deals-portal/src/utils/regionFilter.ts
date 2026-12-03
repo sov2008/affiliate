@@ -81,7 +81,6 @@ export const STORE_GEO_MAPPING: Record<string, string[]> = {
   'smart-spending-l-snoop-finance-cpa-android-uk': ['GB', 'EU'],
 
   // Pure US Offers
-  '945industries': ['US'],
   'diecast1': ['US'],
   'directdeals-10-standard-terms-bonuses': ['US'],
   'verified-match': ['US'],

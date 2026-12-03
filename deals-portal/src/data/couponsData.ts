@@ -1119,42 +1119,6 @@ export const STORES_DATA: Store[] = [
     ]
   },
   {
-    "slug": "945industries",
-    "name": "945 Industries",
-    "category": "Fashion & Apparel",
-    "logoText": "945",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for 945 Industries.",
-    "fullDesc": "945 Industries is a premier online merchant in the Fashion & Apparel sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for 945 Industries online shoppers. 945 Industries is known for contemporary design trends, durable textile craftsmanship, inclusive size ranges, and versatile wardrobe styling. Our deal verification desk tests checkout coupons and direct seasonal markdown offers across partner channels to ensure shoppers save effortlessly without encountering expired codes.",
-    "websiteUrl": "https://945industries.com",
-    "cleanDomain": "945industries.com",
-    "primaryAffiliateUrl": "https://www.jdoqocy.com/click-101907236-17157463-1759456272000",
-    "howToApply": [
-      "Select your desired items on 945 Industries and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are 945 Industries coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for 945 Industries are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does 945 Industries release new discounts?",
-        "answer": "945 Industries frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a 945 Industries promo code?",
-        "answer": "945 Industries frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on 945 Industries and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified 945 Industries promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
     "slug": "megogo-pl",
     "name": "MEGOGO PL",
     "category": "E-Commerce & Wholesale",
@@ -82638,22 +82602,6 @@ export const COUPONS_DATA: Coupon[] = [
     "affiliateUrl": "https://naiawork.com/g/yej7zhxr7q367099d2cc063ddfdb47/?i=3",
     "storeLogoText": "POLIS",
     "terms": "Enter promo code TRAVELSAFE during checkout to apply your cashback discount instantly."
-  },
-  {
-    "id": "cj-945industries-tactical",
-    "storeSlug": "945industries",
-    "storeName": "945 Industries",
-    "storeCategory": "Fashion & Apparel",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "Save 20% on 945 Industries Tactical Bags and EDC Gear",
-    "description": "Upgrade your daily carry with handcrafted concealed bags and ballistic slings. These rugged packs feature rapid-access magnetic closures for secure, quick gear retrieval. Enjoy an instant 20% markdown on your order.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-17157504",
-    "storeLogoText": "945",
-    "terms": "Discount applies automatically at checkout. No promo code required."
   },
   {
     "id": "awin-tripcom-50off",
