@@ -45,12 +45,12 @@ jobs:
 
       - name: 🔍 Verify Output Integrity, WebMCP & llms.txt
         run: |
-          test -f deals-portal/dist/index.html || { echo "❌ dist/index.html missing"; exit 1; }
-          test -f deals-portal/dist/stores/index.html || { echo "❌ dist/stores/index.html missing"; exit 1; }
-          test -f deals-portal/dist/llms.txt || { echo "❌ dist/llms.txt missing"; exit 1; }
-          test -f deals-portal/dist/llms-full.txt || { echo "❌ dist/llms-full.txt missing"; exit 1; }
-          test -f deals-portal/dist/scripts/webmcp-bridge.js || { echo "❌ dist/scripts/webmcp-bridge.js missing"; exit 1; }
-          test -f deals-portal/dist/sitemap-0.xml || { echo "❌ dist/sitemap-0.xml missing"; exit 1; }
+          test -f deals-portal/dist/server/entry.mjs || { echo "❌ dist/server/entry.mjs missing"; exit 1; }
+          test -f deals-portal/dist/client/stores/index.html || { echo "❌ dist/client/stores/index.html missing"; exit 1; }
+          test -f deals-portal/dist/client/llms.txt || { echo "❌ dist/client/llms.txt missing"; exit 1; }
+          test -f deals-portal/dist/client/llms-full.txt || { echo "❌ dist/client/llms-full.txt missing"; exit 1; }
+          test -f deals-portal/dist/client/scripts/webmcp-bridge.js || { echo "❌ dist/client/scripts/webmcp-bridge.js missing"; exit 1; }
+          test -f deals-portal/dist/client/sitemap-0.xml || { echo "❌ dist/client/sitemap-0.xml missing"; exit 1; }
           node scripts/catalog_validator.cjs
           echo "✅ All core static pages, WebMCP, llms.txt, and catalog validator passed successfully!"
 
@@ -102,5 +102,5 @@ jobs:
           DO_SSH_USER: ${{ secrets.DO_USER || 'root' }}
           DO_SSH_KEY_PATH: ${{ runner.temp }}/promoradar_deploy_key
         run: |
-          test -f deals-portal/dist/index.html
+          test -f deals-portal/dist/server/entry.mjs
           node scripts/direct_deploy_promoradar.cjs
