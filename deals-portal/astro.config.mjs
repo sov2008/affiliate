@@ -8,6 +8,7 @@ import node from '@astrojs/node';
 export default defineConfig({
   output: 'server',
   adapter: node({ mode: 'standalone' }),
+  security: { checkOrigin: false },
   base: '/',
   site: process.env.SITE_URL || 'https://promoradar.store',
   trailingSlash: 'always',
