@@ -10,6 +10,8 @@ import { cleanBrandName, normalizeDiscountBadge, extractSmartDiscountBadge, isJu
 import { getStoreAllowedRegions, detectDealLanguage } from '../utils/regionFilter';
 import { COUPONS_DATA, STORES_DATA } from '../data/couponsData';
 import { STORE_DOMAINS_MAP } from '../data/storeDomains';
+import { resolveLocalLogo } from '../lib/logoResolver';
+import { cleanMerchantDisplayName, sanitizeDealDescription } from '../lib/sanitizeDealCopy';
 import { Zap, ShieldCheck, Flame, Clock, BadgeCheck, LockOpen, Filter, ArrowUpRight, Globe, Shield, Gamepad2, Home, Shirt, Plane, Laptop, Car, Coffee, Package, Check, Handshake, Server, Sparkles, Glasses, HeartHandshake, GraduationCap, Baby, Heart } from 'lucide-astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -355,6 +357,21 @@ for (const key of sortedStoreKeys) {
 for (const key of sortedStoreKeys) {
   const deals = storeBuckets.get(key)!;
   if (deals.length > 1) interleavedDeals.push(deals[1]);
+}
+
+let passIdx = 2;
+while (interleavedDeals.length < 24) {
+  let added = false;
+  for (const key of sortedStoreKeys) {
+    const deals = storeBuckets.get(key)!;
+    if (deals.length > passIdx) {
+      interleavedDeals.push(deals[passIdx]);
+      added = true;
+      if (interleavedDeals.length >= 24) break;
+    }
+  }
+  if (!added) break;
+  passIdx++;
 }
 
 // 3. In-Grid Creative Banners: Strictly deduplicate by image and id, and round-robin across partner brands
@@ -833,7 +850,7 @@ const homeSchemas = [
                     {featuredOffer.title}
                   </h3>
                   <p id="heroDealDesc" class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed relative z-10 line-clamp-4 min-h-[64px]">
-                    {featuredCode ? featuredOffer.description.replace(new RegExp(`\\b(?:use|enter|apply)\\s+(?:promo\\s+)?code\\s+${featuredCode.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi'), 'Apply the verified promo code').replace(new RegExp(`\\b${featuredCode.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'g'), 'this verified code') : featuredOffer.description}
+                    {featuredCode ? sanitizeDealDescription(featuredOffer.description, featuredCode) : featuredOffer.description}
                   </p>
                 </div>
 
@@ -890,7 +907,7 @@ const homeSchemas = [
           <div class="flex items-center gap-3 overflow-x-hidden no-scrollbar py-1" id="heroStoreTicker" style="will-change: scroll-position;">
             {deduplicatedTickerStores.slice(0, 18).map(store => {
               const googleFav = store.domain ? `https://www.google.com/s2/favicons?domain=${store.domain}&sz=64` : '';
-              const localLogo = `/logos/${store.slug}.png`;
+              const localLogo = resolveLocalLogo(store.slug);
               return (
                 <div class="brand-ticker-slot">
                   <a
@@ -1027,7 +1044,8 @@ const homeSchemas = [
       <div id="dealsGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 items-stretch" data-total-deals={interleavedDeals.length} data-loaded-page="1" data-total-pages={Math.ceil(interleavedDeals.length / 24)}>
         {interleavedDeals.slice(0, 24).map((deal, idx) => {
           const isCode = isValidPromoCode(deal.code);
-          const cleanName = deal.cleanBrand;
+          const cleanName = cleanMerchantDisplayName(deal.cleanBrand);
+          const cardLogoUrl = resolveLocalLogo(deal.canonicalSlug || deal.storeSlug);
           const cleanBadge = deal.cleanBadge;
           const brandDomain = deal.resolvedDomain;
           const initials = cleanName.split(' ').map((w: string) => w[0]).join('').slice(0, 2).toUpperCase() || 'PR';
@@ -1060,10 +1078,10 @@ const homeSchemas = [
                     class="shrink-0 hover:opacity-90 transition"
                     title={cleanName}
                   >
-                    {brandDomain ? (
+                    {cardLogoUrl ? (
                       <div class="brand-logo-container brand-logo-box w-11 h-11 rounded-xl bg-transparent border-0 p-0.5 flex items-center justify-center shrink-0 overflow-hidden">
                         <img
-                          src={`/logos/${deal.canonicalSlug || deal.storeSlug}.png`} alt={`${cleanName} logo`} width="36" height="36"
+                          src={cardLogoUrl} alt={`${cleanName} logo`} width="36" height="36"
                           class="w-full h-full object-contain filter drop-shadow-xs"
                           loading={idx < 8 ? "eager" : "lazy"}
                           decoding="async"
@@ -1135,7 +1153,7 @@ const homeSchemas = [
                   </a>
                 </h3>
                 <p class="text-xs text-slate-500 dark:text-slate-600 dark:text-slate-300 leading-relaxed mt-1 line-clamp-6 min-h-[6rem] font-medium">
-                  {deal.description}
+                  {sanitizeDealDescription(deal.description, isCode ? deal.code : null)}
                 </p>
               </div>
 
