@@ -5,7 +5,7 @@ const { Client } = require('ssh2');
 const { normalizePrivateKey } = require('./prepare_deploy_key.cjs');
 
 const distDir = path.resolve(__dirname, '../deals-portal/dist');
-const deployHost = process.env.DO_SSH_HOST || process.env.DO_HOST || '178.128.199.28';
+const deployHost = process.env.DO_SSH_HOST || process.env.DO_HOST || '77.216.184.165';
 const deployUser = process.env.DO_SSH_USER || process.env.DO_USER || 'root';
 const deployKeyPath = path.resolve(
   process.env.DO_SSH_KEY_PATH || path.join(os.homedir(), '.ssh', 'id_rsa')

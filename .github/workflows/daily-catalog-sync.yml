@@ -68,7 +68,7 @@ jobs:
           node scripts/prepare_deploy_key.cjs "$RUNNER_TEMP/promoradar_deploy_key"
           ssh-keygen -y -f "$RUNNER_TEMP/promoradar_deploy_key" >/dev/null
           mkdir -p ~/.ssh
-          ssh-keyscan -H ${{ secrets.DO_HOST || '178.128.199.28' }} >> ~/.ssh/known_hosts
+          ssh-keyscan -H ${{ secrets.DO_HOST || '77.216.184.165' }} >> ~/.ssh/known_hosts
 
       - name: 🔨 Compile Production Static Build (Only on New Changes)
         if: steps.check_changes.outputs.has_changes == 'true'
@@ -80,7 +80,7 @@ jobs:
       - name: 🚀 Atomically Deploy to DigitalOcean (Only on New Changes)
         if: steps.check_changes.outputs.has_changes == 'true'
         env:
-          DO_SSH_HOST: ${{ secrets.DO_HOST || '178.128.199.28' }}
+          DO_SSH_HOST: ${{ secrets.DO_HOST || '77.216.184.165' }}
           DO_SSH_USER: ${{ secrets.DO_USER || 'root' }}
           DO_SSH_KEY_PATH: ${{ runner.temp }}/promoradar_deploy_key
         run: node scripts/direct_deploy_promoradar.cjs
