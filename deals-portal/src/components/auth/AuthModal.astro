@@ -117,9 +117,21 @@ const googleClientId = process.env.GOOGLE_CLIENT_ID || process.env.PUBLIC_GOOGLE
     modal?.classList.add('flex');
   };
 
-  closeBtn?.addEventListener('click', () => {
+  const closeAuthModal = () => {
     modal?.classList.add('hidden');
     modal?.classList.remove('flex');
+  };
+
+  closeBtn?.addEventListener('click', closeAuthModal);
+
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeAuthModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+      closeAuthModal();
+    }
   });
 
   (window as any).handlePrGoogleCredential = async (response: { credential: string }) => {
