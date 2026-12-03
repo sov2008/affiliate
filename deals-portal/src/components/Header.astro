@@ -201,28 +201,6 @@ const storesByCategory: Record<string, typeof uniqueStores> = {
         <Flame class="w-4 h-4" />
         <span data-i18n="allDeals">All Deals</span>
       </a>
-      <a
-        href={`${base}/events/black-friday/`}
-        class={`header-stagger-item flex items-center gap-1.5 px-2.5 2xl:px-3 py-2 rounded-xl border transition-all duration-200 whitespace-nowrap ${
-          activePath.startsWith('/events/black-friday') 
-            ? 'bg-indigo-500/15 border-indigo-500/35 text-indigo-400 font-extrabold shadow-sm shadow-indigo-500/20' 
-            : 'border-transparent text-slate-300 hover:text-white hover:bg-white/5 hover:border-white/15'
-        }`}
-      >
-        <Tag class="w-4 h-4" />
-        <span>Black Friday</span>
-      </a>
-      <a
-        href={`${base}/events/cyber-monday/`}
-        class={`header-stagger-item hidden xl:flex items-center gap-1.5 px-2.5 2xl:px-3 py-2 rounded-xl border transition-all duration-200 whitespace-nowrap ${
-          activePath.startsWith('/events/cyber-monday') 
-            ? 'bg-cyan-500/15 border-cyan-500/35 text-cyan-400 font-extrabold shadow-sm shadow-cyan-500/20' 
-            : 'border-transparent text-slate-300 hover:text-white hover:bg-white/5 hover:border-white/15'
-        }`}
-      >
-        <Sparkles class="w-4 h-4" />
-        <span>Cyber Monday</span>
-      </a>
       <!-- RetailMeNot Style Stores Mega Menu Dropdown -->
       <div class="relative group/stores header-stagger-item">
         <a
@@ -442,39 +420,32 @@ const storesByCategory: Record<string, typeof uniqueStores> = {
           </template>
         </div>
       </div>
-      <a
-        href={`${base}/compare/`}
-        class={`header-stagger-item flex items-center gap-1.5 px-2.5 2xl:px-3 py-2 rounded-xl border transition-all duration-200 whitespace-nowrap ${
-          activePath.startsWith('/compare') 
-            ? 'bg-indigo-500/15 border-indigo-500/35 text-indigo-400 font-extrabold shadow-sm shadow-indigo-500/20' 
-            : 'border-transparent text-slate-300 hover:text-white hover:bg-white/5 hover:border-white/15'
-        }`}
-      >
-        <ArrowLeftRight class="w-4 h-4" />
-        <span data-i18n="compare">Compare</span>
-      </a>
-      <a
-        href={`${base}/blog/`}
-        class={`header-stagger-item flex items-center gap-1.5 px-2.5 2xl:px-3 py-2 rounded-xl border transition-all duration-200 whitespace-nowrap ${
-          activePath.startsWith('/blog') 
-            ? 'bg-indigo-500/15 border-indigo-500/35 text-indigo-400 font-extrabold shadow-sm shadow-indigo-500/20' 
-            : 'border-transparent text-slate-300 hover:text-white hover:bg-white/5 hover:border-white/15'
-        }`}
-      >
-        <BookOpen class="w-4 h-4" />
-        <span>Blog</span>
-      </a>
-      <a
-        href={`${base}/about/`}
-        class={`header-stagger-item flex items-center gap-1.5 px-2.5 2xl:px-3 py-2 rounded-xl border transition-all duration-200 whitespace-nowrap ${
-          activePath.startsWith('/about') 
-            ? 'bg-indigo-500/15 border-indigo-500/35 text-indigo-400 font-extrabold shadow-sm shadow-indigo-500/20' 
-            : 'border-transparent text-slate-300 hover:text-white hover:bg-white/5 hover:border-white/15'
-        }`}
-      >
-        <HelpCircle class="w-4 h-4" />
-        <span data-i18n="faq">FAQ</span>
-      </a>
+      <!-- Compact More Dropdown (Compare, Blog, FAQ) -->
+      <div class="relative group/more header-stagger-item">
+        <button
+          type="button"
+          class="flex items-center gap-1 px-2.5 py-2 rounded-xl border border-transparent text-slate-300 hover:text-white hover:bg-white/5 hover:border-white/15 transition-all duration-200 whitespace-nowrap"
+        >
+          <span>More</span>
+          <ChevronDown class="w-3.5 h-3.5 opacity-70" />
+        </button>
+        <div class="invisible opacity-0 group-hover/more:visible group-hover/more:opacity-100 absolute left-0 top-full pt-2 w-44 z-50 transition-all duration-150">
+          <div class="rounded-xl border border-white/10 bg-slate-900/95 backdrop-blur-xl p-1.5 shadow-2xl space-y-0.5">
+            <a href={`${base}/compare/`} class="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10">
+              <ArrowLeftRight class="w-3.5 h-3.5" />
+              <span data-i18n="compare">Compare</span>
+            </a>
+            <a href={`${base}/blog/`} class="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10">
+              <BookOpen class="w-3.5 h-3.5" />
+              <span>Blog</span>
+            </a>
+            <a href={`${base}/about/`} class="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10">
+              <HelpCircle class="w-3.5 h-3.5" />
+              <span data-i18n="faq">FAQ</span>
+            </a>
+          </div>
+        </div>
+      </div>
     </nav>
 
     <!-- Clean Header Actions (Frameless, Borderless, Background-free) -->

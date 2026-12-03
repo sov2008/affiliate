@@ -519,12 +519,12 @@ const homeSchemas = [
           
           <!-- Left Column (7 cols): Hero Value Proposition & Search with Atmospheric Glow -->
           <div id="heroLeftContainer" class="lg:col-span-7 relative rounded-3xl p-4 sm:p-6 lg:p-8 bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] dark:from-indigo-950/30 dark:via-transparent dark:to-transparent from-white/80 via-white/40 to-transparent border border-white/60 dark:border-transparent shadow-xs dark:shadow-none space-y-6">
-            <h1 id="heroH1Title" class="hero-stagger-item text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.15] max-w-2xl text-center">
+            <h1 id="heroH1Title" class="hero-stagger-item text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.15] max-w-2xl text-center lg:text-left">
               <span id="heroH1Main" data-i18n="heroHeadlineMain" class="hero-headline-animated-gradient">Verified Promo Codes &amp;</span> <span id="heroH1Highlight" data-i18n="heroHeadlineHighlight" class="hero-headline-savings-gradient">Instant Checkout Savings</span>
             </h1>
 
-            <p id="heroSubtitleText" data-i18n="heroSubtitle" class="hero-stagger-item text-slate-700 dark:text-slate-300 text-base sm:text-lg mt-3 max-w-xl mx-auto font-normal leading-relaxed text-center">
-              Hand-tested coupons, exclusive vouchers, and direct merchant discounts across 100+ stores. Updated hourly and verified at cart.
+            <p id="heroSubtitleText" data-i18n="heroSubtitle" class="hero-stagger-item text-slate-700 dark:text-slate-300 text-base sm:text-lg mt-3 max-w-xl mx-auto lg:mx-0 font-normal leading-relaxed text-center lg:text-left">
+              Hand-tested coupons, exclusive vouchers, and direct merchant discounts across {uniqueCleanStoresList.length.toLocaleString()}+ verified stores. Updated hourly and verified at cart.
             </p>
 
             <!-- Clean Search Area without outer card container/border -->
@@ -548,7 +548,7 @@ const homeSchemas = [
                       id="mainHeroSearchInput"
                       type="text"
                       autocomplete="off"
-                      placeholder={`Search ${uniqueCleanStoresList.length} partner stores, categories, or keywords (e.g., eSIM, ALLPOWERS, VPN, Dubai)...`}
+                      placeholder="Search stores, brands, or deals..."
                       class="w-full h-12 leading-normal pl-11 pr-10 rounded-xl bg-white dark:bg-white/10 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-400 text-sm font-medium border border-slate-200 dark:border-white/15 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm backdrop-blur-sm box-border flex items-center"
                     />
                     <button
@@ -833,7 +833,7 @@ const homeSchemas = [
                     {featuredOffer.title}
                   </h3>
                   <p id="heroDealDesc" class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed relative z-10 line-clamp-4 min-h-[64px]">
-                    {featuredOffer.description}
+                    {featuredCode ? featuredOffer.description.replace(new RegExp(`\\b(?:use|enter|apply)\\s+(?:promo\\s+)?code\\s+${featuredCode.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi'), 'Apply the verified promo code').replace(new RegExp(`\\b${featuredCode.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'g'), 'this verified code') : featuredOffer.description}
                   </p>
                 </div>
 
