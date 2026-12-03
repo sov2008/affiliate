@@ -630,6 +630,11 @@ const storesByCategory: Record<string, typeof uniqueStores> = {
         <Moon id="themeMoonIcon" class="w-[18px] h-[18px] block dark:hidden text-slate-200" />
       </button>
 
+      <!-- Desktop Auth / User Account Trigger -->
+      <div class="hidden sm:inline-flex items-center shrink-0">
+        <AccountDrawer />
+      </div>
+
       <!-- Mobile Menu Hamburger Button (visible on < md screens) -->
       <button
         id="headerMobileMenuBtn"
