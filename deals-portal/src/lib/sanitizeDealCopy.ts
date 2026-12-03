@@ -10,6 +10,20 @@ export function cleanMerchantDisplayName(name: string): string {
 }
 
 /**
+ * Normalizes bare lowercase feed titles (e.g. "5% off", "up to 5% off")
+ * into crisp Title Case headlines.
+ */
+export function normalizeDealTitle(title: string, merchantName?: string, discount?: string): string {
+  if (!title) return merchantName ? `Verified Offer at ${merchantName}` : 'Verified Partner Offer';
+  const trimmed = title.trim();
+  if (/^(?:up to\s+)?\d+%\s+off$/i.test(trimmed) || trimmed.length < 18) {
+    const titled = trimmed.replace(/\b\w/g, (c) => c.toUpperCase());
+    return merchantName ? `${titled} at ${cleanMerchantDisplayName(merchantName)}` : titled;
+  }
+  return trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
+}
+
+/**
  * Sanitizes deal descriptions so raw promo codes are never leaked in plain text
  * above masked "Reveal Code & Shop" buttons.
  */
