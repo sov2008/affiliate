@@ -18,8 +18,8 @@ if (!fs.existsSync(deployKeyPath)) {
   process.exit(1);
 }
 
-if (!fs.existsSync(distDir) || !fs.existsSync(path.join(distDir, 'index.html'))) {
-  console.error('❌ deals-portal/dist/index.html does not exist! Please run npm run build first.');
+if (!fs.existsSync(distDir) || !fs.existsSync(path.join(distDir, 'server/entry.mjs'))) {
+  console.error('❌ deals-portal/dist/server/entry.mjs does not exist! Please run npm run build first.');
   process.exit(1);
 }
 

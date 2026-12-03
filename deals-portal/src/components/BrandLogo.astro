@@ -1,5 +1,6 @@
 ---
 import { getStoreDomain } from '../data/storeDomains';
+import { resolveLocalLogo } from '../lib/logoResolver';
 
 interface Props {
   store: {
@@ -63,7 +64,7 @@ const dims = pixelDimensions[size] || pixelDimensions.md;
 
 // Multi-Tier Logo sources:
 // Priority local logo for verified merchants with brand-compliant transparent logo assets
-const localLogoUrl = store.slug ? `/logos/${store.slug}.png` : '';
+const localLogoUrl = resolveLocalLogo(store.slug) || '';
 // Fallbacks for stores without local assets
 const googleFaviconUrl = domain ? `https://www.google.com/s2/favicons?domain=${domain}&sz=128` : '';
 const duckFaviconUrl = domain ? `https://icons.duckduckgo.com/ip3/${domain}.ico` : '';

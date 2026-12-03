@@ -4,6 +4,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { COUPONS_DATA, STORES_DATA } from '../../data/couponsData';
 import BrandLogo from '../../components/BrandLogo.astro';
+import { resolveLocalLogo } from '../../lib/logoResolver';
 import { resolveMerchantIdentity, isJunkTestOffer, resolveSmartCategory, extractSmartDiscountBadge, getUniqueCleanStores, getCanonicalStoreSlug } from '../../utils/dealNormalizer';
 
 export const prerender = true;
@@ -491,7 +492,7 @@ const breadcrumbs = [
                         {deal.cleanDomain ? (
                           <div class="brand-logo-container w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white border border-slate-200 p-1.5 sm:p-2 flex items-center justify-center shadow-xs shrink-0 overflow-hidden">
                             <img
-                              src={`/logos/${deal.canonicalSlug || deal.storeSlug}.png`}
+                              src={resolveLocalLogo(deal.canonicalSlug || deal.storeSlug) || `https://www.google.com/s2/favicons?domain=${deal.cleanDomain}&sz=128`}
                               alt={`${deal.cleanBrand || deal.storeName} logo`}
                               class="w-full h-full object-contain"
                               loading="lazy"
