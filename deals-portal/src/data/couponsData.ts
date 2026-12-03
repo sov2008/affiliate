@@ -1,5 +1,5 @@
 // Auto-generated unified catalog for PromoRadar
-// Generated on: 2026-12-01T20:01:34.329Z
+// Generated on: 2026-12-03T01:11:06.460Z
 
 export interface Store {
   slug: string;
@@ -82450,6 +82450,22 @@ export const STORES_DATA: Store[] = [
 ];
 
 export const COUPONS_DATA: Coupon[] = [
+  {
+    "id": "net_972265",
+    "storeSlug": "glasseslit",
+    "storeName": "Glasseslit",
+    "storeCategory": "Eyewear & Health",
+    "discountBadge": "35% OFF",
+    "title": "35% off for the whole order",
+    "description": "Use code DTS35 at Glasseslit checkout for the listed 35% OFF offer. Check the merchant page for eligibility and redemption details.",
+    "code": "DTS35",
+    "isExclusive": false,
+    "isVerified": true,
+    "expiryDate": "2026-12-14",
+    "affiliateUrl": "https://codeaven.com/g/kvmtatq118fa9e3fd878de0721ef8d/?i=3",
+    "storeLogoText": "GLASSESLIT",
+    "terms": "Enter DTS35 at checkout and review the merchant page for offer eligibility."
+  },
   {
     "id": "net_927597",
     "storeSlug": "proton",
