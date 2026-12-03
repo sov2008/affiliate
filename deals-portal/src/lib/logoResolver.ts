@@ -1,36 +1,26 @@
-import fs from 'node:fs';
-import path from 'node:path';
+// Build-time manifest of all local logo assets in public/logos/
+// Works identically in astro dev, astro build, and production SSR runtime.
+const logoModules = import.meta.glob('/public/logos/*.{png,svg,webp,jpg}', { eager: false });
 
-let cachedLogoFiles: Set<string> | null = null;
-
-function getLogoFilesSet(): Set<string> {
-  if (cachedLogoFiles) return cachedLogoFiles;
-  const candidates = [
-    path.resolve(process.cwd(), 'public/logos'),
-    path.resolve(process.cwd(), 'deals-portal/public/logos'),
-  ];
-  for (const dir of candidates) {
-    try {
-      if (fs.existsSync(dir)) {
-        const files = fs.readdirSync(dir);
-        cachedLogoFiles = new Set(files.map((f) => f.toLowerCase()));
-        return cachedLogoFiles;
-      }
-    } catch {
-      // ignore and try next candidate
-    }
+const LOGO_MAP = new Map<string, string>();
+for (const fullPath of Object.keys(logoModules)) {
+  const filename = fullPath.split('/').pop();
+  if (!filename) continue;
+  const lower = filename.toLowerCase();
+  const dotIdx = lower.lastIndexOf('.');
+  if (dotIdx === -1) continue;
+  const slug = lower.slice(0, dotIdx);
+  // Prefer .png > .svg > .webp > .jpg if multiple exist
+  if (!LOGO_MAP.has(slug) || lower.endsWith('.png')) {
+    LOGO_MAP.set(slug, `/logos/${filename}`);
   }
-  cachedLogoFiles = new Set();
-  return cachedLogoFiles;
 }
 
 /**
- * Returns `/logos/<slug>.png` only if the file actually exists in `public/logos/`.
+ * Returns `/logos/<filename>` only if the asset exists in `public/logos/`.
  * Prevents 404 network errors by returning `null` when missing.
  */
 export function resolveLocalLogo(slug: string | undefined | null): string | null {
   if (!slug) return null;
-  const filename = `${slug.toLowerCase()}.png`;
-  return getLogoFilesSet().has(filename) ? `/logos/${slug}.png` : null;
+  return LOGO_MAP.get(slug.toLowerCase()) || null;
 }
-

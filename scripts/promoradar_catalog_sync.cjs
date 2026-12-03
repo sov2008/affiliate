@@ -640,6 +640,27 @@ export interface Coupon {
   terms?: string;
 }
 
+  // Network Failure / Preservation Guard: never wipe existing active offers if API returned < 200 deals
+  if (finalCouponsData.length < 200 && fs.existsSync(DATA_FILE)) {
+    try {
+      const existingRaw = fs.readFileSync(DATA_FILE, 'utf8');
+      const existingMatch = existingRaw.match(/export const COUPONS_DATA[^=]*=\s*(\[[\s\S]*?\n\]);/);
+      if (existingMatch) {
+        const existingCoupons = eval(`(${existingMatch[1]})`);
+        const todayStr = new Date().toISOString().slice(0, 10);
+        const activeExisting = existingCoupons.filter((c) => c && (!c.expiryDate || c.expiryDate >= todayStr));
+        if (activeExisting.length > finalCouponsData.length) {
+          const mergedById = new Map(activeExisting.map((c) => [c.id, c]));
+          for (const c of finalCouponsData) mergedById.set(c.id, c);
+          finalCouponsData = Array.from(mergedById.values());
+          log(`🛡️ Preservation Guard: kept ${activeExisting.length} existing active deals, merged total = ${finalCouponsData.length}.`);
+        }
+      }
+    } catch (guardErr) {
+      log(`⚠️ Preservation Guard warning: ${guardErr.message}`);
+    }
+  }
+
 export const STORES_DATA: Store[] = ${JSON.stringify(finalStoresData, null, 2)};
 
 export const COUPONS_DATA: Coupon[] = ${JSON.stringify(finalCouponsData, null, 2)};
