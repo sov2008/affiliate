@@ -82,11 +82,28 @@ function runMigrations(db: Database.Database): void {
       FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
     );
 
+    CREATE TABLE IF NOT EXISTS digest_deliveries (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id TEXT NOT NULL,
+      deal_slug TEXT NOT NULL,
+      merchant_slug TEXT NOT NULL,
+      resend_id TEXT,
+      sent_at TEXT NOT NULL DEFAULT (datetime('now')),
+      UNIQUE (user_id, deal_slug),
+      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    );
+
     CREATE INDEX IF NOT EXISTS idx_sessions_user_id ON sessions(user_id);
     CREATE INDEX IF NOT EXISTS idx_otp_email ON otp_codes(email);
     CREATE INDEX IF NOT EXISTS idx_saved_deals_user ON saved_deals(user_id);
     CREATE INDEX IF NOT EXISTS idx_watchlist_user ON watchlist_stores(user_id);
     CREATE INDEX IF NOT EXISTS idx_history_user ON deal_history(user_id);
+    CREATE INDEX IF NOT EXISTS idx_digest_deliveries_user ON digest_deliveries(user_id);
   `);
+
+  const userCols = db.prepare(`PRAGMA table_info(users)`).all() as Array<{ name: string }>;
+  if (!userCols.some((c) => c.name === 'last_digest_sent_at')) {
+    db.exec(`ALTER TABLE users ADD COLUMN last_digest_sent_at TEXT;`);
+  }
 }
 

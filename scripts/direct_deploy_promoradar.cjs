@@ -96,8 +96,13 @@ conn.on('ready', async () => {
 
     const pkgPath = path.resolve(__dirname, '../deals-portal/package.json');
     const lockPath = path.resolve(__dirname, '../deals-portal/package-lock.json');
+    const digestWorkerPath = path.resolve(__dirname, 'send_watchlist_digests.cjs');
+    const couponsDataPath = path.resolve(__dirname, '../deals-portal/src/data/couponsData.ts');
+    await runCmd('mkdir -p /var/www/promoradar.store/ssr/scripts /var/www/promoradar.store/ssr/data');
     if (fs.existsSync(pkgPath)) await new Promise((res, rej) => sftp.fastPut(pkgPath, '/var/www/promoradar.store/ssr/package.json', (e) => e ? rej(e) : res()));
     if (fs.existsSync(lockPath)) await new Promise((res, rej) => sftp.fastPut(lockPath, '/var/www/promoradar.store/ssr/package-lock.json.new', (e) => e ? rej(e) : res()));
+    if (fs.existsSync(digestWorkerPath)) await new Promise((res, rej) => sftp.fastPut(digestWorkerPath, '/var/www/promoradar.store/ssr/scripts/send_watchlist_digests.cjs', (e) => e ? rej(e) : res()));
+    if (fs.existsSync(couponsDataPath)) await new Promise((res, rej) => sftp.fastPut(couponsDataPath, '/var/www/promoradar.store/ssr/data/couponsData.ts', (e) => e ? rej(e) : res()));
 
     // 2. Unpack and configure remote SSR release (preserving /var/lib/promoradar/.env & users.db)
     console.log('🔨 Unpacking SSR release on server...');
@@ -116,6 +121,7 @@ conn.on('ready', async () => {
       ln -sfn /var/lib/promoradar/.env /var/www/promoradar.store/ssr/.env
       pm2 startOrReload /var/www/promoradar.store/ecosystem.config.cjs --update-env && pm2 save
       rm -rf /var/cache/nginx/promoradar/* && nginx -t && systemctl reload nginx
+      node /var/www/promoradar.store/ssr/scripts/send_watchlist_digests.cjs || echo "⚠️ Watchlist digest dispatch warning (non-fatal)"
     `);
     console.log('✅ SSR bundle deployed, PM2 reloaded, and Nginx microcache purged!');
 
