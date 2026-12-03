@@ -2,7 +2,7 @@ const https = require('https');
 
 async function fetchSitemapUrls() {
   return new Promise((resolve, reject) => {
-    https.get('https://promoradar.store/sitemap-0.xml', (res) => {
+    https.get('https://promoradar.store/sitemap.xml', (res) => {
       let data = '';
       res.on('data', chunk => data += chunk);
       res.on('end', () => {
@@ -43,7 +43,7 @@ async function sendIndexNow(endpoint, payload) {
 }
 
 async function main() {
-  console.log('📡 Fetching sitemap from https://promoradar.store/sitemap-0.xml ...');
+  console.log('📡 Fetching sitemap from https://promoradar.store/sitemap.xml ...');
   const urls = await fetchSitemapUrls();
   console.log(`✅ Found ${urls.length} total PromoRadar URLs to index.`);
 

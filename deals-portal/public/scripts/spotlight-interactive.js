@@ -40,35 +40,52 @@
     const prevBtn = document.getElementById('spotlightProductPrevBtn');
     const nextBtn = document.getElementById('spotlightProductNextBtn');
     const indicator = document.getElementById('spotlightProductPageIndicator');
+    const matchCount = document.getElementById('spotlightProductMatchCount');
+    const emptyState = document.getElementById('spotlightNoProducts');
 
-    function calculatePool() {
+    function getSelection() {
       let reg = 'GLOBAL';
+      let lang = 'en';
       try {
         reg = localStorage.getItem('promoradar_selected_region') || 'GLOBAL';
+        lang = localStorage.getItem('promoradar_lang') || 'en';
       } catch (e) {}
 
-      const primary = [];
-      const fallback = [];
+      return { reg: reg.toUpperCase(), lang: lang.toLowerCase() };
+    }
 
-      allProductCards.forEach(card => {
-        const cRegions = (card.getAttribute('data-regions') || 'GLOBAL').split(',');
-        const matches = (!reg || reg === 'ALL' || reg === 'GLOBAL') ? true : cRegions.includes(reg);
+    function matchesRegion(card, reg) {
+      const regions = (card.getAttribute('data-regions') || '')
+        .split(',')
+        .map(region => region.trim().toUpperCase())
+        .filter(Boolean);
 
-        if (matches) {
-          primary.push(card);
-        } else {
-          fallback.push(card);
-        }
-      });
+      if (regions.length === 0) return false;
+      if (!reg || reg === 'ALL' || reg === 'GLOBAL') return true;
+      return regions.includes(reg) || regions.includes('GLOBAL');
+    }
 
-      visiblePool = primary.concat(fallback);
-      if (visiblePool.length === 0) visiblePool = allProductCards;
+    function matchingCards(cards, reg, lang) {
+      const regional = cards.filter(card => matchesRegion(card, reg));
+      const localized = regional.filter(card => (card.getAttribute('data-lang') || 'en').toLowerCase() === lang);
+      if (lang === 'en' || localized.length >= pageSize) return localized;
+
+      const englishFallback = regional.filter(card =>
+        (card.getAttribute('data-lang') || 'en').toLowerCase() === 'en'
+        && (card.getAttribute('data-regions') || '').split(',').map(value => value.trim().toUpperCase()).includes('GLOBAL')
+      );
+      return localized.concat(englishFallback.slice(0, pageSize - localized.length));
+    }
+
+    function calculatePool() {
+      const { reg, lang } = getSelection();
+      visiblePool = matchingCards(allProductCards, reg, lang);
       currentPage = 0;
       renderPage();
     }
 
     function renderPage() {
-      const totalPages = Math.max(1, Math.ceil(visiblePool.length / pageSize));
+      const totalPages = Math.ceil(visiblePool.length / pageSize);
       if (currentPage >= totalPages) currentPage = 0;
       if (currentPage < 0) currentPage = totalPages - 1;
 
@@ -85,8 +102,12 @@
       });
 
       if (indicator) {
-        indicator.textContent = `${currentPage + 1} / ${totalPages}`;
+        indicator.textContent = totalPages ? `${currentPage + 1} / ${totalPages}` : '0 / 0';
       }
+      if (matchCount) matchCount.textContent = `${visiblePool.length} available`;
+      emptyState?.classList.toggle('hidden', visiblePool.length > 0);
+      if (prevBtn) prevBtn.disabled = totalPages <= 1;
+      if (nextBtn) nextBtn.disabled = totalPages <= 1;
     }
 
     if (prevBtn) {
@@ -104,9 +125,9 @@
     }
 
     // Auto rotate products smoothly every 7 seconds when active tab is visible
-    let autoRotateTimer = setInterval(() => {
+    setInterval(() => {
       const productsPanel = document.getElementById('tabContentProducts');
-      if (productsPanel && !productsPanel.classList.contains('hidden') && !document.hidden) {
+      if (visiblePool.length > pageSize && productsPanel && !productsPanel.classList.contains('hidden') && !document.hidden) {
         currentPage++;
         renderPage();
       }
@@ -114,6 +135,7 @@
 
     calculatePool();
     window.addEventListener('promoradar_region_changed', calculatePool);
+    window.addEventListener('promoradar_lang_changed', calculatePool);
   })();
 
   // Dynamic Geo & Language filtering for Expiring Soon cards
@@ -126,39 +148,46 @@
     } catch (e) {}
 
     const allCards = Array.from(document.querySelectorAll('.spotlight-expiring-card'));
-    const matchingRegional = [];
-    const fallbackWorldwide = [];
-
-    allCards.forEach(card => {
-      const cRegions = (card.getAttribute('data-regions') || 'GLOBAL').split(',');
-      const cLang = card.getAttribute('data-lang') || 'en';
-
-      const matchRegion = (!reg || reg === 'ALL' || reg === 'GLOBAL') ? true : cRegions.includes(reg);
-      const matchLang = (lang === 'en') ? (cLang === 'en') : (cLang === lang || cLang === 'en');
-
-      if (matchRegion && matchLang) {
-        matchingRegional.push(card);
-      } else if (cRegions.includes('GLOBAL') || cRegions.includes('US') || cRegions.includes('EU')) {
-        fallbackWorldwide.push(card);
-      }
+    const regional = allCards.filter(card => {
+      const regions = (card.getAttribute('data-regions') || '')
+        .split(',')
+        .map(value => value.trim().toUpperCase())
+        .filter(Boolean);
+      if (regions.length === 0) return false;
+      if (reg && reg !== 'ALL' && reg !== 'GLOBAL' && !regions.includes(reg.toUpperCase()) && !regions.includes('GLOBAL')) return false;
+      return true;
     });
+    const localized = regional.filter(card => (card.getAttribute('data-lang') || 'en').toLowerCase() === lang.toLowerCase());
+    const matchingRegional = localized.slice(0, 4);
 
-    const toShow = new Set(matchingRegional.slice(0, 4));
-    if (toShow.size < 4) {
-      for (const fb of fallbackWorldwide) {
-        toShow.add(fb);
-        if (toShow.size === 4) break;
-      }
+    if (lang.toLowerCase() !== 'en' && matchingRegional.length < 4) {
+      const fallback = regional.filter(card =>
+        (card.getAttribute('data-lang') || 'en').toLowerCase() === 'en'
+        && (card.getAttribute('data-regions') || '').split(',').map(value => value.trim().toUpperCase()).includes('GLOBAL')
+      );
+      matchingRegional.push(...fallback.slice(0, 4 - matchingRegional.length));
     }
 
     allCards.forEach(card => {
-      if (toShow.has(card)) {
+      if (matchingRegional.includes(card)) {
         card.classList.remove('hidden');
       } else {
         card.classList.add('hidden');
       }
     });
+    const countEl = document.getElementById('spotlightExpiringMatchCount');
+    if (countEl) countEl.textContent = `${matchingRegional.length} available`;
+    document.getElementById('spotlightNoExpiringDeals')?.classList.toggle('hidden', matchingRegional.length > 0);
   }
+
+  document.querySelectorAll('.spotlight-reset-worldwide').forEach(button => {
+    button.addEventListener('click', () => {
+      try {
+        localStorage.setItem('promoradar_selected_region', 'GLOBAL');
+      } catch (e) {}
+      window.dispatchEvent(new CustomEvent('promoradar_region_changed', { detail: { region: 'GLOBAL' } }));
+    });
+  });
 
   syncSpotlightFilters();
   window.addEventListener('promoradar_region_changed', syncSpotlightFilters);

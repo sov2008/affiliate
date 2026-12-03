@@ -1,6 +1,7 @@
 // deals-portal/src/pages/api/deals-chunks/all-cards-compact.json.ts
 import type { APIRoute } from 'astro';
 import { getFullInterleavedCatalog } from '../../../utils/buildInterleavedFeed';
+import { detectDealLanguage, getStoreAllowedRegions } from '../../../utils/regionFilter';
 
 export const prerender = true;
 
@@ -19,6 +20,8 @@ export interface CompactCatalogDeal {
   u: string; // affiliateUrl
   reg?: string[]; // regions
   l?: string; // lang
+  e?: string; // expiry date
+  ev?: boolean; // evergreen offer
 }
 
 export const GET: APIRoute = async () => {
@@ -36,7 +39,11 @@ export const GET: APIRoute = async () => {
     t: deal.title,
     desc: deal.description,
     code: deal.code,
-    u: deal.affiliateUrl
+    u: deal.affiliateUrl,
+    reg: getStoreAllowedRegions(deal.storeSlug, deal.cleanBrand),
+    l: detectDealLanguage({ storeSlug: deal.storeSlug, title: deal.title, description: deal.description }),
+    e: deal.expiryDate,
+    ev: deal.isEvergreen
   }));
 
   return new Response(JSON.stringify(compactList), {

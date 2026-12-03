@@ -1,6 +1,6 @@
 // deals-portal/src/utils/renderDealGridItem.ts
 import { getBrandGradient, isValidPromoCode } from './dealNormalizer';
-import { detectDealLanguage } from './regionFilter';
+import { detectDealLanguage, getStoreAllowedRegions } from './regionFilter';
 
 export interface EnrichedDealItem {
   id: string;
@@ -17,6 +17,7 @@ export interface EnrichedDealItem {
   code?: string;
   affiliateUrl: string;
   expiryDate?: string;
+  isEvergreen?: boolean;
 }
 
 export interface InGridPartnerBannerItem {
@@ -83,7 +84,6 @@ export const REGION_BADGES_MAP: Record<string, { label: string; cleanName: strin
   'PL': { label: '🇵🇱 Poland', cleanName: 'Poland', class: 'deal-region-badge' },
   'CZ': { label: '🇨🇿 Czechia', cleanName: 'Czechia', class: 'deal-region-badge' },
   'UA': { label: '🇺🇦 Ukraine', cleanName: 'Ukraine', class: 'deal-region-badge' },
-  'KZ': { label: '🇰🇿 Kazakhstan', cleanName: 'Kazakhstan', class: 'deal-region-badge' },
   'IN': { label: '🇮🇳 India', cleanName: 'India', class: 'deal-region-badge' },
   'BR': { label: '🇧🇷 Brazil', cleanName: 'Brazil', class: 'deal-region-badge' },
   'MX': { label: '🇲🇽 Mexico', cleanName: 'Mexico', class: 'deal-region-badge' },
@@ -102,7 +102,6 @@ export function detectDealCountry(storeSlug = '', brandName = ''): { label: stri
   if (s.endsWith('-br') || s.includes('-br-') || b.includes(' brasil') || b.includes(' brazil')) return REGION_BADGES_MAP['BR'];
   if (s.endsWith('-cz') || s.includes('-cz-') || b.includes(' czech')) return REGION_BADGES_MAP['CZ'];
   if (s.endsWith('-pl') || s.includes('-pl-') || b.includes(' poland')) return REGION_BADGES_MAP['PL'];
-  if (s.endsWith('-kz') || s.includes('-kz-') || b.includes(' kazakhstan')) return REGION_BADGES_MAP['KZ'];
   if (s.endsWith('-ua') || s.includes('touch') || s.includes('polis') || s.includes('turbosto') || b.includes(' ukraine')) return REGION_BADGES_MAP['UA'];
   if (s.endsWith('-uk') || s.includes('-uk-') || b.includes(' united kingdom') || s.includes('123-reg')) return REGION_BADGES_MAP['GB'];
   if (s.endsWith('-de') || s.includes('-de-') || b.includes(' germany')) return REGION_BADGES_MAP['DE'];
@@ -150,7 +149,7 @@ export function renderDealCardHtml(deal: EnrichedDealItem, idx: number, base: st
   const brandDomain = deal.resolvedDomain;
   const initials = cleanName.split(' ').map((w: string) => w[0]).join('').slice(0, 2).toUpperCase() || 'PR';
   const brandGradient = getBrandGradient(cleanName);
-  const dealRegions = (STORE_REGIONS_MAP[deal.storeSlug] || ['GLOBAL']).join(',');
+  const dealRegions = getStoreAllowedRegions(deal.storeSlug, cleanName).join(',');
   const dealLang = detectDealLanguage({ storeSlug: deal.storeSlug, title: deal.title, description: deal.description });
   const regionBadge = detectDealCountry(deal.storeSlug, cleanName);
   const targetSlug = deal.canonicalSlug || deal.storeSlug;
@@ -164,7 +163,9 @@ export function renderDealCardHtml(deal: EnrichedDealItem, idx: number, base: st
     storeSlug: targetSlug,
     domain: brandDomain,
     badge: cleanBadge,
-    affiliateUrl: deal.affiliateUrl
+    affiliateUrl: deal.affiliateUrl,
+    expiryDate: deal.expiryDate,
+    isEvergreen: deal.isEvergreen
   };
 
   const escapedRevealJson = escapeHtml(JSON.stringify(revealPayload));

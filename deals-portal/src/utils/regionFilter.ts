@@ -1,7 +1,7 @@
 /**
  * Comprehensive Geo / Region resolution mapping for stores and affiliate programs.
  * Returns the exact list of valid regions/countries for a store:
- * Regions: 'US', 'EU', 'GCC', 'UA', 'IN', 'MX', 'BR', 'CZ', 'PL', 'KZ', 'GB', 'GLOBAL'
+ * Regions: 'US', 'EU', 'GCC', 'UA', 'IN', 'MX', 'BR', 'CZ', 'PL', 'GB', 'GLOBAL'
  */
 export const STORE_GEO_MAPPING: Record<string, string[]> = {
   // Pure GCC / UAE Offers
@@ -75,10 +75,6 @@ export const STORE_GEO_MAPPING: Record<string, string[]> = {
   'konesso-pl': ['PL', 'EU'],
   'katalog-marze-pl': ['PL', 'EU'],
 
-  // Pure Kazakhstan Offers
-  'ya-man-kz': ['KZ'],
-  'doctorslon-kz': ['KZ'],
-
   // Pure UK Offers
   'xplora-uk': ['GB', 'EU'],
   'xplora-uk-affiliate-programme': ['GB', 'EU'],
@@ -126,6 +122,10 @@ export function getStoreAllowedRegions(slug = '', brandName = ''): string[] {
   const s = slug.toLowerCase();
   const b = brandName.toLowerCase();
 
+  if (/(?:^|[-_])(?:ru|by|kz)(?:$|[-_])/.test(s) || /\b(?:russia|belarus|kazakhstan)\b/.test(b)) {
+    return [];
+  }
+
   // 1. Explicit map check
   if (STORE_GEO_MAPPING[s]) {
     return STORE_GEO_MAPPING[s];
@@ -140,14 +140,12 @@ export function getStoreAllowedRegions(slug = '', brandName = ''): string[] {
   if (s.endsWith('-br') || s.includes('-br-') || b.includes(' brasil') || b.includes(' brazil') || s.includes('shopee-brazil') || s.includes('phooto') || s.includes('guldi')) return ['BR'];
   if (s.endsWith('-cz') || s.includes('-cz-') || b.includes(' czech') || s.includes('zonky') || s.includes('nazivnost') || s.includes('proficredit') || s.includes('coolcredit')) return ['CZ', 'EU'];
   if (s.endsWith('-pl') || s.includes('-pl-') || b.includes(' poland') || s.includes('konesso') || s.includes('katalog-marze') || s.includes('megogo-pl')) return ['PL', 'EU'];
-  if (s.endsWith('-kz') || s.includes('-kz-') || b.includes(' kazakhstan') || s.includes('ya-man-kz') || s.includes('doctorslon')) return ['KZ'];
   if (s.endsWith('-ua') || s.includes('-ua-') || s.includes('touch') || s.includes('polis') || s.includes('turbosto') || s.includes('punisher') || b.includes(' ukraine')) return ['UA'];
   if (s.endsWith('-uk') || s.includes('-uk-') || b.includes(' united kingdom') || s.includes('xplora-uk') || s.includes('snoop-finance')) return ['GB', 'EU'];
   if (s.endsWith('-de') || s.includes('-de-') || b.includes(' germany') || s.includes('abelssoft')) return ['DE', 'EU'];
   if (s.endsWith('-fr') || s.includes('-fr-') || b.includes(' france')) return ['FR', 'EU'];
   if (s.endsWith('-id') || s.includes('-id-') || b.includes(' indonesia')) return ['ID'];
   if (s.endsWith('-ph') || s.includes('-ph-') || b.includes(' philippines')) return ['PH'];
-  if (s.endsWith('-by') || b.includes(' belarus')) return ['BY'];
   if (['kw', 'om', 'sa', 'dubai', 'uae', 'rayna', 'dabdoob', 'vperfumes', 'jashanmal', 'nazih', 'vogacloset', 'thedealoutlet', 'qasr', 'eyewa'].some(k => s.includes(k))) return ['GCC'];
   if (['usa', 'spokeo', 'discreet', 'verified-match', '945', 'wild-fork', 'directdeals', 'bannerbuzz', 'wristband', 'diecast1'].some(k => s.includes(k))) return ['US'];
 
@@ -165,6 +163,7 @@ export function getStoreAllowedRegions(slug = '', brandName = ''): string[] {
  * - 'UA' -> only stores supporting 'UA'
  */
 export function isDealAllowedInRegion(dealRegions: string[], targetRegion: string): boolean {
+  if (dealRegions.length === 0) return false;
   if (!targetRegion || targetRegion === 'ALL' || targetRegion === 'GLOBAL') {
     return true;
   }

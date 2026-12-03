@@ -5,13 +5,24 @@ const { Client } = require('ssh2');
 const { normalizePrivateKey } = require('./prepare_deploy_key.cjs');
 
 const distDir = path.resolve(__dirname, '../deals-portal/dist');
-const deployHost = process.env.DO_SSH_HOST || process.env.DO_HOST || '77.216.184.165';
-const deployUser = process.env.DO_SSH_USER || process.env.DO_USER || 'root';
+const deployHost = process.env.PROMORADAR_SSH_HOST;
+const deployUser = process.env.PROMORADAR_SSH_USER;
 const deployKeyPath = path.resolve(
-  process.env.DO_SSH_KEY_PATH || path.join(os.homedir(), '.ssh', 'id_rsa')
+  process.env.PROMORADAR_SSH_KEY_PATH
+    || path.join(os.homedir(), '.ssh', 'id_rsa')
 );
 const tarPath = path.resolve(__dirname, '../deals-portal/dist.tar.gz');
 let remoteTarPath;
+
+if (!deployHost) {
+  console.error('❌ PROMORADAR_SSH_HOST is required; refusing to use a hardcoded deployment host.');
+  process.exit(1);
+}
+
+if (!deployUser) {
+  console.error('❌ PROMORADAR_SSH_USER is required.');
+  process.exit(1);
+}
 
 if (!fs.existsSync(deployKeyPath)) {
   console.error(`❌ SSH private key not found at ${deployKeyPath}`);
@@ -23,13 +34,11 @@ if (!fs.existsSync(distDir) || !fs.existsSync(path.join(distDir, 'server/entry.m
   process.exit(1);
 }
 
-const releaseId = 'rel_' + Date.now();
-const remoteReleasePath = `/var/www/promoradar.store/releases/${releaseId}`;
-const remoteCurrentSymlink = '/var/www/promoradar.store/current';
+const deployId = 'deploy_' + Date.now();
 
-console.log(`🚀 Starting Direct Production Deploy: ${releaseId}`);
+console.log(`🚀 Starting direct production deploy: ${deployId}`);
 console.log(`📁 Source: ${distDir}`);
-console.log(`🌐 Target: ${remoteReleasePath}`);
+console.log('🌐 Target: /var/www/promoradar.store/ssr');
 
 const conn = new Client();
 
@@ -76,13 +85,13 @@ function uploadDirectory(sftp, localDir, remoteDir) {
 
 conn.on('ready', async () => {
   try {
-    console.log('✅ SSH Connected to 178.128.199.28');
+    console.log(`✅ SSH connected to ${deployHost}`);
     
-    // 0. Ensure CSS is injected
     const { injectMissingCss } = require('./postbuild_inject_css.cjs');
-    injectMissingCss(distDir);
+    if (!injectMissingCss(distDir)) {
+      throw new Error('SSR client CSS injection failed; deployment cancelled.');
+    }
 
-    // 1. Tar local dist for ultra-fast single file streaming upload
     console.log('📦 Archiving local dist to tar.gz...');
     const { execSync } = require('child_process');
     execSync(`tar -czf "${tarPath}" -C "${distDir}" .`, { stdio: 'inherit' });
@@ -90,7 +99,7 @@ conn.on('ready', async () => {
     console.log('📤 Uploading tar.gz to server...');
     const sftp = await new Promise((res, rej) => conn.sftp((err, s) => err ? rej(err) : res(s)));
     
-    remoteTarPath = `/tmp/dist_${releaseId}.tar.gz`;
+    remoteTarPath = `/tmp/dist_${deployId}.tar.gz`;
     await new Promise((res, rej) => sftp.fastPut(tarPath, remoteTarPath, (err) => err ? rej(err) : res()));
     console.log('✅ Archive uploaded successfully.');
 
@@ -104,10 +113,18 @@ conn.on('ready', async () => {
     if (fs.existsSync(digestWorkerPath)) await new Promise((res, rej) => sftp.fastPut(digestWorkerPath, '/var/www/promoradar.store/ssr/scripts/send_watchlist_digests.cjs', (e) => e ? rej(e) : res()));
     if (fs.existsSync(couponsDataPath)) await new Promise((res, rej) => sftp.fastPut(couponsDataPath, '/var/www/promoradar.store/ssr/data/couponsData.ts', (e) => e ? rej(e) : res()));
 
-    // 2. Unpack and configure remote SSR release (preserving /var/lib/promoradar/.env & users.db)
-    console.log('🔨 Unpacking SSR release on server...');
+    console.log('🔨 Updating the SSR build in place on the server...');
     await runCmd(`
       set -e
+      test -f /var/lib/promoradar/.env || { echo "Missing persistent PromoRadar environment file." >&2; exit 1; }
+      if [ -e /var/www/promoradar.store/ssr/.env ] && [ ! -L /var/www/promoradar.store/ssr/.env ]; then
+        echo "Refusing to replace a regular SSR .env file." >&2
+        exit 1
+      fi
+      if tar -tzf "${remoteTarPath}" | grep -Eq '(^|/)(users\\.db|\\.env)$'; then
+        echo "Refusing an SSR archive containing .env or users.db." >&2
+        exit 1
+      fi
       mkdir -p /var/www/promoradar.store/ssr
       tar -xzf "${remoteTarPath}" -C /var/www/promoradar.store/ssr
       rm -f "${remoteTarPath}"
@@ -146,11 +163,6 @@ conn.on('ready', async () => {
       } catch (cleanupErr) {
         console.error('Remote archive cleanup failed:', cleanupErr.message);
       }
-    }
-    try {
-      await runCmd(`if [ "$(readlink -f "${remoteCurrentSymlink}")" != "${remoteReleasePath}" ]; then rm -rf -- "${remoteReleasePath}"; fi`);
-    } catch (cleanupErr) {
-      console.error('Incomplete release cleanup failed:', cleanupErr.message);
     }
     if (fs.existsSync(tarPath)) {
       try {

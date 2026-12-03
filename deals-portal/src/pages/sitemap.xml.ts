@@ -1,0 +1,87 @@
+import type { APIRoute } from 'astro';
+import { BLOG_ARTICLES } from '../data/blogArticles';
+import { COUPONS_DATA, STORES_DATA } from '../data/couponsData';
+import { getStoreDealsBySlug, getUniqueCleanStores, isIndexableStore, isOfferActive } from '../utils/dealNormalizer';
+import { isLegacyRemovedSlug } from '../utils/legacySlugs';
+
+export const prerender = false;
+
+const SITE_ORIGIN = 'https://promoradar.store';
+const CATEGORY_SLUGS = [
+  'privacy-security',
+  'gaming-software',
+  'home-living',
+  'fashion-apparel',
+  'travel-tours',
+  'auto-mobility',
+  'food-nutrition',
+  'ecommerce-wholesale',
+  'electronics-gadgets',
+  'dating-lifestyle',
+  'education-learning',
+  'eyewear-health',
+  'kids-toys',
+  'beauty-fragrances',
+  'insurance-finance',
+  'web-hosting-domains'
+];
+const REGION_SLUGS = ['us', 'worldwide', 'eu', 'uae', 'ua'];
+
+function isValidArticle(article: (typeof BLOG_ARTICLES)[number]): boolean {
+  const validDate = (date: string) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+    const parsed = new Date(`${date}T00:00:00.000Z`);
+    return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === date;
+  };
+
+  return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(article.slug)
+    && Boolean(article.title.trim())
+    && validDate(article.publishedAt)
+    && validDate(article.updatedAt);
+}
+
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+export const GET: APIRoute = () => {
+  const activeOffers = COUPONS_DATA.filter(offer => isOfferActive(offer));
+  const cleanStores = getUniqueCleanStores(STORES_DATA, activeOffers);
+  const dealsByStore = getStoreDealsBySlug(cleanStores, activeOffers);
+  const activeStoreSlugs = cleanStores
+    .filter(store =>
+      !isLegacyRemovedSlug(store.slug)
+      && isIndexableStore(store, dealsByStore.get(store.slug) || [])
+    )
+    .map(store => store.slug);
+  const articleSlugs = BLOG_ARTICLES.filter(isValidArticle).map(article => `blog/${article.slug}`);
+
+  const paths = [
+    '/',
+    '/stores/',
+    '/categories/',
+    '/compare/',
+    '/faq/',
+    '/blog/',
+    ...articleSlugs.map(slug => `/${slug}/`),
+    ...REGION_SLUGS.map(slug => `/region/${slug}/`),
+    ...CATEGORY_SLUGS.map(slug => `/categories/${slug}/`),
+    ...activeStoreSlugs.map(slug => `/stores/${encodeURIComponent(slug)}/`)
+  ];
+  const uniqueUrls = [...new Set(paths)].map(path => `${SITE_ORIGIN}${path}`);
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${uniqueUrls
+    .map(url => `  <url><loc>${escapeXml(url)}</loc></url>`)
+    .join('\n')}\n</urlset>`;
+
+  return new Response(xml, {
+    headers: {
+      'Content-Type': 'application/xml; charset=utf-8',
+      'Cache-Control': 'public, max-age=3600'
+    }
+  });
+};

@@ -93,7 +93,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             storeName: deal.storeName,
             storeSlug: deal.storeSlug,
             badge: deal.discountBadge,
-            affiliateUrl: deal.affiliateUrl
+            affiliateUrl: deal.affiliateUrl,
+            expiryDate: deal.expiryDate,
+            isEvergreen: deal.isEvergreen
           })}
         >
           <Tag class="w-3.5 h-3.5 shrink-0" />

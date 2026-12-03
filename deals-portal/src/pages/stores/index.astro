@@ -5,7 +5,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import BrandLogo from '../../components/BrandLogo.astro';
 import { STORES_DATA, COUPONS_DATA } from '../../data/couponsData';
-import { resolveMerchantIdentity, isJunkTestOffer, isOfferActive, resolveSmartCategory, getUniqueCleanStores, getCanonicalStoreSlug, isRealPromoCode } from '../../utils/dealNormalizer';
+import { resolveMerchantIdentity, isJunkTestOffer, isIndexableStore, isOfferActive, resolveSmartCategory, getUniqueCleanStores, getCanonicalStoreSlug, isRealPromoCode } from '../../utils/dealNormalizer';
 
 export const prerender = true;
 
@@ -13,7 +13,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 // Filter and deduplicate stores with unified canonical slugs
 const activeCoupons = COUPONS_DATA.filter(offer => isOfferActive(offer));
-const cleanStores = getUniqueCleanStores(STORES_DATA, activeCoupons);
+const candidateStores = getUniqueCleanStores(STORES_DATA, activeCoupons);
 
 // Group coupons by canonical store key
 const storeCouponsMap: Record<string, typeof COUPONS_DATA> = {};
@@ -24,6 +24,26 @@ for (const c of activeCoupons) {
   if (!storeCouponsMap[canonKey]) storeCouponsMap[canonKey] = [];
   storeCouponsMap[canonKey].push(c);
 }
+
+const storeIsIndexable = (store: typeof candidateStores[number]) => {
+  const canonKey = store.canonicalBrand.toLowerCase().replace(/[^a-z0-9]/g, '');
+  return isIndexableStore(store, storeCouponsMap[canonKey] || []);
+};
+
+const cleanStores = candidateStores
+  .filter(store => {
+    const canonKey = store.canonicalBrand.toLowerCase().replace(/[^a-z0-9]/g, '');
+    return (storeCouponsMap[canonKey] || []).length > 0;
+  })
+  .sort((a, b) => {
+    const indexabilityDifference = Number(storeIsIndexable(b)) - Number(storeIsIndexable(a));
+    const aKey = a.canonicalBrand.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const bKey = b.canonicalBrand.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const offerCountDifference = storeCouponsMap[bKey].length - storeCouponsMap[aKey].length;
+    return indexabilityDifference || offerCountDifference || a.canonicalBrand.localeCompare(b.canonicalBrand);
+  });
+
+const indexableStoreSlugs = new Set(cleanStores.filter(storeIsIndexable).map(store => store.slug));
 
 function getMaxDiscount(canonKey: string): string {
   const coupons = storeCouponsMap[canonKey] || [];
@@ -50,7 +70,8 @@ const alphabetLetters = ['ALL', '#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')];
 
 const featuredOffer = activeCoupons.find(offer =>
   offer.id.startsWith('net_') &&
-  Boolean(offer.affiliateUrl)
+  Boolean(offer.affiliateUrl) &&
+  indexableStoreSlugs.has(offer.storeSlug)
 );
 
 if (!featuredOffer) {
@@ -327,13 +348,25 @@ const featuredMaskedCode = featuredCode ? `••• ${featuredCode.slice(-3)}` 
                     <Tag class="w-4 h-4" />
                     <span><strong>{coupons.length}</strong> active offers</span>
                   </div>
-                  <a
-                    href={`${base}/stores/${store.slug}/`}
-                    class="text-xs font-bold text-primary group-hover:text-primary-container flex items-center gap-1 hover:underline transition-colors"
-                  >
-                    <span>View Deals</span>
-                    <ArrowRight class="w-4 h-4" />
-                  </a>
+                  {indexableStoreSlugs.has(store.slug) ? (
+                    <a
+                      href={`${base}/stores/${store.slug}/`}
+                      class="text-xs font-bold text-primary group-hover:text-primary-container flex items-center gap-1 hover:underline transition-colors"
+                    >
+                      <span>View Deals</span>
+                      <ArrowRight class="w-4 h-4" />
+                    </a>
+                  ) : (
+                    <a
+                      href={`${base}/go/${store.slug}`}
+                      target="_blank"
+                      rel="nofollow sponsored noopener"
+                      class="text-xs font-bold text-primary group-hover:text-primary-container flex items-center gap-1 hover:underline transition-colors"
+                    >
+                      <span>Claim Offer</span>
+                      <ArrowRight class="w-4 h-4" />
+                    </a>
+                  )}
                 </div>
               </article>
             );

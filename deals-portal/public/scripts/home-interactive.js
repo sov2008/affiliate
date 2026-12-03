@@ -84,21 +84,6 @@ const baseUrl = "";
     const storeText = document.getElementById('activeStoreFilterText');
     const savedBadge = document.getElementById('savedCountBadge');
 
-    // Countdown Timer for Deals Ending Soon
-    function initCountdown() {
-      const timerEl = document.getElementById('countdownTimer');
-      if (!timerEl) return;
-      let totalSeconds = 4 * 3600 + 47 * 60 + 19;
-      setInterval(() => {
-        if (totalSeconds > 0) totalSeconds--;
-        const h = Math.floor(totalSeconds / 3600).toString().padStart(2, '0');
-        const m = Math.floor((totalSeconds % 3600) / 60).toString().padStart(2, '0');
-        const s = (totalSeconds % 60).toString().padStart(2, '0');
-        timerEl.textContent = `${h}:${m}:${s}`;
-      }, 1000);
-    }
-    initCountdown();
-
     function updateSavedBadge() {
       if (savedBadge) savedBadge.textContent = savedDeals.length;
       document.querySelectorAll('.deal-save-btn').forEach(btn => {
@@ -159,9 +144,82 @@ const baseUrl = "";
         .replace(/'/g, '&#39;');
     }
 
+    function getRegionCodes(value) {
+      const regions = Array.isArray(value) ? value : String(value || '').split(',');
+      return regions.map(region => String(region).trim().toUpperCase()).filter(Boolean);
+    }
+
+    function isRegionCompatible(regions) {
+      if (regions.length === 0) return false;
+      if (!currentRegion || currentRegion === 'ALL' || currentRegion === 'GLOBAL') return true;
+      return regions.includes(currentRegion.toUpperCase()) || regions.includes('GLOBAL');
+    }
+
+    function filterDealsByContext(deals) {
+      const regional = deals.filter(deal => isRegionCompatible(getRegionCodes(deal.reg)));
+      const localized = regional.filter(deal => (deal.l || 'en').toLowerCase() === currentLang.toLowerCase());
+      if (currentLang === 'en' || localized.length >= PAGE_SIZE) return localized;
+
+      const englishFallback = regional.filter(deal =>
+        (deal.l || 'en').toLowerCase() === 'en'
+        && (getRegionCodes(deal.reg).includes('GLOBAL') || deal.langFallback === true)
+      );
+      return localized.concat(englishFallback.slice(0, PAGE_SIZE - localized.length));
+    }
+
+    function applyContextFilters() {
+      const regional = cards.filter(card => isRegionCompatible(getRegionCodes(card.getAttribute('data-regions'))));
+      const localized = regional.filter(card => (card.getAttribute('data-lang') || 'en').toLowerCase() === currentLang.toLowerCase());
+      const contextMatches = currentLang === 'en' || localized.length >= PAGE_SIZE
+        ? localized
+        : localized.concat(regional.filter(card =>
+          (card.getAttribute('data-lang') || 'en').toLowerCase() === 'en'
+          && (getRegionCodes(card.getAttribute('data-regions')).includes('GLOBAL')
+            || card.getAttribute('data-lang-fallback') === 'true')
+        ).slice(0, PAGE_SIZE - localized.length));
+      const visibleCards = new Set(contextMatches);
+
+      cards.forEach(card => {
+        if (card.dataset.baseHidden === undefined) {
+          card.dataset.baseHidden = card.classList.contains('hidden') ? 'true' : 'false';
+        }
+        const contextHidden = !visibleCards.has(card);
+        card.dataset.contextHidden = contextHidden ? 'true' : 'false';
+        card.classList.toggle('hidden', contextHidden || card.dataset.baseHidden === 'true');
+      });
+
+      const contextActive = currentLang !== 'en'
+        || (currentRegion !== 'ALL' && currentRegion !== 'GLOBAL')
+        || cards.some(card => getRegionCodes(card.getAttribute('data-regions')).length === 0);
+      const visibleCount = cards.filter(card => card.dataset.contextHidden !== 'true').length;
+      const summary = document.getElementById('contextPaginationSummary');
+      const defaultSummary = document.getElementById('paginationProgressText');
+      const resetRegionBtn = document.getElementById('resetRegionToWorldwideBtn');
+      const contextEmptyState = document.getElementById('contextFilteredEmptyState');
+      const progressBar = document.getElementById('paginationProgressBar');
+
+      summary?.classList.toggle('hidden', !contextActive);
+      if (summary && contextActive) {
+        summary.textContent = `${visibleCount} matching offers currently loaded`;
+      }
+      defaultSummary?.classList.toggle('hidden', contextActive);
+      progressBar?.parentElement?.classList.toggle('hidden', contextActive);
+      if (countBadge && contextActive) {
+        countBadge.textContent = `${visibleCount} matching offers loaded`;
+      }
+      resetRegionBtn?.classList.toggle('hidden', currentRegion.toUpperCase() === 'ALL' || currentRegion.toUpperCase() === 'GLOBAL');
+      contextEmptyState?.classList.toggle('hidden', !contextActive || visibleCount > 0);
+      if (contextActive && visibleCount === 0) {
+        emptyState?.classList.add('hidden');
+      } else if (contextActive) {
+        emptyState?.classList.add('hidden');
+      }
+    }
+
     function reinitializeGridInteractions() {
       // Re-query deal cards in DOM
       cards = Array.from(document.querySelectorAll('.deal-grid-card'));
+      applyContextFilters();
 
       // Trigger i18n translation hook on new cards
       if (typeof window.__applyPromoRadarTranslations === 'function') {
@@ -198,6 +256,8 @@ const baseUrl = "";
       const cleanName = deal.b || deal.s;
       const cleanBadge = deal.bdg || (isCode ? 'PROMO' : 'DEAL');
       const storeLetter = (cleanName || 'D').charAt(0).toUpperCase();
+      const regions = getRegionCodes(deal.reg).join(',');
+      const dealLang = (deal.l || 'en').toLowerCase();
 
       const revealPayload = {
         id: deal.id,
@@ -208,7 +268,9 @@ const baseUrl = "";
         storeSlug: targetSlug,
         domain: deal.d || '',
         badge: cleanBadge,
-        affiliateUrl: deal.u || `/go/${targetSlug}`
+        affiliateUrl: deal.u || `/go/${targetSlug}`,
+        expiryDate: deal.e || '',
+        isEvergreen: deal.ev === true
       };
       const escapedRevealJson = escapeHtml(JSON.stringify(revealPayload));
 
@@ -242,8 +304,8 @@ const baseUrl = "";
           data-store="${escapeHtml(cleanName)}"
           data-category="${escapeHtml(deal.sc || deal.c || '')}"
           data-type="${isCode ? 'code' : 'deal'}"
-          data-regions="GLOBAL"
-          data-lang="en"
+          data-regions="${escapeHtml(regions)}"
+          data-lang="${escapeHtml(dealLang)}"
           data-deal-id="${deal.id}"
           data-search="${escapeHtml(`${cleanName} ${deal.t} ${deal.code || ''} ${deal.sc || deal.c || ''}`.toLowerCase())}"
         >
@@ -277,7 +339,7 @@ const baseUrl = "";
                 <div class="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
                   <span class="truncate">${escapeHtml(deal.c || '')}</span>
                   <span>•</span>
-                  <span class="font-medium shrink-0 text-emerald-600 dark:text-emerald-400">Verified</span>
+                  <span class="font-medium shrink-0 text-emerald-600 dark:text-emerald-400">Partner offer</span>
                 </div>
               </div>
             </div>
@@ -429,7 +491,7 @@ const baseUrl = "";
       const q = query.toLowerCase().trim();
       const allDeals = await loadFullCatalogDeals();
 
-      const matched = allDeals.filter(d => {
+      const matched = filterDealsByContext(allDeals).filter(d => {
         const titleMatch = (d.t || '').toLowerCase().includes(q);
         const storeMatch = (d.b || d.s || '').toLowerCase().includes(q);
         const codeMatch = (d.code || '').toLowerCase().includes(q);
@@ -501,13 +563,14 @@ const baseUrl = "";
       if (labelSpan) labelSpan.textContent = `Load Next ${nextBatch} Deals`;
       if (leftSpan) leftSpan.textContent = `+${nextBatch}`;
 
-      if (countBadge) countBadge.textContent = `${totalCount} verified offers`;
+      if (countBadge) countBadge.textContent = `${totalCount} partner offers`;
 
       if (totalCount === 0) {
         emptyState?.classList.remove('hidden');
       } else {
         emptyState?.classList.add('hidden');
       }
+      applyContextFilters();
     }
 
     // Unified Filter Router
@@ -544,22 +607,6 @@ const baseUrl = "";
         reinitializeGridInteractions();
       }
 
-      // Geo-First Sorting: If a specific region is active, prioritize matching deals to the top of the grid
-      if (gridContainer && currentRegion && currentRegion !== 'ALL' && currentRegion !== 'GLOBAL') {
-        const dealElements = Array.from(gridContainer.children);
-        if (dealElements.length > 0) {
-          dealElements.sort((a, b) => {
-            const aRegs = (a.getAttribute('data-regions') || 'GLOBAL').split(',');
-            const bRegs = (b.getAttribute('data-regions') || 'GLOBAL').split(',');
-            const aMatch = aRegs.includes(currentRegion) ? 1 : 0;
-            const bMatch = bRegs.includes(currentRegion) ? 1 : 0;
-            return bMatch - aMatch;
-          });
-          dealElements.forEach(el => gridContainer.appendChild(el));
-          reinitializeGridInteractions();
-        }
-      }
-
       updatePaginationUI(cards.length, totalCatalogDeals, false);
     }
 
@@ -567,7 +614,7 @@ const baseUrl = "";
     async function loadNextCatalogChunk() {
       if (isLoadingChunk) return;
       if (currentLoadedPage >= totalPagesCount) {
-        showToast('All verified partner offers are currently loaded!');
+        showToast('All partner offers are currently loaded!');
         return;
       }
 
@@ -577,7 +624,7 @@ const baseUrl = "";
       const originalText = labelSpan ? labelSpan.textContent : 'Load Next 24 Deals';
 
       isLoadingChunk = true;
-      if (labelSpan) labelSpan.textContent = 'Loading verified deals...';
+      if (labelSpan) labelSpan.textContent = 'Loading partner offers...';
       if (btn) btn.style.pointerEvents = 'none';
 
       try {
@@ -593,7 +640,7 @@ const baseUrl = "";
 
           reinitializeGridInteractions();
           updatePaginationUI(cards.length, totalCatalogDeals, false);
-          showToast(`Loaded 24 more verified offers (${Math.min(currentLoadedPage * PAGE_SIZE, totalCatalogDeals)} of ${totalCatalogDeals})`);
+          showToast(`Loaded 24 more partner offers (${Math.min(currentLoadedPage * PAGE_SIZE, totalCatalogDeals)} of ${totalCatalogDeals})`);
 
           if (currentLoadedPage < totalPagesCount) {
             const prefetchUrl = `/api/deals-chunks/${currentLoadedPage + 1}.json`;
@@ -668,7 +715,7 @@ const baseUrl = "";
       const currentTotal = currentCategory === 'ALL' ? totalCatalogDeals : currentCategoryTotalDeals;
       updatePaginationUI(cards.length, currentTotal, currentCategory !== 'ALL');
       if (btn) btn.innerHTML = '<span>Reveal All</span><span class="text-[10px] text-slate-400 font-mono">⌘</span>';
-      showToast(`All ${cards.length} verified partner deals revealed!`);
+      showToast(`All ${cards.length} partner deals revealed!`);
     });
 
 
@@ -740,6 +787,9 @@ const baseUrl = "";
 
       filterDeals();
     }
+
+    document.getElementById('resetRegionToWorldwideBtn')?.addEventListener('click', () => applySelectedRegion('GLOBAL'));
+    document.getElementById('contextResetRegionBtn')?.addEventListener('click', () => applySelectedRegion('GLOBAL'));
 
     // Region & Geo Buttons
     document.querySelectorAll('.region-filter-btn').forEach(btn => {
@@ -1030,7 +1080,7 @@ const baseUrl = "";
                   <div class="truncate">
                     <div class="text-xs font-bold text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition truncate">${s.name}</div>
                     <div class="text-[10px] text-slate-500 dark:text-slate-400 font-medium truncate flex items-center gap-1.5">
-                      <span class="text-emerald-600 dark:text-emerald-400 font-bold">${count > 0 ? count + ' verified deal' + (count > 1 ? 's' : '') : 'Active store'}</span>
+                      <span class="text-emerald-600 dark:text-emerald-400 font-bold">${count > 0 ? count + ' partner offer' + (count > 1 ? 's' : '') : 'Active store'}</span>
                       <span>·</span>
                       <span class="truncate">${s.category || 'Specialty'}</span>
                     </div>
@@ -1091,7 +1141,8 @@ const baseUrl = "";
               domain: domain,
               badge: d.badge,
               affiliateUrl: d.affiliateUrl,
-              successRate: d.successRate
+              expiryDate: d.expiryDate,
+              isEvergreen: d.isEvergreen
             }).replace(/"/g, '&quot;');
 
             return `
@@ -1427,10 +1478,8 @@ const baseUrl = "";
       filterDeals();
     }
 
-    // Apply stored region on initial page mount (syncs UI & checkmarks without re-dispatching)
-    if (currentRegion !== 'ALL' && currentRegion !== 'GLOBAL') {
-      applySelectedRegion(currentRegion, true);
-    }
+    // Apply stored region and language filters before the first interactive view.
+    applySelectedRegion(currentRegion, true);
 
     // Micro-animation choreography for Hero Section & Deal of the Day Card
     (function initHeroEntranceAnimation() {

@@ -1,17 +1,15 @@
 /**
  * Autonomous IndexNow SEO Pinger for PromoRadar
- * Reads sitemap files from deals-portal/dist/
- * and submits URLs in batches to https://api.indexnow.org/indexnow
+ * Reads the live SSR sitemap and submits URLs in batches to IndexNow.
  */
 
-const fs = require('fs');
-const path = require('path');
 const https = require('https');
 
-const HOST = 'promoradar.store';
+const SITE_URL = process.env.PROMORADAR_BASE_URL || 'https://promoradar.store';
+const HOST = new URL(SITE_URL).hostname;
 const KEY = 'e2d6b384a51e44f8b03046f890cf51a2';
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
-const DIST_DIR = path.resolve(__dirname, '../deals-portal/dist');
+const SITEMAP_URL = new URL('/sitemap.xml', SITE_URL).href;
 
 function extractUrlsFromXml(xmlContent) {
   const urls = [];
@@ -23,35 +21,18 @@ function extractUrlsFromXml(xmlContent) {
   return urls;
 }
 
-function collectAllSitemapUrls() {
-  const allUrls = new Set();
-  if (!fs.existsSync(DIST_DIR)) {
-    console.warn(`[IndexNow] dist dir does not exist at ${DIST_DIR}`);
-    return [];
+async function collectAllSitemapUrls() {
+  const response = await fetch(SITEMAP_URL, {
+    signal: AbortSignal.timeout(15000)
+  });
+  if (!response.ok) {
+    throw new Error(`Live sitemap returned HTTP ${response.status}: ${SITEMAP_URL}`);
   }
 
-  const files = fs.readdirSync(DIST_DIR);
-  const sitemapFiles = files.filter(f => f.startsWith('sitemap') && f.endsWith('.xml'));
-
-  console.log(`[IndexNow] Found sitemap files:`, sitemapFiles);
-
-  for (const file of sitemapFiles) {
-    const fullPath = path.join(DIST_DIR, file);
-    try {
-      const content = fs.readFileSync(fullPath, 'utf8');
-      const urls = extractUrlsFromXml(content);
-      for (const u of urls) {
-        // If sitemap points to sub-sitemaps, skip or parse them
-        if (u.endsWith('.xml')) continue;
-        allUrls.add(u);
-      }
-    } catch (err) {
-      console.error(`[IndexNow] Error reading sitemap ${file}:`, err.message);
-    }
-  }
-
-  // Also verify /compare/ and /stores/ URLs directly if sitemap is an index
-  return Array.from(allUrls);
+  const urls = [...new Set(extractUrlsFromXml(await response.text()))];
+  if (!urls.length) throw new Error('Live sitemap contains no URLs.');
+  console.log(`[IndexNow] Read ${urls.length} URLs from ${SITEMAP_URL}`);
+  return urls;
 }
 
 function postToIndexNow(urlList) {
@@ -103,13 +84,8 @@ function postToIndexNow(urlList) {
 
 async function pingIndexNow() {
   console.log(`📡 [IndexNow] Starting SEO Index Pinger for ${HOST}...`);
-  const urls = collectAllSitemapUrls();
+  const urls = await collectAllSitemapUrls();
   console.log(`📊 [IndexNow] Collected ${urls.length} target URLs from sitemaps.`);
-
-  if (urls.length === 0) {
-    console.log(`ℹ️ [IndexNow] No URLs found. Skipping ping.`);
-    return;
-  }
 
   // IndexNow allows up to 10,000 URLs per post
   const BATCH_SIZE = 1000;

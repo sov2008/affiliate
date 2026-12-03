@@ -2,22 +2,25 @@ const fs = require('fs');
 const path = require('path');
 
 function getAstroCssFiles(distDir) {
-  const astroDir = path.join(distDir, '_astro');
+  const astroDir = path.join(distDir, 'client', '_astro');
   if (!fs.existsSync(astroDir)) return [];
   return fs.readdirSync(astroDir).filter(f => f.endsWith('.css')).sort();
 }
 
 function injectMissingCss(distDir) {
   const cssFiles = getAstroCssFiles(distDir);
-  console.log('Detected CSS files in _astro:', cssFiles);
+  console.log('Detected CSS files in dist/client/_astro:', cssFiles);
   if (cssFiles.length === 0) {
-    console.error('No CSS files found in _astro!');
+    console.error('No CSS files found in dist/client/_astro!');
     return false;
   }
 
-  // Generate link tags (Footer.css first for main tailwind layer, then index.css for scoped)
-  // Or in alphabetical order: Footer.*.css, index.*.css
   const linkTags = cssFiles.map(f => `<link rel="stylesheet" href="/_astro/${f}">`).join('');
+  const clientDir = path.join(distDir, 'client');
+  if (!fs.existsSync(clientDir)) {
+    console.error(`Astro client output not found at ${clientDir}`);
+    return false;
+  }
 
   function walk(dir) {
     const list = fs.readdirSync(dir);
@@ -28,10 +31,8 @@ function injectMissingCss(distDir) {
         walk(fullPath);
       } else if (file.endsWith('.html')) {
         let content = fs.readFileSync(fullPath, 'utf8');
-        // Check if local _astro css is already linked
         const hasAstroCss = cssFiles.some(f => content.includes(f));
         if (!hasAstroCss) {
-          // Inject right before </head>
           if (content.includes('</head>')) {
             content = content.replace('</head>', `${linkTags}</head>`);
             fs.writeFileSync(fullPath, content, 'utf8');
@@ -41,8 +42,8 @@ function injectMissingCss(distDir) {
     });
   }
 
-  walk(distDir);
-  console.log('CSS injection complete for all HTML files in', distDir);
+  walk(clientDir);
+  console.log('CSS injection complete for client HTML files in', clientDir);
   return true;
 }
 
@@ -53,7 +54,7 @@ if (require.main === module) {
       targetDir = path.join(targetDir, 'dist');
     }
   }
-  injectMissingCss(targetDir);
+  if (!injectMissingCss(targetDir)) process.exitCode = 1;
 }
 
 module.exports = { injectMissingCss, getAstroCssFiles };

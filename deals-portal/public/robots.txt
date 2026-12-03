@@ -6,6 +6,8 @@ Allow: /stores/
 Allow: /categories/
 Allow: /blog/
 Disallow: /go/
+Disallow: /api/
+Disallow: /account
 
 # AI Search & Answer Engine Crawlers
 User-agent: OAI-SearchBot
@@ -14,6 +16,8 @@ Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /stores/
 Disallow: /go/
+Disallow: /api/
+Disallow: /account
 
 User-agent: ChatGPT-User
 Allow: /
@@ -21,6 +25,8 @@ Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /stores/
 Disallow: /go/
+Disallow: /api/
+Disallow: /account
 
 User-agent: PerplexityBot
 Allow: /
@@ -28,6 +34,8 @@ Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /stores/
 Disallow: /go/
+Disallow: /api/
+Disallow: /account
 
 User-agent: ClaudeBot
 Allow: /
@@ -35,6 +43,8 @@ Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /stores/
 Disallow: /go/
+Disallow: /api/
+Disallow: /account
 
 User-agent: Google-Extended
 Allow: /
@@ -42,5 +52,7 @@ Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /stores/
 Disallow: /go/
+Disallow: /api/
+Disallow: /account
 
-Sitemap: https://promoradar.store/sitemap-index.xml
+Sitemap: https://promoradar.store/sitemap.xml

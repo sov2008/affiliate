@@ -25,26 +25,48 @@
       activeDealData = data;
 
       document.getElementById('modalStoreName').textContent = data.storeName || 'Store';
-      document.getElementById('modalDiscountBadge').textContent = data.badge || 'Verified';
+      document.getElementById('modalDiscountBadge').textContent = data.badge || 'Partner Offer';
       document.getElementById('modalDealTitle').textContent = data.title || '';
       document.getElementById('modalDealDesc').textContent = data.desc || '';
       document.getElementById('modalCodeText').textContent = data.code || 'ACTIVATED_DEAL';
       document.getElementById('modalOutboundBtnLabel').textContent = `Go to ${data.storeName} Official Store ↗`;
 
-      // Set reliability score dynamically
-      const relScore = document.getElementById('modalReliabilityScore');
-      if (relScore) {
-        relScore.textContent = data.successRate || '99.2% Stability';
+      const sourceEl = document.getElementById('modalOfferSource');
+      if (sourceEl) {
+        const source = typeof data.source === 'string' && data.source.trim()
+          ? data.source.trim()
+          : typeof data.network === 'string' && data.network.trim()
+            ? data.network.trim()
+            : 'Partner offer';
+        sourceEl.textContent = source;
       }
 
-      // Update Live Pulse ping
-      const pulseStatusEl = document.getElementById('modalPulseStatusText');
-      const hashStr = (data.title || '') + (data.storeName || '');
-      let hashVal = 0;
-      for (let i = 0; i < hashStr.length; i++) { hashVal = (hashVal << 5) - hashVal + hashStr.charCodeAt(i); hashVal |= 0; }
-      const minAgo = (Math.abs(hashVal) % 40) + 5;
-      if (pulseStatusEl) {
-        pulseStatusEl.textContent = `Pulse: Tested ${minAgo}m ago`;
+      const expiryEl = document.getElementById('modalOfferExpiry');
+      const expirySeparator = document.getElementById('modalOfferExpirySeparator');
+      const expiryValue = typeof data.expiryDate === 'string' ? data.expiryDate.trim() : '';
+      const expiryDate = expiryValue.match(/^(\d{4}-\d{2}-\d{2})/);
+      let hasValidExpiry = false;
+      if (expiryDate) {
+        const [year, month, day] = expiryDate[1].split('-').map(Number);
+        const parsedDate = new Date(Date.UTC(year, month - 1, day));
+        hasValidExpiry = parsedDate.getUTCFullYear() === year
+          && parsedDate.getUTCMonth() === month - 1
+          && parsedDate.getUTCDate() === day;
+      }
+      if (expiryEl && expirySeparator) {
+        if (hasValidExpiry) {
+          expiryEl.textContent = `Valid until ${expiryDate[1]}`;
+          expiryEl.classList.remove('hidden');
+          expirySeparator.classList.remove('hidden');
+        } else if (data.isEvergreen === true && !expiryValue) {
+          expiryEl.textContent = 'Ongoing offer';
+          expiryEl.classList.remove('hidden');
+          expirySeparator.classList.remove('hidden');
+        } else {
+          expiryEl.textContent = '';
+          expiryEl.classList.add('hidden');
+          expirySeparator.classList.add('hidden');
+        }
       }
 
       // Hide or show code box based on whether code exists
@@ -56,7 +78,7 @@
         document.getElementById('modalCodeStatusTag').textContent = 'ACTIVATED AT CHECKOUT';
       } else {
         if (copyBtn) copyBtn.style.display = 'flex';
-        document.getElementById('modalCodeStatusTag').textContent = 'ACTIVE & VERIFIED';
+        document.getElementById('modalCodeStatusTag').textContent = 'CODE LISTED';
       }
 
       // Resolve brand logo
@@ -171,7 +193,7 @@
       const shareUrl = data.storeSlug
         ? `${window.location.origin}/stores/${data.storeSlug}/`
         : window.location.href;
-      const shareText = `Get ${data.badge || 'Verified Discount'} at ${data.storeName || 'Store'}: ${data.title || ''}`;
+      const shareText = `Get ${data.badge || 'Partner Offer'} at ${data.storeName || 'Store'}: ${data.title || ''}`;
 
       const telegramBtn = document.getElementById('modalShareTelegramBtn');
       if (telegramBtn) {
@@ -185,11 +207,11 @@
       // Dispatch tracking event with rich metadata for sticky redemption bar
       window.dispatchEvent(new CustomEvent('promoradar_deal_revealed', {
         detail: {
-          code: data.code || 'VERIFIED_DEAL',
+          code: data.code || '',
           store: data.storeName || 'Partner Store',
           storeName: data.storeName || 'Partner Store',
           storeSlug: data.storeSlug || '',
-          badge: data.badge || 'Verified Deal',
+          badge: data.badge || 'Partner Offer',
           affiliateUrl: finalUrl,
           domain: domain,
           title: data.title || ''
@@ -237,7 +259,7 @@
         ? `${window.location.origin}/stores/${activeDealData.storeSlug}/`
         : window.location.href;
       const shareTitle = `${activeDealData.storeName || 'Store'} Promo Code & Deals | PromoRadar`;
-      const shareText = `Get ${activeDealData.badge || 'Verified Discount'} at ${activeDealData.storeName || 'Store'}: ${activeDealData.title || ''}`;
+      const shareText = `Get ${activeDealData.badge || 'Partner Offer'} at ${activeDealData.storeName || 'Store'}: ${activeDealData.title || ''}`;
 
       if (navigator.share) {
         navigator.share({
@@ -290,7 +312,7 @@
           dealTitle: activeDealData.title || '',
           dealCode: activeDealData.code || '',
           dealUrl: activeDealData.affiliateUrl || window.location.href,
-          badge: activeDealData.badge || 'Verified'
+          badge: activeDealData.badge || 'Partner Offer'
         });
       }
     });
@@ -304,9 +326,7 @@
         }
         if (voteFeedback) {
           voteFeedback.classList.remove('hidden');
-          voteFeedback.textContent = voteType === 'up'
-            ? '✓ Thank you! Verified as working for today.'
-            : '✓ Thank you! Reported to our editors for review.';
+          voteFeedback.textContent = 'Thanks for sharing your feedback.';
         }
       });
     });

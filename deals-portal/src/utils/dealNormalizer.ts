@@ -498,6 +498,14 @@ export function isRealPromoCode(code?: string | null): boolean {
   return true;
 }
 
+export function isIndexableStore(
+  store: Pick<UniqueCleanStore, 'slug'>,
+  activeDeals: readonly { code?: string | null }[]
+): boolean {
+  return Boolean(store.slug.trim())
+    && (activeDeals.length >= 2 || activeDeals.some(deal => isRealPromoCode(deal.code)));
+}
+
 export const isValidPromoCode = isRealPromoCode;
 
 export function getOfferExpiryTimestamp(expiryDate?: string | null): number | null {

@@ -1,10 +1,40 @@
 ---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { COUPONS_DATA, STORES_DATA } from '../../data/couponsData';
+import { getUniqueCleanStores } from '../../utils/dealNormalizer';
+import { isLegacyRemovedSlug } from '../../utils/legacySlugs';
+
 export const prerender = false;
 
-const slug = Astro.params.slug;
-if (!slug) {
-  return Astro.redirect('/stores/', 301);
+const slug = (Astro.params.slug || '').trim().toLowerCase();
+const store = getUniqueCleanStores(STORES_DATA, COUPONS_DATA)
+  .find(item => item.slug === slug || item.originalSlug === slug);
+
+if (store) {
+  return Astro.redirect(`/stores/${encodeURIComponent(store.slug)}/`, 301);
 }
 
-return Astro.redirect(`/stores/${encodeURIComponent(slug)}/`, 301);
+const isRemovedLegacyRoute = isLegacyRemovedSlug(slug);
+Astro.response.status = isRemovedLegacyRoute ? 410 : 404;
 ---
+
+<BaseLayout
+  title={isRemovedLegacyRoute ? 'Store Page Removed | PromoRadar' : 'Store Not Found | PromoRadar'}
+  description={isRemovedLegacyRoute ? 'This legacy merchant page has been removed.' : 'This store is not in the current merchant catalog.'}
+  activePath="/stores"
+  robots={isRemovedLegacyRoute ? 'noindex, nofollow' : 'noindex, follow'}
+>
+  <Header activePath="/stores" />
+  <main class="flex-1 mx-auto w-full max-w-3xl px-4 py-16 text-center">
+    <h1 class="text-3xl font-bold text-slate-900 dark:text-white">
+      {isRemovedLegacyRoute ? 'This store page has been removed' : 'Store not found'}
+    </h1>
+    <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">
+      {isRemovedLegacyRoute ? 'This legacy merchant listing is no longer available.' : 'This store is not in the current merchant catalog.'}
+    </p>
+    <a href="/stores/" class="mt-6 inline-flex rounded-xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white">Browse current stores</a>
+  </main>
+  <Footer />
+</BaseLayout>

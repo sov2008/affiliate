@@ -6,6 +6,7 @@ import { STORE_DOMAINS_MAP } from '../data/storeDomains';
 import { STORE_PRODUCTS, type StoreProduct } from '../data/productsData';
 import { PROMOTIONAL_BANNERS } from '../data/promotionalBanners';
 import { cleanBrandName, normalizeDiscountBadge, deduplicateProducts, isRealPromoCode } from '../utils/dealNormalizer';
+import { selectDiverseProducts } from '../utils/productShowcase';
 import { getStoreAllowedRegions, detectDealLanguage } from '../utils/regionFilter';
 
 interface Props {
@@ -33,7 +34,7 @@ const filteredProducts = allRawProducts.filter(p => {
 });
 
 // Deduplicate and curate top verified store products
-const curatedProducts = deduplicateProducts(filteredProducts).slice(0, 8);
+const curatedProducts = selectDiverseProducts(deduplicateProducts(filteredProducts), 8, 2);
 
 // 2. Tab 2: Expiring Soon Coupon Deals ({endingSoonDeals.length})
 
@@ -55,10 +56,10 @@ const softwareProducts = curatedProducts.filter(p => ['abelssoft', 'whokeys', 'n
           <div class="flex items-center gap-2">
             <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">Curated Merchant Spotlight</h2>
             <span class="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-500/30">
-              Verified Feeds
+              Curated Offers
             </span>
           </div>
-          <p class="text-xs text-slate-500 dark:text-slate-600 dark:text-slate-300 mt-0.5">Recommended partner products, top trending gear, and urgent verified vouchers</p>
+          <p class="text-xs text-slate-500 dark:text-slate-600 dark:text-slate-300 mt-0.5">Selected partner products and current offers</p>
         </div>
       </div>
 
@@ -104,8 +105,9 @@ const softwareProducts = curatedProducts.filter(p => ['abelssoft', 'whokeys', 'n
       <!-- Carousel controls subheader -->
       <div class="flex items-center justify-between mb-4">
         <div class="flex items-center gap-2">
-          <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Verified In-Stock Deals</span>
+          <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Curated partner products</span>
           <span class="text-[10px] font-semibold text-slate-600 dark:text-slate-600 dark:text-slate-300">• Tailored to your region &amp; preferences</span>
+          <span id="spotlightProductMatchCount" class="text-[10px] font-semibold text-slate-500 dark:text-slate-400"></span>
         </div>
         <div class="flex items-center gap-1.5">
           <button
@@ -116,7 +118,7 @@ const softwareProducts = curatedProducts.filter(p => ['abelssoft', 'whokeys', 'n
           >
             ‹
           </button>
-          <span id="spotlightProductPageIndicator" class="text-[11px] font-mono font-bold text-slate-500 dark:text-slate-600 dark:text-slate-300 px-1">1 / 4</span>
+          <span id="spotlightProductPageIndicator" class="text-[11px] font-mono font-bold text-slate-500 dark:text-slate-600 dark:text-slate-300 px-1">0 / 0</span>
           <button
             type="button"
             id="spotlightProductNextBtn"
@@ -133,12 +135,13 @@ const softwareProducts = curatedProducts.filter(p => ['abelssoft', 'whokeys', 'n
         {curatedProducts.map((item, idx) => {
           const cleanStore = cleanBrandName(item.storeSlug, undefined, item.title, item.storeSlug);
           const allowedRegs = getStoreAllowedRegions(item.storeSlug, cleanStore);
-          const initialHidden = idx >= 4 ? 'hidden' : '';
+          const itemLang = detectDealLanguage({ storeSlug: item.storeSlug, title: item.title, description: item.description });
 
           return (
             <article
-              class={`spotlight-product-card bg-slate-50 dark:bg-slate-800/50 hover:bg-white dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-4 flex flex-col justify-between transition-all group shadow-xs ${initialHidden}`}
+              class="spotlight-product-card hidden bg-slate-50 dark:bg-slate-800/50 hover:bg-white dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-4 flex flex-col justify-between transition-all group shadow-xs"
               data-regions={allowedRegs.join(',')}
+              data-lang={itemLang}
               data-store-slug={item.storeSlug}
               data-product-idx={idx}
             >
@@ -168,9 +171,8 @@ const softwareProducts = curatedProducts.filter(p => ['abelssoft', 'whokeys', 'n
                   <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 truncate">
                     {cleanStore}
                   </span>
-                  <span class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1 shrink-0">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                    Verified
+                  <span class="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 shrink-0">
+                    Partner pick
                   </span>
                 </div>
 
@@ -203,10 +205,17 @@ const softwareProducts = curatedProducts.filter(p => ['abelssoft', 'whokeys', 'n
           );
         })}
       </div>
+      <div id="spotlightNoProducts" class="hidden mt-4 text-center text-xs text-slate-500 dark:text-slate-400">
+        No partner products match this region and language.
+        <button type="button" class="spotlight-reset-worldwide ml-1 font-bold text-indigo-600 dark:text-indigo-400 underline underline-offset-2">Show Worldwide</button>
+      </div>
     </div>
 
     <!-- TAB 2 CONTENT: Expiring Soon Vouchers -->
     <div id="tabContentExpiring" class="spotlight-tab-panel mt-6 hidden animate-fadeIn">
+      <div class="mb-3 text-right text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+        <span id="spotlightExpiringMatchCount"></span>
+      </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {endingSoonDeals.slice(0, 8).map((deal, idx) => {
           const rawStore = deal.storeName;
@@ -220,7 +229,7 @@ const softwareProducts = curatedProducts.filter(p => ['abelssoft', 'whokeys', 'n
 
           return (
             <div
-              class="spotlight-expiring-card bg-slate-50 dark:bg-slate-800/50 hover:bg-white dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-4 flex flex-col justify-between transition-all group shadow-xs"
+              class="spotlight-expiring-card hidden bg-slate-50 dark:bg-slate-800/50 hover:bg-white dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-4 flex flex-col justify-between transition-all group shadow-xs"
               data-regions={allowedRegs.join(',')}
               data-lang={dealLang}
             >
@@ -263,7 +272,9 @@ const softwareProducts = curatedProducts.filter(p => ['abelssoft', 'whokeys', 'n
                       storeSlug: deal.storeSlug,
                       domain: STORE_DOMAINS_MAP[deal.storeSlug] || deal.storeSlug + '.com',
                       badge: badge,
-                      affiliateUrl: deal.affiliateUrl
+                      affiliateUrl: deal.affiliateUrl,
+                      expiryDate: deal.expiryDate,
+                      isEvergreen: deal.isEvergreen
                     })}
                   >
                     <span class="flex items-center gap-1.5">
@@ -287,7 +298,9 @@ const softwareProducts = curatedProducts.filter(p => ['abelssoft', 'whokeys', 'n
                       storeSlug: deal.storeSlug,
                       domain: STORE_DOMAINS_MAP[deal.storeSlug] || deal.storeSlug + '.com',
                       badge: badge,
-                      affiliateUrl: deal.affiliateUrl
+                      affiliateUrl: deal.affiliateUrl,
+                      expiryDate: deal.expiryDate,
+                      isEvergreen: deal.isEvergreen
                     })}
                   >
                     <span>Activate Deal</span>
@@ -298,6 +311,10 @@ const softwareProducts = curatedProducts.filter(p => ['abelssoft', 'whokeys', 'n
             </div>
           );
         })}
+      </div>
+      <div id="spotlightNoExpiringDeals" class="hidden mt-4 text-center text-xs text-slate-500 dark:text-slate-400">
+        No expiring offers match this region and language.
+        <button type="button" class="spotlight-reset-worldwide ml-1 font-bold text-indigo-600 dark:text-indigo-400 underline underline-offset-2">Show Worldwide</button>
       </div>
     </div>
 
@@ -310,18 +327,17 @@ const softwareProducts = curatedProducts.filter(p => ['abelssoft', 'whokeys', 'n
         <div class="space-y-3 flex-1 min-w-0 relative z-10 text-center lg:text-left">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs font-bold">
             <span>🛡️</span>
-            <span>OFFICIAL SOFTWARE PARTNER SPOTLIGHT</span>
+            <span>PARTNER SOFTWARE OFFERS</span>
           </div>
           <h3 class="text-xl sm:text-2xl font-black text-white tracking-tight">
-            Abelssoft PC Clean &amp; Tuneup Suite — Up to 50% Off
+            Abelssoft PC Tools &amp; Utilities
           </h3>
           <p class="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-            Direct partner pricing on premium German utility software. Speed up Windows boot times, optimize registry, and remove tracking bloatware with verified lifetime licenses.
+            Browse current partner offers on software for PC cleanup and maintenance. Review the merchant's product details before purchase.
           </p>
           <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2 text-xs text-slate-300 font-semibold">
-            <span class="flex items-center gap-1"><span class="text-emerald-400">✓</span> 100% Tested Discount</span>
-            <span class="flex items-center gap-1"><span class="text-emerald-400">✓</span> Instant License Delivery</span>
-            <span class="flex items-center gap-1"><span class="text-emerald-400">✓</span> 30-Day Guarantee</span>
+            <span class="flex items-center gap-1"><span class="text-emerald-400">✓</span> Digital software offers</span>
+            <span class="flex items-center gap-1"><span class="text-emerald-400">✓</span> Merchant product details</span>
           </div>
         </div>
 

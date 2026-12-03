@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const faqs = [
+  {
+    question: 'How do I use a promo code?',
+    answer: 'Copy the code shown on a deal card, open the linked merchant website, and enter the code in its checkout promo-code field. Offers without a code are activated through the merchant link.'
+  },
+  {
+    question: 'Why do some offers have no promo code?',
+    answer: 'Some discounts are applied by the merchant through the offer link or are already reflected in the listed deal. These offers can be opened directly without copying a code.'
+  },
+  {
+    question: 'How does PromoRadar handle offer expiry?',
+    answer: 'Offers are shown only while their catalog status and expiry date indicate that they are active. A store page may remain available when no active offers are listed, but it will not be included in the public store sitemap.'
+  },
+  {
+    question: 'Does PromoRadar receive a commission?',
+    answer: 'Some merchant links are affiliate links. If a purchase is made through one, PromoRadar may receive a commission; this does not add a fee to the shopper.'
+  }
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(faq => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: { '@type': 'Answer', text: faq.answer }
+  }))
+};
+---
+
+<BaseLayout
+  title="Frequently Asked Questions | PromoRadar"
+  description="Answers about using promo codes, direct deals, offer expiry, and affiliate links on PromoRadar."
+  activePath="/faq"
+  schemas={[faqSchema]}
+>
+  <Header activePath="/faq" />
+  <main class="flex-1 bg-slate-50 dark:bg-slate-950">
+    <div class="mx-auto max-w-4xl space-y-8 px-4 py-10 sm:px-6 sm:py-14">
+      <header class="space-y-3">
+        <p class="text-xs font-bold uppercase tracking-wider text-indigo-600">Help &amp; Transparency</p>
+        <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">Frequently Asked Questions</h1>
+        <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">Practical information about finding and using the offers listed on PromoRadar.</p>
+      </header>
+      <section class="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white px-6 dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
+        {faqs.map(faq => (
+          <article class="space-y-2 py-5">
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">{faq.question}</h2>
+            <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">{faq.answer}</p>
+          </article>
+        ))}
+      </section>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

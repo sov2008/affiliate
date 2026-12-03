@@ -5,6 +5,7 @@ import {
   getCanonicalStoreSlug,
   getOfferExpiryTimestamp,
   getStoreDealsBySlug,
+  isIndexableStore,
   isOfferActive,
   isJunkTestOffer,
   isRealPromoCode,
@@ -73,4 +74,24 @@ test('recognizes pseudo-codes as offers rather than copyable promo codes', () =>
     assert.equal(isRealPromoCode(code), false, `${JSON.stringify(code)} should not be a promo code`);
   }
   assert.equal(isRealPromoCode('SAVE20'), true);
+});
+
+test('indexes stores with a real code or at least two active offers', () => {
+  const store: UniqueCleanStore = {
+    canonicalBrand: 'Acme',
+    domain: 'acme.com',
+    slug: 'acme',
+    originalSlug: 'acme',
+    category: 'Retail',
+    shortDesc: '',
+    name: 'Acme'
+  };
+  const oneGenericDeal = makeDeal('generic', 'Acme', 'acme', 'Acme offer');
+  const oneCodeOffer = { ...oneGenericDeal, id: 'code', code: 'SAVE20' };
+  const secondGenericDeal = { ...oneGenericDeal, id: 'generic-2' };
+
+  assert.equal(isIndexableStore(store, [oneGenericDeal]), false);
+  assert.equal(isIndexableStore(store, [oneCodeOffer]), true);
+  assert.equal(isIndexableStore(store, [oneGenericDeal, secondGenericDeal]), true);
+  assert.equal(isIndexableStore(store, []), false);
 });

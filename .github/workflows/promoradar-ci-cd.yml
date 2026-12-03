@@ -7,6 +7,13 @@ on:
       - main
     paths:
       - 'deals-portal/**'
+      - 'scripts/catalog_validator.cjs'
+      - 'scripts/check_system_health.cjs'
+      - 'scripts/direct_deploy_promoradar.cjs'
+      - 'scripts/postbuild_inject_css.cjs'
+      - 'scripts/prepare_deploy_key.cjs'
+      - 'scripts/seo_index_pinger.cjs'
+      - 'ops/nginx-promoradar.conf'
       - '.github/workflows/promoradar-ci-cd.yml'
   pull_request:
     branches:
@@ -14,14 +21,22 @@ on:
       - main
     paths:
       - 'deals-portal/**'
+      - 'scripts/catalog_validator.cjs'
+      - 'scripts/check_system_health.cjs'
+      - 'scripts/direct_deploy_promoradar.cjs'
+      - 'scripts/postbuild_inject_css.cjs'
+      - 'scripts/prepare_deploy_key.cjs'
+      - 'scripts/seo_index_pinger.cjs'
+      - 'ops/nginx-promoradar.conf'
+      - '.github/workflows/promoradar-ci-cd.yml'
   workflow_dispatch:
 
 jobs:
   # ----------------------------------------------------
-  # 1. CI: Build, Validate 46 Static Pages & Schema.org
+  # 1. CI: Test and build the Astro SSR application
   # ----------------------------------------------------
   build-and-test:
-    name: 🧪 Build & Validate PromoRadar (Astro)
+    name: 🧪 Test & Build PromoRadar SSR
     runs-on: ubuntu-latest
 
     steps:
@@ -39,20 +54,31 @@ jobs:
         working-directory: deals-portal
         run: npm ci
 
-      - name: 🔨 Compile Production Static Build (Astro Build)
+      - name: 🧪 Run unit tests
+        working-directory: deals-portal
+        run: npx tsx --test src/utils/*.test.ts src/lib/auth/*.test.ts
+
+      - name: 🧹 Run catalog and SEO hygiene checks
+        working-directory: deals-portal
+        run: npm run test:hygiene
+
+      - name: 🔨 Build Astro SSR output
         working-directory: deals-portal
         run: npm run build
 
-      - name: 🔍 Verify Output Integrity, WebMCP & llms.txt
+      - name: 🔍 Verify SSR output, prerendered pages, assets & catalog
         run: |
           test -f deals-portal/dist/server/entry.mjs || { echo "❌ dist/server/entry.mjs missing"; exit 1; }
+          test -d deals-portal/dist/client/_astro || { echo "❌ dist/client/_astro missing"; exit 1; }
+          find deals-portal/dist/client/_astro -maxdepth 1 -type f -name '*.css' -print -quit | grep -q . || { echo "❌ SSR client CSS missing"; exit 1; }
           test -f deals-portal/dist/client/stores/index.html || { echo "❌ dist/client/stores/index.html missing"; exit 1; }
+          test -f deals-portal/dist/client/blog/index.html || { echo "❌ dist/client/blog/index.html missing"; exit 1; }
           test -f deals-portal/dist/client/llms.txt || { echo "❌ dist/client/llms.txt missing"; exit 1; }
           test -f deals-portal/dist/client/llms-full.txt || { echo "❌ dist/client/llms-full.txt missing"; exit 1; }
           test -f deals-portal/dist/client/scripts/webmcp-bridge.js || { echo "❌ dist/client/scripts/webmcp-bridge.js missing"; exit 1; }
-          test -f deals-portal/dist/client/sitemap-0.xml || { echo "❌ dist/client/sitemap-0.xml missing"; exit 1; }
+          find deals-portal/dist/server -type f -name '*sitemap*.mjs' -print -quit | grep -q . || { echo "❌ SSR sitemap route bundle missing"; exit 1; }
           node scripts/catalog_validator.cjs
-          echo "✅ All core static pages, WebMCP, llms.txt, and catalog validator passed successfully!"
+          echo "✅ SSR entry, client assets, prerendered routes, sitemap route, and catalog validator passed."
 
       - name: 📦 Archive Build Artifacts
         uses: actions/upload-artifact@v4
@@ -62,10 +88,10 @@ jobs:
           retention-days: 7
 
   # ----------------------------------------------------
-  # 2. CD: Automated Deployment to DigitalOcean Droplet
+  # 2. CD: Automated Deployment to Contabo
   # ----------------------------------------------------
   deploy:
-    name: 🚀 Deploy to DigitalOcean (178.128.199.28)
+    name: 🚀 Deploy to Contabo
     needs: build-and-test
     if: github.ref == 'refs/heads/promoradar-portal' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
@@ -89,18 +115,29 @@ jobs:
       - name: 📦 Install Deploy Dependencies
         run: npm ci
 
+      # Runtime application secrets stay in /var/lib/promoradar/.env on the server.
+      - name: 🔐 Verify required Contabo deployment secrets
+        env:
+          PROMORADAR_SSH_HOST: ${{ secrets.DO_HOST }}
+          PROMORADAR_SSH_USER: ${{ secrets.DO_USER }}
+          PROMORADAR_SSH_KEY: ${{ secrets.DO_SSH_KEY }}
+        run: |
+          test -n "$PROMORADAR_SSH_HOST" || { echo "❌ Missing GitHub Secret DO_HOST"; exit 1; }
+          test -n "$PROMORADAR_SSH_USER" || { echo "❌ Missing GitHub Secret DO_USER"; exit 1; }
+          test -n "$PROMORADAR_SSH_KEY" || { echo "❌ Missing GitHub Secret DO_SSH_KEY"; exit 1; }
+
       - name: 🔒 Prepare and Validate Production SSH Key
         env:
-          DO_SSH_KEY: ${{ secrets.DO_SSH_KEY }}
+          PROMORADAR_SSH_PRIVATE_KEY: ${{ secrets.DO_SSH_KEY }}
         run: |
           node scripts/prepare_deploy_key.cjs "$RUNNER_TEMP/promoradar_deploy_key"
           ssh-keygen -y -f "$RUNNER_TEMP/promoradar_deploy_key" >/dev/null
 
-      - name: 🚀 Atomically Deploy to DigitalOcean
+      - name: 🚀 Deploy SSR build
         env:
-          DO_SSH_HOST: ${{ secrets.DO_HOST || '178.128.199.28' }}
-          DO_SSH_USER: ${{ secrets.DO_USER || 'root' }}
-          DO_SSH_KEY_PATH: ${{ runner.temp }}/promoradar_deploy_key
+          PROMORADAR_SSH_HOST: ${{ secrets.DO_HOST }}
+          PROMORADAR_SSH_USER: ${{ secrets.DO_USER }}
+          PROMORADAR_SSH_KEY_PATH: ${{ runner.temp }}/promoradar_deploy_key
         run: |
           test -f deals-portal/dist/server/entry.mjs
           node scripts/direct_deploy_promoradar.cjs

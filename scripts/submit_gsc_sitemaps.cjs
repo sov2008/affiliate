@@ -15,7 +15,7 @@ async function submitSitemaps() {
   const sites = [
     {
       siteUrl: 'sc-domain:promoradar.store',
-      feedpath: 'https://promoradar.store/sitemap-index.xml'
+      feedpath: 'https://promoradar.store/sitemap.xml'
     },
     {
       siteUrl: 'sc-domain:flirtcheck.site',

@@ -15,7 +15,7 @@ function normalizePrivateKey(value) {
     .replace(/\r/g, '\n');
 
   if (!/^-----BEGIN (?:OPENSSH |RSA |EC |DSA )?PRIVATE KEY-----$/m.test(key)) {
-    throw new Error('DO_SSH_KEY must contain a supported OpenSSH or PEM private key.');
+    throw new Error('PROMORADAR_SSH_PRIVATE_KEY must contain a supported OpenSSH or PEM private key.');
   }
 
   return `${key.trim()}\n`;
@@ -31,7 +31,7 @@ function prepareDeployKey(value, destination) {
 
 if (require.main === module) {
   try {
-    prepareDeployKey(process.env.DO_SSH_KEY, process.argv[2]);
+    prepareDeployKey(process.env.PROMORADAR_SSH_PRIVATE_KEY, process.argv[2]);
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;
