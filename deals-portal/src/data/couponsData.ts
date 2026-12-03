@@ -27,6 +27,9 @@ export interface Coupon {
   isExclusive: boolean;
   isVerified: boolean;
   expiryDate: string;
+  isEvergreen?: boolean;
+  status?: string;
+  type?: 'coupon' | 'deal';
   affiliateUrl: string;
   storeLogoText?: string;
   terms?: string;

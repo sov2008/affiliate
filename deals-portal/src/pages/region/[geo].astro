@@ -9,6 +9,7 @@ import {
   isJunkTestOffer,
   resolveSmartCategory,
   extractSmartDiscountBadge,
+  isRealPromoCode,
   getUniqueCleanStores,
   getCanonicalStoreSlug,
   normalizeExpiryDate
@@ -133,6 +134,7 @@ const regionDeals = validCoupons.filter(deal => {
   const identity = resolveMerchantIdentity(d);
   return {
     ...d,
+    code: isRealPromoCode(d.code) ? d.code : '',
     cleanBrand: identity.brand,
     canonicalSlug: getCanonicalStoreSlug(identity.brand),
     resolvedDomain: identity.domain,
@@ -140,8 +142,8 @@ const regionDeals = validCoupons.filter(deal => {
     normalizedExpiry: normalizeExpiryDate(d.expiryDate)
   };
 }).sort((a, b) => {
-  const aHasCode = a.code && a.code.trim().length > 0 ? 1 : 0;
-  const bHasCode = b.code && b.code.trim().length > 0 ? 1 : 0;
+  const aHasCode = isRealPromoCode(a.code) ? 1 : 0;
+  const bHasCode = isRealPromoCode(b.code) ? 1 : 0;
   return bHasCode - aHasCode;
 });
 
@@ -272,7 +274,7 @@ const pageSchemas = [breadcrumbSchema, offersListSchema];
     <!-- Deals Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
       {regionDeals.map((deal) => {
-        const isCode = deal.code && deal.code.trim().length > 0;
+        const isCode = isRealPromoCode(deal.code);
         return (
           <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between shadow-xs hover:shadow-md transition">
             <div>

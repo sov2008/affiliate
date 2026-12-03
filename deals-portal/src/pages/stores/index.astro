@@ -5,18 +5,19 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import BrandLogo from '../../components/BrandLogo.astro';
 import { STORES_DATA, COUPONS_DATA } from '../../data/couponsData';
-import { resolveMerchantIdentity, isJunkTestOffer, resolveSmartCategory, getUniqueCleanStores, getCanonicalStoreSlug, isValidPromoCode } from '../../utils/dealNormalizer';
+import { resolveMerchantIdentity, isJunkTestOffer, isOfferActive, resolveSmartCategory, getUniqueCleanStores, getCanonicalStoreSlug, isRealPromoCode } from '../../utils/dealNormalizer';
 
 export const prerender = true;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 // Filter and deduplicate stores with unified canonical slugs
-const cleanStores = getUniqueCleanStores(STORES_DATA);
+const activeCoupons = COUPONS_DATA.filter(offer => isOfferActive(offer));
+const cleanStores = getUniqueCleanStores(STORES_DATA, activeCoupons);
 
 // Group coupons by canonical store key
 const storeCouponsMap: Record<string, typeof COUPONS_DATA> = {};
-for (const c of COUPONS_DATA) {
+for (const c of activeCoupons) {
   if (isJunkTestOffer(c.storeName, c.title)) continue;
   const identity = resolveMerchantIdentity(c);
   const canonKey = identity.brand.toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -47,10 +48,8 @@ const storeCategories = Array.from(new Set(cleanStores.map(s => s.category))).fi
 // Alphabet letters A-Z that exist
 const alphabetLetters = ['ALL', '#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')];
 
-const today = new Date().toISOString().slice(0, 10);
-const featuredOffer = COUPONS_DATA.find(offer =>
+const featuredOffer = activeCoupons.find(offer =>
   offer.id.startsWith('net_') &&
-  offer.expiryDate >= today &&
   Boolean(offer.affiliateUrl)
 );
 
@@ -63,9 +62,9 @@ if (!featuredStore) {
   throw new Error(`Featured offer references an unknown store: ${featuredOffer.storeSlug}`);
 }
 const featuredCanonKey = featuredStore.canonicalBrand.toLowerCase().replace(/[^a-z0-9]/g, '');
-const featuredCoupons = (storeCouponsMap[featuredCanonKey] || []).filter(offer => offer.expiryDate >= today);
+const featuredCoupons = storeCouponsMap[featuredCanonKey] || [];
 const featuredMaxDiscount = getMaxDiscount(featuredCanonKey);
-const featuredCode = isValidPromoCode(featuredOffer.code) ? featuredOffer.code : '';
+const featuredCode = isRealPromoCode(featuredOffer.code) ? featuredOffer.code : '';
 const featuredMaskedCode = featuredCode ? `••• ${featuredCode.slice(-3)}` : 'NO CODE';
 ---
 

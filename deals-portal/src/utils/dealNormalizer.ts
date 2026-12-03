@@ -1,5 +1,6 @@
 import { STORES_DATA, COUPONS_DATA } from '../data/couponsData';
 import { STORE_DOMAINS_MAP, getStoreDomain } from '../data/storeDomains';
+import promoCodePlaceholders from '../data/promoCodePlaceholders.json';
 import {
   sanitizeStoreName,
   isValidBrandName,
@@ -390,8 +391,8 @@ export function diversifyDealsFeed<T extends { cleanBrand?: string; code?: strin
   // Sort inside each bucket: code first, then %/$ discount
   for (const b of buckets.values()) {
     b.deals.sort((a, bDeal) => {
-      const aHasCode = a.code && a.code.trim().length > 0 ? 1 : 0;
-      const bHasCode = bDeal.code && bDeal.code.trim().length > 0 ? 1 : 0;
+      const aHasCode = isRealPromoCode(a.code) ? 1 : 0;
+      const bHasCode = isRealPromoCode(bDeal.code) ? 1 : 0;
       if (aHasCode !== bHasCode) return bHasCode - aHasCode;
 
       const aHasNumber = /(\d+%|\$\d+|€\d+)/.test(a.discountBadge || a.badge || '') ? 1 : 0;
@@ -485,17 +486,64 @@ export function getBrandGradient(brand = ''): string {
   return MONOGRAM_GRADIENTS[code % MONOGRAM_GRADIENTS.length];
 }
 
-const PLACEHOLDER_CODE_TOKENS = new Set([
-  'AUTO', 'NONE', 'NO_CODE', 'N/A', 'DEAL', 'ACTIVATE', 'CLICK', 'SPECIAL DEAL',
-  'ACTIVATE DEAL', 'НЕ НУЖЕН', 'NOT REQUIRE', 'LASTDEAL', 'NO CODE', 'NOT REQUIRED'
-]);
+const PLACEHOLDER_CODE_TOKENS = new Set(
+  promoCodePlaceholders.map(token => token.trim().toUpperCase().replace(/[_\s]+/g, ' '))
+);
 
-export function isValidPromoCode(code?: string | null): boolean {
-  if (!code) return false;
-  const trimmed = code.trim().toUpperCase();
-  if (trimmed.length === 0) return false;
-  if (PLACEHOLDER_CODE_TOKENS.has(trimmed)) return false;
-  if (trimmed.includes('ACTIVATE') || trimmed.includes('DEAL') || trimmed.includes('REQUIRE')) return false;
+export function isRealPromoCode(code?: string | null): boolean {
+  if (typeof code !== 'string') return false;
+  const normalized = code.trim().toUpperCase().replace(/[_\s]+/g, ' ');
+  if (!normalized || PLACEHOLDER_CODE_TOKENS.has(normalized)) return false;
+  if (normalized.includes('ACTIVATE') || normalized.includes('DEAL') || normalized.includes('REQUIRE')) return false;
   return true;
+}
+
+export const isValidPromoCode = isRealPromoCode;
+
+export function getOfferExpiryTimestamp(expiryDate?: string | null): number | null {
+  if (typeof expiryDate !== 'string') return null;
+  const value = expiryDate.trim();
+  if (!value) return null;
+
+  const datePart = value.slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(datePart)) return null;
+  const startOfDay = new Date(`${datePart}T00:00:00.000Z`);
+  if (!Number.isFinite(startOfDay.getTime()) || startOfDay.toISOString().slice(0, 10) !== datePart) return null;
+
+  if (value === datePart) {
+    return Date.UTC(
+      startOfDay.getUTCFullYear(),
+      startOfDay.getUTCMonth(),
+      startOfDay.getUTCDate(),
+      23,
+      59,
+      59,
+      999
+    );
+  }
+
+  if (!/^\d{4}-\d{2}-\d{2}T/.test(value)) return null;
+  const timestamp = Date.parse(value);
+  return Number.isFinite(timestamp) ? timestamp : null;
+}
+
+export function isOfferActive(
+  offer: { expiryDate?: string | null; isEvergreen?: boolean; status?: string | null },
+  now: Date | number = new Date()
+): boolean {
+  if (!offer || typeof offer !== 'object') return false;
+
+  if (Object.prototype.hasOwnProperty.call(offer, 'status')) {
+    const status = String(offer.status ?? '').trim().toLowerCase();
+    if (status !== 'active' && status !== 'approved') return false;
+  }
+
+  const hasExpiry = typeof offer.expiryDate === 'string' && offer.expiryDate.trim().length > 0;
+  if (!hasExpiry) return offer.isEvergreen === true;
+
+  const expiryTimestamp = getOfferExpiryTimestamp(offer.expiryDate);
+  if (expiryTimestamp === null) return false;
+  const nowTimestamp = now instanceof Date ? now.getTime() : now;
+  return Number.isFinite(nowTimestamp) && expiryTimestamp >= nowTimestamp;
 }
 

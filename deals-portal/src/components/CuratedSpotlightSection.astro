@@ -5,7 +5,7 @@ import { STORES_DATA, type CouponDeal } from '../data/couponsData';
 import { STORE_DOMAINS_MAP } from '../data/storeDomains';
 import { STORE_PRODUCTS, type StoreProduct } from '../data/productsData';
 import { PROMOTIONAL_BANNERS } from '../data/promotionalBanners';
-import { cleanBrandName, normalizeDiscountBadge, deduplicateProducts } from '../utils/dealNormalizer';
+import { cleanBrandName, normalizeDiscountBadge, deduplicateProducts, isRealPromoCode } from '../utils/dealNormalizer';
 import { getStoreAllowedRegions, detectDealLanguage } from '../utils/regionFilter';
 
 interface Props {
@@ -212,7 +212,8 @@ const softwareProducts = curatedProducts.filter(p => ['abelssoft', 'whokeys', 'n
           const rawStore = deal.storeName;
           const cleanName = cleanBrandName(rawStore, STORE_DOMAINS_MAP[deal.storeSlug], deal.title, deal.storeSlug);
           const badge = normalizeDiscountBadge(deal.discountBadge, deal.title);
-          const codeSuffix = deal.code ? deal.code.slice(-3) : 'OFF';
+          const promoCode = isRealPromoCode(deal.code) ? deal.code : '';
+          const codeSuffix = promoCode ? promoCode.slice(-3) : 'OFF';
 
           const allowedRegs = getStoreAllowedRegions(deal.storeSlug, cleanName);
           const dealLang = detectDealLanguage({ storeSlug: deal.storeSlug, title: deal.title, description: deal.description });
@@ -249,7 +250,7 @@ const softwareProducts = curatedProducts.filter(p => ['abelssoft', 'whokeys', 'n
               </div>
 
               <div class="mt-4 pt-3 border-t border-slate-200/60 dark:border-slate-700/60">
-                {deal.code ? (
+                {promoCode ? (
                   <button
                     type="button"
                     class="w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center justify-between transition cursor-pointer shadow-sm active:scale-95"
@@ -257,7 +258,7 @@ const softwareProducts = curatedProducts.filter(p => ['abelssoft', 'whokeys', 'n
                       id: deal.id,
                       title: deal.title,
                       desc: deal.description,
-                      code: deal.code,
+                      code: promoCode,
                       storeName: cleanName,
                       storeSlug: deal.storeSlug,
                       domain: STORE_DOMAINS_MAP[deal.storeSlug] || deal.storeSlug + '.com',
@@ -268,7 +269,7 @@ const softwareProducts = curatedProducts.filter(p => ['abelssoft', 'whokeys', 'n
                     <span class="flex items-center gap-1.5">
                       <span>Copy Code</span>
                       <span class="bg-black/25 border border-white/20 px-1.5 py-0.2 rounded font-mono text-[11px] text-amber-300 font-bold">
-                        •••{deal.code.slice(-3)}
+                        •••{codeSuffix}
                       </span>
                     </span>
                     <span class="text-xs font-bold">↗</span>

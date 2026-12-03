@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { COUPONS_DATA, STORES_DATA } from '../../data/couponsData';
-import { resolveMerchantIdentity, isJunkTestOffer, extractSmartDiscountBadge, getUniqueCleanStores, getCanonicalStoreSlug } from '../../utils/dealNormalizer';
+import { resolveMerchantIdentity, isJunkTestOffer, isRealPromoCode, extractSmartDiscountBadge, getUniqueCleanStores, getCanonicalStoreSlug } from '../../utils/dealNormalizer';
 import { getStoreAllowedRegions, detectDealCountryFlag, detectDealLanguage } from '../../data/storeRegions';
 
 export const prerender = true;
@@ -33,6 +33,7 @@ const bfDeals = rawBfDeals.map(d => {
   const identity = resolveMerchantIdentity(d);
   return {
     ...d,
+    code: isRealPromoCode(d.code) ? d.code : '',
     cleanBrand: identity.brand,
     canonicalSlug: getCanonicalStoreSlug(identity.brand),
     cleanDomain: identity.domain,
@@ -187,7 +188,8 @@ const pageSchemas = [eventSchema, breadcrumbSchema];
       <!-- 4-Column Grid of Deals -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 items-stretch">
         {bfDeals.map((deal) => {
-          const isCode = deal.code && deal.code.trim().length > 0;
+          const promoCode = isRealPromoCode(deal.code) ? deal.code : '';
+          const isCode = Boolean(promoCode);
           const initials = deal.cleanBrand.split(' ').map((w: string) => w[0]).join('').slice(0, 2).toUpperCase() || 'PR';
 
           return (
@@ -261,7 +263,7 @@ const pageSchemas = [eventSchema, breadcrumbSchema];
                     id: deal.id,
                     title: deal.title,
                     desc: deal.description,
-                    code: deal.code || '',
+                    code: promoCode,
                     storeName: deal.cleanBrand,
                     storeSlug: deal.canonicalSlug || deal.storeSlug,
                     domain: deal.cleanDomain,
@@ -272,7 +274,7 @@ const pageSchemas = [eventSchema, breadcrumbSchema];
                   <span>{isCode ? 'Copy Voucher Code' : 'Claim Cyber Monday Deal'}</span>
                   {isCode ? (
                     <span class="bg-black/30 px-1.5 py-0.5 rounded font-mono text-[11px] text-amber-300 font-bold">
-                      ···{deal.code.slice(-3)}
+                      ···{promoCode.slice(-3)}
                     </span>
                   ) : (
                     <span>↗</span>

@@ -93,7 +93,9 @@
   </div>
 </aside>
 
-<script is:inline>
+<script>
+  import { isRealPromoCode } from '../utils/dealNormalizer';
+
   (function() {
     const bar = document.getElementById('floatingRedemptionBar');
     if (!bar) return;
@@ -144,7 +146,7 @@
       if (storeNameEl) storeNameEl.textContent = deal.storeName || deal.store || 'Store';
       if (badgeEl) badgeEl.textContent = deal.badge || 'Verified';
 
-      const isCode = deal.code && deal.code.trim().length > 0 && deal.code !== 'ACTIVATED_DEAL';
+      const isCode = isRealPromoCode(deal.code);
       if (isCode) {
         if (codeContainer) codeContainer.style.display = 'flex';
         if (codeTextEl) codeTextEl.textContent = deal.code;
@@ -214,7 +216,7 @@
       if (!e.detail) return;
       isDismissedForSession = false;
       saveActiveDeal(e.detail);
-      if (e.detail.code && e.detail.code.trim().length > 0 && e.detail.code !== 'ACTIVATED_DEAL') {
+      if (isRealPromoCode(e.detail.code)) {
         showBar('code_copied');
       }
     });
@@ -237,7 +239,8 @@
 
     // Copy Button Handler
     copyBtn?.addEventListener('click', () => {
-      const code = codeTextEl?.textContent || '';
+      const code = isRealPromoCode(currentDeal?.code) ? currentDeal.code : '';
+      if (!code) return;
       if (code) {
         navigator.clipboard?.writeText(code).then(() => {
           if (copyBtnLabel) copyBtnLabel.textContent = '✓ Copied!';

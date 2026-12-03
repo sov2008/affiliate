@@ -5,7 +5,7 @@ import Footer from '../../components/Footer.astro';
 import { COUPONS_DATA, STORES_DATA } from '../../data/couponsData';
 import BrandLogo from '../../components/BrandLogo.astro';
 import { resolveLocalLogo } from '../../lib/logoResolver';
-import { resolveMerchantIdentity, isJunkTestOffer, resolveSmartCategory, extractSmartDiscountBadge, getUniqueCleanStores, getCanonicalStoreSlug } from '../../utils/dealNormalizer';
+import { resolveMerchantIdentity, isJunkTestOffer, isRealPromoCode, resolveSmartCategory, extractSmartDiscountBadge, getUniqueCleanStores, getCanonicalStoreSlug } from '../../utils/dealNormalizer';
 
 export const prerender = true;
 
@@ -155,6 +155,7 @@ export async function getStaticPaths() {
       const identity = resolveMerchantIdentity(d);
       return {
         ...d,
+        code: isRealPromoCode(d.code) ? d.code : '',
         cleanBrand: identity.brand,
         canonicalSlug: getCanonicalStoreSlug(identity.brand),
         cleanDomain: identity.domain,
@@ -176,8 +177,8 @@ export async function getStaticPaths() {
 const { cat, deals, stores } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const STORES_MAP = Object.fromEntries(STORES_DATA.map(s => [s.slug, s]));
-const codesCount = deals.filter(d => d.code && d.code.trim().length > 0).length;
-const directDealsCount = deals.filter(d => !d.code || d.code.trim().length === 0).length;
+const codesCount = deals.filter(d => isRealPromoCode(d.code)).length;
+const directDealsCount = deals.filter(d => !isRealPromoCode(d.code)).length;
 
 function parseDiscountValue(badge: string): number {
   if (!badge) return 0;
@@ -467,7 +468,8 @@ const breadcrumbs = [
 
         <div id="catCouponsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
           {deals.map((deal, idx) => {
-            const isCode = deal.code && deal.code.trim().length > 0;
+            const promoCode = isRealPromoCode(deal.code) ? deal.code : '';
+            const isCode = Boolean(promoCode);
             const isTopDeal = idx === 0;
             const expiryBadge = getExpiryBadge(deal.expiryDate);
             const discountNum = parseDiscountValue(deal.discountBadge || deal.badge);
@@ -562,7 +564,7 @@ const breadcrumbs = [
                         data-store-name={deal.storeName}
                         data-store-slug={deal.storeSlug}
                         data-deal-title={deal.title}
-                        data-deal-code={deal.code}
+                        data-deal-code={promoCode}
                         class="w-7 h-7 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-400 hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-950/40 dark:hover:text-amber-400 transition cursor-pointer"
                         title="Report invalid code or inspect QA proof"
                         aria-label="Report invalid code"
@@ -577,7 +579,7 @@ const breadcrumbs = [
                         data-qr-store={deal.storeName}
                         data-qr-slug={deal.storeSlug}
                         data-qr-title={deal.title}
-                        data-qr-code={deal.code}
+                        data-qr-code={promoCode}
                         data-qr-url={deal.affiliateUrl}
                         data-qr-badge={deal.discountBadge}
                         title="Scan with phone / In-Store QR Pass"
@@ -616,7 +618,7 @@ const breadcrumbs = [
                           id: deal.id,
                           title: deal.title,
                           desc: deal.description,
-                          code: deal.code,
+                          code: promoCode,
                           storeName: deal.storeName,
                           storeSlug: deal.storeSlug,
                           badge: deal.discountBadge || deal.badge,
@@ -625,7 +627,7 @@ const breadcrumbs = [
                       >
                         <span>Get Code</span>
                         <span class="font-mono text-[11px] bg-black/25 px-2 py-0.5 rounded border border-white/20">
-                          •••{deal.code.slice(-3)}
+                          •••{promoCode.slice(-3)}
                         </span>
                       </button>
                     ) : (

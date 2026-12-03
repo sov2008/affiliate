@@ -44,7 +44,7 @@ const path = require('path');
 const { exec } = require('child_process');
 
 const CONFIG = {
-  token: 'iTOZ5YSaULmdycZWAbA4ce0N1w',
+  token: process.env.CJ_API_TOKEN?.trim() || '',
   cid: '8102806',
   websiteId: '101907236',
   pollIntervalMs: 15 * 60 * 1000 // 15 mins
@@ -349,6 +349,11 @@ async function runLoop() {
   }
 }
 
-runLoop();
-setInterval(runLoop, CONFIG.pollIntervalMs);
+if (!CONFIG.token) {
+  console.error('[CJ-AUTONOMOUS-PIPELINE] Missing required environment variable: CJ_API_TOKEN');
+  process.exitCode = 1;
+} else {
+  runLoop();
+  setInterval(runLoop, CONFIG.pollIntervalMs);
+}
 

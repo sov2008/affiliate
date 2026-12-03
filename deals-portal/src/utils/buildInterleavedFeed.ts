@@ -3,7 +3,8 @@ import { COUPONS_DATA } from '../data/couponsData';
 import homeRotatorBanners from '../data/homeRotatorBanners.json';
 import {
   isJunkTestOffer,
-  isValidPromoCode,
+  isOfferActive,
+  isRealPromoCode,
   resolveMerchantIdentity,
   extractSmartDiscountBadge,
   getCanonicalStoreSlug,
@@ -38,7 +39,9 @@ export function getFullInterleavedCatalog(): {
   inGridPartnerBanners: InGridPartnerBannerItem[];
   totalDeals: number;
 } {
-  const validCouponsData = COUPONS_DATA.filter(d => !isJunkTestOffer(d.storeName, d.title));
+  const validCouponsData = COUPONS_DATA.filter(d =>
+    isOfferActive(d) && !isJunkTestOffer(d.storeName, d.title)
+  );
 
   const seenDealFps = new Set<string>();
   const deduplicatedCoupons = validCouponsData.filter(deal => {
@@ -72,8 +75,8 @@ export function getFullInterleavedCatalog(): {
 
   for (const bucket of storeBuckets.values()) {
     bucket.sort((a, b) => {
-      const aHasCode = isValidPromoCode(a.code) ? 1 : 0;
-      const bHasCode = isValidPromoCode(b.code) ? 1 : 0;
+      const aHasCode = isRealPromoCode(a.code) ? 1 : 0;
+      const bHasCode = isRealPromoCode(b.code) ? 1 : 0;
       if (aHasCode !== bHasCode) return bHasCode - aHasCode;
       const aNum = parseInt((a.cleanBadge.match(/\d+/) || ['0'])[0], 10);
       const bNum = parseInt((b.cleanBadge.match(/\d+/) || ['0'])[0], 10);

@@ -127,6 +127,7 @@
     trackUserAction,
     type CandidateDeal
   } from '../utils/personalizationEngine';
+  import { isRealPromoCode } from '../utils/dealNormalizer';
 
   function initPredictiveRecovery() {
     if (!canShowRecovery()) return;
@@ -145,7 +146,7 @@
               id: parsed.id,
               title: parsed.title,
               desc: parsed.desc || parsed.description,
-              code: parsed.code,
+              code: isRealPromoCode(parsed.code) ? parsed.code : '',
               badge: parsed.badge || parsed.discountBadge,
               discountBadge: parsed.badge || parsed.discountBadge,
               storeName: parsed.storeName,
@@ -198,7 +199,7 @@
     if (mobileRecoveryBadge) mobileRecoveryBadge.textContent = topOffer.discountBadge || topOffer.badge || 'DEAL';
     if (mobileRecoveryTitle) mobileRecoveryTitle.textContent = topOffer.title;
 
-    const hasCode = topOffer.code && topOffer.code.trim().length > 0;
+    const hasCode = isRealPromoCode(topOffer.code);
     if (claimDesktopBtnText) {
       claimDesktopBtnText.textContent = hasCode ? `Copy Code (${topOffer.code}) & Claim ↗` : 'Activate Instant Deal ↗';
     }

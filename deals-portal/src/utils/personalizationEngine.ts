@@ -3,6 +3,7 @@
  * Tracks user engagement, category affinity, claimed coupons,
  * and scores candidate recovery offers.
  */
+import { isRealPromoCode } from './dealNormalizer';
 
 export interface UserProfile {
   geo: string;            // 'US' | 'EU' | 'GCC' | 'UA' | 'GLOBAL'
@@ -394,7 +395,7 @@ export function scoreDeal(deal: CandidateDeal, profile: UserProfile): number {
   }
 
   // 4. Promo Code presence (codes convert higher than direct deals)
-  if (deal.code && deal.code.trim().length > 0) {
+  if (isRealPromoCode(deal.code)) {
     score += 8;
   }
 
@@ -418,7 +419,8 @@ export function getRecoveryOffer(deals: CandidateDeal[], customProfile?: UserPro
 
   // 1. Filter unclaimed & valid GEO deals
   const candidates = deals.filter(deal => {
-    if (claimedSet.has(deal.id) || (deal.code && claimedSet.has(deal.code))) {
+    const dealCode = isRealPromoCode(deal.code) ? deal.code : '';
+    if (claimedSet.has(deal.id) || (dealCode && claimedSet.has(dealCode))) {
       return false;
     }
     const storeSlug = (deal.canonicalSlug || deal.storeSlug || '').toLowerCase();

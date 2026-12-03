@@ -25,10 +25,18 @@ export function verifyCsrfOrigin(request: Request): boolean {
   const origin = request.headers.get('origin');
   const referer = request.headers.get('referer');
   if (origin) {
-    return ALLOWED_ORIGINS.some((allowed) => origin.startsWith(allowed));
+    try {
+      return ALLOWED_ORIGINS.includes(new URL(origin).origin);
+    } catch {
+      return false;
+    }
   }
   if (referer) {
-    return ALLOWED_ORIGINS.some((allowed) => referer.startsWith(allowed));
+    try {
+      return ALLOWED_ORIGINS.includes(new URL(referer).origin);
+    } catch {
+      return false;
+    }
   }
   return false;
 }

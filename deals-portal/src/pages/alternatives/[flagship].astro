@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { STORES_DATA, COUPONS_DATA } from '../../data/couponsData';
-import { getUniqueCleanStores, resolveMerchantIdentity, extractSmartDiscountBadge, getCanonicalStoreSlug } from '../../utils/dealNormalizer';
+import { getUniqueCleanStores, resolveMerchantIdentity, extractSmartDiscountBadge, getCanonicalStoreSlug, isRealPromoCode } from '../../utils/dealNormalizer';
 
 export const prerender = true;
 
@@ -319,7 +319,8 @@ const pageSchemas = [itemListSchema, breadcrumbSchema];
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {competitorDeals.slice(0, 16).map((deal) => {
-              const isCode = deal.code && deal.code.trim().length > 0;
+              const promoCode = isRealPromoCode(deal.code) ? deal.code : '';
+              const isCode = Boolean(promoCode);
               const initials = deal.cleanBrand.split(' ').map((w: string) => w[0]).join('').slice(0, 2).toUpperCase() || 'PR';
 
               return (
@@ -382,7 +383,7 @@ const pageSchemas = [itemListSchema, breadcrumbSchema];
                         id: deal.id,
                         title: deal.title,
                         desc: deal.description,
-                        code: deal.code || '',
+                        code: promoCode,
                         storeName: deal.cleanBrand,
                         storeSlug: deal.canonicalSlug || deal.storeSlug,
                         domain: deal.cleanDomain,
@@ -393,7 +394,7 @@ const pageSchemas = [itemListSchema, breadcrumbSchema];
                       <span>{isCode ? 'Copy Code' : 'Redeem Offer'}</span>
                       {isCode ? (
                         <span class="bg-black/30 px-1 py-0.5 rounded font-mono text-[10px] text-amber-300 font-bold">
-                          ···{deal.code.slice(-3)}
+                          ···{promoCode.slice(-3)}
                         </span>
                       ) : (
                         <span>↗</span>

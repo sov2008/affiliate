@@ -24,6 +24,14 @@
 
 const fs = require('fs');
 const path = require('path');
+const PLACEHOLDER_CODE_TOKENS = new Set(
+  require('../deals-portal/src/data/promoCodePlaceholders.json')
+    .map(token => token.trim().toUpperCase().replace(/[_\s]+/g, ' '))
+);
+
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
 
 // Regex patterns for Rule 8 (Banned domains, TLDs, regions, and currencies)
 const BANNED_TLD_REGEX = /\.(ru|by|kz|su|xn--p1ai|xn--90ais)(\/|$|\?)/i;
@@ -31,7 +39,110 @@ const BANNED_GEO_REGEX = /\b(BY|RU|KZ|RUS|BLR|KAZ|Belarus|Russia|Kazakhstan|Бе
 const BANNED_CURRENCY_REGEX = /\b(RUB|BYN|KZT)\b|[\u20BD\u20B8]|руб|рубл|копе|тенге/i;
 
 // Regex patterns for Rule 2 (Demo/Placeholder detection)
-const PLACEHOLDER_CODE_REGEX = /^(test|demo|sample|fake|example|12345|promo|null|undefined|none|n\/a|tbd)$/i;
+const PLACEHOLDER_CODE_REGEX = new RegExp(
+  `^(?:\\s*|${Array.from(PLACEHOLDER_CODE_TOKENS).map(escapeRegExp).join('|')})$`,
+  'i'
+);
+
+function normalizePromoCode(code) {
+  return String(code || '').trim().toUpperCase().replace(/[_\s]+/g, ' ');
+}
+
+function isPlaceholderPromoCode(code) {
+  const normalized = normalizePromoCode(code);
+  return !normalized ||
+    PLACEHOLDER_CODE_TOKENS.has(normalized) ||
+    normalized.includes('ACTIVATE') ||
+    normalized.includes('DEAL') ||
+    normalized.includes('REQUIRE');
+}
+
+function getExpiryTimestamp(expiry) {
+  if (typeof expiry !== 'string') return null;
+  const value = expiry.trim();
+  if (!value) return null;
+
+  const datePart = value.slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(datePart)) return null;
+  const startOfDay = new Date(`${datePart}T00:00:00.000Z`);
+  if (!Number.isFinite(startOfDay.getTime()) || startOfDay.toISOString().slice(0, 10) !== datePart) return null;
+
+  if (value === datePart) {
+    return Date.UTC(
+      startOfDay.getUTCFullYear(),
+      startOfDay.getUTCMonth(),
+      startOfDay.getUTCDate(),
+      23,
+      59,
+      59,
+      999
+    );
+  }
+
+  if (!/^\d{4}-\d{2}-\d{2}T/.test(value)) return null;
+  const timestamp = Date.parse(value);
+  return Number.isFinite(timestamp) ? timestamp : null;
+}
+
+function isCatalogOfferActive(offer = {}, now = Date.now()) {
+  if (Object.prototype.hasOwnProperty.call(offer, 'status')) {
+    const status = String(offer.status ?? '').trim().toLowerCase();
+    if (status !== 'active' && status !== 'approved') return false;
+  }
+
+  const expiry = typeof offer.expiryDate === 'string' ? offer.expiryDate.trim() : '';
+  if (!expiry) return offer.isEvergreen === true;
+  const expiryTimestamp = getExpiryTimestamp(expiry);
+  return expiryTimestamp !== null && expiryTimestamp >= now;
+}
+
+function extractDiscountFacts(value) {
+  const text = String(value || '');
+  const facts = new Map();
+  const percentPattern = /(\d+(?:[.,]\d+)?)\s*%/g;
+  let match;
+  while ((match = percentPattern.exec(text))) {
+    const amount = match[1].replace(',', '.');
+    facts.set(`percent:${amount}`, { key: `percent:${amount}`, display: `${amount}% OFF` });
+  }
+
+  const currencyPattern = /([$€£])\s*(\d+(?:[.,]\d{1,2})?)/g;
+  while ((match = currencyPattern.exec(text))) {
+    const contextStart = Math.max(0, match.index - 16);
+    const contextEnd = Math.min(text.length, match.index + match[0].length + 16);
+    if (!/\b(?:OFF|DISCOUNT|SAVINGS?|SAVE)\b/i.test(text.slice(contextStart, contextEnd))) continue;
+    const amount = match[2].replace(',', '.');
+    const key = `amount:${match[1]}${amount}`;
+    facts.set(key, { key, display: `${match[1]}${amount} OFF` });
+  }
+
+  const currencyCodePattern = /(\d+(?:[.,]\d{1,2})?)\s*(USD|EUR|GBP)\b/gi;
+  while ((match = currencyCodePattern.exec(text))) {
+    const contextStart = Math.max(0, match.index - 16);
+    const contextEnd = Math.min(text.length, match.index + match[0].length + 16);
+    if (!/\b(?:OFF|DISCOUNT|SAVINGS?|SAVE)\b/i.test(text.slice(contextStart, contextEnd))) continue;
+    const amount = match[1].replace(',', '.');
+    const currency = match[2].toUpperCase();
+    const key = `amount:${currency}${amount}`;
+    facts.set(key, { key, display: `${amount} ${currency} OFF` });
+  }
+  return Array.from(facts.values());
+}
+
+function normalizeDiscountMismatch(deal) {
+  const badgeKey = deal.discountBadge !== undefined ? 'discountBadge' : deal.badge !== undefined ? 'badge' : null;
+  if (!badgeKey) return;
+
+  const badgeFacts = extractDiscountFacts(deal[badgeKey]);
+  const textFacts = extractDiscountFacts(`${deal.title || deal.name || ''} ${deal.description || ''}`);
+  if (badgeFacts.length !== 1 || textFacts.length !== 1 || badgeFacts[0].key === textFacts[0].key) return;
+
+  const previous = String(deal[badgeKey]);
+  deal[badgeKey] = textFacts[0].display;
+  console.warn(
+    `[VALIDATOR WARNING] ${deal.id || 'unknown offer'} discount mismatch: "${previous}" vs "${textFacts[0].display}"; normalized to the explicit title/description value.`
+  );
+}
 
 // Load STORE_DOMAINS_MAP from storeDomains.ts
 function loadStoreDomainsMap() {
@@ -108,12 +219,11 @@ function isStoreBanned(store = {}) {
  * Validates a single deal / coupon against Rule 8, Rule 2, and domain relevance
  */
 function validateDeal(deal = {}, store = null, storeDomainsMap = {}) {
-  const code = String(deal.code || deal.promocode || '').trim();
+  const rawCode = String(deal.code || deal.promocode || '').trim();
   const title = String(deal.title || deal.name || deal.short_name || '').trim();
   const desc = String(deal.description || '').trim();
   const affUrl = String(deal.affiliateUrl || deal.goto_link || deal.url || '').trim();
-  const expiry = deal.expiryDate || deal.date_end || '';
-  const isCouponType = Boolean(deal.code || deal.promocode || deal.type === 'coupon');
+  const expiry = String(deal.expiryDate ?? deal.date_end ?? '').trim();
 
   // 1. Rule 8 Check: GEO / Domain / Currency Ban
   if (BANNED_TLD_REGEX.test(affUrl)) {
@@ -135,28 +245,40 @@ function validateDeal(deal = {}, store = null, storeDomainsMap = {}) {
   }
 
   // 2. Rule 2 Check: Strict Zero Demo Data & Placeholders
+  if (rawCode && isPlaceholderPromoCode(rawCode)) {
+    deal.code = '';
+    if (Object.prototype.hasOwnProperty.call(deal, 'promocode')) deal.promocode = '';
+    deal.type = 'deal';
+  }
+  const code = String(deal.code || deal.promocode || '').trim();
   if (code) {
-    if (PLACEHOLDER_CODE_REGEX.test(code)) {
+    if (isPlaceholderPromoCode(code)) {
       return { valid: false, reason: 'rule2_placeholder_code' };
     }
     if (code.length < 2) {
       return { valid: false, reason: 'rule2_code_too_short' };
     }
-  } else if (deal.type === 'coupon') {
-    // If explicitly marked as coupon but code is empty
+  } else if (String(deal.type || '').toLowerCase() === 'coupon') {
     return { valid: false, reason: 'rule2_empty_coupon_code' };
   }
 
-  // Expiration check
-  if (expiry) {
-    const expDate = new Date(expiry);
-    // Add end of day grace period (23:59:59)
-    if (!isNaN(expDate.getTime())) {
-      expDate.setHours(23, 59, 59, 999);
-      if (expDate.getTime() < Date.now()) {
-        return { valid: false, reason: 'rule2_expired_deal' };
-      }
+  const statusValue = deal.status !== undefined ? deal.status : deal.state;
+  if (statusValue !== undefined) {
+    const status = String(statusValue ?? '').trim().toLowerCase();
+    if (status !== 'active' && status !== 'approved') {
+      return { valid: false, reason: 'rule2_inactive_status' };
     }
+  }
+
+  const expiryTimestamp = getExpiryTimestamp(expiry);
+  if (!expiry && deal.isEvergreen !== true) {
+    return { valid: false, reason: 'rule2_invalid_expiry_date' };
+  }
+  if (expiry && expiryTimestamp === null) {
+    return { valid: false, reason: 'rule2_invalid_expiry_date' };
+  }
+  if (expiryTimestamp !== null && expiryTimestamp < Date.now()) {
+    return { valid: false, reason: 'rule2_expired_deal' };
   }
 
   // 3. Store Domain & Mapping check
@@ -169,6 +291,7 @@ function validateDeal(deal = {}, store = null, storeDomainsMap = {}) {
     return { valid: false, reason: 'rule3_unmapped_store_domain' };
   }
 
+  normalizeDiscountMismatch(deal);
   return { valid: true };
 }
 
@@ -196,6 +319,8 @@ function validateCatalog(stores = [], deals = [], options = {}) {
       rule2_empty_coupon_code: 0,
       rule2_code_too_short: 0,
       rule2_expired_deal: 0,
+      rule2_invalid_expiry_date: 0,
+      rule2_inactive_status: 0,
       rule3_unmapped_store_domain: 0,
       duplicate_deal_id: 0,
       other: 0
@@ -310,7 +435,11 @@ function printValidationSummary(stats, logger = console.log) {
     if (stats.dealsRejectionDetails.rule2_code_too_short > 0)
       logger(`   - ⚠️ [Rule 2] Code Too Short (<2 chars):          ${stats.dealsRejectionDetails.rule2_code_too_short}`);
     if (stats.dealsRejectionDetails.rule2_expired_deal > 0)
-      logger(`   - ⏳ [Rule 2] Expired Offer (endDate < now):      ${stats.dealsRejectionDetails.rule2_expired_deal}`);
+      logger(`   - ⏳ [Rule 2] Expired Offer (expiryDate < now):   ${stats.dealsRejectionDetails.rule2_expired_deal}`);
+    if (stats.dealsRejectionDetails.rule2_invalid_expiry_date > 0)
+      logger(`   - ⚠️ [Rule 2] Missing/Invalid expiryDate:        ${stats.dealsRejectionDetails.rule2_invalid_expiry_date}`);
+    if (stats.dealsRejectionDetails.rule2_inactive_status > 0)
+      logger(`   - ⏸️ [Rule 2] Inactive/Invalid Offer Status:      ${stats.dealsRejectionDetails.rule2_inactive_status}`);
     if (stats.dealsRejectionDetails.rule3_unmapped_store_domain > 0)
       logger(`   - 🌐 [Rule 3] Unmapped Domain:                    ${stats.dealsRejectionDetails.rule3_unmapped_store_domain}`);
     if (stats.dealsRejectionDetails.duplicate_deal_id > 0)
@@ -388,6 +517,9 @@ module.exports = {
   validateCatalog,
   printValidationSummary,
   validateDistLlmsFiles,
+  getExpiryTimestamp,
+  isCatalogOfferActive,
+  isPlaceholderPromoCode,
   BANNED_TLD_REGEX,
   BANNED_GEO_REGEX,
   BANNED_CURRENCY_REGEX,

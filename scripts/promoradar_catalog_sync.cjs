@@ -32,7 +32,13 @@ const https = require('https');
 const { execSync } = require('child_process');
 const dotenv = require('dotenv');
 const { batchGenerateCopy, enforceConversionQualityGate } = require('./humanized_copywriter.cjs');
-const { validateCatalog, printValidationSummary, isStoreBanned } = require('./catalog_validator.cjs');
+const {
+  validateCatalog,
+  printValidationSummary,
+  isStoreBanned,
+  getExpiryTimestamp,
+  isCatalogOfferActive
+} = require('./catalog_validator.cjs');
 
 dotenv.config({ path: path.resolve(__dirname, '../.env') });
 dotenv.config({ path: path.resolve(__dirname, '../core/.env') });
@@ -454,9 +460,8 @@ async function syncAndBuild() {
     const rawDiscount = String(c.discount || '').trim();
     const promoCode = String(c.promocode || '').trim();
     const rawExpiry = String(c.date_end || '').trim();
-    const expiryTimestamp = /^\d{4}-\d{2}-\d{2}$/.test(rawExpiry)
-      ? Date.parse(`${rawExpiry}T23:59:59Z`)
-      : Date.parse(rawExpiry);
+    const expiryTimestamp = getExpiryTimestamp(rawExpiry);
+    const isEvergreen = !rawExpiry && c.isEvergreen === true;
     const rawDescription = String(c.description || '').trim();
     const hasSpecificDiscount = Boolean(
       rawDiscount &&
@@ -473,8 +478,8 @@ async function syncAndBuild() {
       !(c.name || c.short_name) ||
       !rawDescription ||
       (!hasSpecificDiscount && !promoCode) ||
-      !Number.isFinite(expiryTimestamp) ||
-      expiryTimestamp < Date.now() ||
+      (expiryTimestamp === null && !isEvergreen) ||
+      (expiryTimestamp !== null && expiryTimestamp < Date.now()) ||
       !affiliateUrl
     ) {
       log(`Skipped coupon without confirmed active offer terms (source ID: ${c.id || 'missing'}).`);
@@ -506,7 +511,7 @@ async function syncAndBuild() {
       log(`Skipped coupon with unusable source description (source ID: ${c.id}).`);
       continue;
     }
-    const expiry = new Date(rawExpiry).toISOString().slice(0, 10);
+    const expiry = isEvergreen ? '' : new Date(expiryTimestamp).toISOString().slice(0, 10);
 
     generatedDeals.push({
       id: `net_${c.id}`,
@@ -520,6 +525,9 @@ async function syncAndBuild() {
       isExclusive: c.exclusive === true,
       isVerified: true,
       expiryDate: expiry,
+      isEvergreen: isEvergreen || undefined,
+      status: 'active',
+      type: promoCode ? 'coupon' : 'deal',
       affiliateUrl: affiliateUrl,
       storeLogoText: store.logoText,
       terms: promoCode ? `Enter promo code "${promoCode}" at checkout to activate discount.` : undefined,
@@ -576,8 +584,7 @@ async function syncAndBuild() {
         const nowTs = Date.now();
         let preserved = 0;
         for (const pd of prevDeals) {
-          if (!newIds.has(pd.id)) {
-            if (pd.endDate && !isNaN(Date.parse(pd.endDate)) && Date.parse(pd.endDate) < nowTs) continue;
+          if (!newIds.has(pd.id) && isCatalogOfferActive(pd, nowTs)) {
             generatedDeals.push(pd);
             preserved++;
           }
@@ -595,11 +602,33 @@ async function syncAndBuild() {
   if (rawStoresArray.length === 0) {
     throw new Error('No curated store pages remain after banned-store filtering; refusing to replace the current catalog.');
   }
-  const validationResult = validateCatalog(rawStoresArray, generatedDeals);
-  printValidationSummary(validationResult.stats, log);
+  let validationResult = validateCatalog(rawStoresArray, generatedDeals);
+  let finalStoresData = validationResult.validStores;
+  let finalCouponsData = validationResult.validDeals;
 
-  const finalStoresData = validationResult.validStores;
-  const finalCouponsData = validationResult.validDeals;
+  // Preserve only existing records with a valid active expiry or an explicit evergreen flag.
+  if (finalCouponsData.length < 200 && fs.existsSync(DATA_FILE)) {
+    try {
+      const existingRaw = fs.readFileSync(DATA_FILE, 'utf8');
+      const existingMatch = existingRaw.match(/export const COUPONS_DATA[^=]*=\s*(\[[\s\S]*?\n\]);/);
+      if (existingMatch) {
+        const existingCoupons = eval(`(${existingMatch[1]})`);
+        const activeExisting = existingCoupons.filter(coupon => coupon && isCatalogOfferActive(coupon));
+        if (activeExisting.length > finalCouponsData.length) {
+          const mergedById = new Map(activeExisting.map(coupon => [coupon.id, coupon]));
+          for (const coupon of finalCouponsData) mergedById.set(coupon.id, coupon);
+          validationResult = validateCatalog(rawStoresArray, Array.from(mergedById.values()));
+          finalStoresData = validationResult.validStores;
+          finalCouponsData = validationResult.validDeals;
+          log(`Preservation Guard: revalidated ${activeExisting.length} active existing offers; merged total = ${finalCouponsData.length}.`);
+        }
+      }
+    } catch (guardErr) {
+      log(`Preservation Guard warning: ${guardErr.message}`);
+    }
+  }
+
+  printValidationSummary(validationResult.stats, log);
   if (finalCouponsData.length === 0) {
     throw new Error('Catalog validation rejected every active coupon; refusing to replace the current catalog.');
   }
@@ -635,31 +664,13 @@ export interface Coupon {
   isExclusive: boolean;
   isVerified: boolean;
   expiryDate: string;
+  isEvergreen?: boolean;
+  status?: string;
+  type?: 'coupon' | 'deal';
   affiliateUrl: string;
   storeLogoText?: string;
   terms?: string;
 }
-
-  // Network Failure / Preservation Guard: never wipe existing active offers if API returned < 200 deals
-  if (finalCouponsData.length < 200 && fs.existsSync(DATA_FILE)) {
-    try {
-      const existingRaw = fs.readFileSync(DATA_FILE, 'utf8');
-      const existingMatch = existingRaw.match(/export const COUPONS_DATA[^=]*=\s*(\[[\s\S]*?\n\]);/);
-      if (existingMatch) {
-        const existingCoupons = eval(`(${existingMatch[1]})`);
-        const todayStr = new Date().toISOString().slice(0, 10);
-        const activeExisting = existingCoupons.filter((c) => c && (!c.expiryDate || c.expiryDate >= todayStr));
-        if (activeExisting.length > finalCouponsData.length) {
-          const mergedById = new Map(activeExisting.map((c) => [c.id, c]));
-          for (const c of finalCouponsData) mergedById.set(c.id, c);
-          finalCouponsData = Array.from(mergedById.values());
-          log(`🛡️ Preservation Guard: kept ${activeExisting.length} existing active deals, merged total = ${finalCouponsData.length}.`);
-        }
-      }
-    } catch (guardErr) {
-      log(`⚠️ Preservation Guard warning: ${guardErr.message}`);
-    }
-  }
 
 export const STORES_DATA: Store[] = ${JSON.stringify(finalStoresData, null, 2)};
 

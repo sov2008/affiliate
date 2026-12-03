@@ -6,7 +6,7 @@ import BrandLogo from '../components/BrandLogo.astro';
 import CuratedSpotlightSection from '../components/CuratedSpotlightSection.astro';
 import PartnerBannerRotator from '../components/PartnerBannerRotator.astro';
 import homeRotatorBanners from '../data/homeRotatorBanners.json';
-import { cleanBrandName, normalizeDiscountBadge, extractSmartDiscountBadge, isJunkTestOffer, resolveMerchantIdentity, diversifyDealsFeed, getBrandGradient, getUniqueCleanStores, getCanonicalStoreSlug, resolveSmartCategory, normalizeExpiryDate, isValidPromoCode } from '../utils/dealNormalizer';
+import { cleanBrandName, normalizeDiscountBadge, extractSmartDiscountBadge, isJunkTestOffer, isOfferActive, isRealPromoCode, getOfferExpiryTimestamp, resolveMerchantIdentity, diversifyDealsFeed, getBrandGradient, getUniqueCleanStores, getCanonicalStoreSlug, resolveSmartCategory } from '../utils/dealNormalizer';
 import { getStoreAllowedRegions, detectDealLanguage } from '../utils/regionFilter';
 import { COUPONS_DATA, STORES_DATA } from '../data/couponsData';
 import { STORE_DOMAINS_MAP } from '../data/storeDomains';
@@ -15,6 +15,7 @@ import { cleanMerchantDisplayName, sanitizeDealDescription } from '../lib/saniti
 import { Zap, ShieldCheck, Flame, Clock, BadgeCheck, LockOpen, Filter, ArrowUpRight, Globe, Shield, Gamepad2, Home, Shirt, Plane, Laptop, Car, Coffee, Package, Check, Handshake, Server, Sparkles, Glasses, HeartHandshake, GraduationCap, Baby, Heart } from 'lucide-astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const activeCouponsData = COUPONS_DATA.filter(offer => isOfferActive(offer));
 
 // Deduplicate stores using single canonical source of truth
 const uniqueCleanStoresList = getUniqueCleanStores(STORES_DATA);
@@ -36,7 +37,7 @@ const deduplicatedTickerStores = [...uniqueCleanStoresList]
 // Group unique categories with fallback to eliminate empty or undefined values
 const categoriesList = Array.from(
   new Set(
-    COUPONS_DATA.map(d => (d.storeCategory && d.storeCategory.trim()) || 'Software & Utilities')
+    activeCouponsData.map(d => (d.storeCategory && d.storeCategory.trim()) || 'Software & Utilities')
   )
 ).filter(c => Boolean(c && c.trim()));
 
@@ -217,11 +218,9 @@ for (const s of STORES_DATA) {
   }
 }
 
-const today = new Date().toISOString().slice(0, 10);
-const featuredOffer = COUPONS_DATA.find(offer =>
+const featuredOffer = activeCouponsData.find(offer =>
   offer.id.startsWith('net_') &&
   offer.isVerified &&
-  offer.expiryDate >= today &&
   Boolean(offer.affiliateUrl) &&
   Boolean(STORES_MAP[offer.storeSlug])
 );
@@ -231,36 +230,24 @@ if (!featuredOffer) {
 }
 
 const featuredStore = STORES_MAP[featuredOffer.storeSlug];
-const featuredCode = isValidPromoCode(featuredOffer.code) ? featuredOffer.code : '';
+const featuredCode = isRealPromoCode(featuredOffer.code) ? featuredOffer.code : '';
 const featuredMaskedCode = featuredCode ? `••• ${featuredCode.slice(-3)}` : 'NO CODE';
 
-// Distinct high-urgency offers for "Deals Expiring Soon" (Fix #3: no duplication with top grid cards)
-const TARGET_EXPIRING_SLUGS = [
-  'vogacloset', 'keepersecurity', 'allpowers', 'alibaba',
-  'hostinger', 'expressvpn', 'qustodio', 'touch', 'polis',
-  'onlinesim', 'airalo', 'dabdoob', 'honor-uae', 'answear',
-  'casetify', 'redmagic', 'harfington', 'corsair'
-];
-const endingSoonDeals: typeof COUPONS_DATA = [];
-const pickedStoreSlugs = new Set<string>();
+const endingSoonSortedDeals = activeCouponsData
+  .filter(offer =>
+    Boolean(offer.expiryDate?.trim()) &&
+    getOfferExpiryTimestamp(offer.expiryDate) !== null &&
+    !isJunkTestOffer(offer.storeName, offer.title)
+  )
+  .sort((a, b) => getOfferExpiryTimestamp(a.expiryDate)! - getOfferExpiryTimestamp(b.expiryDate)!);
+const endingSoonStoreSlugs = new Set<string>();
+const endingSoonDeals = endingSoonSortedDeals.filter(offer => {
+  if (endingSoonStoreSlugs.has(offer.storeSlug)) return false;
+  endingSoonStoreSlugs.add(offer.storeSlug);
+  return true;
+}).slice(0, 16);
 
-for (const slug of TARGET_EXPIRING_SLUGS) {
-  const match = COUPONS_DATA.find(d => d.storeSlug === slug && d.code && d.code.length > 0 && !pickedStoreSlugs.has(d.storeSlug));
-  if (match) {
-    endingSoonDeals.push(match);
-    pickedStoreSlugs.add(match.storeSlug);
-  }
-}
-
-for (const d of COUPONS_DATA) {
-  if (endingSoonDeals.length >= 16) break;
-  if (d.code && d.code.length > 0 && !pickedStoreSlugs.has(d.storeSlug) && !isJunkTestOffer(d.storeName, d.title)) {
-    pickedStoreSlugs.add(d.storeSlug);
-    endingSoonDeals.push(d);
-  }
-}
-
-const validCouponsData = COUPONS_DATA.filter(d => !isJunkTestOffer(d.storeName, d.title));
+const validCouponsData = activeCouponsData.filter(d => !isJunkTestOffer(d.storeName, d.title));
 
 // 1. Strict Offer Deduplication via Composite Fingerprint
 const seenDealFps = new Set<string>();
@@ -319,8 +306,8 @@ for (const deal of enrichedDeals) {
 // Sort deals within each store bucket: offers with promo code first, then highest discount
 for (const bucket of storeBuckets.values()) { 
   bucket.sort((a, b) => {
-    const aHasCode = isValidPromoCode(a.code) ? 1 : 0;
-    const bHasCode = isValidPromoCode(b.code) ? 1 : 0;
+    const aHasCode = isRealPromoCode(a.code) ? 1 : 0;
+    const bHasCode = isRealPromoCode(b.code) ? 1 : 0;
     if (aHasCode !== bHasCode) return bHasCode - aHasCode;
     const aNum = parseInt((a.cleanBadge.match(/\d+/) || ["0"])[0], 10);
     const bNum = parseInt((b.cleanBadge.match(/\d+/) || ["0"])[0], 10);
@@ -421,21 +408,30 @@ for (const d of interleavedDeals) {
   }
 }
 
-// Helper to calculate genuine remaining validity & urgency with evergreen roll-forward
-function getExpiryBadge(expiryDateStr: string) {
-  const normalizedDate = normalizeExpiryDate(expiryDateStr);
-  const expiry = new Date(normalizedDate);
+function getExpiryBadge(expiryDateStr: string, isEvergreen = false) {
+  if (isEvergreen && !expiryDateStr) {
+    return {
+      text: 'Ongoing offer',
+      class: 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30',
+      date: ''
+    };
+  }
+  const expiryTimestamp = getOfferExpiryTimestamp(expiryDateStr);
+  if (expiryTimestamp === null) {
+    throw new Error(`Invalid expiryDate for active offer: ${expiryDateStr}`);
+  }
+  const expiry = new Date(expiryTimestamp);
   const now = new Date();
   const diffDays = Math.ceil((expiry.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
   const monthName = expiry.toLocaleString('en-US', { month: 'short' });
   const yearNum = expiry.getFullYear();
 
   if (diffDays <= 7 && diffDays > 0) {
-    return { text: `⏳ Ends in ${diffDays}d`, class: 'bg-rose-50 text-rose-700 border-rose-200/80 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30 font-bold', date: normalizedDate };
+    return { text: `⏳ Ends in ${diffDays}d`, class: 'bg-rose-50 text-rose-700 border-rose-200/80 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30 font-bold', date: expiryDateStr.slice(0, 10) };
   } else if (diffDays <= 45 && diffDays > 0) {
-    return { text: `⏳ Ends in ${diffDays}d`, class: 'bg-amber-50 text-amber-800 border-amber-200/80 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30 font-bold', date: normalizedDate };
+    return { text: `⏳ Ends in ${diffDays}d`, class: 'bg-amber-50 text-amber-800 border-amber-200/80 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30 font-bold', date: expiryDateStr.slice(0, 10) };
   } else {
-    return { text: `⚡ Verified for ${monthName} ${yearNum}`, class: 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30', date: normalizedDate };
+    return { text: `⚡ Verified for ${monthName} ${yearNum}`, class: 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30', date: expiryDateStr.slice(0, 10) };
   }
 }
 
@@ -800,7 +796,7 @@ const homeSchemas = [
                 </div>
 
                 <div class="text-xs font-mono text-slate-500 dark:text-slate-400 shrink-0">
-                  Expires {featuredOffer.expiryDate}
+                  {featuredOffer.isEvergreen && !featuredOffer.expiryDate ? 'Ongoing offer' : `Expires ${featuredOffer.expiryDate}`}
                 </div>
               </div>
 
@@ -974,7 +970,7 @@ const homeSchemas = [
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 flex-1" id="catFilterRow">
           <button type="button" data-cat="BLACK_FRIDAY" class="main-cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/30 transition cursor-pointer flex items-center gap-1.5"><Flame class="w-4 h-4" /><span>Black Friday Deals</span></button>
           <button type="button" data-cat="ALL" class="main-cat-btn is-active shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">
-            All Deals ({COUPONS_DATA.length})
+            All Deals ({activeCouponsData.length})
           </button>
           <button type="button" data-cat="Privacy & Security" class="main-cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
             <span class="inline-flex items-center gap-1.5"><Shield class="w-4 h-4" /> <span>Privacy &amp; VPN</span></span>
@@ -1032,7 +1028,7 @@ const homeSchemas = [
         <div class="flex items-center gap-2">
           <h2 class="text-lg font-extrabold text-slate-900">Verified Promo Codes &amp; Active Vouchers</h2>
           <span id="dealsGridCount" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border dark:border-indigo-500/30">
-            {COUPONS_DATA.length} verified offers
+            {activeCouponsData.length} verified offers
           </span>
         </div>
         <div class="text-xs text-slate-500 hidden sm:block">
@@ -1043,7 +1039,8 @@ const homeSchemas = [
       <!-- Modern 4-Column Responsive Coupon Cards Grid -->
       <div id="dealsGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 items-stretch" data-total-deals={interleavedDeals.length} data-loaded-page="1" data-total-pages={Math.ceil(interleavedDeals.length / 24)}>
         {interleavedDeals.slice(0, 24).map((deal, idx) => {
-          const isCode = isValidPromoCode(deal.code);
+          const promoCode = isRealPromoCode(deal.code) ? deal.code : '';
+          const isCode = Boolean(promoCode);
           const cleanName = cleanMerchantDisplayName(deal.cleanBrand);
           const cardLogoUrl = resolveLocalLogo(deal.canonicalSlug || deal.storeSlug);
           const cleanBadge = deal.cleanBadge;
@@ -1057,7 +1054,7 @@ const homeSchemas = [
           const regionBadge = detectDealCountryFlag(deal.storeSlug, cleanName);
           const totalStoreDeals = storeCouponCounts[cleanName] || 1;
           const isTopDeal = topStoreDealIds.has(deal.id);
-          const expiryBadge = getExpiryBadge(deal.expiryDate);
+          const expiryBadge = getExpiryBadge(deal.expiryDate, deal.isEvergreen);
           return (<article
               data-deal-card
               data-deal-slug={deal.canonicalSlug || deal.storeSlug}
@@ -1068,7 +1065,7 @@ const homeSchemas = [
               data-regions={regions}
               data-lang={dealLang}
               data-deal-id={deal.id}
-              data-search={`${cleanName} ${deal.title} ${deal.code || ''} ${deal.smartCategory || deal.storeCategory}`.toLowerCase()}
+              data-search={`${cleanName} ${deal.title} ${promoCode} ${deal.smartCategory || deal.storeCategory}`.toLowerCase()}
             >
               <div>
                 <!-- Top Meta Row: Store Avatar, Store Name + inline check, and Save Favorite Button -->
@@ -1153,7 +1150,7 @@ const homeSchemas = [
                   </a>
                 </h3>
                 <p class="text-xs text-slate-500 dark:text-slate-600 dark:text-slate-300 leading-relaxed mt-1 line-clamp-6 min-h-[6rem] font-medium">
-                  {sanitizeDealDescription(deal.description, isCode ? deal.code : null)}
+                  {sanitizeDealDescription(deal.description, isCode ? promoCode : null)}
                 </p>
               </div>
 
@@ -1168,7 +1165,7 @@ const homeSchemas = [
                       id: deal.id,
                       title: deal.title,
                       desc: deal.description,
-                      code: deal.code,
+                      code: promoCode,
                       storeName: cleanName,
                       storeSlug: deal.canonicalSlug || deal.storeSlug,
                       domain: brandDomain,
@@ -1178,7 +1175,7 @@ const homeSchemas = [
                   >
                     <span class="truncate">Copy Code</span>
                     <span class="inline-flex items-center gap-1 bg-black/30 px-2 py-0.5 rounded-md font-mono text-[11px] text-amber-300 font-bold tracking-wider shrink-0 border border-white/10">
-                      <span class="text-white/60">···</span>{deal.code.slice(-3)}
+                      <span class="text-white/60">···</span>{promoCode.slice(-3)}
                     </span>
                   </button>
                 ) : (
@@ -1328,10 +1325,10 @@ const homeSchemas = [
 
         <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
           {STORES_DATA
-            .filter(store => COUPONS_DATA.some(deal => deal.storeSlug === store.slug))
+            .filter(store => activeCouponsData.some(deal => deal.storeSlug === store.slug))
             .slice(0, 3)
             .map(store => {
-              const offer = COUPONS_DATA.find(deal => deal.storeSlug === store.slug);
+              const offer = activeCouponsData.find(deal => deal.storeSlug === store.slug);
               if (!offer) return null;
               return (
                 <article class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">

@@ -1,8 +1,12 @@
 import crypto from 'node:crypto';
 
 function getSigningSecret(): string {
-  const secret = process.env.SESSION_SECRET || process.env.RESEND_API_KEY || 'promoradar-fallback-dev-secret';
-  return crypto.createHash('sha256').update(`unsub:${secret}`).digest('hex');
+  const secret = process.env.SESSION_SECRET?.trim() || process.env.RESEND_API_KEY?.trim();
+  if (!secret && process.env.NODE_ENV === 'production') {
+    throw new Error('SESSION_SECRET or RESEND_API_KEY must be configured in production.');
+  }
+  const signingSecret = secret || 'promoradar-fallback-dev-secret';
+  return crypto.createHash('sha256').update(`unsub:${signingSecret}`).digest('hex');
 }
 
 export function createUnsubscribeToken(userId: string): string {

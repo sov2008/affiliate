@@ -6,7 +6,7 @@ import BrandLogo from '../../components/BrandLogo.astro';
 import PartnerBanners from '../../components/PartnerBanners.astro';
 import { STORES_DATA, COUPONS_DATA, type StoreProfile } from '../../data/couponsData';
 import allBrandsBannersMapRaw from '../../data/allBrandsBannersMap.json';
-import { resolveMerchantIdentity, extractSmartDiscountBadge, getUniqueCleanStores, getStoreDealsBySlug, getCanonicalStoreSlug, normalizeExpiryDate } from '../../utils/dealNormalizer';
+import { resolveMerchantIdentity, extractSmartDiscountBadge, getUniqueCleanStores, getStoreDealsBySlug, getCanonicalStoreSlug, getOfferExpiryTimestamp, isOfferActive, isRealPromoCode } from '../../utils/dealNormalizer';
 
 import { getStoreDomain } from '../../data/storeDomains';
 import { getStorePolicy } from '../../data/storePolicies';
@@ -30,6 +30,7 @@ if (!matchedStoreSSR) {
 const store = Astro.props?.store || matchedStoreSSR;
 const allCleanStores = Astro.props?.allCleanStores || cleanStoresSSR;
 const rawStoreDeals = Astro.props?.storeDeals || dealsByStoreSSR.get(store.slug) || [];
+const activeCoupons = COUPONS_DATA.filter(offer => isOfferActive(offer));
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 // Clean store identity
@@ -51,7 +52,7 @@ const PARTNER_BANNERS_MAP: Record<string, any[]> = allBrandsBannersMapRaw as Rec
 
 const storeBanners = PARTNER_BANNERS_MAP[storeCanonicalSlug] || PARTNER_BANNERS_MAP[store.slug] || PARTNER_BANNERS_MAP[store.originalSlug] || PARTNER_BANNERS_MAP[storeCanonicalSlug.replace(/-[a-z]{2}$/, '')] || [];
 
-const storeDeals = rawStoreDeals.map(d => {
+const storeDeals = rawStoreDeals.filter(d => isOfferActive(d)).map(d => {
   const identity = resolveMerchantIdentity(d);
   return {
     ...d,
@@ -60,8 +61,8 @@ const storeDeals = rawStoreDeals.map(d => {
     discountBadge: extractSmartDiscountBadge(d.badge, d.title)
   };
 }).sort((a, b) => {
-  const aHasCode = a.code && a.code.trim().length > 0 ? 1 : 0;
-  const bHasCode = b.code && b.code.trim().length > 0 ? 1 : 0;
+  const aHasCode = isRealPromoCode(a.code) ? 1 : 0;
+  const bHasCode = isRealPromoCode(b.code) ? 1 : 0;
   if (aHasCode !== bHasCode) return bHasCode - aHasCode;
 
   const aHasNumber = /(\d+%|\$\d+)/.test(a.discountBadge || '') ? 1 : 0;
@@ -69,8 +70,8 @@ const storeDeals = rawStoreDeals.map(d => {
   return bHasNumber - aHasNumber;
 });
 
-const codesCount = storeDeals.filter(d => d.code && d.code.trim().length > 0).length;
-const dealsCount = storeDeals.filter(d => !d.code || d.code.trim().length === 0).length;
+const codesCount = storeDeals.filter(d => isRealPromoCode(d.code)).length;
+const dealsCount = storeDeals.filter(d => !isRealPromoCode(d.code)).length;
 
 // Extract top / maximum discount across all active merchant deals
 let maxDiscount = 'Verified Savings';
@@ -147,8 +148,8 @@ const topCategoryCompetitors = (categoryAlternatives.length >= 2
   ? categoryAlternatives
   : [...categoryAlternatives, ...otherStores.filter(s => !categoryAlternatives.some(c => c.slug === s.slug))]
 ).slice(0, 3).map(comp => {
-  const deals = COUPONS_DATA.filter(d => d.storeSlug === comp.slug);
-  const compCodesCount = deals.filter(d => d.code && d.code.trim().length > 0).length;
+  const deals = activeCoupons.filter(d => d.storeSlug === comp.slug);
+  const compCodesCount = deals.filter(d => isRealPromoCode(d.code)).length;
   let best = comp.bestDiscount || '';
   if (!best && deals.length > 0) {
     let maxVal = -1;
@@ -175,20 +176,30 @@ const topCategoryCompetitors = (categoryAlternatives.length >= 2
 const comparisonMatrixList = [currentStoreMetrics, ...topCategoryCompetitors];
 
 // Helper to calculate genuine remaining validity & urgency with evergreen roll-forward
-function getExpiryBadge(expiryDateStr: string) {
-  const normalizedDate = normalizeExpiryDate(expiryDateStr);
-  const expiry = new Date(normalizedDate);
+function getExpiryBadge(expiryDateStr: string, isEvergreen = false) {
+  if (isEvergreen && !expiryDateStr) {
+    return {
+      text: 'Ongoing offer',
+      class: 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30',
+      date: ''
+    };
+  }
+  const expiryTimestamp = getOfferExpiryTimestamp(expiryDateStr);
+  if (expiryTimestamp === null) {
+    throw new Error(`Invalid expiryDate for active offer: ${expiryDateStr}`);
+  }
+  const expiry = new Date(expiryTimestamp);
   const now = new Date();
   const diffDays = Math.ceil((expiry.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
   const monthName = expiry.toLocaleString('en-US', { month: 'short' });
   const yearNum = expiry.getFullYear();
 
   if (diffDays <= 7 && diffDays > 0) {
-    return { text: `⏳ Ends in ${diffDays}d`, class: 'bg-rose-50 text-rose-700 border-rose-200/80 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30 font-bold', date: normalizedDate };
+    return { text: `⏳ Ends in ${diffDays}d`, class: 'bg-rose-50 text-rose-700 border-rose-200/80 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30 font-bold', date: expiryDateStr.slice(0, 10) };
   } else if (diffDays <= 45 && diffDays > 0) {
-    return { text: `⏳ Ends in ${diffDays}d`, class: 'bg-amber-50 text-amber-800 border-amber-200/80 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30 font-bold', date: normalizedDate };
+    return { text: `⏳ Ends in ${diffDays}d`, class: 'bg-amber-50 text-amber-800 border-amber-200/80 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30 font-bold', date: expiryDateStr.slice(0, 10) };
   } else {
-    return { text: `⚡ Verified for ${monthName} ${yearNum}`, class: 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30', date: normalizedDate };
+    return { text: `⚡ Verified for ${monthName} ${yearNum}`, class: 'bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30', date: expiryDateStr.slice(0, 10) };
   }
 }
 
@@ -749,11 +760,12 @@ const pageSeoDescription = `Get verified ${storeCleanBrand} coupons & promo code
             <!-- List of Coupons Container -->
             <div id="storeCouponsGrid" class="space-y-4">
               {storeDeals.map((deal, idx) => {
-                const isCode = deal.code && deal.code.trim().length > 0;
+                const promoCode = isRealPromoCode(deal.code) ? deal.code : '';
+                const isCode = Boolean(promoCode);
                 const isTopDeal = idx === 0;
-                const expiryBadge = getExpiryBadge(deal.expiryDate);
+                const expiryBadge = getExpiryBadge(deal.expiryDate, deal.isEvergreen);
                 const discountNum = parseDiscountValue(deal.discountBadge);
-                const expiryTs = deal.expiryDate ? new Date(deal.expiryDate).getTime() : 4102444800000;
+                const expiryTs = getOfferExpiryTimestamp(deal.expiryDate) ?? Number.MAX_SAFE_INTEGER;
                 return (
                   <article
                     data-deal-card
@@ -813,7 +825,7 @@ const pageSeoDescription = `Get verified ${storeCleanBrand} coupons & promo code
                             data-store-name={store.name}
                             data-store-slug={store.slug}
                             data-deal-title={deal.title}
-                            data-deal-code={deal.code}
+                            data-deal-code={promoCode}
                             class="w-7 h-7 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-400 hover:text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-950/40 dark:hover:text-amber-400 transition cursor-pointer"
                             title="Report invalid code or inspect QA proof"
                             aria-label="Report invalid code"
@@ -828,7 +840,7 @@ const pageSeoDescription = `Get verified ${storeCleanBrand} coupons & promo code
                             data-qr-store={store.name}
                             data-qr-slug={store.slug}
                             data-qr-title={deal.title}
-                            data-qr-code={deal.code}
+                            data-qr-code={promoCode}
                             data-qr-url={deal.affiliateUrl}
                             data-qr-badge={deal.discountBadge}
                             title="Scan with phone / In-Store QR Pass"
@@ -868,7 +880,7 @@ const pageSeoDescription = `Get verified ${storeCleanBrand} coupons & promo code
                               id: deal.id,
                               title: deal.title,
                               desc: deal.description,
-                              code: deal.code,
+                              code: promoCode,
                               storeName: store.name,
                               storeSlug: store.slug,
                               badge: deal.discountBadge,
@@ -877,7 +889,7 @@ const pageSeoDescription = `Get verified ${storeCleanBrand} coupons & promo code
                           >
                             <span class="truncate">Get Code</span>
                             <span class="inline-flex items-center gap-1 bg-black/30 px-2.5 py-0.5 rounded-md font-mono text-[11px] text-amber-300 font-bold tracking-wider shrink-0 border border-white/10">
-                              <span class="text-white/60">···</span>{deal.code.slice(-3)}
+                              <span class="text-white/60">···</span>{promoCode.slice(-3)}
                             </span>
                           </button>
                         ) : (
@@ -905,7 +917,9 @@ const pageSeoDescription = `Get verified ${storeCleanBrand} coupons & promo code
                         <div class="deal-terms-drawer hidden text-[11px] text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl border border-slate-200/70 dark:border-slate-700/60 space-y-1">
                           <div class="font-bold text-slate-800 dark:text-slate-200 flex items-center justify-between">
                             <span>Terms &amp; Restrictions:</span>
-                            <span class="text-[10px] text-slate-400 font-mono">Expires {expiryBadge.date || normalizeExpiryDate(deal.expiryDate)}</span>
+                            <span class="text-[10px] text-slate-400 font-mono">
+                              {expiryBadge.date ? `Expires ${expiryBadge.date}` : 'Ongoing partner offer'}
+                            </span>
                           </div>
                           <p class="leading-relaxed">{deal.terms}</p>
                         </div>
@@ -1516,7 +1530,7 @@ const pageSeoDescription = `Get verified ${storeCleanBrand} coupons & promo code
 
       if (calcApplyBtn) {
         calcApplyBtn.onclick = () => {
-          const promoCode = (bestDeal && bestDeal.code) ? bestDeal.code : '';
+          const promoCode = bestDeal && isRealPromoCode(bestDeal.code) ? bestDeal.code : '';
           const url = (bestDeal && bestDeal.affiliateUrl) ? bestDeal.affiliateUrl : storeAffiliateUrl;
           if (promoCode) {
             navigator.clipboard?.writeText(promoCode).catch(() => {});
