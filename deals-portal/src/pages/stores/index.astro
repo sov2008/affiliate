@@ -96,7 +96,7 @@ const featuredMaskedCode = featuredCode ? `••• ${featuredCode.slice(-3)}` 
 >
   <Header activePath="/stores" />
 
-  <main class="w-full bg-surface min-h-[calc(100vh-18rem)]">
+  <main class="w-full bg-slate-50 dark:bg-slate-950 min-h-[calc(100vh-18rem)]">
     <!-- Top Hero Header Section -->
     <section class="w-full pt-8 pb-6">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -293,7 +293,7 @@ const featuredMaskedCode = featuredCode ? `••• ${featuredCode.slice(-3)}` 
 
         <!-- Stores Bento Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-14" id="storesGridContainer">
-          {cleanStores.map((store) => {
+          {cleanStores.map((store, idx) => {
             const canonKey = store.canonicalBrand.toLowerCase().replace(/[^a-z0-9]/g, '');
             const coupons = storeCouponsMap[canonKey] || [];
             const maxDiscount = getMaxDiscount(canonKey);
@@ -302,7 +302,8 @@ const featuredMaskedCode = featuredCode ? `••• ${featuredCode.slice(-3)}` 
             
             return (
               <article
-                class="store-card-item bg-surface-container-lowest rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md border border-border-subtle hover:border-primary/40 transition-all group"
+                class={`store-card-item bg-white dark:bg-slate-900 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md border border-slate-200 dark:border-slate-800 hover:border-indigo-500/40 transition-all group ${idx >= 24 ? 'hidden' : ''}`}
+                data-store-idx={idx}
                 data-name={store.canonicalBrand.toLowerCase()}
                 data-category={store.category}
                 data-letter={letterTag}
