@@ -351,17 +351,17 @@ const featuredMaskedCode = featuredCode ? `••• ${featuredCode.slice(-3)}` 
                   {indexableStoreSlugs.has(store.slug) ? (
                     <a
                       href={`${base}/stores/${store.slug}/`}
-                      class="text-xs font-bold text-primary group-hover:text-primary-container flex items-center gap-1 hover:underline transition-colors"
+                      class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 flex items-center gap-1 hover:underline transition-colors"
                     >
                       <span>View Deals</span>
                       <ArrowRight class="w-4 h-4" />
                     </a>
                   ) : (
                     <a
-                      href={`${base}/go/${store.slug}`}
+                      href={`${base}/stores/${store.slug}/`}
                       target="_blank"
                       rel="nofollow sponsored noopener"
-                      class="text-xs font-bold text-primary group-hover:text-primary-container flex items-center gap-1 hover:underline transition-colors"
+                      class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 flex items-center gap-1 hover:underline transition-colors"
                     >
                       <span>Claim Offer</span>
                       <ArrowRight class="w-4 h-4" />
