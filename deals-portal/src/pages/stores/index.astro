@@ -106,7 +106,7 @@ const featuredMaskedCode = featuredCode ? `••• ${featuredCode.slice(-3)}` 
             <BadgeCheck class="w-4 h-4 text-emerald-500" />
             <span class="font-bold tracking-tight">PARTNER STORE DIRECTORY • {totalStores} STORES • {totalOffers} OFFERS</span>
           </div>
-          <div class="flex items-center gap-3 font-mono text-xs text-on-surface-variant">
+          <div class="flex items-center gap-3 font-mono text-xs text-slate-600 dark:text-slate-300">
             <span>{totalOffers} offers from partner feeds</span>
           </div>
         </div>
@@ -115,23 +115,23 @@ const featuredMaskedCode = featuredCode ? `••• ${featuredCode.slice(-3)}` 
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
           <div class="max-w-3xl">
             <span class="font-mono text-xs uppercase tracking-wider text-primary font-bold mb-1.5 block">Partner Network Index</span>
-            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-on-surface tracking-tight leading-tight">
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
               Browse All Partner Stores &amp; Merchant Hubs
             </h1>
-            <p class="text-sm sm:text-base text-on-surface-variant mt-2 leading-relaxed">
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
               Browse {totalStores} merchant storefronts and {totalOffers} current partner-listed offers across privacy, software, retail, and travel.
             </p>
           </div>
 
           <!-- Quick Summary Stats Bento Box -->
-          <div class="grid grid-cols-3 gap-2 bg-surface-container-lowest p-3 rounded-2xl shadow-sm border border-border-subtle min-w-[300px] shrink-0">
+          <div class="grid grid-cols-3 gap-2 bg-white dark:bg-slate-900 p-3 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 min-w-[300px] shrink-0">
             <div class="text-center px-3 py-1">
-              <span class="font-mono text-[11px] text-on-surface-variant block uppercase">Stores</span>
+              <span class="font-mono text-[11px] text-slate-600 dark:text-slate-300 block uppercase">Stores</span>
               <span class="text-2xl font-black text-primary">{totalStores}</span>
             </div>
-            <div class="text-center px-3 py-1 bg-surface-container-low rounded-xl">
-              <span class="font-mono text-[11px] text-on-surface-variant block uppercase">Offers</span>
-              <span class="text-2xl font-black text-on-surface">{totalOffers}</span>
+            <div class="text-center px-3 py-1 bg-slate-50 dark:bg-slate-800 rounded-xl">
+              <span class="font-mono text-[11px] text-slate-600 dark:text-slate-300 block uppercase">Offers</span>
+              <span class="text-2xl font-black text-slate-900 dark:text-white">{totalOffers}</span>
             </div>
             <div class="text-center px-3 py-1">
               <span class="font-mono text-[11px] text-discount-rose block uppercase">Featured Offer</span>
@@ -141,7 +141,7 @@ const featuredMaskedCode = featuredCode ? `••• ${featuredCode.slice(-3)}` 
         </div>
 
         <!-- Search Bar + Filter Deck -->
-        <div class="bg-surface-container-lowest p-4 sm:p-5 rounded-2xl shadow-sm border border-border-subtle mb-8 flex flex-col gap-4">
+        <div class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 mb-8 flex flex-col gap-4">
           <!-- Search Input Command Box -->
           <div class="relative w-full">
             <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-outline">
@@ -152,10 +152,10 @@ const featuredMaskedCode = featuredCode ? `••• ${featuredCode.slice(-3)}` 
               type="text"
               autocomplete="off"
               placeholder={`Search ${totalStores} partner stores by name, niche, or discount (e.g., '${featuredStore.name}', 'Apparel', '${featuredOffer.discountBadge}')...`}
-              class="w-full pl-12 pr-28 py-3 bg-surface-container-low rounded-xl text-sm font-medium text-on-surface placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-primary/20 transition-all border border-transparent focus:border-primary/30"
+              class="w-full pl-12 pr-28 py-3 bg-slate-50 dark:bg-slate-800 rounded-xl text-sm font-medium text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-primary/20 transition-all border border-transparent focus:border-primary/30"
             />
             <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
-              <span class="font-mono text-[11px] font-bold text-on-surface-variant bg-surface-container-lowest px-2 py-1 rounded shadow-sm border border-border-subtle">⌘ STORE</span>
+              <span class="font-mono text-[11px] font-bold text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-900 px-2 py-1 rounded shadow-sm border border-slate-200 dark:border-slate-800">⌘ STORE</span>
             </div>
           </div>
 
@@ -173,7 +173,7 @@ const featuredMaskedCode = featuredCode ? `••• ${featuredCode.slice(-3)}` 
               <button
                 type="button"
                 data-cat={cat}
-                class="store-cat-btn px-3.5 py-1.5 rounded-xl bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container text-xs font-semibold transition-all whitespace-nowrap cursor-pointer"
+                class="store-cat-btn px-3.5 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:text-white hover:bg-surface-container text-xs font-semibold transition-all whitespace-nowrap cursor-pointer"
               >
                 {cat}
               </button>
@@ -181,8 +181,8 @@ const featuredMaskedCode = featuredCode ? `••• ${featuredCode.slice(-3)}` 
           </div>
 
           <!-- A-Z Alphabetical Index Filter Bar -->
-          <div class="pt-2 border-t border-border-subtle flex items-center justify-between gap-1 overflow-x-auto scrollbar-none" id="letterFilterBar">
-            <span class="font-mono text-[11px] text-on-surface-variant uppercase pr-2 font-bold shrink-0">Index:</span>
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-1 overflow-x-auto scrollbar-none" id="letterFilterBar">
+            <span class="font-mono text-[11px] text-slate-600 dark:text-slate-300 uppercase pr-2 font-bold shrink-0">Index:</span>
             <div class="flex items-center gap-1 shrink-0">
               {alphabetLetters.map(letter => (
                 <button
@@ -191,7 +191,7 @@ const featuredMaskedCode = featuredCode ? `••• ${featuredCode.slice(-3)}` 
                   class={`store-letter-btn px-2.5 py-1 text-center font-mono text-xs rounded-lg transition-colors cursor-pointer ${
                     letter === 'ALL'
                       ? 'bg-primary text-white font-bold shadow-sm'
-                      : 'bg-surface-container-low text-on-surface hover:bg-surface-container font-semibold'
+                      : 'bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white hover:bg-surface-container font-semibold'
                   }`}
                 >
                   {letter}
@@ -280,14 +280,14 @@ const featuredMaskedCode = featuredCode ? `••• ${featuredCode.slice(-3)}` 
         <!-- Store Cards Master Grid Section -->
         <div class="mb-6 flex items-center justify-between">
           <div class="flex items-center gap-2">
-            <h2 class="text-xl sm:text-2xl font-extrabold text-on-surface">Partner Store Directory</h2>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Partner Store Directory</h2>
             <span class="font-mono text-xs bg-surface-container px-3 py-1 rounded-full text-primary font-bold">
               <span id="visibleStoresCount">{totalStores}</span> of {totalStores} Stores
             </span>
           </div>
-          <div class="hidden sm:flex items-center gap-2 font-mono text-xs text-on-surface-variant">
+          <div class="hidden sm:flex items-center gap-2 font-mono text-xs text-slate-600 dark:text-slate-300">
             <span>Sort:</span>
-            <span class="font-bold text-on-surface bg-surface-container px-2.5 py-1 rounded-lg">Highest Trust &amp; Discount</span>
+            <span class="font-bold text-slate-900 dark:text-white bg-surface-container px-2.5 py-1 rounded-lg">Highest Trust &amp; Discount</span>
           </div>
         </div>
 
@@ -316,10 +316,10 @@ const featuredMaskedCode = featuredCode ? `••• ${featuredCode.slice(-3)}` 
                         <BrandLogo store={store} size="md" />
                       </div>
                       <div class="min-w-0">
-                        <h3 class="text-base font-extrabold text-on-surface group-hover:text-primary transition-colors truncate">
+                        <h3 class="text-base font-extrabold text-slate-900 dark:text-white group-hover:text-primary transition-colors truncate">
                           {store.canonicalBrand}
                         </h3>
-                        <div class="flex items-center gap-1.5 font-mono text-[11px] text-on-surface-variant">
+                        <div class="flex items-center gap-1.5 font-mono text-[11px] text-slate-600 dark:text-slate-300">
                           <span>{coupons.length} offers</span>
                         </div>
                       </div>
@@ -330,7 +330,7 @@ const featuredMaskedCode = featuredCode ? `••• ${featuredCode.slice(-3)}` 
                   </div>
 
                   <div class="flex flex-wrap items-center gap-1.5 mb-3">
-                    <span class="text-[11px] font-semibold bg-surface-container px-2.5 py-0.5 rounded-full text-on-surface">
+                    <span class="text-[11px] font-semibold bg-surface-container px-2.5 py-0.5 rounded-full text-slate-900 dark:text-white">
                       {store.category}
                     </span>
                     <span class="text-[11px] font-semibold bg-badge-verified-fill text-badge-verified-text px-2 py-0.5 rounded-full flex items-center gap-1">
@@ -339,13 +339,13 @@ const featuredMaskedCode = featuredCode ? `••• ${featuredCode.slice(-3)}` 
                     </span>
                   </div>
 
-                  <p class="text-xs text-on-surface-variant line-clamp-2 leading-relaxed mb-4">
+                  <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed mb-4">
                     {store.shortDesc}
                   </p>
                 </div>
 
-                <div class="pt-3.5 bg-surface-container-low/70 -mx-5 -mb-5 px-5 py-3 rounded-b-2xl border-t border-border-subtle flex items-center justify-between">
-                  <div class="flex items-center gap-1.5 font-mono text-xs text-on-surface">
+                <div class="pt-3.5 bg-slate-50 dark:bg-slate-800/70 -mx-5 -mb-5 px-5 py-3 rounded-b-2xl border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                  <div class="flex items-center gap-1.5 font-mono text-xs text-slate-900 dark:text-white">
                     <Tag class="w-4 h-4" />
                     <span><strong>{coupons.length}</strong> active offers</span>
                   </div>
@@ -375,10 +375,10 @@ const featuredMaskedCode = featuredCode ? `••• ${featuredCode.slice(-3)}` 
         </div>
 
         <!-- No Results Fallback Notice -->
-        <div id="noStoresNotice" class="hidden text-center py-16 bg-surface-container-lowest rounded-2xl border border-border-subtle mb-14 p-6">
+        <div id="noStoresNotice" class="hidden text-center py-16 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 mb-14 p-6">
           <Store class="w-10 h-10 text-slate-400 mb-2 stroke-[1.5]" />
-          <h3 class="text-base font-bold text-on-surface">No matching partner stores found</h3>
-          <p class="text-xs text-on-surface-variant mt-1 max-w-sm mx-auto">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">No matching partner stores found</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 max-w-sm mx-auto">
             Try adjusting your search query or reset the category and letter filters.
           </p>
           <button
@@ -454,7 +454,7 @@ const featuredMaskedCode = featuredCode ? `••• ${featuredCode.slice(-3)}` 
             if (b.getAttribute('data-cat') === state.activeCategory) {
               b.className = 'store-cat-btn px-3.5 py-1.5 rounded-xl bg-primary text-white text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 whitespace-nowrap cursor-pointer';
             } else {
-              b.className = 'store-cat-btn px-3.5 py-1.5 rounded-xl bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container text-xs font-semibold transition-all whitespace-nowrap cursor-pointer';
+              b.className = 'store-cat-btn px-3.5 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:text-white hover:bg-surface-container text-xs font-semibold transition-all whitespace-nowrap cursor-pointer';
             }
           });
           applyFilter();
@@ -469,7 +469,7 @@ const featuredMaskedCode = featuredCode ? `••• ${featuredCode.slice(-3)}` 
             if (b.getAttribute('data-letter') === state.activeLetter) {
               b.className = 'store-letter-btn px-2.5 py-1 text-center font-mono text-xs rounded-lg transition-colors cursor-pointer bg-primary text-white font-bold shadow-sm';
             } else {
-              b.className = 'store-letter-btn px-2.5 py-1 text-center font-mono text-xs rounded-lg transition-colors cursor-pointer bg-surface-container-low text-on-surface hover:bg-surface-container font-semibold';
+              b.className = 'store-letter-btn px-2.5 py-1 text-center font-mono text-xs rounded-lg transition-colors cursor-pointer bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white hover:bg-surface-container font-semibold';
             }
           });
           applyFilter();
