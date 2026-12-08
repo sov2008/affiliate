@@ -32,7 +32,7 @@ async function nimChat(prompt, systemPrompt = 'You are an expert affiliate copyw
       temperature: 0.5,
       max_tokens: maxTokens,
     }),
-    signal: AbortSignal.timeout(45000),
+    signal: AbortSignal.timeout(15000),
   });
   if (!res.ok) {
     const err = await res.text().catch(() => '');

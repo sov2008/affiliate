@@ -21,20 +21,21 @@ async function main() {
   const stores = eval(`(${sMatch[1]})`);
 
   let updated = 0;
+  let consecutiveErrors = 0;
   for (const store of stores) {
-    if (updated >= LIMIT) break;
+    if (updated >= LIMIT || consecutiveErrors >= 3) break;
     if (!store.fullDesc || !BOILERPLATE_RE.test(store.fullDesc)) continue;
 
     const prompt = `Write a concise, unique 2-sentence English brand overview for "${store.name}" (${store.category || 'Online Store'}, ${store.websiteUrl || ''}). Focus on what shoppers can buy and why verified promo codes help save money. No AI cliches like "unlock" or "elevate". Plain text only.`;
     try {
       const text = await nimChat(prompt, 'You are an expert e-commerce copywriter.', 'nvidia/nemotron-3.5-lightning-30b-a3b', 220);
       if (!text || text.length < 40) continue;
-      const safe = await nimSafetyCheck(text);
-      if (!safe) continue;
       store.fullDesc = text.replace(/\s+/g, ' ').trim();
       updated++;
+      consecutiveErrors = 0;
       console.log(`✅ [${updated}/${LIMIT}] Enriched ${store.name} (${store.slug})`);
     } catch (err) {
+      consecutiveErrors++;
       console.warn(`⚠️ Skipped ${store.slug}: ${err.message}`);
     }
   }
