@@ -160,16 +160,20 @@ function getExistingSlugs() {
 }
 
 async function callGroqChat(prompt, systemPrompt = 'You are an elite cyber forensics and dating psychology investigator for Cheltenham Bureau.') {
-  if (!GROQ_API_KEY) throw new Error('GROQ_API_KEY is not configured');
-  
-  const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+  const useNvidia = Boolean(NVIDIA_API_KEY);
+  const apiKey = useNvidia ? NVIDIA_API_KEY : GROQ_API_KEY;
+  if (!apiKey) throw new Error('NVIDIA_API_KEY and GROQ_API_KEY are not configured');
+  const endpoint = useNvidia ? 'https://integrate.api.nvidia.com/v1/chat/completions' : 'https://api.groq.com/openai/v1/chat/completions';
+  const model = useNvidia ? 'nvidia/nemotron-3.5-lightning-30b-a3b' : 'qwen/qwen3.8-27b';
+
+  const res = await fetch(endpoint, {
     method: 'POST',
     headers: {
-      'Authorization': `Bearer ${GROQ_API_KEY}`,
+      'Authorization': `Bearer ${apiKey}`,
       'Content-Type': 'application/json'
     },
     body: JSON.stringify({
-      model: 'qwen/qwen3.8-27b',
+      model,
       messages: [
         { role: 'system', content: systemPrompt },
         { role: 'user', content: prompt }
@@ -181,7 +185,7 @@ async function callGroqChat(prompt, systemPrompt = 'You are an elite cyber foren
 
   if (!res.ok) {
     const errText = await res.text();
-    throw new Error(`Groq API Error ${res.status}: ${errText}`);
+    throw new Error(`${useNvidia ? 'NVIDIA NIM' : 'Groq'} API Error ${res.status}: ${errText}`);
   }
 
   const json = await res.json();
@@ -357,9 +361,9 @@ async function generateSingleArticle(index = 0) {
 
   // 1. Generate Content (Groq or Deterministic fallback)
   let markdownContent = null;
-  if (GROQ_API_KEY) {
+  if (NVIDIA_API_KEY || GROQ_API_KEY) {
     try {
-      console.log('🤖 Generating rich investigative analysis via Groq (Qwen 2.5)...');
+      console.log(`🤖 Generating rich investigative analysis via ${NVIDIA_API_KEY ? 'NVIDIA NIM (nemotron-3.5-lightning-30b-a3b)' : 'Groq'}...`);
       const prompt = `Write an in-depth, authoritative investigative article (1,200 to 1,500 words) for flirtcheck.site on the topic: "${topicItem.topic}".
 Category: ${topicItem.category}
 Specific Angle: ${topicItem.angle}
