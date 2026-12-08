@@ -18,6 +18,7 @@ dotenv.config({ path: path.resolve(__dirname, '../core/.env') });
 dotenv.config({ path: path.resolve(__dirname, '../.env') });
 
 const GROQ_API_KEY = process.env.GROQ_API_KEY;
+const NVIDIA_API_KEY = process.env.NVIDIA_API_KEY || process.env.NVIDIA_NIM_API_KEY || process.env.NGC_API_KEY;
 const CACHE_FILE = path.resolve(__dirname, '../artifacts_admitad/humanized_copy_cache.json');
 
 // Ensure cache directory exists
@@ -113,14 +114,18 @@ function getDeterministicFallback({ brand, category, discountBadge, code, rawTit
 async function fetchWithRetry(prompt, retries = 3) {
   for (let attempt = 0; attempt < retries; attempt++) {
     try {
-      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      const useNvidia = Boolean(NVIDIA_API_KEY);
+      const endpoint = useNvidia ? 'https://integrate.api.nvidia.com/v1/chat/completions' : 'https://api.groq.com/openai/v1/chat/completions';
+      const apiKey = useNvidia ? NVIDIA_API_KEY : GROQ_API_KEY;
+      const model = useNvidia ? 'nvidia/nemotron-3.5-lightning-30b-a3b' : 'qwen/qwen3.8-27b';
+      const res = await fetch(endpoint, {
         method: 'POST',
         headers: {
-          'Authorization': `Bearer ${GROQ_API_KEY}`,
+          'Authorization': `Bearer ${apiKey}`,
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          model: 'qwen/qwen3.8-27b',
+          model,
           messages: [
             { role: 'system', content: 'You are an elite conversion copywriter. Respond in valid raw JSON only. No markdown formatting, no code fences.' },
             { role: 'user', content: prompt }
