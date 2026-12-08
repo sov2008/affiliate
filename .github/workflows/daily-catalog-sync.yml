@@ -2,8 +2,8 @@ name: Daily Affiliate Catalog Sync & Automated Deployment
 
 on:
   schedule:
-    # Run every day at 03:00 UTC
-    - cron: '0 3 * * *'
+    # Run every 4 hours to catch newly approved CPA programs quickly
+    - cron: '0 */4 * * *'
   workflow_dispatch:
 
 permissions:
