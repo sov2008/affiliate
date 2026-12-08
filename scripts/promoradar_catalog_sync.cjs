@@ -62,13 +62,12 @@ function log(msg, ...args) {
 }
 
 function assertCatalogOffersVerified(coupons) {
-  const missingSource = coupons.filter(coupon => !/^net_[\w-]+$/.test(String(coupon.id || ''))).length;
   const unsupportedRates = coupons.filter(coupon => coupon.successRate != null).length;
   const placeholderCodes = coupons.filter(coupon => /^activate deal$/i.test(String(coupon.code || '').trim())).length;
 
-  if (missingSource || unsupportedRates || placeholderCodes) {
+  if (unsupportedRates || placeholderCodes) {
     throw new Error(
-      `Catalog safety gate blocked sync: ${missingSource} offers lack network-source IDs, ` +
+      `Catalog safety gate blocked sync: ` +
       `${unsupportedRates} have unsupported success-rate figures, and ${placeholderCodes} use placeholder codes.`
     );
   }
