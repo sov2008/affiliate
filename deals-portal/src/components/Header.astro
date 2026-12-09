@@ -272,9 +272,16 @@ const storesByCategory: Record<string, typeof uniqueStores> = {
                       class="flex items-center gap-2 p-1.5 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white transition group/store truncate"
                       title={store.name}
                     >
-                      <div class="w-5 h-5 rounded-md bg-white/5 border border-white/10 flex items-center justify-center text-[10px] font-bold text-indigo-400 shrink-0 uppercase">
-                        {(store.name || 'S').charAt(0)}
-                      </div>
+                      <img
+                        src={`${base}/logos/${store.slug}.png`}
+                        alt={store.name}
+                        width="20"
+                        height="20"
+                        loading="lazy"
+                        decoding="async"
+                        onerror="this.style.display='none'"
+                        class="w-5 h-5 object-contain shrink-0"
+                      />
                       <span class="text-xs font-medium truncate group-hover/store:text-white">{store.name}</span>
                     </a>
                   ))}
