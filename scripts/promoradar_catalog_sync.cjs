@@ -778,22 +778,37 @@ export const COUPONS_DATA: Coupon[] = ${JSON.stringify(finalCouponsData, null, 2
     log('ℹ️ Skipping local Astro build (run with --build to trigger build).');
   }
 
-  // 8. Send Telegram Alert
-  const msg = `
-🛒 <b>[PROMORADAR: КАТАЛОГ СКИДОК И КУПОНОВ ОБНОВЛЕН!]</b>
-━━━━━━━━━━━━━━━━━━
-🏪 <b>Активных магазинов:</b> <code>${finalStoresData.length}</code>
-🎟️ <b>Действующих купонов и акций:</b> <code>${finalCouponsData.length}</code>
-⚡ <b>Свежие промокоды из Admitad:</b> <code>${admitadAdded}</code>
-🛡️ <b>Отклонено невалидных предложений:</b> <code>${validationResult.stats.rejectedDeals}</code>
-🌐 <b>Сайт витрины:</b> <a href="https://promoradar.store">promoradar.store</a>
-━━━━━━━━━━━━━━━━━━
-✅ <i>Строго 100% реальные боевые ссылки и промокоды (Strict Zero Demo Data Rule).</i>
-  `.trim();
+  // 8. Send Telegram Alert ONLY when new stores or deals are added
+  const prevStatePath = path.resolve(__dirname, '../artifacts_admitad/promoradar_sync_state.json');
+  let prevStores = 0;
+  let prevDeals = 0;
   try {
-    await sendTelegramAlert(msg);
-  } catch (tgErr) {
-    log(`Notice sending Telegram alert: ${tgErr.message}`);
+    if (fs.existsSync(prevStatePath)) {
+      const prev = JSON.parse(fs.readFileSync(prevStatePath, 'utf8'));
+      prevStores = prev.prevStoresCount ?? prev.storesCount ?? 0;
+      prevDeals = prev.prevDealsCount ?? prev.dealsCount ?? 0;
+    }
+  } catch {}
+
+  const diffStores = prevStores > 0 ? finalStoresData.length - prevStores : 0;
+  const diffDeals = prevDeals > 0 ? finalCouponsData.length - prevDeals : 0;
+
+  if (diffStores > 0 || diffDeals > 0) {
+    const msg = [
+      `🛒 <b>[PROMORADAR: ДОБАВЛЕНЫ НОВЫЕ ОФФЕРЫ!]</b>`,
+      `━━━━━━━━━━━━━━━━━━`,
+      `🏪 <b>Магазинов:</b> <code>${finalStoresData.length}</code> (${diffStores >= 0 ? '+' : ''}${diffStores})`,
+      `🎟️ <b>Акций и купонов:</b> <code>${finalCouponsData.length}</code> (${diffDeals >= 0 ? '+' : ''}${diffDeals})`,
+      `⚡ <b>Admitad:</b> <code>${admitadAdded}</code> | <b>CJ:</b> <code>${cjAdded}</code>`,
+      `🌐 <a href="https://promoradar.store">promoradar.store</a>`,
+    ].join('\n');
+    try {
+      await sendTelegramAlert(msg);
+    } catch (tgErr) {
+      log(`Notice sending Telegram alert: ${tgErr.message}`);
+    }
+  } else {
+    log('ℹ️ No new stores or deals added since last sync; skipping duplicate Telegram alert.');
   }
 }
 
