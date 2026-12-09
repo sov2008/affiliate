@@ -34,7 +34,7 @@ const filteredProducts = allRawProducts.filter(p => {
 });
 
 // Deduplicate and curate top verified store products
-const curatedProducts = selectDiverseProducts(deduplicateProducts(filteredProducts), 8, 2);
+const curatedProducts = selectDiverseProducts(deduplicateProducts(filteredProducts), 100, 4);
 
 // 2. Tab 2: Expiring Soon Coupon Deals ({endingSoonDeals.length})
 
