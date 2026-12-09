@@ -20,15 +20,22 @@ const currentLocaleConfig = LOCALES[locale] || LOCALES[DEFAULT_LOCALE];
 // Prepare categorized stores for RetailMeNot-style Mega Menu
 const megaCategories = [
   { name: 'Popular', key: 'popular', icon: Sparkles },
-  { name: 'Privacy & Security', key: 'privacy', icon: Shield },
-  { name: 'Electronics & Gadgets', key: 'electronics', icon: Zap },
-  { name: 'Home & Living', key: 'home', icon: Home },
+  { name: 'Beauty & Fragrances', key: 'beauty', icon: Sparkles },
   { name: 'Fashion & Apparel', key: 'fashion', icon: Shirt },
   { name: 'Travel & Tours', key: 'travel', icon: Plane },
+  { name: 'E-Commerce & Wholesale', key: 'ecommerce', icon: ShoppingBag },
+  { name: 'Electronics & Gadgets', key: 'electronics', icon: Zap },
+  { name: 'Privacy & Security', key: 'privacy', icon: Shield },
+  { name: 'Web Hosting & Domains', key: 'hosting', icon: Globe },
+  { name: 'Home & Living', key: 'home', icon: Home },
   { name: 'Gaming & Software', key: 'software', icon: Gamepad2 },
+  { name: 'Kids & Toys', key: 'kids', icon: Heart },
+  { name: 'Insurance & Finance', key: 'finance', icon: Percent },
+  { name: 'Education & Learning', key: 'education', icon: BookOpen },
   { name: 'Food & Nutrition', key: 'food', icon: Coffee },
   { name: 'Auto & Mobility', key: 'auto', icon: Car },
-  { name: 'E-Commerce & Wholesale', key: 'ecommerce', icon: ShoppingBag }
+  { name: 'Sports & Outdoors', key: 'sports', icon: Compass },
+  { name: 'Health & Pharmacy', key: 'health', icon: HeartHandshake }
 ];
 
 // Popular priority stores (like Amazon, Best Buy, etc. on RetailMeNot)
@@ -115,6 +122,13 @@ const smartCategories = [
 ];
 const storesByCategory: Record<string, typeof uniqueStores> = {
   popular: popularStores.length > 0 ? popularStores : uniqueStores.slice(0, 8),
+  beauty: uniqueStores.filter(s => (s.category || '').toLowerCase().includes('beauty') || (s.category || '').toLowerCase().includes('fragrance')).slice(0, 8),
+  hosting: uniqueStores.filter(s => (s.category || '').toLowerCase().includes('hosting') || (s.category || '').toLowerCase().includes('domain')).slice(0, 8),
+  kids: uniqueStores.filter(s => (s.category || '').toLowerCase().includes('kid') || (s.category || '').toLowerCase().includes('toy')).slice(0, 8),
+  finance: uniqueStores.filter(s => (s.category || '').toLowerCase().includes('insurance') || (s.category || '').toLowerCase().includes('finance')).slice(0, 8),
+  education: uniqueStores.filter(s => (s.category || '').toLowerCase().includes('education') || (s.category || '').toLowerCase().includes('learning')).slice(0, 8),
+  sports: uniqueStores.filter(s => (s.category || '').toLowerCase().includes('sport') || (s.category || '').toLowerCase().includes('outdoor')).slice(0, 8),
+  health: uniqueStores.filter(s => (s.category || '').toLowerCase().includes('health') || (s.category || '').toLowerCase().includes('pharmacy')).slice(0, 8),
   privacy: uniqueStores.filter(s => (s.category || '').toLowerCase().includes('privacy') || (s.category || '').toLowerCase().includes('security')).slice(0, 8),
   electronics: uniqueStores.filter(s => (s.category || '').toLowerCase().includes('electronic') || (s.category || '').toLowerCase().includes('gadget')).slice(0, 8),
   home: uniqueStores.filter(s => (s.category || '').toLowerCase().includes('home') || (s.category || '').toLowerCase().includes('living')).slice(0, 8),
