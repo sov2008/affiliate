@@ -1,5 +1,5 @@
 // Auto-generated unified catalog for PromoRadar
-// Generated on: 2026-12-09T18:02:54.735Z
+// Generated on: 2026-12-09T22:57:10.571Z
 
 export interface Store {
   slug: string;
@@ -139273,7 +139273,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isEvergreen": true,
     "status": "active",
     "type": "deal",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-1142580-1730335978000",
+    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-1142580-1730335978000",
     "storeLogoText": "PI",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
@@ -139292,7 +139292,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isEvergreen": true,
     "status": "active",
     "type": "deal",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-10535839-1545114786000",
+    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-10535839-1545114786000",
     "storeLogoText": "03",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
@@ -139368,7 +139368,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isEvergreen": true,
     "status": "active",
     "type": "deal",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-12644853-1665539154000",
+    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-12644853-1665539154000",
     "storeLogoText": "PA",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
@@ -139406,7 +139406,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isEvergreen": true,
     "status": "active",
     "type": "deal",
-    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-13492960-1787061827000",
+    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-13492960-1787061827000",
     "storeLogoText": "CJ",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
@@ -139444,7 +139444,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isEvergreen": true,
     "status": "active",
     "type": "deal",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-13992576-1586466993000",
+    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-13992576-1586466993000",
     "storeLogoText": "MA",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
@@ -139482,7 +139482,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isEvergreen": true,
     "status": "active",
     "type": "deal",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-14453469-1709761386000",
+    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-14453469-1709761386000",
     "storeLogoText": "FR",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
@@ -139520,7 +139520,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isEvergreen": true,
     "status": "active",
     "type": "deal",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-15337451-1706861871000",
+    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-15337451-1706861871000",
     "storeLogoText": "CJ",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
@@ -139539,7 +139539,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isEvergreen": true,
     "status": "active",
     "type": "deal",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-15427393-1733869399000",
+    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-15427393-1733869399000",
     "storeLogoText": "DO",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
@@ -139558,7 +139558,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isEvergreen": true,
     "status": "active",
     "type": "deal",
-    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-15915227-1733867923000",
+    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-15915227-1733867923000",
     "storeLogoText": "8%",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
@@ -139596,7 +139596,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isEvergreen": true,
     "status": "active",
     "type": "deal",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-15778664-1713209839000",
+    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-15778664-1713209839000",
     "storeLogoText": "UR",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
@@ -139615,7 +139615,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isEvergreen": true,
     "status": "active",
     "type": "deal",
-    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-16981737-1786592595000",
+    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-16981737-1786592595000",
     "storeLogoText": "CJ",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
@@ -139634,7 +139634,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isEvergreen": true,
     "status": "active",
     "type": "deal",
-    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-17097064-1753233385000",
+    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-17097064-1753233385000",
     "storeLogoText": "ST",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
@@ -139653,7 +139653,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isEvergreen": true,
     "status": "active",
     "type": "deal",
-    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-17034898-1744662799000",
+    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-17034898-1744662799000",
     "storeLogoText": "4%",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
@@ -139691,7 +139691,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isEvergreen": true,
     "status": "active",
     "type": "deal",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-17311341-1793700611000",
+    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-17311341-1793700611000",
     "storeLogoText": "HO",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
@@ -139710,7 +139710,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isEvergreen": true,
     "status": "active",
     "type": "deal",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-17337054-1789564863000",
+    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-17337054-1789564863000",
     "storeLogoText": "CR",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
@@ -139748,7 +139748,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isEvergreen": true,
     "status": "active",
     "type": "deal",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-17366591-1792034948000",
+    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-17366591-1792034948000",
     "storeLogoText": "CJ",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
@@ -139843,7 +139843,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isEvergreen": true,
     "status": "active",
     "type": "deal",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-11131949-1793828881000",
+    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-11131949-1793828881000",
     "storeLogoText": "CJ",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
@@ -139862,7 +139862,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isEvergreen": true,
     "status": "active",
     "type": "deal",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-11412871-1790132871000",
+    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-11412871-1790132871000",
     "storeLogoText": "CJ",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
@@ -139881,7 +139881,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isEvergreen": true,
     "status": "active",
     "type": "deal",
-    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-15766774",
+    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-15766774",
     "storeLogoText": "CJ",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
@@ -139900,7 +139900,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isEvergreen": true,
     "status": "active",
     "type": "deal",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-15567496-1707856025000",
+    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-15567496-1707856025000",
     "storeLogoText": "CJ",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
@@ -139938,8 +139938,27 @@ export const COUPONS_DATA: Coupon[] = [
     "isEvergreen": true,
     "status": "active",
     "type": "deal",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-17365276-1793193692000",
+    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-17365276-1793193692000",
     "storeLogoText": "CJ",
+    "terms": "Review the merchant page for offer eligibility and redemption instructions."
+  },
+  {
+    "id": "cj_4727234_15323226",
+    "storeName": "$10 Term",
+    "storeSlug": "10-term",
+    "category": "Shopping & Deals",
+    "title": "DEAL at $10 Term",
+    "discountBadge": "DEAL",
+    "description": "Explore $10 Term's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
+    "code": "",
+    "isExclusive": false,
+    "isVerified": true,
+    "expiryDate": "2026-12-31",
+    "isEvergreen": true,
+    "status": "active",
+    "type": "deal",
+    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-15323226-1661293114000",
+    "storeLogoText": "$1",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   }
 ];
