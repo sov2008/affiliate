@@ -118,7 +118,7 @@ async function runAwinAutoApplier() {
     log(`✅ Accepted ${acceptedInvites} invitations.`);
 
     // 3. Подача заявок в Not Joined (максимум 25 за проход)
-    await page.goto(`https://ui.awin.com/awin/publisher/${PUBLISHER_ID}/advertisers/index`, { waitUntil: 'domcontentloaded', timeout: 30000 }).catch(() => {});
+    await page.goto(`https://ui.awin.com/awin/affiliate/${PUBLISHER_ID}/merchant-directory/index/tab/notJoined/page/1`, { waitUntil: 'domcontentloaded', timeout: 30000 }).catch(() => {});
     await page.waitForTimeout(3000);
     const notJoinedTab = page.locator('[role="tab"]:has-text("Not Joined"), a:has-text("Not Joined"), button:has-text("Not Joined"), label:has-text("Not Joined")').first();
     if (await notJoinedTab.isVisible({ timeout: 8000 }).catch(() => false)) {
