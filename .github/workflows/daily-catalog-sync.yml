@@ -44,8 +44,8 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           echo "Syncing Awin, CJ, and Admitad campaigns and coupons..."
-          node scripts/awin_promoradar_sync.cjs || true
-          node scripts/cj_promoradar_sync.cjs || true
+          timeout 60s node scripts/awin_promoradar_sync.cjs || true
+          timeout 90s node scripts/cj_promoradar_sync.cjs || true
           node scripts/promoradar_catalog_sync.cjs
 
       - name: 🛡️ Validate Unified Catalog Integrity (Rule 2 & Rule 8)
