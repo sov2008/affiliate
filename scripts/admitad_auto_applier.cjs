@@ -318,7 +318,49 @@ async function runAutoApplier(maxApplications = 200) {
     log(`  ⭐ ${b.name} (ID: ${b.id}) | Score: ${score} | CR: ${b.cr}% | EPC: ${b.epc} | Regs: [${regs}]`);
   });
 
-  // 3. Launch Playwright
+  // 2.5 Fast API-first application pass (POST /advcampaigns/{id}/attach/{website_id}/)
+  let appliedSuccessCount = 0;
+  const remainingForBrowser = [];
+  for (const camp of batch) {
+    const cid = String(camp.id);
+    history[cid] = history[cid] || { id: camp.id, name: camp.name, website_id: WEBSITE_ID, attempts: 0 };
+    history[cid].attempts = (history[cid].attempts || 0) + 1;
+    history[cid].last_attempt_at = new Date().toISOString();
+    try {
+      const attachUrl = `https://api.admitad.com/advcampaigns/${camp.id}/attach/${WEBSITE_ID}/`;
+      const res = await fetch(attachUrl, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          comment: 'PromoRadar verified affiliate coupon & deal portal (organic SEO, comparison hubs, and direct merchant traffic).'
+        })
+      });
+      if (res.ok) {
+        log(`✅ [API] Applied to ${camp.name} (ID: ${camp.id})`);
+        history[cid].status = 'applied_api';
+        history[cid].updated_at = new Date().toISOString();
+        appliedSuccessCount++;
+        saveHistory(historyData);
+      } else {
+        const errText = await res.text().catch(() => '');
+        log(`ℹ️ [API] ${camp.name} (ID: ${camp.id}) returned HTTP ${res.status}: ${errText.slice(0, 120)}`);
+        remainingForBrowser.push(camp);
+      }
+    } catch (e) {
+      log(`⚠️ [API] Error for ${camp.name} (ID: ${camp.id}): ${e.message}`);
+      remainingForBrowser.push(camp);
+    }
+  }
+
+  if (remainingForBrowser.length === 0) {
+    log(`🎉 All ${appliedSuccessCount} applications completed via Admitad REST API without launching browser!`);
+    return;
+  }
+
+  // 3. Launch Playwright only for remaining programs
   const launchOpts = {
     headless: true,
     args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage']
@@ -335,9 +377,8 @@ async function runAutoApplier(maxApplications = 200) {
   });
 
   const page = await context.newPage();
-  let appliedSuccessCount = 0;
 
-  for (const camp of batch) {
+  for (const camp of remainingForBrowser) {
     const cid = String(camp.id);
     const offerUrl = `https://store.admitad.com/ru/webmaster/websites/${WEBSITE_ID}/offers/${camp.id}/`;
     log(`Navigating to program page: ${camp.name} (ID: ${camp.id}) -> ${offerUrl}`);
