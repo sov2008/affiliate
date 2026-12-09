@@ -86,6 +86,7 @@ jobs:
           DO_SSH_USER: ${{ secrets.DO_USER || 'root' }}
           PROMORADAR_SSH_USER: ${{ secrets.DO_USER || 'root' }}
           DO_SSH_KEY_PATH: ${{ runner.temp }}/promoradar_deploy_key
+          PROMORADAR_SSH_KEY_PATH: ${{ runner.temp }}/promoradar_deploy_key
         run: node scripts/direct_deploy_promoradar.cjs
 
       - name: 🔔 Ping Search Engines via IndexNow (Only on New Changes)

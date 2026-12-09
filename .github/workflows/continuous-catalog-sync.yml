@@ -78,6 +78,7 @@ jobs:
           DO_SSH_HOST: ${{ secrets.DO_HOST || '178.128.199.28' }}
           DO_SSH_USER: ${{ secrets.DO_USER || 'root' }}
           DO_SSH_KEY_PATH: ${{ runner.temp }}/promoradar_deploy_key
+          PROMORADAR_SSH_KEY_PATH: ${{ runner.temp }}/promoradar_deploy_key
         run: |
           node scripts/direct_deploy_promoradar.cjs
 
