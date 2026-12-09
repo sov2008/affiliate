@@ -75,8 +75,10 @@ jobs:
       - name: 🚀 Atomically Deploy to DigitalOcean
         if: steps.check_changes.outputs.has_changes == 'true'
         env:
-          DO_SSH_HOST: ${{ secrets.DO_HOST || '178.128.199.28' }}
+          DO_SSH_HOST: ${{ secrets.DO_HOST || '77.216.184.165' }}
+          PROMORADAR_SSH_HOST: ${{ secrets.DO_HOST || '77.216.184.165' }}
           DO_SSH_USER: ${{ secrets.DO_USER || 'root' }}
+          PROMORADAR_SSH_USER: ${{ secrets.DO_USER || 'root' }}
           DO_SSH_KEY_PATH: ${{ runner.temp }}/promoradar_deploy_key
           PROMORADAR_SSH_KEY_PATH: ${{ runner.temp }}/promoradar_deploy_key
         run: |
