@@ -33,14 +33,17 @@ jobs:
           npm install --no-audit --prefer-offline || npm ci
           cd deals-portal && npm ci
 
-      - name: 🚀 Run Admitad Live Catalog Sync
+      - name: 🚀 Run Admitad & Awin Live Catalog Sync
         env:
           ADMITAD_CLIENT_ID: ${{ secrets.ADMITAD_CLIENT_ID }}
           ADMITAD_BASE64_HEADER: ${{ secrets.ADMITAD_BASE64_HEADER }}
+          AWIN_API_TOKEN: ${{ secrets.AWIN_API_TOKEN }}
+          AWIN_PUBLISHER_ID: ${{ secrets.AWIN_PUBLISHER_ID }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          echo "Syncing Admitad campaigns and coupons..."
+          echo "Syncing Awin and Admitad campaigns and coupons..."
+          node scripts/awin_promoradar_sync.cjs || true
           node scripts/promoradar_catalog_sync.cjs
 
       - name: 🛡️ Validate Unified Catalog Integrity (Rule 2 & Rule 8)
