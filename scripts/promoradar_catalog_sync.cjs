@@ -548,7 +548,7 @@ async function syncAndBuild() {
         const storeSlug = rawName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
         if (!storeSlug) continue;
 
-        let storeObj = dynamicStores.find((s) => s.slug === storeSlug);
+        let storeObj = storeMap.get(storeSlug);
         if (!storeObj) {
           storeObj = {
             id: `cj_${prog.id}`,
@@ -563,7 +563,7 @@ async function syncAndBuild() {
             status: 'active',
             sourceNetwork: 'cj'
           };
-          dynamicStores.push(storeObj);
+          storeMap.set(storeSlug, storeObj);
         }
 
         const firstCoupon = Array.isArray(prog.coupons)
