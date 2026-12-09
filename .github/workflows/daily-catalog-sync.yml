@@ -9,10 +9,15 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: daily-catalog-sync
+  cancel-in-progress: true
+
 jobs:
   sync-catalog-and-deploy:
     name: 🔄 Daily Sync Admitad Catalog
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: 📥 Checkout Source Code
