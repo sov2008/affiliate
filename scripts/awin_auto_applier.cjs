@@ -128,8 +128,9 @@ async function runAwinAutoApplier() {
       await page.waitForTimeout(2000);
     }
 
+    await page.waitForSelector('a:has-text("Join"), button:has-text("Join")', { timeout: 15000 }).catch(() => {});
     let appliedCount = 0;
-    const joinButtons = page.locator('button:has-text("Join")');
+    const joinButtons = page.locator('a:has-text("Join"), button:has-text("Join")');
     const joinBtnCount = await joinButtons.count();
     log(`🔍 Scanning ${joinBtnCount} Join buttons in Not Joined...`);
 
