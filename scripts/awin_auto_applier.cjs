@@ -117,8 +117,10 @@ async function runAwinAutoApplier() {
     }
     log(`✅ Accepted ${acceptedInvites} invitations.`);
 
-    // 3. Подача заявок в Not Joined (максимум 10 за проход)
-    const notJoinedTab = page.locator('[role="tab"]:has-text("Not Joined"), a:has-text("Not Joined"), button:has-text("Not Joined")').first();
+    // 3. Подача заявок в Not Joined (максимум 25 за проход)
+    await page.goto(`https://ui.awin.com/awin/publisher/${PUBLISHER_ID}/advertisers/index`, { waitUntil: 'domcontentloaded', timeout: 30000 }).catch(() => {});
+    await page.waitForTimeout(3000);
+    const notJoinedTab = page.locator('[role="tab"]:has-text("Not Joined"), a:has-text("Not Joined"), button:has-text("Not Joined"), label:has-text("Not Joined")').first();
     if (await notJoinedTab.isVisible({ timeout: 8000 }).catch(() => false)) {
       await notJoinedTab.click();
       await page.waitForLoadState('networkidle', { timeout: 25000 }).catch(() => {});
@@ -131,7 +133,7 @@ async function runAwinAutoApplier() {
     const joinBtnCount = await joinButtons.count();
     log(`🔍 Scanning ${joinBtnCount} Join buttons in Not Joined...`);
 
-    for (let i = 0; i < joinBtnCount && appliedCount < 10; i++) {
+    for (let i = 0; i < joinBtnCount && appliedCount < 25; i++) {
       try {
         const joinBtn = joinButtons.nth(i);
         if (await joinBtn.isVisible({ timeout: 1000 }).catch(() => false)) {
