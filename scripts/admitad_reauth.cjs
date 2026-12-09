@@ -25,7 +25,8 @@ async function reauth() {
   await page.fill('input[name="username"]', admitadUser);
   await page.fill('input[name="password"]', admitadPass);
   console.log('Credentials filled. Submitting form...');
-  await page.click('button[type="submit"], input[type="submit"]');
+  await page.evaluate(() => { const el = document.getElementById('cmpwrapper'); if (el) el.remove(); });
+  await page.click('button[type="submit"], input[type="submit"]', { force: true });
   await page.waitForTimeout(7000);
 
   console.log('After submit URL:', page.url());
