@@ -1,25 +1,25 @@
 # PromoRadar & FlirtCheck — Production Server Live Status Snapshot
-*Generated automatically by `sync_ecosystem_state.cjs` at: 2026-12-09T09:35:46.341Z*
+*Generated automatically by `sync_ecosystem_state.cjs` at: 2026-12-09T17:49:13.462Z*
 
 ---
 
 ## 1. High-Level System Architecture & Live Releases
 - **Target Host:** DigitalOcean Droplet `178.128.199.28` (Frankfurt / Ubuntu 24.04 LTS)
-- **Active Git Commit:** `573d8af275d51dfcc458a1c62e97e9755f521700` (Branch: `promoradar-portal`)
+- **Active Git Commit:** `c259eedbf0960572ebc9256f537c2377e3f665b5` (Branch: `promoradar-portal`)
 - **PromoRadar Active Release:** `N/A`
 - **FlirtCheck Active Release:** `N/A`
-- **Local Working Tree:** `?? blog/public/images/posts/reverse-image-search-evasion-how-fraudsters-mirror-and-diffuse-st.webp
-?? blog/src/content/posts/reverse-image-search-evasion-how-fraudsters-mirror-and-diffuse-st.md`
+- **Local Working Tree:** `?? blog/public/images/posts/in-praise-of-analog-chemistry-why-real-connection-defies-algorith.webp
+?? blog/src/content/posts/in-praise-of-analog-chemistry-why-real-connection-defies-algorith.md`
 
 ---
 
 ## 2. HTTPS Availability & Latency Matrix
 | Service | Target URL | HTTP Status | Response Time | Content Size |
 |---|---|:---:|:---:|:---:|
-| **PromoRadar** | `https://promoradar.store/` | **200** | 2840ms | 546.7 KB |
-| **PromoRadar** | `https://promoradar.store/llms.txt` | **200** | 464ms | 7.0 KB |
-| **FlirtCheck** | `https://flirtcheck.site/` | **200** | 987ms | 379.4 KB |
-| **FlirtCheck** | `https://flirtcheck.site/llms.txt` | **200** | 592ms | 28.5 KB |
+| **PromoRadar** | `https://promoradar.store/` | **200** | 2867ms | 681.2 KB |
+| **PromoRadar** | `https://promoradar.store/llms.txt` | **200** | 392ms | 7.0 KB |
+| **FlirtCheck** | `https://flirtcheck.site/` | **200** | 894ms | 382.4 KB |
+| **FlirtCheck** | `https://flirtcheck.site/llms.txt` | **200** | 602ms | 28.9 KB |
 
 ---
 
@@ -51,16 +51,16 @@ N/A
 
 ## 6. Recent Git Commits on `promoradar-portal`
 ```text
-573d8af feat(ci): add CJ Affiliate sync (cj_promoradar_sync.cjs) to daily-catalog-sync
-d106dbc feat(ci): enable Awin catalog sync alongside Admitad in daily-catalog-sync
-1fa8cf8 chore(catalog): automated daily admitad & cj catalog sync [skip ci]
-3067656 feat(blog): publish autonomous investigative articles & forensic assets [skip ci]
-032d03a chore(catalog): automated daily admitad & cj catalog sync [skip ci]
-4a0dfc4 fix(ci): pass PROMORADAR_SSH_KEY_PATH to direct_deploy_promoradar.cjs
-b1562f8 fix(ci): pass PROMORADAR_SSH_HOST and PROMORADAR_SSH_USER to deploy script
-b2ea9ca fix(ci): pass PROMORADAR_SSH_PRIVATE_KEY from DO_SSH_KEY secret
-597c61b feat(blog): publish autonomous investigative articles & forensic assets [skip ci]
-7689692 fix(ci): pass DO_SSH_KEY_PATH to direct_deploy_flirtcheck.cjs
+c259eed fix(awin): match both anchor and button + Join selectors and wait for table load
+6bc09df fix(awin): use exact merchant-directory/index/tab/notJoined URL
+8458a70 fix(awin): navigate to advertisers/index directory for mass Not Joined applications
+ec748a6 fix(telegram): send catalog alert only when new stores or deals are added, with delta counts
+01fa282 feat: add scripts for Admitad reauthentication and Telegram daily digest
+8bc318c chore(catalog): automated daily admitad & cj catalog sync [skip ci]
+96de51e fix(ci): add timeout to awin and cj sync scripts to prevent workflow hang
+2099355 fix(catalog): use storeMap instead of dynamicStores for CJ manifest merge
+66d9eff feat(catalog): merge active CJ Affiliate offers from cj_pipeline_manifest.json
+24abac1 fix(awin): use Playwright chromium on Linux instead of hardcoded chrome channel
 ```
 
 ---
