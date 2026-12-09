@@ -534,6 +534,76 @@ async function syncAndBuild() {
     admitadAdded++;
   }
 
+  // 4.4. Merge active CJ Affiliate programs & links from cj_pipeline_manifest.json
+  let cjAdded = 0;
+  try {
+    const cjManifestPath = path.resolve(__dirname, '../artifacts_admitad/cj_pipeline_manifest.json');
+    if (fs.existsSync(cjManifestPath)) {
+      const cjManifest = JSON.parse(fs.readFileSync(cjManifestPath, 'utf8'));
+      const activeProgs = Object.values(cjManifest.activeProgramsDetails || {});
+      for (const prog of activeProgs) {
+        if (!prog || prog.status !== 'ACTIVE' || !prog.primaryUrl) continue;
+        const rawName = String(prog.terms || `CJ Partner ${prog.id}`).replace(/\s*\(\d{4}\)\s*$/, '').trim();
+        if (!rawName || isBannedRuByProgram({ name: rawName })) continue;
+        const storeSlug = rawName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        if (!storeSlug) continue;
+
+        let storeObj = dynamicStores.find((s) => s.slug === storeSlug);
+        if (!storeObj) {
+          storeObj = {
+            id: `cj_${prog.id}`,
+            name: rawName,
+            slug: storeSlug,
+            category: 'Shopping & Deals',
+            logoText: rawName.slice(0, 2).toUpperCase(),
+            websiteUrl: prog.primaryUrl,
+            primaryAffiliateUrl: prog.primaryUrl,
+            shortDesc: `Verified ${rawName} promo codes, partner deals, and direct savings.`,
+            fullDesc: `${rawName} offers verified partner discounts and promotional campaigns through CJ Affiliate.`,
+            status: 'active',
+            sourceNetwork: 'cj'
+          };
+          dynamicStores.push(storeObj);
+        }
+
+        const firstCoupon = Array.isArray(prog.coupons)
+          ? prog.coupons.find((c) => c && c.url && (c.code || (c.title && c.title.length > 4))) || prog.coupons[0]
+          : null;
+        const promoCode = firstCoupon && firstCoupon.code ? String(firstCoupon.code).trim() : '';
+        const dealTitle = firstCoupon && firstCoupon.title && firstCoupon.title.length > 4
+          ? `${rawName}: ${firstCoupon.title}`
+          : `${rawName} Verified Partner Offer`;
+        const dealUrl = (firstCoupon && firstCoupon.url) || prog.primaryUrl;
+
+        generatedDeals.push({
+          id: `cj_${prog.id}_${(firstCoupon && firstCoupon.linkId) || 'main'}`,
+          storeName: storeObj.name,
+          storeSlug: storeObj.slug,
+          category: storeObj.category || 'Shopping & Deals',
+          title: dealTitle,
+          discountBadge: promoCode ? 'CODE' : 'DEAL',
+          description: `Verified ${rawName} offer via CJ Affiliate. Click to activate savings directly at checkout.`,
+          code: promoCode,
+          isExclusive: false,
+          isVerified: true,
+          expiryDate: '2026-12-31',
+          isEvergreen: true,
+          status: 'active',
+          type: promoCode ? 'coupon' : 'deal',
+          affiliateUrl: dealUrl,
+          storeLogoText: storeObj.logoText,
+          terms: promoCode ? `Enter promo code "${promoCode}" at checkout to activate discount.` : undefined,
+          rawTitle: dealTitle,
+          rawDescription: `Verified ${rawName} partner offer.`
+        });
+        cjAdded++;
+      }
+      log(`Merged ${cjAdded} active CJ Affiliate offers from cj_pipeline_manifest.json.`);
+    }
+  } catch (cjErr) {
+    log(`⚠️ CJ manifest merge skipped: ${cjErr.message}`);
+  }
+
   if (generatedDeals.length === 0) {
     throw new Error('No coupons passed the active-offer checks; refusing to replace the current catalog.');
   }
