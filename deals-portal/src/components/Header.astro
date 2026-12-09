@@ -47,7 +47,7 @@ const smartCategories = [
     icon: Shield,
     desc: 'Military-grade VPNs, encrypted zero-knowledge password vaults & proxies.',
     discountBadge: 'Up to 82% OFF',
-    featuredStores: ['ExpressVPN', 'NordVPN', 'Surfshark', 'Private Internet Access']
+    featuredStores: ['ExpressVPN', 'NordVPN', 'Surfshark']
   },
   {
     slug: 'electronics-gadgets',
@@ -256,7 +256,7 @@ const storesByCategory: Record<string, typeof uniqueStores> = {
               <div class="flex items-center justify-between pb-2 mb-2 border-b border-white/10">
                 <span id="megaCurrentCatTitle" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">Popular Stores</span>
                 <a href={`${base}/stores/`} class="text-[11px] text-indigo-400 hover:text-indigo-300 font-bold transition flex items-center gap-1">
-                  View All 830+ Stores &rarr;
+                  View All {cleanStores.length} Stores &rarr;
                 </a>
               </div>
 
@@ -291,7 +291,7 @@ const storesByCategory: Record<string, typeof uniqueStores> = {
             <div class="pt-3 mt-3 border-t border-white/10 flex items-center justify-between text-[11px]">
               <span class="text-slate-600 dark:text-slate-300">All codes verified today</span>
               <a href={`${base}/stores/`} class="text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 px-3 py-1 rounded-lg transition shadow-sm">
-                View All 830+ Verified Stores &rarr;
+                View All {cleanStores.length} Verified Stores &rarr;
               </a>
             </div>
           </div>
