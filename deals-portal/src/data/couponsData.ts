@@ -1,5 +1,5 @@
 // Auto-generated unified catalog for PromoRadar
-// Generated on: 2026-12-08T15:34:14.919Z
+// Generated on: 2026-12-09T08:56:03.599Z
 
 export interface Store {
   slug: string;
@@ -132625,7 +132625,7 @@ export const COUPONS_DATA: Coupon[] = [
     "code": "BOGO50",
     "isExclusive": false,
     "isVerified": true,
-    "expiryDate": "2026-12-31",
+    "expiryDate": "2027-01-01",
     "status": "active",
     "type": "coupon",
     "affiliateUrl": "https://ntzgd.com/g/zjfjm79j01fa9e3fd87845cfa0a3aa/?i=3",
