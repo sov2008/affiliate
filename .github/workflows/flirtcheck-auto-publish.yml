@@ -79,6 +79,7 @@ jobs:
         env:
           DO_HOST: ${{ secrets.DO_HOST }}
           DO_USER: ${{ secrets.DO_USER }}
+          DO_SSH_KEY_PATH: /home/runner/.ssh/id_rsa
         run: |
           node scripts/direct_deploy_flirtcheck.cjs
 
