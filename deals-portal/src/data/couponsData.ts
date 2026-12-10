@@ -1,5 +1,5 @@
 // Auto-generated unified catalog for PromoRadar
-// Generated on: 2026-12-10T02:50:17.772Z
+// Generated on: 2026-12-10T12:02:25.062Z
 
 export interface Store {
   slug: string;
@@ -82920,6 +82920,19 @@ export const STORES_DATA: Store[] = [
     "fullDesc": "CJ Partner 8027729 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
     "status": "active",
     "sourceNetwork": "cj"
+  },
+  {
+    "id": "cj_4250177",
+    "name": "New Prog1 for New Cx",
+    "slug": "new-prog1-for-new-cx",
+    "category": "Shopping & Deals",
+    "logoText": "NE",
+    "websiteUrl": "https://www.kqzyfj.com/click-101907236-11744784-1760356437000",
+    "primaryAffiliateUrl": "https://www.kqzyfj.com/click-101907236-11744784-1760356437000",
+    "shortDesc": "Verified New Prog1 for New Cx promo codes, partner deals, and direct savings.",
+    "fullDesc": "New Prog1 for New Cx offers verified partner discounts and promotional campaigns through CJ Affiliate.",
+    "status": "active",
+    "sourceNetwork": "cj"
   }
 ];
 
@@ -140420,6 +140433,25 @@ export const COUPONS_DATA: Coupon[] = [
     "type": "deal",
     "affiliateUrl": "https://www.tkqlhce.com/click-101907236-17352717-1795021528000",
     "storeLogoText": "CJ",
+    "terms": "Review the merchant page for offer eligibility and redemption instructions."
+  },
+  {
+    "id": "cj_4250177_11744784",
+    "storeName": "New Prog1 for New Cx",
+    "storeSlug": "new-prog1-for-new-cx",
+    "category": "Shopping & Deals",
+    "title": "New Prog1 for New Cx: Cheapest Dog Supplies Online",
+    "discountBadge": "DEAL",
+    "description": "Explore New Prog1 for New Cx's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
+    "code": "",
+    "isExclusive": false,
+    "isVerified": true,
+    "expiryDate": "2026-12-31",
+    "isEvergreen": true,
+    "status": "active",
+    "type": "deal",
+    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-11744784-1760356437000",
+    "storeLogoText": "NE",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   }
 ];
