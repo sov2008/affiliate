@@ -1,5 +1,5 @@
 // Auto-generated unified catalog for PromoRadar
-// Generated on: 2026-12-10T12:23:03.325Z
+// Generated on: 2026-12-10T22:22:07.919Z
 
 export interface Store {
   slug: string;
@@ -139712,7 +139712,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isEvergreen": true,
     "status": "active",
     "type": "deal",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-15915227-1733867923000",
+    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-15915227-1733867923000",
     "storeLogoText": "8%",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
@@ -139883,7 +139883,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isEvergreen": true,
     "status": "active",
     "type": "deal",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-17367099-1795222202000",
+    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-17367099-1795222202000",
     "storeLogoText": "EA",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
