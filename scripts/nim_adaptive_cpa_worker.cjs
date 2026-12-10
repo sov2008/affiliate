@@ -152,7 +152,7 @@ async function processNetwork(browser, net) {
     const foundCount = matchedSelector ? await page.locator(matchedSelector).count().catch(() => 0) : 0;
     let appliedCount = 0;
     if (foundCount > 0 && matchedSelector) {
-      const maxClicks = Math.min(foundCount, 15);
+      const maxClicks = Math.min(foundCount, 50);
       for (let i = 0; i < maxClicks; i++) {
         try {
           const btn = page.locator(matchedSelector).nth(i);
