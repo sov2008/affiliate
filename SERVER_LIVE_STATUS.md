@@ -1,37 +1,40 @@
 # PromoRadar & FlirtCheck — Production Server Live Status Snapshot
-*Generated automatically by `sync_ecosystem_state.cjs` at: 2026-12-09T17:49:13.462Z*
+*Generated automatically by `sync_ecosystem_state.cjs` at: 2026-12-10T02:54:38.861Z*
 
 ---
 
 ## 1. High-Level System Architecture & Live Releases
 - **Target Host:** DigitalOcean Droplet `178.128.199.28` (Frankfurt / Ubuntu 24.04 LTS)
-- **Active Git Commit:** `c259eedbf0960572ebc9256f537c2377e3f665b5` (Branch: `promoradar-portal`)
-- **PromoRadar Active Release:** `N/A`
-- **FlirtCheck Active Release:** `N/A`
-- **Local Working Tree:** `?? blog/public/images/posts/in-praise-of-analog-chemistry-why-real-connection-defies-algorith.webp
-?? blog/src/content/posts/in-praise-of-analog-chemistry-why-real-connection-defies-algorith.md`
+- **Active Git Commit:** `7c8cb12efbcfad8b6164733eb9ca14f90353dd1a` (Branch: `promoradar-portal`)
+- **PromoRadar Active Release:** `none`
+- **FlirtCheck Active Release:** `/var/www/flirtcheck.site/releases/rel_1796838530539`
+- **Local Working Tree:** `M artifacts_admitad/promoradar_sync_state.json
+ M deals-portal/src/data/couponsData.ts`
 
 ---
 
 ## 2. HTTPS Availability & Latency Matrix
 | Service | Target URL | HTTP Status | Response Time | Content Size |
 |---|---|:---:|:---:|:---:|
-| **PromoRadar** | `https://promoradar.store/` | **200** | 2867ms | 681.2 KB |
-| **PromoRadar** | `https://promoradar.store/llms.txt` | **200** | 392ms | 7.0 KB |
-| **FlirtCheck** | `https://flirtcheck.site/` | **200** | 894ms | 382.4 KB |
-| **FlirtCheck** | `https://flirtcheck.site/llms.txt` | **200** | 602ms | 28.9 KB |
+| **PromoRadar** | `https://promoradar.store/` | **200** | 8220ms | 716.8 KB |
+| **PromoRadar** | `https://promoradar.store/llms.txt` | **200** | 470ms | 7.0 KB |
+| **FlirtCheck** | `https://flirtcheck.site/` | **200** | 1049ms | 385.5 KB |
+| **FlirtCheck** | `https://flirtcheck.site/llms.txt` | **200** | 648ms | 29.1 KB |
 
 ---
 
 ## 3. Server Resource Telemetry
 ### RAM Allocation (`free -m`)
 ```text
-N/A
+total        used        free      shared  buff/cache   available
+Mem:           11960        2105        9372          41         846        9854
+Swap:              0           0           0
 ```
 
 ### Disk Usage (`df -h /`)
 ```text
-N/A
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1        96G   11G   86G  11% /
 ```
 
 ---
@@ -39,28 +42,37 @@ N/A
 ## 4. PM2 Daemon Fleet Status
 | Daemon Name | Status | Uptime | Restarts | Memory | CPU |
 |---|:---:|:---:|:---:|:---:|:---:|
-| No PM2 data available | - | - | - | - | - |
+| `pm2-logrotate` | **ONLINE** | 9553m | 0 | 83.1MB | 0.5% |
+| `promoradar-ssr` | **ONLINE** | 233m | 42 | 187.2MB | 0.2% |
+| `affiliate-dashboard` | **ONLINE** | 9522m | 0 | 157.6MB | 0.2% |
+| `affiliate-scheduler` | **ONLINE** | 9522m | 0 | 122.7MB | 0.2% |
+| `affiliate-health-monitor` | **ONLINE** | 9522m | 0 | 85.2MB | 0.2% |
+| `affiliate-telegram-bot` | **ONLINE** | 9522m | 0 | 101.2MB | 0.2% |
+| `affiliate-autopilot` | **ONLINE** | 9522m | 0 | 73.5MB | 0% |
+| `affiliate-autonomous-agent` | **ONLINE** | 9522m | 0 | 166.2MB | 0.5% |
+| `affiliate-pinterest-publisher` | **ONLINE** | 1540m | 4 | 190.7MB | 0.2% |
+| `affiliate-twitter-publisher` | **ONLINE** | 9522m | 0 | 154.9MB | 0.2% |
 
 ---
 
 ## 5. SQLite Content Queue Telemetry (`content_queue_v2`)
-- **Queue Metrics:** `N/A`
+- **Queue Metrics:** `TOTAL:3966;DIRTY_MARKDOWN:0;STATUS:{'APPROVED': 77, 'CANCELLED': 43, 'DISPATCHED': 3803, 'POSTED': 43}`
 - **Markdown Bold Sanity Check:** 0 raw `**` in Twitter feeds.
 
 ---
 
 ## 6. Recent Git Commits on `promoradar-portal`
 ```text
-c259eed fix(awin): match both anchor and button + Join selectors and wait for table load
-6bc09df fix(awin): use exact merchant-directory/index/tab/notJoined URL
-8458a70 fix(awin): navigate to advertisers/index directory for mass Not Joined applications
-ec748a6 fix(telegram): send catalog alert only when new stores or deals are added, with delta counts
-01fa282 feat: add scripts for Admitad reauthentication and Telegram daily digest
-8bc318c chore(catalog): automated daily admitad & cj catalog sync [skip ci]
-96de51e fix(ci): add timeout to awin and cj sync scripts to prevent workflow hang
-2099355 fix(catalog): use storeMap instead of dynamicStores for CJ manifest merge
-66d9eff feat(catalog): merge active CJ Affiliate offers from cj_pipeline_manifest.json
-24abac1 fix(awin): use Playwright chromium on Linux instead of hardcoded chrome channel
+7c8cb12 chore(catalog): automated daily admitad & cj catalog sync [skip ci]
+1e02f88 fix(ui): make Stores mega-dropdown responsive with max-h-[75vh] and internal scroll
+cef7e94 feat(blog): add autonomous NVIDIA NIM SEO blog autopublisher and publish first article
+ba5b9a7 feat(ui): expand Header megaCategories to 17 live CPA categories
+3801817 feat(ui): show clean borderless brand logos in Header mega menu
+4bc87b3 fix(ui): use storesCount variable in Header.astro
+985d587 fix(ui): replace hardcoded 830+ store count with dynamic count and remove missing PIA link in Header
+131904d feat(seo): 301 redirect unknown store 404s to /stores/ and add internal /compare/ + /alternatives/ hub links
+1262077 chore(catalog): automated daily admitad & cj catalog sync [skip ci]
+46ee743 fix(ci): add timeout-minutes: 15 and concurrency cancel-in-progress
 ```
 
 ---
