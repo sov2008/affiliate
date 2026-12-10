@@ -150,10 +150,29 @@ async function processNetwork(browser, net) {
     }
 
     const foundCount = matchedSelector ? await page.locator(matchedSelector).count().catch(() => 0) : 0;
+    let appliedCount = 0;
+    if (foundCount > 0 && matchedSelector) {
+      const maxClicks = Math.min(foundCount, 5);
+      for (let i = 0; i < maxClicks; i++) {
+        try {
+          const btn = page.locator(matchedSelector).nth(i);
+          if (await btn.isVisible({ timeout: 2000 }).catch(() => false)) {
+            await btn.click({ force: true });
+            await page.waitForTimeout(1500);
+            const confirmBtn = page.locator('button:has-text("Confirm"), button:has-text("Yes"), button:has-text("Submit"), button:has-text("Accept"), button:has-text("Join")').first();
+            if (await confirmBtn.isVisible({ timeout: 2000 }).catch(() => false)) {
+              await confirmBtn.click({ force: true });
+              await page.waitForTimeout(1500);
+            }
+            appliedCount++;
+          }
+        } catch {}
+      }
+    }
     await context.storageState({ path: net.stateFile });
-    log(`✅ ${net.name} ready | URL: ${currentUrl} | Matching action elements: ${foundCount}`);
+    log(`✅ ${net.name} ready | URL: ${currentUrl} | Matching action elements: ${foundCount} | Applied: ${appliedCount}`);
     await context.close();
-    return { network: net.id, status: 'ok', foundCount };
+    return { network: net.id, status: 'ok', foundCount, appliedCount };
   } catch (err) {
     log(`❌ Error processing ${net.name}: ${err.message}`);
     await context.close().catch(() => {});
