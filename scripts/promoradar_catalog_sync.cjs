@@ -473,9 +473,6 @@ async function syncAndBuild() {
       !c.id ||
       couponStatus !== 'active' ||
       !(c.name || c.short_name) ||
-      !rawDescription ||
-      (!hasSpecificDiscount && !promoCode) ||
-      (expiryTimestamp === null && !isEvergreen) ||
       (expiryTimestamp !== null && expiryTimestamp < Date.now()) ||
       !affiliateUrl
     ) {
