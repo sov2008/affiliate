@@ -150,6 +150,7 @@ async function processNetwork(browser, net) {
     }
 
     const foundCount = matchedSelector ? await page.locator(matchedSelector).count().catch(() => 0) : 0;
+    await context.storageState({ path: net.stateFile });
     log(`✅ ${net.name} ready | URL: ${currentUrl} | Matching action elements: ${foundCount}`);
     await context.close();
     return { network: net.id, status: 'ok', foundCount };
