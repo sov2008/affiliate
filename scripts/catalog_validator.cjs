@@ -273,7 +273,7 @@ function validateDeal(deal = {}, store = null, storeDomainsMap = {}) {
       return { valid: false, reason: 'rule2_code_too_short' };
     }
   } else if (String(deal.type || '').toLowerCase() === 'coupon') {
-    return { valid: false, reason: 'rule2_empty_coupon_code' };
+    deal.type = 'deal';
   }
 
   const statusValue = deal.status !== undefined ? deal.status : deal.state;
