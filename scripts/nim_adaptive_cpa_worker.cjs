@@ -98,7 +98,24 @@ async function processNetwork(browser, net) {
     await page.goto(net.directoryUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
     await page.waitForTimeout(3000);
 
-    const currentUrl = page.url();
+    let currentUrl = page.url();
+    if (currentUrl.includes('signin.cj.com') && process.env.CJ_LOGIN && (process.env.CJ_PASSWORD || process.env.CJ_PASS)) {
+      log('🔄 Attempting automatic CJ Auth0 login to refresh cj_auth_state.json...');
+      try {
+        await page.fill('input[name="username"], input[type="email"]', process.env.CJ_LOGIN);
+        await page.click('button[type="submit"]');
+        await page.waitForSelector('input[type="password"]', { timeout: 10000 });
+        await page.fill('input[type="password"]', process.env.CJ_PASSWORD || process.env.CJ_PASS);
+        await page.click('button[type="submit"]');
+        await page.waitForURL('**/members.cj.com/**', { timeout: 20000 });
+        await context.storageState({ path: net.stateFile });
+        log('✅ CJ session refreshed and saved automatically!');
+        await page.goto(net.directoryUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
+        currentUrl = page.url();
+      } catch (loginErr) {
+        log(`⚠️ CJ auto-login failed: ${loginErr.message}`);
+      }
+    }
     if (currentUrl.includes('login') || currentUrl.includes('signin')) {
       log(`⚠️ ${net.name} session expired (redirected to ${currentUrl}).`);
       await context.close();
