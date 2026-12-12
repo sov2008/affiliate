@@ -35,6 +35,7 @@
     456274,
     377422,
     375335,
+    973239,
     973223,
     973156,
     973155,
@@ -610,11 +611,10 @@
     374722,
     374719,
     358236,
-    350204,
-    342434
+    350204
   ],
-  "lastSync": "2026-12-11T14:47:56.708Z",
-  "activeDealsCount": 3414,
+  "lastSync": "2026-12-12T09:21:15.641Z",
+  "activeDealsCount": 3415,
   "activeStoresCount": 3213,
   "validationStats": {
     "totalStoresInput": 3237,
@@ -623,8 +623,8 @@
     "storesRejectionDetails": {
       "malformed_feed_tariff_slug": 24
     },
-    "totalDealsInput": 3418,
-    "acceptedDeals": 3414,
+    "totalDealsInput": 3419,
+    "acceptedDeals": 3415,
     "rejectedDeals": 4,
     "dealsRejectionDetails": {
       "rule8_banned_domain": 0,

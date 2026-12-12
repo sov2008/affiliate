@@ -1,5 +1,5 @@
 // Auto-generated unified catalog for PromoRadar
-// Generated on: 2026-12-11T14:47:56.657Z
+// Generated on: 2026-12-12T09:21:15.587Z
 
 export interface Store {
   slug: string;
@@ -140720,5 +140720,23 @@ export const COUPONS_DATA: Coupon[] = [
     "affiliateUrl": "https://www.kqzyfj.com/click-101907236-17374393-1794574013000",
     "storeLogoText": "DU",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
+  },
+  {
+    "id": "net_973239",
+    "storeSlug": "barcelo-mx-br",
+    "storeName": "Barcelo MX/BR",
+    "storeCategory": "E-Commerce & Wholesale",
+    "discountBadge": "10% OFF",
+    "title": "-10% EXTRA con 27SUN10",
+    "description": "Use code 27SUN10 at Barcelo MX/BR checkout for the listed 10% OFF offer. Check the merchant page for eligibility and redemption details.",
+    "code": "27SUN10",
+    "isExclusive": false,
+    "isVerified": true,
+    "expiryDate": "2026-12-16",
+    "status": "active",
+    "type": "coupon",
+    "affiliateUrl": "https://rzekl.com/g/7j4ricm7pbfa9e3fd878465bc89443/?i=3",
+    "storeLogoText": "BARCELOMXBR",
+    "terms": "Enter 27SUN10 at checkout and review the merchant page for offer eligibility."
   }
 ];
