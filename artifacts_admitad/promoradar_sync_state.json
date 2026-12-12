@@ -613,19 +613,19 @@
     358236,
     350204
   ],
-  "lastSync": "2026-12-12T09:21:15.641Z",
-  "activeDealsCount": 3415,
-  "activeStoresCount": 3213,
+  "lastSync": "2026-12-12T19:09:34.307Z",
+  "activeDealsCount": 3423,
+  "activeStoresCount": 3220,
   "validationStats": {
-    "totalStoresInput": 3237,
-    "acceptedStores": 3213,
-    "rejectedStores": 24,
+    "totalStoresInput": 3246,
+    "acceptedStores": 3220,
+    "rejectedStores": 26,
     "storesRejectionDetails": {
-      "malformed_feed_tariff_slug": 24
+      "malformed_feed_tariff_slug": 26
     },
-    "totalDealsInput": 3419,
-    "acceptedDeals": 3415,
-    "rejectedDeals": 4,
+    "totalDealsInput": 3423,
+    "acceptedDeals": 3423,
+    "rejectedDeals": 0,
     "dealsRejectionDetails": {
       "rule8_banned_domain": 0,
       "rule8_banned_geo": 0,
@@ -638,7 +638,7 @@
       "rule2_invalid_expiry_date": 0,
       "rule2_inactive_status": 0,
       "rule3_unmapped_store_domain": 0,
-      "duplicate_deal_id": 4,
+      "duplicate_deal_id": 0,
       "other": 0
     }
   }
