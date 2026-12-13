@@ -1,5 +1,5 @@
 // Auto-generated unified catalog for PromoRadar
-// Generated on: 2026-12-13T08:21:43.227Z
+// Generated on: 2026-12-13T21:17:13.426Z
 
 export interface Store {
   slug: string;
@@ -139803,7 +139803,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isEvergreen": true,
     "status": "active",
     "type": "deal",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-15915227-1733867923000",
+    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-15915227-1733867923000",
     "storeLogoText": "8%",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
@@ -140493,12 +140493,12 @@ export const COUPONS_DATA: Coupon[] = [
   },
   {
     "id": "cj_7624978_17232840",
-    "storeName": "OYO Vacation Homes EU Default (New)",
-    "storeSlug": "oyo-vacation-homes-eu-default-new",
+    "storeName": "OYO Vacation Homes EU Default",
+    "storeSlug": "oyo-vacation-homes-eu-default",
     "category": "Shopping & Deals",
-    "title": "OYO Vacation Homes EU Default (New): 300x250",
+    "title": "OYO Vacation Homes EU Default: 300x250",
     "discountBadge": "DEAL",
-    "description": "Explore OYO Vacation Homes EU Default (New)'s listed DEAL offer. Check the merchant page for eligibility and redemption details before check",
+    "description": "Explore OYO Vacation Homes EU Default's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
     "code": "",
     "isExclusive": false,
     "isVerified": true,
@@ -140506,7 +140506,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isEvergreen": true,
     "status": "active",
     "type": "deal",
-    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-17232840-1771289177000",
+    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-17232840-1771289177000",
     "storeLogoText": "OY",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
