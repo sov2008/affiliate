@@ -1,5 +1,5 @@
 // Auto-generated unified catalog for PromoRadar
-// Generated on: 2026-12-12T19:09:34.261Z
+// Generated on: 2026-12-13T04:15:49.976Z
 
 export interface Store {
   slug: string;
@@ -70337,7 +70337,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
       }
     ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=57897&id=3148787"
+    "primaryAffiliateUrl": "https://bywiola.com/g/78tuvzaw8kfa9e3fd8780267b86f6e/"
   },
   {
     "slug": "heather-taylor-home",
@@ -139784,7 +139784,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isEvergreen": true,
     "status": "active",
     "type": "deal",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-15427393-1733869399000",
+    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-15427393-1733869399000",
     "storeLogoText": "DO",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
@@ -139803,7 +139803,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isEvergreen": true,
     "status": "active",
     "type": "deal",
-    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-15915227-1733867923000",
+    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-15915227-1733867923000",
     "storeLogoText": "8%",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
@@ -139974,7 +139974,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isEvergreen": true,
     "status": "active",
     "type": "deal",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-17367099-1795222202000",
+    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-17367099-1795222202000",
     "storeLogoText": "EA",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
@@ -140354,7 +140354,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isEvergreen": true,
     "status": "active",
     "type": "deal",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-11260332-1795059103000",
+    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-11260332-1795059103000",
     "storeLogoText": "CJ",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
@@ -140493,12 +140493,12 @@ export const COUPONS_DATA: Coupon[] = [
   },
   {
     "id": "cj_7624978_17232840",
-    "storeName": "OYO Vacation Homes EU Default (New)",
-    "storeSlug": "oyo-vacation-homes-eu-default-new",
+    "storeName": "OYO Vacation Homes EU Default",
+    "storeSlug": "oyo-vacation-homes-eu-default",
     "category": "Shopping & Deals",
-    "title": "OYO Vacation Homes EU Default (New): 300x250",
+    "title": "OYO Vacation Homes EU Default: 300x250",
     "discountBadge": "DEAL",
-    "description": "Explore OYO Vacation Homes EU Default (New)'s listed DEAL offer. Check the merchant page for eligibility and redemption details before check",
+    "description": "Explore OYO Vacation Homes EU Default's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
     "code": "",
     "isExclusive": false,
     "isVerified": true,
@@ -140506,7 +140506,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isEvergreen": true,
     "status": "active",
     "type": "deal",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-17232840-1771289177000",
+    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-17232840-1771289177000",
     "storeLogoText": "OY",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
@@ -140981,5 +140981,23 @@ export const COUPONS_DATA: Coupon[] = [
     "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-17347378-1788439414000",
     "storeLogoText": "CJ",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
+  },
+  {
+    "id": "net_625280",
+    "storeSlug": "geekbuying",
+    "storeName": "Geekbuying",
+    "storeCategory": "Electronics & Gadgets",
+    "discountBadge": "20% OFF",
+    "title": "20% OFF at Geekbuying",
+    "description": "Use code 8JALSXTY2C at Geekbuying checkout for the listed 20% OFF offer. Check the merchant page for eligibility and redemption details.",
+    "code": "8JALSXTY2C",
+    "isExclusive": false,
+    "isVerified": true,
+    "expiryDate": "2031-02-28",
+    "status": "active",
+    "type": "coupon",
+    "affiliateUrl": "https://bywiola.com/g/gpghf8bsoafa9e3fd8780267b86f6e/?i=3",
+    "storeLogoText": "GEEKBUYING",
+    "terms": "Enter 8JALSXTY2C at checkout and review the merchant page for offer eligibility."
   }
 ];
