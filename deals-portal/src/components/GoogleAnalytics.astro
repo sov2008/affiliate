@@ -11,6 +11,7 @@ const { measurementId = 'G-ZKTJYVZEPT' } = Astro.props;
 <script is:inline define:vars={{ measurementId }}>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  window.gtag = window.gtag || gtag;
 
   // Read saved consent from localStorage if exists
   var savedConsent = null;

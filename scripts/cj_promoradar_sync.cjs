@@ -64,39 +64,60 @@ function log(msg) {
   } catch {}
 }
 
-function requestCJ(hostname, path, method = 'GET', body = null) {
-  return new Promise((resolve, reject) => {
-    const options = {
-      hostname,
-      path,
-      method,
-      headers: {
-        'Authorization': 'Bearer ' + CONFIG.token,
-        'User-Agent': 'PromoRadar-Autonomous-Engine/3.0'
-      }
-    };
+let lastCjRequestAt = 0;
+const CJ_MIN_INTERVAL_MS = 2600;
 
-    if (body) {
-      options.headers['Content-Type'] = 'application/json';
-      options.headers['Content-Length'] = Buffer.byteLength(body);
-    }
+async function requestCJ(hostname, path, method = 'GET', body = null, attempt = 1) {
+  const now = Date.now();
+  const waitMs = Math.max(0, CJ_MIN_INTERVAL_MS - (now - lastCjRequestAt));
+  if (waitMs > 0) {
+    await new Promise(r => setTimeout(r, waitMs));
+  }
+  lastCjRequestAt = Date.now();
 
-    const req = https.request(options, (res) => {
-      let data = '';
-      res.on('data', chunk => data += chunk);
-      res.on('end', () => {
-        if (res.statusCode >= 200 && res.statusCode < 300) {
-          resolve(data);
-        } else {
-          reject(new Error(`CJ API HTTP ${res.statusCode}: ${data}`));
+  try {
+    return await new Promise((resolve, reject) => {
+      const options = {
+        hostname,
+        path,
+        method,
+        headers: {
+          'Authorization': 'Bearer ' + CONFIG.token,
+          'User-Agent': 'PromoRadar-Autonomous-Engine/3.0'
         }
-      });
-    });
+      };
 
-    req.on('error', reject);
-    if (body) req.write(body);
-    req.end();
-  });
+      if (body) {
+        options.headers['Content-Type'] = 'application/json';
+        options.headers['Content-Length'] = Buffer.byteLength(body);
+      }
+
+      const req = https.request(options, (res) => {
+        let data = '';
+        res.on('data', chunk => data += chunk);
+        res.on('end', () => {
+          if (res.statusCode >= 200 && res.statusCode < 300) {
+            resolve(data);
+          } else {
+            const err = new Error(`CJ API HTTP ${res.statusCode}: ${data}`);
+            err.statusCode = res.statusCode;
+            reject(err);
+          }
+        });
+      });
+
+      req.on('error', reject);
+      if (body) req.write(body);
+      req.end();
+    });
+  } catch (err) {
+    if (err.statusCode === 429 && attempt <= 3) {
+      log(`⏳ CJ API 429 rate-limit hit, waiting 15s before retry (${attempt}/3)...`);
+      await new Promise(r => setTimeout(r, 15000));
+      return requestCJ(hostname, path, method, body, attempt + 1);
+    }
+    throw err;
+  }
 }
 
 // 1. Scout and rank opportunities

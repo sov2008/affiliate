@@ -89,7 +89,7 @@ async function runAutonomousApplier() {
   const history = loadHistory();
 
   const browser = await chromium.launch({
-    headless: true,
+    headless: false,
     args: [
       '--no-sandbox',
       '--disable-setuid-sandbox',
@@ -106,32 +106,42 @@ async function runAutonomousApplier() {
   const page = await context.newPage();
 
   try {
-    // 1. Session health check & discovery
-    log('Checking CJ Member Area session...');
-    const searchUrl = `https://members.cj.com/member/publisher/${PUBLISHER_ID}/advertiserSearch.json?pageNumber=1&publisherId=${PUBLISHER_ID}&pageSize=100&relationshipStatus=none&sortColumn=threeMonthEpc&sortDescending=true`;
-    
-    await page.goto(searchUrl, { waitUntil: 'networkidle', timeout: 45000 });
-    await page.waitForTimeout(2000);
-
-    const currentUrl = page.url();
-    if (currentUrl.includes('signin.cj.com') || currentUrl.includes('login')) {
-      log('❌ CJ session expired: redirected to signin.cj.com');
-      await sendTelegramAlert('⚠️ <b>[CJ Affiliate Worker]</b> Сессия CJ истекла. Требуется обновление токена cj_auth_state.json.');
-      return { success: false, appliedCount: 0 };
+    // 1. Discovery via Official CJ Advertiser Lookup API (if CJ_API_KEY is set)
+    const cjApiKey = process.env.CJ_API_KEY;
+    let advertisers = [];
+    if (cjApiKey) {
+      log(`Fetching notjoined advertisers via Official CJ API (CID: ${PUBLISHER_ID})...`);
+      const apiRes = await fetch(`https://advertiser-lookup.api.cj.com/v2/advertiser-lookup?requestor-cid=${PUBLISHER_ID}&advertiser-ids=notjoined&records-per-page=100`, {
+        headers: { 'Authorization': `Bearer ${cjApiKey}` }
+      });
+      if (!apiRes.ok) {
+        log(`❌ CJ API error: HTTP ${apiRes.status}`);
+        return { success: false, appliedCount: 0 };
+      }
+      const xml = await apiRes.text();
+      const blocks = xml.match(/<advertiser>[\s\S]*?<\/advertiser>/g) || [];
+      for (const b of blocks) {
+        const id = (b.match(/<advertiser-id>(\d+)<\/advertiser-id>/) || [])[1];
+        const name = (b.match(/<advertiser-name>([\s\S]*?)<\/advertiser-name>/) || [])[1];
+        const epc = (b.match(/<three-month-epc>([\d.]+)<\/three-month-epc>/) || [])[1] || '0';
+        if (id && name) {
+          advertisers.push({ advertiserId: id, advertiserName: name.replace(/&amp;/g, '&'), threeMonthEpc: epc });
+        }
+      }
+      advertisers.sort((a, b) => parseFloat(b.threeMonthEpc) - parseFloat(a.threeMonthEpc));
+      log(`Found ${advertisers.length} unapplied advertisers via Official CJ API (sorted by 3m EPC).`);
+    } else {
+      log('Checking CJ Member Area session...');
+      const findUrl = `https://members.cj.com/member/${PUBLISHER_ID}/publisher/advertisers/findAdvertisers.cj`;
+      await page.goto(findUrl, { waitUntil: 'domcontentloaded', timeout: 45000 });
+      await page.waitForTimeout(3000);
+      const currentUrl = page.url();
+      if (currentUrl.includes('signin.cj.com') || currentUrl.includes('login')) {
+        log('❌ CJ session expired: redirected to signin.cj.com');
+        await sendTelegramAlert('⚠️ <b>[CJ Affiliate Worker]</b> Сессия CJ истекла. Требуется обновление токена cj_auth_state.json.');
+        return { success: false, appliedCount: 0 };
+      }
     }
-
-    // 2. Parse high-EPC unapplied advertisers
-    let searchData;
-    try {
-      const rawBody = await page.evaluate(() => document.body.innerText);
-      searchData = JSON.parse(rawBody);
-    } catch (parseErr) {
-      log(`Failed to parse advertiser search JSON: ${parseErr.message}`);
-      return { success: false, appliedCount: 0 };
-    }
-
-    const advertisers = searchData.advertisers || [];
-    log(`Found ${advertisers.length} unapplied advertisers in CJ directory (Total available: ${searchData.totalResults || 0}).`);
 
     // Filter advertisers not yet applied
     const candidates = [];

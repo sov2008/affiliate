@@ -86,6 +86,21 @@ async function runAwinAutoApplier() {
       log('✅ Active Awin session confirmed.');
     }
 
+    // 1.5 Переключение на профиль PromoRadar Media (3148787), если выбран User Dashboard
+    const userDashBtn = page.locator('button:has-text("User Dashboard"), a:has-text("User Dashboard"), [aria-label*="User Dashboard"]').first();
+    if (await userDashBtn.isVisible({ timeout: 3000 }).catch(() => false)) {
+      log('🔄 Switching from User Dashboard to PromoRadar Media...');
+      await userDashBtn.click();
+      await page.waitForTimeout(1500);
+      const promoOption = page.locator('text=PromoRadar Media, text=3148787').first();
+      if (await promoOption.isVisible({ timeout: 3000 }).catch(() => false)) {
+        await promoOption.click();
+        await page.waitForTimeout(3000);
+        await context.storageState({ path: STATE_FILE });
+        log('✅ Switched to PromoRadar Media (3148787).');
+      }
+    }
+
     // 2. Принятие приглашений (Invitations)
     const invTab = page.locator('a:has-text("Invitations"), button:has-text("Invitations")').first();
     if (await invTab.isVisible({ timeout: 5000 }).catch(() => false)) {
@@ -117,22 +132,54 @@ async function runAwinAutoApplier() {
     }
     log(`✅ Accepted ${acceptedInvites} invitations.`);
 
-    // 3. Подача заявок в Not Joined (максимум 25 за проход)
-    await page.goto(`https://ui.awin.com/awin/affiliate/${PUBLISHER_ID}/merchant-directory/index/tab/notJoined/page/1`, { waitUntil: 'domcontentloaded', timeout: 30000 }).catch(() => {});
-    await page.waitForTimeout(3000);
-    const notJoinedTab = page.locator('[role="tab"]:has-text("Not Joined"), a:has-text("Not Joined"), button:has-text("Not Joined"), label:has-text("Not Joined")').first();
-    if (await notJoinedTab.isVisible({ timeout: 8000 }).catch(() => false)) {
-      await notJoinedTab.click();
-      await page.waitForLoadState('networkidle', { timeout: 25000 }).catch(() => {});
-      await page.waitForSelector('button:has-text("Join")', { timeout: 15000 }).catch(() => {});
-      await page.waitForTimeout(2000);
+    // 3. Подача заявок на дашборде PromoRadar Media (3148787)
+    await page.goto(`https://ui.awin.com/awin/publisher/${PUBLISHER_ID}/dashboard`, { waitUntil: 'domcontentloaded', timeout: 30000 }).catch(() => {});
+    await page.waitForTimeout(4000);
+    log(`📍 Dashboard URL: ${page.url()}`);
+    if ((await page.locator('button:has-text("Join"), a:has-text("Join")').count()) === 0) {
+      const dirLink = page.locator('a:has-text("View Advertiser Directory")').first();
+      if (await dirLink.isVisible({ timeout: 4000 }).catch(() => false)) {
+        await dirLink.click();
+        await page.waitForTimeout(4000);
+        log(`📍 Clicked Directory URL: ${page.url()}`);
+      }
     }
 
-    await page.waitForSelector('a:has-text("Join"), button:has-text("Join")', { timeout: 15000 }).catch(() => {});
+    await page.waitForSelector('a:has-text("Join"), button:has-text("Join")', { timeout: 8000 }).catch(() => {});
     let appliedCount = 0;
     const joinButtons = page.locator('a:has-text("Join"), button:has-text("Join")');
     const joinBtnCount = await joinButtons.count();
-    log(`🔍 Scanning ${joinBtnCount} Join buttons in Not Joined...`);
+    log(`🔍 Scanning ${joinBtnCount} Join buttons on Dashboard...`);
+
+    if (joinBtnCount === 0) {
+      const oppsFile = path.join(__dirname, 'awin_top_opportunities.json');
+      if (fs.existsSync(oppsFile)) {
+        const opps = JSON.parse(fs.readFileSync(oppsFile, 'utf8')).slice(0, 15);
+        log(`📋 Applying via ${opps.length} direct profile URLs from awin_top_opportunities.json...`);
+        for (const opp of opps) {
+          try {
+            await page.goto(opp.joinUrl, { waitUntil: 'domcontentloaded', timeout: 25000 }).catch(() => {});
+            await page.waitForTimeout(2500);
+            const btn = page.locator('button:has-text("Join"), a:has-text("Join")').first();
+            if (await btn.isVisible({ timeout: 3000 }).catch(() => false)) {
+              await btn.click();
+              await page.waitForTimeout(1500);
+              const confirmBtn = page.locator('button:has-text("Join Programme"), button:has-text("Confirm"), button:has-text("Submit"), button:has-text("Accept")').first();
+              if (await confirmBtn.isVisible({ timeout: 2500 }).catch(() => false)) {
+                await confirmBtn.click();
+                await page.waitForTimeout(1500);
+              }
+              appliedCount++;
+              log(`⭐ Applied to ${opp.name} (#${appliedCount})`);
+            } else {
+              log(`ℹ️ No Join button for ${opp.name} (url: ${page.url()})`);
+            }
+          } catch (e) {
+            log(`Warning applying to ${opp.name}: ${e.message}`);
+          }
+        }
+      }
+    }
 
     for (let i = 0; i < joinBtnCount && appliedCount < 25; i++) {
       try {

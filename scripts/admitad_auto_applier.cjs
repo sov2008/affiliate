@@ -426,13 +426,17 @@ async function runAutoApplier(maxApplications = 200) {
         await page.waitForTimeout(500);
       }
 
-      // If rules agreement checkbox exists and not checked, check it
-      const checkbox = dialog.locator('input[type="checkbox"]').first();
-      if (await checkbox.isVisible().catch(() => false)) {
-        const isChecked = await checkbox.isChecked().catch(() => false);
-        if (!isChecked) {
-          await checkbox.check({ force: true }).catch(() => {});
-          await page.waitForTimeout(500);
+      // Check all visible unchecked checkboxes in dialog
+      const checkboxes = dialog.locator('input[type="checkbox"]');
+      const cbCount = await checkboxes.count().catch(() => 0);
+      for (let ci = 0; ci < cbCount; ci++) {
+        const cb = checkboxes.nth(ci);
+        if (await cb.isVisible().catch(() => false)) {
+          const isChecked = await cb.isChecked().catch(() => false);
+          if (!isChecked) {
+            await cb.check({ force: true }).catch(() => {});
+            await page.waitForTimeout(300);
+          }
         }
       }
 
@@ -464,11 +468,12 @@ async function runAutoApplier(maxApplications = 200) {
 
       await page.waitForTimeout(3000);
 
-      // Verify that dialog closed or success toast appeared
+      // Verify that dialog closed (removed or hidden) or success toast appeared
       const isClosed = await page.waitForFunction(() => {
         const d = document.querySelector('.advcampaign-join-dialog, .modal, [role="dialog"]');
         const toast = document.querySelector('.notification-success, .alert-success, [class*="success"]');
-        return !d || !!toast;
+        const isHidden = !d || d.offsetParent === null || getComputedStyle(d).display === 'none';
+        return isHidden || !!toast;
       }, { timeout: 6000 }).catch(() => false);
 
       if (isClosed) {
