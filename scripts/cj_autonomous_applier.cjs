@@ -28,7 +28,7 @@ const SCREENSHOTS_DIR = path.resolve(__dirname, '../artifacts_admitad');
 
 const PUBLISHER_ID = '8102806';
 const WEBSITE_ID = '101907236';
-const BATCH_SIZE = 10; // 10 high-quality applications per run
+const BATCH_SIZE = 25; // 25 high-quality applications per run
 
 function log(msg) {
   const line = `[${new Date().toISOString()}] [CJ-AUTONOMOUS-APPLIER] ${msg}`;
@@ -89,7 +89,7 @@ async function runAutonomousApplier() {
   const history = loadHistory();
 
   const browser = await chromium.launch({
-    headless: false,
+    headless: process.platform !== 'win32',
     args: [
       '--no-sandbox',
       '--disable-setuid-sandbox',
