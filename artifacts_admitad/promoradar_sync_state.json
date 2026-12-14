@@ -292,6 +292,7 @@
     840228,
     840227,
     840226,
+    839770,
     839316,
     839314,
     839303,
@@ -479,19 +480,17 @@
     272555,
     259758
   ],
-  "lastSync": "2026-12-13T21:17:13.457Z",
-  "activeDealsCount": 3424,
+  "lastSync": "2026-12-14T02:56:44.649Z",
+  "activeDealsCount": 3405,
   "activeStoresCount": 3220,
   "validationStats": {
-    "totalStoresInput": 3244,
+    "totalStoresInput": 3220,
     "acceptedStores": 3220,
-    "rejectedStores": 24,
-    "storesRejectionDetails": {
-      "malformed_feed_tariff_slug": 24
-    },
-    "totalDealsInput": 3428,
-    "acceptedDeals": 3424,
-    "rejectedDeals": 4,
+    "rejectedStores": 0,
+    "storesRejectionDetails": {},
+    "totalDealsInput": 3405,
+    "acceptedDeals": 3405,
+    "rejectedDeals": 0,
     "dealsRejectionDetails": {
       "rule8_banned_domain": 0,
       "rule8_banned_geo": 0,
@@ -504,7 +503,7 @@
       "rule2_invalid_expiry_date": 0,
       "rule2_inactive_status": 0,
       "rule3_unmapped_store_domain": 0,
-      "duplicate_deal_id": 4,
+      "duplicate_deal_id": 0,
       "other": 0
     }
   }
