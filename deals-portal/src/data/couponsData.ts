@@ -1,5 +1,5 @@
 // Auto-generated unified catalog for PromoRadar
-// Generated on: 2026-12-14T20:15:11.099Z
+// Generated on: 2026-12-15T13:50:45.291Z
 
 export interface Store {
   slug: string;
@@ -139230,24 +139230,6 @@ export const COUPONS_DATA: Coupon[] = [
     "terms": "Enter DECEMBER at checkout and review the merchant page for offer eligibility."
   },
   {
-    "id": "net_972265",
-    "storeSlug": "glasseslit",
-    "storeName": "Glasseslit",
-    "storeCategory": "Eyewear & Health",
-    "discountBadge": "35% OFF",
-    "title": "35% off for the whole order",
-    "description": "Use code DTS35 at Glasseslit checkout for the listed 35% OFF offer. Check the merchant page for eligibility and redemption details.",
-    "code": "DTS35",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-14",
-    "status": "active",
-    "type": "coupon",
-    "affiliateUrl": "https://codeaven.com/g/kvmtatq118fa9e3fd878de0721ef8d/?i=3",
-    "storeLogoText": "GLASSESLIT",
-    "terms": "Enter DTS35 at checkout and review the merchant page for offer eligibility."
-  },
-  {
     "id": "net_973048",
     "storeSlug": "parallels",
     "storeName": "Parallels",
@@ -140405,24 +140387,6 @@ export const COUPONS_DATA: Coupon[] = [
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
   {
-    "id": "net_972547",
-    "storeSlug": "intertop",
-    "storeName": "INTERTOP",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "20% OFF",
-    "title": "APP DAYS: -20% в INTERTOP",
-    "description": "Explore INTERTOP's listed 20% OFF offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-14",
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://dkfrh.com/g/yqg4xgvqxifa9e3fd878b9f189b651/?i=3",
-    "storeLogoText": "INTERTOP",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
     "id": "cj_2387081_10570212",
     "storeName": "CJ Partner 2387081",
     "storeSlug": "cj-partner-2387081",
@@ -140913,5 +140877,41 @@ export const COUPONS_DATA: Coupon[] = [
     "affiliateUrl": "https://www.jdoqocy.com/click-101907236-14080031-1666059304000",
     "storeLogoText": "CJ",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
+  },
+  {
+    "id": "net_973306",
+    "storeSlug": "redmagic",
+    "storeName": "Redmagic",
+    "storeCategory": "E-Commerce & Wholesale",
+    "discountBadge": "15% OFF",
+    "title": "Get up to Mex$800 off when you pay with Mercado Pago!",
+    "description": "Use code HOLIDAYMP at Redmagic checkout for the listed 15% OFF offer. Check the merchant page for eligibility and redemption details.",
+    "code": "HOLIDAYMP",
+    "isExclusive": false,
+    "isVerified": true,
+    "expiryDate": "2026-12-18",
+    "status": "active",
+    "type": "coupon",
+    "affiliateUrl": "https://yyczo.com/g/ou3d1b4d1zfa9e3fd87856637026d8/?i=3",
+    "storeLogoText": "REDMAGIC",
+    "terms": "Enter HOLIDAYMP at checkout and review the merchant page for offer eligibility."
+  },
+  {
+    "id": "net_973300",
+    "storeSlug": "airalo",
+    "storeName": "Airalo eSIM",
+    "storeCategory": "Travel & Tours",
+    "discountBadge": "50% OFF",
+    "title": "50% off for new users all eSIMs",
+    "description": "Use code NEW50 at Airalo eSIM checkout for the listed 50% OFF offer. Check the merchant page for eligibility and redemption details.",
+    "code": "NEW50",
+    "isExclusive": false,
+    "isVerified": true,
+    "expiryDate": "2026-12-28",
+    "status": "active",
+    "type": "coupon",
+    "affiliateUrl": "https://ewwhk.com/g/piy34aqpclfa9e3fd87854343a3e29/?i=3",
+    "storeLogoText": "AIRALO",
+    "terms": "Enter NEW50 at checkout and review the merchant page for offer eligibility."
   }
 ];
