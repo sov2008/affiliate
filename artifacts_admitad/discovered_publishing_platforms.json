@@ -1,0 +1,47 @@
+{
+  "updatedAt": "2026-12-14T16:01:02.630Z",
+  "platforms": [
+    {
+      "name": "Williano/Bona-Blog-Mobile",
+      "url": "https://github.com/Williano/Bona-Blog-Mobile",
+      "homepage": "",
+      "stars": 23,
+      "description": "An iOS and Android app for Bona Blog [an open source blogging website]."
+    },
+    {
+      "name": "ShakirFarhan/Blogging-Website",
+      "url": "https://github.com/ShakirFarhan/Blogging-Website",
+      "homepage": "https://youtu.be/3OosYaPqqdA",
+      "stars": 18,
+      "description": "A comprehensive blogging website built using MERN Stack that includes all of the functionality that a modern blogging website should have. I hosted this website, but some features were not working. Features: 1. User Authentication using JWT Token 2. Modern 3. Like, Bookmarks 4. Follow & Unfollow and share 5. Profile section & Social Media links 6. "
+    },
+    {
+      "name": "ewliang/Pensieri",
+      "url": "https://github.com/ewliang/Pensieri",
+      "homepage": "",
+      "stars": 1,
+      "description": "Pensieri is a full stack blogging platform based on a MEVN stack which is MongoDB, Express.js, Vue.js, and Node.js. In this case, I used Nuxt.js over the vanilla Vue.js framework to take advantage of the benefits of server-side rendering and SEO."
+    },
+    {
+      "name": "g3vind/bca-blogs",
+      "url": "https://github.com/g3vind/bca-blogs",
+      "homepage": "https://bca-blogs.netlify.app",
+      "stars": 0,
+      "description": "BCA Blogs is a simple blogging website built using React and React Router DOM. It allows users to create, view and delete blogs."
+    },
+    {
+      "name": "alejogiraldoo/Blogging-Platform-API",
+      "url": "https://github.com/alejogiraldoo/Blogging-Platform-API",
+      "homepage": "",
+      "stars": 0,
+      "description": "A robust RESTful API built to power a personal blogging platform. It provides comprehensive CRUD (Create, Read, Update, Delete) operations and search functionality for managing blog posts, adhering strictly to REST conventions and HTTP standard status codes."
+    },
+    {
+      "name": "BlogArray/BlogArray",
+      "url": "https://github.com/BlogArray/BlogArray",
+      "homepage": "",
+      "stars": 0,
+      "description": "Your open-source Headless CMS platform built with ASP.NET Core and Angular, designed to make creating personal blogs and websites effortless and enjoyable."
+    }
+  ]
+}

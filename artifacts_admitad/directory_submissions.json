@@ -1,0 +1,97 @@
+{
+  "submissions": {
+    "producthunt": {
+      "id": "producthunt",
+      "name": "Product Hunt",
+      "submitUrl": "https://www.producthunt.com/posts/new",
+      "status": "submitted",
+      "generatedAt": "2026-12-14T14:51:08.745Z",
+      "copy": {
+        "tagline": "Verified promo codes and direct brand deals worldwide.",
+        "description": "PromoRadar (https://promoradar.store) aggregates verified promo codes, seasonal discounts, and direct merchant offers across SaaS, hosting, travel, and retail.",
+        "tags": [
+          "coupons",
+          "deals",
+          "savings",
+          "ecommerce",
+          "saas"
+        ]
+      },
+      "submittedAt": "2026-12-14T15:02:59.137Z"
+    },
+    "saashub": {
+      "id": "saashub",
+      "name": "SaaSHub",
+      "submitUrl": "https://www.saashub.com/submit",
+      "status": "submitted",
+      "generatedAt": "2026-12-14T14:51:08.815Z",
+      "copy": {
+        "tagline": "Verified promo codes and direct brand deals worldwide.",
+        "description": "PromoRadar (https://promoradar.store) aggregates verified promo codes, seasonal discounts, and direct merchant offers across SaaS, hosting, travel, and retail.",
+        "tags": [
+          "coupons",
+          "deals",
+          "savings",
+          "ecommerce",
+          "saas"
+        ]
+      },
+      "submittedAt": "2026-12-14T15:11:20.442Z"
+    },
+    "alternativeto": {
+      "id": "alternativeto",
+      "name": "AlternativeTo",
+      "submitUrl": "https://alternativeto.net/manage-app/",
+      "status": "submitted",
+      "generatedAt": "2026-12-14T14:51:08.882Z",
+      "copy": {
+        "tagline": "Verified promo codes and direct brand deals worldwide.",
+        "description": "PromoRadar (https://promoradar.store) aggregates verified promo codes, seasonal discounts, and direct merchant offers across SaaS, hosting, travel, and retail.",
+        "tags": [
+          "coupons",
+          "deals",
+          "savings",
+          "ecommerce",
+          "saas"
+        ]
+      },
+      "submittedAt": "2026-12-14T15:37:37.727Z"
+    },
+    "betalist": {
+      "id": "betalist",
+      "name": "BetaList",
+      "submitUrl": "https://betalist.com/submit",
+      "status": "ready_for_manual_submit",
+      "generatedAt": "2026-12-14T14:51:08.947Z",
+      "copy": {
+        "tagline": "Verified promo codes and direct brand deals worldwide.",
+        "description": "PromoRadar (https://promoradar.store) aggregates verified promo codes, seasonal discounts, and direct merchant offers across SaaS, hosting, travel, and retail.",
+        "tags": [
+          "coupons",
+          "deals",
+          "savings",
+          "ecommerce",
+          "saas"
+        ]
+      }
+    },
+    "startupstash": {
+      "id": "startupstash",
+      "name": "Startup Stash",
+      "submitUrl": "https://startupstash.com/add-listing/",
+      "status": "ready_for_manual_submit",
+      "generatedAt": "2026-12-14T14:51:09.011Z",
+      "copy": {
+        "tagline": "Verified promo codes and direct brand deals worldwide.",
+        "description": "PromoRadar (https://promoradar.store) aggregates verified promo codes, seasonal discounts, and direct merchant offers across SaaS, hosting, travel, and retail.",
+        "tags": [
+          "coupons",
+          "deals",
+          "savings",
+          "ecommerce",
+          "saas"
+        ]
+      }
+    }
+  }
+}

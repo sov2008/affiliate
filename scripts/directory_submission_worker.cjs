@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
 
-const NVIDIA_API_KEY = process.env.NVIDIA_API_KEY;
+const { generateJsonWithAI } = require('./ai_client.cjs');
 const ARTIFACTS_DIR = path.resolve(__dirname, '../artifacts_admitad');
 const STATE_FILE = path.resolve(ARTIFACTS_DIR, 'directory_submissions.json');
 const LOG_FILE = path.resolve(ARTIFACTS_DIR, 'directory_submission_worker.log');
@@ -92,11 +92,6 @@ async function generateDirectoryCopy(dir) {
     tags: ['coupons', 'deals', 'savings', 'ecommerce', 'saas']
   };
 
-  if (!NVIDIA_API_KEY) {
-    log(`NVIDIA_API_KEY not set, using fallback copy for ${dir.name}`);
-    return fallback;
-  }
-
   const prompt = `Write a unique, human-sounding directory listing in English for ${SITE_INFO.name} (${SITE_INFO.url}) tailored for ${dir.name}.
 Site details:
 - Category: ${SITE_INFO.category}
@@ -109,40 +104,13 @@ Strict constraints:
 - NO AI clichés (do not use: unlock, unleash, elevate, game-changer, revolutionize, seamless, in today's fast-paced world).
 - Return ONLY valid JSON with keys: "tagline", "description", "tags".`;
 
-  try {
-    const res = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${NVIDIA_API_KEY}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        model: 'meta/llama-3.1-70b-instruct',
-        messages: [{ role: 'user', content: prompt }],
-        temperature: 0.6,
-        max_tokens: 400
-      })
-    });
-
-    if (!res.ok) {
-      log(`NIM API error for ${dir.name}: HTTP ${res.status}`);
-      return fallback;
-    }
-
-    const data = await res.json();
-    const raw = data?.choices?.[0]?.message?.content || '';
-    const jsonMatch = raw.match(/\{[\s\S]*\}/);
-    if (!jsonMatch) return fallback;
-    const parsed = JSON.parse(jsonMatch[0]);
-    return {
-      tagline: String(parsed.tagline || fallback.tagline).slice(0, dir.taglineLimit),
-      description: String(parsed.description || fallback.description).slice(0, dir.descriptionLimit),
-      tags: Array.isArray(parsed.tags) ? parsed.tags.slice(0, 5) : fallback.tags
-    };
-  } catch (err) {
-    log(`NIM generation failed for ${dir.name}: ${err.message}`);
-    return fallback;
-  }
+  const { data: parsed, source } = await generateJsonWithAI({ prompt, fallback, timeoutMs: 8000, maxTokens: 400 });
+  if (source !== 'ai') log(`${dir.name}: used ${source}`);
+  return {
+    tagline: String(parsed.tagline || fallback.tagline).slice(0, dir.taglineLimit),
+    description: String(parsed.description || fallback.description).slice(0, dir.descriptionLimit),
+    tags: Array.isArray(parsed.tags) ? parsed.tags.slice(0, 5) : fallback.tags
+  };
 }
 
 async function pingWebSubHub(feedUrl) {

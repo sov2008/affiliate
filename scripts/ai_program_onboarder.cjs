@@ -9,9 +9,7 @@ const OUTPUT_FILE = path.resolve(ARTIFACTS_DIR, 'ai_onboarded_programs.json');
 const CJ_API_KEY = process.env.CJ_API_KEY || process.env.CJ_API_TOKEN;
 const CJ_CID = process.env.CJ_COMPANY_ID || process.env.CJ_CID || '8102806';
 const CJ_PID = process.env.CJ_PROPERTY_ID || '101907236';
-const AI_API_KEY = process.env.AI_API_KEY;
-const AI_BASE_URL = (process.env.AI_BASE_URL || 'https://a6api666.top/v1').replace(/\/$/, '');
-const AI_MODEL = process.env.AI_MODEL || 'gpt-6.2-sol';
+const { generateJsonWithAI } = require('./ai_client.cjs');
 
 const BANNED_RU_BY_KZ = /\b(ru|by|kz|rus|blr|russia|belarus|kazakhstan)\b|\.ru\b|\.by\b|\.su\b/i;
 
@@ -64,31 +62,13 @@ async function generateCopyWithAI(prog) {
     dealTitle: `Direct Partner Offer at ${prog.name}`
   };
 
-  if (AI_API_KEY) {
-    try {
-      const res = await fetch(`${AI_BASE_URL}/chat/completions`, {
-        method: 'POST',
-        headers: { 'Authorization': `Bearer ${AI_API_KEY}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          model: AI_MODEL,
-          messages: [{
-            role: 'user',
-            content: `Write concise English conversion copy for ${prog.name} (${prog.websiteUrl}, category: ${prog.category}). Return ONLY JSON with keys: "shortDesc" (max 120 chars), "fullDesc" (max 300 chars), "dealTitle" (max 70 chars). No AI cliches.`
-          }],
-          temperature: 0.5,
-          max_tokens: 250
-        })
-      });
-      if (res.ok) {
-        const data = await res.json();
-        const raw = data?.choices?.[0]?.message?.content || '';
-        const m = raw.match(/\{[\s\S]*\}/);
-        if (m) return { ...fallback, ...JSON.parse(m[0]) };
-      }
-    } catch {}
-  }
-
-  return fallback;
+  const { data } = await generateJsonWithAI({
+    prompt: `Write concise English conversion copy for ${prog.name} (${prog.websiteUrl}, category: ${prog.category}). Return ONLY JSON with keys: "shortDesc" (max 120 chars), "fullDesc" (max 300 chars), "dealTitle" (max 70 chars). No AI cliches.`,
+    fallback,
+    timeoutMs: 8000,
+    maxTokens: 250
+  });
+  return data;
 }
 
 async function run() {
