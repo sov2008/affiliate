@@ -1,5 +1,5 @@
 // Auto-generated unified catalog for PromoRadar
-// Generated on: 2026-12-16T20:37:26.411Z
+// Generated on: 2026-12-16T20:58:57.724Z
 
 export interface Store {
   slug: string;

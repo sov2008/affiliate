@@ -1,11 +1,11 @@
 # PromoRadar & FlirtCheck — Production Server Live Status Snapshot
-*Generated automatically by `sync_ecosystem_state.cjs` at: 2026-12-16T08:31:19.513Z*
+*Generated automatically by `sync_ecosystem_state.cjs` at: 2026-12-16T21:04:40.907Z*
 
 ---
 
 ## 1. High-Level System Architecture & Live Releases
 - **Target Host:** DigitalOcean Droplet `178.128.199.28` (Frankfurt / Ubuntu 24.04 LTS)
-- **Active Git Commit:** `d29b0966ecffc29b5587c8274100172e277dd7b9` (Branch: `promoradar-portal`)
+- **Active Git Commit:** `67769ef73a7b5b9097959f05b3e3e4946c85a033` (Branch: `promoradar-portal`)
 - **PromoRadar Active Release:** `none`
 - **FlirtCheck Active Release:** `/var/www/flirtcheck.site/releases/rel_1797379950401`
 - **Local Working Tree:** `M artifacts_admitad/promoradar_sync_state.json
@@ -16,10 +16,10 @@
 ## 2. HTTPS Availability & Latency Matrix
 | Service | Target URL | HTTP Status | Response Time | Content Size |
 |---|---|:---:|:---:|:---:|
-| **PromoRadar** | `https://promoradar.store/` | **200** | 6746ms | 2181.1 KB |
-| **PromoRadar** | `https://promoradar.store/llms.txt` | **200** | 427ms | 6.1 KB |
-| **FlirtCheck** | `https://flirtcheck.site/` | **200** | 887ms | 407.8 KB |
-| **FlirtCheck** | `https://flirtcheck.site/llms.txt` | **200** | 535ms | 31.6 KB |
+| **PromoRadar** | `https://promoradar.store/` | **200** | 9914ms | 2181.9 KB |
+| **PromoRadar** | `https://promoradar.store/llms.txt` | **200** | 504ms | 6.1 KB |
+| **FlirtCheck** | `https://flirtcheck.site/` | **200** | 1191ms | 407.8 KB |
+| **FlirtCheck** | `https://flirtcheck.site/llms.txt` | **200** | 656ms | 31.6 KB |
 
 ---
 
@@ -27,14 +27,14 @@
 ### RAM Allocation (`free -m`)
 ```text
 total        used        free      shared  buff/cache   available
-Mem:           11960        2348        9153          63         807        9612
+Mem:           11960        1996        8271          42        2041        9963
 Swap:           2047           0        2047
 ```
 
 ### Disk Usage (`df -h /`)
 ```text
 Filesystem      Size  Used Avail Use% Mounted on
-/dev/sda1        96G   16G   80G  17% /
+/dev/sda1        96G   17G   80G  17% /
 ```
 
 ---
@@ -42,19 +42,19 @@ Filesystem      Size  Used Avail Use% Mounted on
 ## 4. PM2 Daemon Fleet Status
 | Daemon Name | Status | Uptime | Restarts | Memory | CPU |
 |---|:---:|:---:|:---:|:---:|:---:|
-| `pm2-logrotate` | **ONLINE** | 189m | 0 | 78.7MB | 0.7% |
-| `promoradar-ssr` | **ONLINE** | 87m | 2 | 170.5MB | 6.8% |
-| `affiliate-dashboard` | **ONLINE** | 189m | 0 | 199.6MB | 1% |
-| `affiliate-scheduler` | **ONLINE** | 189m | 0 | 185.7MB | 0.7% |
-| `affiliate-health-monitor` | **ONLINE** | 189m | 0 | 78.2MB | 0.5% |
-| `affiliate-telegram-bot` | **ONLINE** | 189m | 0 | 95.1MB | 1% |
-| `cpa-keepalive` | **ONLINE** | 187m | 0 | 189.8MB | 0.9% |
-| `blog-syndication` | **ONLINE** | 187m | 0 | 92.3MB | 0.7% |
-| `cj-promoradar-sync` | **ONLINE** | 187m | 0 | 65.0MB | 0.4% |
-| `admitad-auto-applier` | **STOPPED** | 31m | 0 | 0MB | 0% |
-| `awin-auto-applier` | **STOPPED** | 31m | 0 | 0MB | 0% |
-| `awin-promoradar-sync` | **STOPPED** | 91m | 0 | 0MB | 0% |
-| `promoradar-auto-publish` | **STOPPED** | 91m | 0 | 0MB | 0% |
+| `pm2-logrotate` | **ONLINE** | 942m | 0 | 79.4MB | 0.6% |
+| `promoradar-ssr` | **ONLINE** | 2m | 14 | 144.2MB | 7.3% |
+| `affiliate-dashboard` | **ONLINE** | 942m | 0 | 217.5MB | 0.5% |
+| `affiliate-scheduler` | **ONLINE** | 942m | 0 | 191.2MB | 0.3% |
+| `affiliate-health-monitor` | **ONLINE** | 942m | 0 | 83.7MB | 0.3% |
+| `affiliate-telegram-bot` | **ONLINE** | 942m | 0 | 98.0MB | 0.6% |
+| `cpa-keepalive` | **ONLINE** | 941m | 0 | 189.2MB | 0.6% |
+| `blog-syndication` | **ONLINE** | 941m | 0 | 98.3MB | 1.7% |
+| `cj-promoradar-sync` | **ONLINE** | 941m | 0 | 70.5MB | 0.3% |
+| `admitad-auto-applier` | **STOPPED** | 5m | 0 | 0MB | 0% |
+| `awin-auto-applier` | **STOPPED** | 5m | 0 | 0MB | 0% |
+| `awin-promoradar-sync` | **STOPPED** | 5m | 0 | 0MB | 0% |
+| `promoradar-auto-publish` | **STOPPED** | 5m | 0 | 0MB | 0% |
 
 ---
 
@@ -66,16 +66,16 @@ Filesystem      Size  Used Avail Use% Mounted on
 
 ## 6. Recent Git Commits on `promoradar-portal`
 ```text
+67769ef chore(catalog): automated daily admitad & cj catalog sync [skip ci]
+ae418f7 feat(cj): add session updater, keep-alive worker and tests
+7ee02fc chore(catalog): automated daily admitad & cj catalog sync [skip ci]
+5d11774 chore(catalog): automated continuous CPA multi-network catalog sync [skip ci]
 d29b096 feat(blog): publish autonomous investigative articles & forensic assets [skip ci]
 2bbbb4e chore(catalog): automated daily admitad & cj catalog sync [skip ci]
 50d7ff1 chore(catalog): automated continuous CPA multi-network catalog sync [skip ci]
 0b74d70 feat(blog): publish autonomous investigative articles & forensic assets [skip ci]
 c7c74e4 chore(catalog): automated daily admitad & cj catalog sync [skip ci]
 f675a07 chore: set CJ applier batch size to 25 and auto headless on Linux server
-3c94db9 feat: GA4 telemetry fix, CPA appliers (CJ API + Admitad), keepalive and SEO syndication workers
-170bb42 chore(catalog): automated continuous CPA multi-network catalog sync [skip ci]
-40d3a97 feat(blog): publish autonomous investigative articles & forensic assets [skip ci]
-45c262f chore(catalog): automated daily admitad & cj catalog sync [skip ci]
 ```
 
 ---
