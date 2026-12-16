@@ -89,7 +89,7 @@ async function runAutonomousApplier() {
   const history = loadHistory();
 
   const browser = await chromium.launch({
-    headless: process.platform !== 'win32',
+    headless: process.env.DISPLAY ? false : process.platform !== 'win32',
     args: [
       '--no-sandbox',
       '--disable-setuid-sandbox',
