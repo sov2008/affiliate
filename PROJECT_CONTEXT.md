@@ -945,13 +945,13 @@ description: Автоматическая валидация доступнос�
 ````markdown
 ---
 name: remote_ssh_deployer
-description: Удаленное развертывание, синхронизация с Git и управление процессами PM2 на сервере DigitalOcean (178.128.199.28).
+description: Удаленное развертывание, синхронизация с Git и управление процессами PM2 на сервере DigitalOcean (77.216.184.165).
 ---
 
 # Remote SSH Deployer Skill
 
 ## Назначение
-Автоматизация доставки кода на боевой узел DigitalOcean Droplet (`178.128.199.28`) и управление демонами PM2.
+Автоматизация доставки кода на боевой узел DigitalOcean Droplet (`77.216.184.165`) и управление демонами PM2.
 
 ## Основные скрипты
 - `npx tsx core/src/scripts/deployProduction.ts` — полный цикл CI/CD деплоя
@@ -1169,7 +1169,7 @@ jobs:
       - name: Deploy to DigitalOcean Droplet via SSH
         uses: appleboy/ssh-action@v1.0.3
         with:
-          host: ${{ secrets.DO_HOST || '178.128.199.28' }}
+          host: ${{ secrets.DO_HOST || '77.216.184.165' }}
           username: ${{ secrets.DO_USER || 'root' }}
           key: ${{ secrets.DO_SSH_KEY }}
           script: |
@@ -9546,7 +9546,7 @@ export class UmamiClient {
   private readonly CACHE_TTL_MS = 15_000; // 15 seconds
 
   private constructor() {
-    this.baseUrl = process.env.UMAMI_API_URL || process.env.UMAMI_HOST || 'http://178.128.199.28:3000';
+    this.baseUrl = process.env.UMAMI_API_URL || process.env.UMAMI_HOST || 'http://77.216.184.165:3000';
     this.username = process.env.UMAMI_USER || 'admin';
     this.password = process.env.UMAMI_PASSWORD || 'umami';
   }
@@ -12525,7 +12525,7 @@ import path from 'path';
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), 'core/.env') });
 
-const HOST = process.env.DEPLOY_HOST || '178.128.199.28';
+const HOST = process.env.DEPLOY_HOST || '77.216.184.165';
 const USER = process.env.DEPLOY_USER || 'root';
 const PASS = process.env.SSH_ROOT_PASSWORD || '';
 const REMOTE_DIR = '/var/www/affiliate';
@@ -12728,7 +12728,7 @@ import * as fs from 'fs';
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), 'core/.env') });
 
-const HOST = process.env.DO_SSH_HOST || process.env.DO_HOST || '178.128.199.28';
+const HOST = process.env.DO_SSH_HOST || process.env.DO_HOST || '77.216.184.165';
 const USERNAME = process.env.DO_SSH_USER || 'root';
 const PASSWORD = process.env.SSH_ROOT_PASSWORD || '';
 
@@ -12831,7 +12831,7 @@ dotenv.config({ path: path.resolve(process.cwd(), '../.env') });
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), 'core/.env') });
 
-const DO_HOST = process.env.DO_SSH_HOST || process.env.DO_HOST || process.env.DROPLET_IP || '178.128.199.28';
+const DO_HOST = process.env.DO_SSH_HOST || process.env.DO_HOST || process.env.DROPLET_IP || '77.216.184.165';
 const DO_USER = process.env.DO_SSH_USER || process.env.DO_USER || 'root';
 const DO_PASS = process.env.SSH_ROOT_PASSWORD || process.env.DO_SSH_PASS || process.env.SSH_PASS || process.env.DROPLET_PASSWORD || process.env.DO_PASSWORD || '';
 const DASHBOARD_PASS = process.env.DASHBOARD_PASS || '';
@@ -13070,7 +13070,7 @@ import path from 'path';
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), 'core/.env') });
 
-const HOST = process.env.DEPLOY_HOST || '178.128.199.28';
+const HOST = process.env.DEPLOY_HOST || '77.216.184.165';
 const USER = process.env.DEPLOY_USER || 'root';
 const PASS = process.env.SSH_ROOT_PASSWORD || '';
 const REMOTE_DIR = '/var/www/affiliate';
@@ -13160,7 +13160,7 @@ import path from 'path';
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), 'core/.env') });
 
-const HOST = process.env.DEPLOY_HOST || '178.128.199.28';
+const HOST = process.env.DEPLOY_HOST || '77.216.184.165';
 const USER = process.env.DEPLOY_USER || 'root';
 const PASS = process.env.SSH_ROOT_PASSWORD || '';
 const DASH_USER = process.env.DASHBOARD_USER || 'admin';
@@ -13449,7 +13449,7 @@ import * as path from 'path';
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), 'core/.env') });
 
-const HOST = '178.128.199.28';
+const HOST = '77.216.184.165';
 const USERNAME = 'root';
 const PASSWORD = process.env.SSH_ROOT_PASSWORD || '';
 
@@ -13505,7 +13505,7 @@ import path from 'path';
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), 'core/.env') });
 
-const HOST = process.env.DEPLOY_HOST || '178.128.199.28';
+const HOST = process.env.DEPLOY_HOST || '77.216.184.165';
 const USER = process.env.DEPLOY_USER || 'root';
 const PASS = process.env.SSH_ROOT_PASSWORD || '';
 
@@ -14184,7 +14184,7 @@ import path from 'path';
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), 'core/.env') });
 
-const HOST = process.env.DEPLOY_HOST || '178.128.199.28';
+const HOST = process.env.DEPLOY_HOST || '77.216.184.165';
 const USER = process.env.DEPLOY_USER || 'root';
 const PASS = process.env.SSH_ROOT_PASSWORD || '';
 
@@ -15527,7 +15527,7 @@ conn.on('ready', () => {
     }
   );
 }).connect({
-  host: '178.128.199.28',
+  host: '77.216.184.165',
   username: 'root',
   password: process.env.SSH_ROOT_PASSWORD,
 });
@@ -15546,7 +15546,7 @@ dotenv.config({ path: path.resolve(process.cwd(), '../.env') });
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), 'core/.env') });
 
-const NODE_HOST = process.env.DO_SSH_HOST || process.env.DO_HOST || process.env.DROPLET_IP || '178.128.199.28';
+const NODE_HOST = process.env.DO_SSH_HOST || process.env.DO_HOST || process.env.DROPLET_IP || '77.216.184.165';
 const DASHBOARD_PORT = 5000;
 const UMAMI_PORT = 3000;
 const DASHBOARD_USER = process.env.DASHBOARD_USER || 'admin';
@@ -15752,7 +15752,7 @@ import path from 'path';
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), 'core/.env') });
 
-const HOST = process.env.DEPLOY_HOST || '178.128.199.28';
+const HOST = process.env.DEPLOY_HOST || '77.216.184.165';
 const USER = process.env.DEPLOY_USER || 'root';
 const PASS = process.env.SSH_ROOT_PASSWORD || '';
 
@@ -24145,7 +24145,7 @@ export async function exportActiveGoogleAdsScriptPayload(): Promise<GoogleAdsIte
   return items;
 }
 
-export function generateGoogleAdsSyncScriptCode(endpointUrl: string = 'http://178.128.199.28:5000/api/campaigns/export-active-ads', basicAuthToken?: string): string {
+export function generateGoogleAdsSyncScriptCode(endpointUrl: string = 'http://77.216.184.165:5000/api/campaigns/export-active-ads', basicAuthToken?: string): string {
   const user = process.env.DASHBOARD_USER || 'admin';
   const pass = process.env.DASHBOARD_PASS || '';
   const token = basicAuthToken || (pass ? 'Basic ' + Buffer.from(`${user}:${pass}`).toString('base64') : 'Basic ');
@@ -27749,7 +27749,7 @@ export async function processTelegramCommand(commandText: string): Promise<strin
 🟢 <b>SYSTEM STATUS: ONLINE</b>
 ━━━━━━━━━━━━━━━━━━
 📊 <b>Active Campaigns:</b> ${activeCount}
-🖥️ <b>Droplet Node:</b> <code>178.128.199.28</code>
+🖥️ <b>Droplet Node:</b> <code>77.216.184.165</code>
 ⚡ <b>PM2 Services:</b> <code>affiliate-dashboard</code>, <code>affiliate-autopilot</code>
 🛡️ <b>Worker Edge:</b> <code>postback-engine.sov7.workers.dev</code>
 ━━━━━━━━━━━━━━━━━━
@@ -37563,7 +37563,7 @@ export function renderAsciiBar(pct: number, width = 10): string {
 export const DashboardApp: React.FC<{
   apiBaseUrl?: string;
   nodeIp?: string;
-}> = ({ apiBaseUrl = '', nodeIp = '178.128.199.28' }) => {
+}> = ({ apiBaseUrl = '', nodeIp = '77.216.184.165' }) => {
   // 1. Central Telemetry State (Zero Demo Data Rule compliant)
   const [telemetry, setTelemetry] = useState<DashboardTelemetry>({
     todayRevenue: 0.0,
@@ -38386,7 +38386,7 @@ import path from 'path';
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), 'core/.env') });
 
-const HOST = process.env.DEPLOY_HOST || '178.128.199.28';
+const HOST = process.env.DEPLOY_HOST || '77.216.184.165';
 const USER = process.env.DEPLOY_USER || 'root';
 const PASS = process.env.SSH_ROOT_PASSWORD || '';
 const REMOTE_PATH = '/var/www/affiliate';
@@ -38481,7 +38481,7 @@ files.forEach(f => {
 
     // 4. Dispatch Direct Verification Message
     console.log('\n📤 [4/4] Dispatching verification message via Telegram API...');
-    const testMessage = `🚀 <b>Antigravity Affiliate Core Activated!</b>\n\nSystem online on droplet 178.128.199.28. Realtime Reddit/Quora alerts & quiz flow connected.`;
+    const testMessage = `🚀 <b>Antigravity Affiliate Core Activated!</b>\n\nSystem online on droplet 77.216.184.165. Realtime Reddit/Quora alerts & quiz flow connected.`;
     
     // First verify getMe
     const getMeRes = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/getMe`);
@@ -38529,7 +38529,7 @@ import path from 'path';
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), 'core/.env') });
 
-const HOST = process.env.DEPLOY_HOST || '178.128.199.28';
+const HOST = process.env.DEPLOY_HOST || '77.216.184.165';
 const USER = process.env.DEPLOY_USER || 'root';
 const PASS = process.env.SSH_ROOT_PASSWORD || '';
 
@@ -38605,7 +38605,7 @@ import path from 'path';
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), 'core/.env') });
 
-const HOST = process.env.DEPLOY_HOST || '178.128.199.28';
+const HOST = process.env.DEPLOY_HOST || '77.216.184.165';
 const USER = process.env.DEPLOY_USER || 'root';
 const PASS = process.env.SSH_ROOT_PASSWORD || '';
 const DB_PATH = '/var/www/affiliate/core/data/tg_leads.db';
@@ -38770,7 +38770,7 @@ import path from 'path';
 
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 
-const HOST = process.env.DEPLOY_HOST || '178.128.199.28';
+const HOST = process.env.DEPLOY_HOST || '77.216.184.165';
 const USER = process.env.DEPLOY_USER || 'root';
 const PASS = process.env.SSH_ROOT_PASSWORD || '';
 
@@ -38787,7 +38787,7 @@ function runSsh(conn: Client, cmd: string): Promise<string> {
 }
 
 async function main() {
-  console.log('🧹 Проверка и очистка зависших процессов на боевом сервере 178.128.199.28...');
+  console.log('🧹 Проверка и очистка зависших процессов на боевом сервере 77.216.184.165...');
   const conn = new Client();
 
   await new Promise<void>((resolve, reject) => {
@@ -38842,7 +38842,7 @@ import path from 'path';
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), 'core/.env') });
 
-const HOST = process.env.DEPLOY_HOST || '178.128.199.28';
+const HOST = process.env.DEPLOY_HOST || '77.216.184.165';
 const USER = process.env.DEPLOY_USER || 'root';
 const PASS = process.env.SSH_ROOT_PASSWORD || '';
 const REMOTE_PATH = '/var/www/affiliate';
@@ -38937,7 +38937,7 @@ ls -la ${REMOTE_PATH}/core/.env
 🧭 <b>Multi-Vertical TDS Matrix Activated!</b>
 ━━━━━━━━━━━━━━━━━━
 ⚙️ <b>Services Updated:</b> affiliate-telegram-bot, affiliate-scheduler
-🌐 <b>Host:</b> 178.128.199.28 (PM2 cluster)
+🌐 <b>Host:</b> 77.216.184.165 (PM2 cluster)
 
 📋 <b>Active TDS Vertical Matrix:</b>
 • <b>TikTok Tag (tt_*):</b> <code>${MATRIX_ENV.LOSPOLLOS_TIKTOK_URL}</code>
@@ -39006,7 +39006,7 @@ dotenv.config({ path: path.join(ROOT, 'core', '.env') });
 dotenv.config({ path: path.join(ROOT, '.env') });
 
 class ProductionDeployer {
-  private host = process.env.DEPLOY_HOST || '178.128.199.28';
+  private host = process.env.DEPLOY_HOST || '77.216.184.165';
   private user = process.env.DEPLOY_USER || 'root';
   private pass = process.env.SSH_ROOT_PASSWORD || '';
   private remote = '/var/www/affiliate';
@@ -39495,7 +39495,7 @@ deployer.deploy().catch((e) => {
 ````typescript
 /**
  * Production Proxy Deploy & PM2 Restart Script
- * Connects to DigitalOcean VPS (178.128.199.28)
+ * Connects to DigitalOcean VPS (77.216.184.165)
  * 1. Pulls latest main branch with proxy integration
  * 2. Updates /var/www/affiliate/.env and /var/www/affiliate/core/.env with REDDIT_PROXY_*
  * 3. Installs undici in /var/www/affiliate/core
@@ -39513,7 +39513,7 @@ const ROOT = process.cwd();
 dotenv.config({ path: path.join(ROOT, 'core', '.env') });
 dotenv.config({ path: path.join(ROOT, '.env') });
 
-const host = process.env.DEPLOY_HOST || '178.128.199.28';
+const host = process.env.DEPLOY_HOST || '77.216.184.165';
 const user = process.env.DEPLOY_USER || 'root';
 const password = process.env.SSH_ROOT_PASSWORD || '';
 const remotePath = '/var/www/affiliate';
@@ -39615,7 +39615,7 @@ import path from 'path';
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), 'core/.env') });
 
-const HOST = process.env.DEPLOY_HOST || '178.128.199.28';
+const HOST = process.env.DEPLOY_HOST || '77.216.184.165';
 const USER = process.env.DEPLOY_USER || 'root';
 const PASS = process.env.SSH_ROOT_PASSWORD || '';
 const REMOTE_PATH = '/var/www/affiliate';
@@ -39737,7 +39737,7 @@ curl -s -H "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/53
 ━━━━━━━━━━━━━━━━━━
 👤 <b>Account:</b> u/<code>${identityName}</code>
 🎯 <b>Karma:</b> ${totalKarma}
-🌐 <b>Host:</b> 178.128.199.28 (affiliate-autopilot)
+🌐 <b>Host:</b> 77.216.184.165 (affiliate-autopilot)
 ⚙️ <b>Service Status:</b> ONLINE (PM2)
 
 📋 <b>Active Guardrails:</b>
@@ -39787,7 +39787,7 @@ import fs from 'fs';
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), 'core/.env') });
 
-const HOST = process.env.DEPLOY_HOST || '178.128.199.28';
+const HOST = process.env.DEPLOY_HOST || '77.216.184.165';
 const USER = process.env.DEPLOY_USER || 'root';
 const PASS = process.env.SSH_ROOT_PASSWORD || '';
 const REMOTE_PATH = '/var/www/affiliate';
@@ -39960,7 +39960,7 @@ const ROOT = process.cwd();
 dotenv.config({ path: path.join(ROOT, 'core', '.env') });
 dotenv.config({ path: path.join(ROOT, '.env') });
 
-const host = process.env.DEPLOY_HOST || '178.128.199.28';
+const host = process.env.DEPLOY_HOST || '77.216.184.165';
 const user = process.env.DEPLOY_USER || 'root';
 const password = process.env.SSH_ROOT_PASSWORD || '';
 
@@ -40393,7 +40393,7 @@ import fs from 'fs';
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), 'core/.env') });
 
-const HOST = process.env.DEPLOY_HOST || '178.128.199.28';
+const HOST = process.env.DEPLOY_HOST || '77.216.184.165';
 const USER = process.env.DEPLOY_USER || 'root';
 const PASS = process.env.SSH_ROOT_PASSWORD || '';
 const REMOTE_PATH = '/var/www/affiliate';
@@ -40501,8 +40501,8 @@ async function main() {
     await new Promise((r) => setTimeout(r, 3000));
 
     // 4. Verify Live HTTP Endpoint
-    console.log('\n🌐 [4/4] Verifying live endpoint: http://178.128.199.28:5000/avatar.jpg ...');
-    const avatarUrl = 'http://178.128.199.28:5000/avatar.jpg';
+    console.log('\n🌐 [4/4] Verifying live endpoint: http://77.216.184.165:5000/avatar.jpg ...');
+    const avatarUrl = 'http://77.216.184.165:5000/avatar.jpg';
     const resp = await fetch(avatarUrl);
     console.log(`   ✓ HTTP Status: ${resp.status} ${resp.statusText}`);
     console.log(`   ✓ Content-Type: ${resp.headers.get('content-type')}`);
@@ -40538,7 +40538,7 @@ import path from 'path';
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), 'core/.env') });
 
-const HOST = process.env.DEPLOY_HOST || '178.128.199.28';
+const HOST = process.env.DEPLOY_HOST || '77.216.184.165';
 const USER = process.env.DEPLOY_USER || 'root';
 const PASS = process.env.SSH_ROOT_PASSWORD || '';
 const REMOTE_PATH = '/var/www/affiliate';
@@ -41189,7 +41189,7 @@ async function main() {
   const reportContent = `# 🛡️ Системный Аудит и Отчет о Здоровье Пайплайна (System Health Report)
 
 **Дата и время генерации:** ${new Date().toISOString()}  
-**Версия узла:** Node.js ${process.version} | Ubuntu 24.04 (DigitalOcean Droplet \`178.128.199.28\`)  
+**Версия узла:** Node.js ${process.version} | Ubuntu 24.04 (DigitalOcean Droplet \`77.216.184.165\`)  
 **Окружение:** Production & Local Validation Stack  
 
 ---
@@ -41248,7 +41248,7 @@ npm --prefix core run test:e2e # 32/32 интеграционных тестов
 
 ## 6. 🌐 Статус боевого сервера (Production Node Status)
 
-- **URL панели управления**: [http://178.128.199.28:5000/](http://178.128.199.28:5000/)
+- **URL панели управления**: [http://77.216.184.165:5000/](http://77.216.184.165:5000/)
 - **PM2 Службы**:
   * \`affiliate-dashboard\`: **online** (Порт 5000)
   * \`affiliate-autopilot\`: **online** (Цикл 30 мин)
@@ -41614,7 +41614,7 @@ import fs from 'fs';
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), 'core/.env') });
 
-const HOST = process.env.DEPLOY_HOST || '178.128.199.28';
+const HOST = process.env.DEPLOY_HOST || '77.216.184.165';
 const USER = process.env.DEPLOY_USER || 'root';
 const PASS = process.env.SSH_ROOT_PASSWORD || '';
 const REMOTE_PATH = '/var/www/affiliate';
@@ -42439,7 +42439,7 @@ conn.on('ready', () => {
     });
   });
 }).connect({
-  host: '178.128.199.28',
+  host: '77.216.184.165',
   username: 'root',
   password: process.env.SSH_ROOT_PASSWORD || '',
 });
@@ -42454,7 +42454,7 @@ import path from 'path';
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), 'core/.env') });
 
-const HOST = process.env.DEPLOY_HOST || '178.128.199.28';
+const HOST = process.env.DEPLOY_HOST || '77.216.184.165';
 const USER = process.env.DEPLOY_USER || 'root';
 const PASS = process.env.SSH_ROOT_PASSWORD || '';
 const REMOTE_PATH = '/var/www/affiliate';
@@ -43242,7 +43242,7 @@ interface AuditResult {
 }
 
 class ProductionHealthAudit {
-  private host = process.env.DEPLOY_HOST || '178.128.199.28';
+  private host = process.env.DEPLOY_HOST || '77.216.184.165';
   private user = process.env.DEPLOY_USER || 'root';
   private pass = process.env.SSH_ROOT_PASSWORD || '';
   private remote = '/var/www/affiliate';
@@ -53658,7 +53658,7 @@ npm run audit:prod              # Post-deploy health audit
 # 🛡️ Системный Аудит и Отчет о Здоровье Пайплайна (System Health Report)
 
 **Дата и время генерации:** 2026-09-01T09:17:26.718Z  
-**Версия узла:** Node.js v24.19.0 | Ubuntu 24.04 (DigitalOcean Droplet `178.128.199.28`)  
+**Версия узла:** Node.js v24.19.0 | Ubuntu 24.04 (DigitalOcean Droplet `77.216.184.165`)  
 **Окружение:** Production & Local Validation Stack  
 
 ---
@@ -53717,7 +53717,7 @@ npm --prefix core run test:e2e # 32/32 интеграционных тестов
 
 ## 6. 🌐 Статус боевого сервера (Production Node Status)
 
-- **URL панели управления**: [http://178.128.199.28:5000/](http://178.128.199.28:5000/)
+- **URL панели управления**: [http://77.216.184.165:5000/](http://77.216.184.165:5000/)
 - **PM2 Службы**:
   * `affiliate-dashboard`: **online** (Порт 5000)
   * `affiliate-autopilot`: **online** (Цикл 30 мин)
@@ -53734,7 +53734,7 @@ npm --prefix core run test:e2e # 32/32 интеграционных тестов
 
 ## 1. Executive Summary & Architecture
 
-Transform the project into a fully autonomous, self-publishing Dating SEO Content Hub built with Astro 5 SSG, served via Nginx at `https://flirtcheck.site/blog/`. The system operates in an Auto-Pilot mode: AI generates batches of longread articles (10–20 items) with AI-generated covers via Pollinations, compiles Markdown into Astro content collections, triggers static builds, updates SQLite telemetry, and deploys to DigitalOcean (`178.128.199.28`). All internal monetization CTAs route exclusively through LosPollos Dating Smartlink via cloaked/internal redirects (`/r/...`).
+Transform the project into a fully autonomous, self-publishing Dating SEO Content Hub built with Astro 5 SSG, served via Nginx at `https://flirtcheck.site/blog/`. The system operates in an Auto-Pilot mode: AI generates batches of longread articles (10–20 items) with AI-generated covers via Pollinations, compiles Markdown into Astro content collections, triggers static builds, updates SQLite telemetry, and deploys to DigitalOcean (`77.216.184.165`). All internal monetization CTAs route exclusively through LosPollos Dating Smartlink via cloaked/internal redirects (`/r/...`).
 
 ---
 
@@ -53811,7 +53811,7 @@ Transform the project into a fully autonomous, self-publishing Dating SEO Conten
 
 ### Module F: Remote Production Deployment & Nginx Verification
 
-- Target Server: `178.128.199.28` (Ubuntu, Nginx, PM2).
+- Target Server: `77.216.184.165` (Ubuntu, Nginx, PM2).
 - Deploy procedure:
   - Sync codebase and run `npm run build:blog`.
   - Ensure `blog/dist/` is served at `/blog/` with `auth_basic off;`.
@@ -53828,7 +53828,7 @@ The autonomous agent MUST NOT stop until ALL of the following criteria are valid
 1. `npm run typecheck` in the root repository returns 0 errors.
 2. An automated test generates at least 3 live articles with real images and valid Frontmatter into `blog/src/content/posts/`.
 3. `npm run build:blog` completes successfully with exit code 0, verifying `blog/dist/index.html` and `blog/dist/sitemap-index.xml` exist.
-4. Remote deploy script runs and updates the server `178.128.199.28`.
+4. Remote deploy script runs and updates the server `77.216.184.165`.
 5. Automated HTTP probes verify:
    - `curl -Is https://flirtcheck.site/blog/ | grep -E "HTTP/[12](\.[0-9])? 200"`
    - `curl -Is https://flirtcheck.site/blog/[any-new-slug]/ | grep -E "HTTP/[12](\.[0-9])? 200"`
@@ -59520,7 +59520,7 @@ import path from 'path';
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), 'core/.env') });
 
-const HOST = process.env.DEPLOY_HOST || '178.128.199.28';
+const HOST = process.env.DEPLOY_HOST || '77.216.184.165';
 const USER = process.env.DEPLOY_USER || 'root';
 const PASS = process.env.SSH_ROOT_PASSWORD || '';
 
@@ -62489,7 +62489,7 @@ conn.on('ready', () => {
     });
   });
 }).connect({
-  host: '178.128.199.28',
+  host: '77.216.184.165',
   username: 'root',
   privateKey: fs.readFileSync('D:/keys/antigravity_digitalocean_ubuntu')
 });
@@ -62555,7 +62555,7 @@ conn.on('ready', () => {
     });
   });
 }).connect({
-  host: '178.128.199.28',
+  host: '77.216.184.165',
   username: 'root',
   privateKey: fs.readFileSync('D:/keys/antigravity_digitalocean_ubuntu')
 });
@@ -62626,7 +62626,7 @@ conn.on('ready', async () => {
   conn.end();
   process.exit(0);
 }).connect({
-  host: '178.128.199.28',
+  host: '77.216.184.165',
   username: 'root',
   privateKey: fs.readFileSync('D:/keys/antigravity_digitalocean_ubuntu')
 });
@@ -62664,7 +62664,7 @@ conn.on('ready', () => {
     });
   });
 }).connect({
-  host: '178.128.199.28',
+  host: '77.216.184.165',
   username: 'root',
   privateKey: fs.readFileSync('D:/keys/antigravity_digitalocean_ubuntu')
 });
@@ -62859,12 +62859,12 @@ const ssh2 = require('ssh2');
 const fs = require('fs');
 const path = require('path');
 
-const HOST = '178.128.199.28';
+const HOST = '77.216.184.165';
 const USER = 'root';
 const KEY_PATH = 'D:/keys/antigravity_digitalocean_ubuntu';
 
 console.log('🚀 ================================================================');
-console.log('🚀 Production Deployment & MAB Release: 178.128.199.28');
+console.log('🚀 Production Deployment & MAB Release: 77.216.184.165');
 console.log('🚀 ================================================================\n');
 
 if (!fs.existsSync(KEY_PATH)) {
@@ -68298,7 +68298,7 @@ conn.on('ready', () => {
     });
   });
 }).connect({
-  host: '178.128.199.28',
+  host: '77.216.184.165',
   username: 'root',
   privateKey: fs.readFileSync('D:/keys/antigravity_digitalocean_ubuntu')
 });
@@ -71472,7 +71472,7 @@ export type DeepTraceReportDTO = z.infer<typeof DeepTraceReportDTOSchema>;
     "remote_ssh_deployer": {
       "name": "remote_ssh_deployer",
       "path": ".agents/skills/remote_ssh_deployer/SKILL.md",
-      "description": "Production sync and PM2 process deployment to DigitalOcean Droplet 178.128.199.28.",
+      "description": "Production sync and PM2 process deployment to DigitalOcean Droplet 77.216.184.165.",
       "command": "npx tsx core/src/scripts/deployDashboardUpdate.ts"
     },
     "http_verifier": {
@@ -71538,7 +71538,7 @@ export type DeepTraceReportDTO = z.infer<typeof DeepTraceReportDTOSchema>;
       "args": [
         "D:\\WEB\\antigravity\\affiliate\\scripts\\mcp-ssh-server.cjs",
         "--host",
-        "178.128.199.28",
+        "77.216.184.165",
         "--port",
         "22",
         "--user",
@@ -73271,7 +73271,7 @@ import * as path from 'path';
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), 'core/.env') });
 
-const HOST = process.env.DO_SSH_HOST || process.env.DO_HOST || '178.128.199.28';
+const HOST = process.env.DO_SSH_HOST || process.env.DO_HOST || '77.216.184.165';
 const USERNAME = process.env.DO_SSH_USER || 'root';
 const PASSWORD = process.env.SSH_ROOT_PASSWORD || '';
 const DASHBOARD_USER = process.env.DASHBOARD_USER || 'admin';
@@ -73711,7 +73711,7 @@ import path from 'path';
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), 'core/.env') });
 
-const host = '178.128.199.28';
+const host = '77.216.184.165';
 const username = 'root';
 const password = process.env.SSH_ROOT_PASSWORD || '';
 
@@ -76003,7 +76003,7 @@ Model Context Protocol (MCP) предоставляет стандартизир
    - Аппаратная и программная защита от записи (`SQLITE_OPEN_READONLY` + парсер SQL-Guardrails).
 2. **Production SSH & PM2 Auditing MCP Server (`scripts/mcp-ssh-server.cjs`)**:
    - Работает на базе асинхронной библиотеки `ssh2`.
-   - Прямое безопасное подключение к боевому узлу DigitalOcean (`178.128.199.28:22`) по закрытому ключу `D:/keys/antigravity_digitalocean_ubuntu`.
+   - Прямое безопасное подключение к боевому узлу DigitalOcean (`77.216.184.165:22`) по закрытому ключу `D:/keys/antigravity_digitalocean_ubuntu`.
    - Непрерывный аудит демонов PM2, логов Nginx, цепочек редиректов TDS и ресурсов сервера без необходимости интерактивных терминальных сессий.
 3. **Browser & Smartlink Validator MCP Server (`scripts/mcp-browser-server.cjs`)**:
    - Работает на базе headless-движка **Playwright Chromium** и нативного Fetch.
@@ -76073,7 +76073,7 @@ Model Context Protocol (MCP) предоставляет стандартизир
       "args": [
         "D:\\WEB\\antigravity\\affiliate\\scripts\\mcp-ssh-server.cjs",
         "--host",
-        "178.128.199.28",
+        "77.216.184.165",
         "--port",
         "22",
         "--user",
@@ -76143,7 +76143,7 @@ Model Context Protocol (MCP) предоставляет стандартизир
 {
   "name": "validate_offer_url",
   "arguments": {
-    "url": "http://178.128.199.28:5000/go?cid=campaign_reddit_01&offer=lospollos_dating",
+    "url": "http://77.216.184.165:5000/go?cid=campaign_reddit_01&offer=lospollos_dating",
     "expected_status": 200,
     "follow_redirects": true
   }
@@ -76239,7 +76239,7 @@ Available tools (2): validate_offer_url, inspect_landing_dom
 ✅ tools/list: PASS
 
 --- Step 3: tools/call: validate_offer_url ---
-Testing target URL: http://178.128.199.28:5000/go?cid=mcp_test_qa&offer=lospollos_dating
+Testing target URL: http://77.216.184.165:5000/go?cid=mcp_test_qa&offer=lospollos_dating
 Validation result summary:
  - Is Valid: true
  - Final URL: https://yex2brk.chemistrydrivensmile.org/rp1pd38?sub1=direct&sub2=guest&cid=mcp_test_qa
@@ -77018,7 +77018,7 @@ process.on('SIGTERM', cleanup);
  * 
  * Compliant with Model Context Protocol (2024-11-05).
  * Built with native Node.js and ssh2 library.
- * Connects directly to production node (178.128.199.28) using SSH private key.
+ * Connects directly to production node (77.216.184.165) using SSH private key.
  * Provides tools for PM2 auditing, Nginx log inspection, TDS redirect verification,
  * and remote diagnostics.
  * Enforces AGENTS.md STRICT ZERO DEMO DATA RULE (100% real live server data).
@@ -77033,7 +77033,7 @@ const readline = require('readline');
 function parseConfig() {
   const args = process.argv.slice(2);
   const config = {
-    host: process.env.SSH_HOST || '178.128.199.28',
+    host: process.env.SSH_HOST || '77.216.184.165',
     port: parseInt(process.env.SSH_PORT || '22', 10),
     username: process.env.SSH_USER || 'root',
     privateKeyPath: process.env.SSH_KEY_PATH || 'D:/keys/antigravity_digitalocean_ubuntu',
@@ -77169,7 +77169,7 @@ function executeRemoteCommand(command, timeoutMs = 30000) {
 const TOOLS = [
   {
     name: 'ssh_exec',
-    description: 'Execute a bash command on the remote production server (178.128.199.28) over SSH.',
+    description: 'Execute a bash command on the remote production server (77.216.184.165) over SSH.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -77804,7 +77804,7 @@ runOfferRoutingTestSuite().catch((err) => {
       "args": [
         "D:\\WEB\\antigravity\\affiliate\\scripts\\mcp-ssh-server.cjs",
         "--host",
-        "178.128.199.28",
+        "77.216.184.165",
         "--port",
         "22",
         "--user",
@@ -79309,7 +79309,7 @@ tdsRouter.get('/', handleRootRedirect);
       <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--green);"></span>
       <strong style="color: var(--text);">AFFILIATE OPS // ENGINEERING CONSOLE</strong>
       <span style="color: var(--dim);">|</span>
-      <span style="color: var(--dim);">NODE: <strong style="color: var(--blue);">178.128.199.28:5000</strong></span>
+      <span style="color: var(--dim);">NODE: <strong style="color: var(--blue);">77.216.184.165:5000</strong></span>
       <span style="color: var(--dim);">|</span>
       <span class="badge badge-ok">DAEMONS: 5/5 ONLINE</span>
       <span id="sseStatusBadge" class="badge badge-dim">SSE: CONNECTING...</span>
@@ -87676,12 +87676,12 @@ const deskSchemas = [
 import ssh2 from 'ssh2';
 import fs from 'fs';
 
-const HOST = '178.128.199.28';
+const HOST = '77.216.184.165';
 const USER = 'root';
 const KEY_PATH = 'D:/keys/antigravity_digitalocean_ubuntu';
 
 console.log('🚀 ================================================================');
-console.log('🚀 Deploying Blog Update to DigitalOcean Droplet: 178.128.199.28');
+console.log('🚀 Deploying Blog Update to DigitalOcean Droplet: 77.216.184.165');
 console.log('🚀 ================================================================\n');
 
 if (!fs.existsSync(KEY_PATH)) {
@@ -89367,7 +89367,7 @@ app.get('/api/campaigns/export-active-ads', async (req, res) => {
 app.get('/api/scripts/google-ads-sync.js', async (req, res) => {
   try {
     const { generateGoogleAdsSyncScriptCode } = await import('./skills/ads-campaign-exporter-skill');
-    const endpoint = `http://${req.headers.host || '178.128.199.28:5000'}/api/campaigns/export-active-ads`;
+    const endpoint = `http://${req.headers.host || '77.216.184.165:5000'}/api/campaigns/export-active-ads`;
     const basicAuth = 'Basic ' + Buffer.from(`${AUTH_USER}:${AUTH_PASS}`).toString('base64');
     const scriptCode = generateGoogleAdsSyncScriptCode(endpoint, basicAuth);
     res.setHeader('Content-Type', 'application/javascript; charset=utf-8');

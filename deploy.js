@@ -1,12 +1,12 @@
 import ssh2 from 'ssh2';
 import fs from 'fs';
 
-const HOST = '178.128.199.28';
+const HOST = '77.216.184.165';
 const USER = 'root';
 const KEY_PATH = 'D:/keys/antigravity_digitalocean_ubuntu';
 
 console.log('🚀 ================================================================');
-console.log('🚀 Deploying Blog Update to DigitalOcean Droplet: 178.128.199.28');
+console.log('🚀 Deploying Blog Update to DigitalOcean Droplet: 77.216.184.165');
 console.log('🚀 ================================================================\n');
 
 if (!fs.existsSync(KEY_PATH)) {

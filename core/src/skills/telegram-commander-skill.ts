@@ -83,7 +83,7 @@ export async function processTelegramCommand(commandText: string): Promise<strin
 🟢 <b>СТАТУС СИСТЕМЫ: ОНЛАЙН (ШТАТНЫЙ РЕЖИМ)</b>
 ━━━━━━━━━━━━━━━━━━
 📊 <b>Активных кампаний в памяти:</b> ${activeCount}
-🖥️ <b>Узел сервера:</b> <code>178.128.199.28</code>
+🖥️ <b>Узел сервера:</b> <code>77.216.184.165</code>
 ⚡ <b>Службы PM2:</b> <code>affiliate-dashboard</code>, <code>affiliate-autopilot</code>
 🛡️ <b>Шлюз постбеков:</b> <code>postback-engine.sov7.workers.dev</code>
 ━━━━━━━━━━━━━━━━━━

@@ -16,7 +16,7 @@ conn.on('ready', () => {
     });
   });
 }).connect({
-  host: '178.128.199.28',
+  host: '77.216.184.165',
   port: 22,
   username: 'root',
   privateKey: fs.readFileSync('D:/keys/antigravity_digitalocean_ubuntu')

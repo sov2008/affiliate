@@ -9,7 +9,7 @@ dotenv.config({ path: path.resolve(process.cwd(), '../.env') });
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), 'core/.env') });
 
-const NODE_HOST = process.env.DO_SSH_HOST || process.env.DO_HOST || process.env.DROPLET_IP || '178.128.199.28';
+const NODE_HOST = process.env.DO_SSH_HOST || process.env.DO_HOST || process.env.DROPLET_IP || '77.216.184.165';
 const DASHBOARD_PORT = 5000;
 const UMAMI_PORT = 3000;
 const DASHBOARD_USER = process.env.DASHBOARD_USER || 'admin';

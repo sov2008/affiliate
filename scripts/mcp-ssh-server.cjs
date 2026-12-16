@@ -4,7 +4,7 @@
  * 
  * Compliant with Model Context Protocol (2024-11-05).
  * Built with native Node.js and ssh2 library.
- * Connects directly to production node (178.128.199.28) using SSH private key.
+ * Connects directly to production node (77.216.184.165) using SSH private key.
  * Provides tools for PM2 auditing, Nginx log inspection, TDS redirect verification,
  * and remote diagnostics.
  * Enforces AGENTS.md STRICT ZERO DEMO DATA RULE (100% real live server data).
@@ -19,7 +19,7 @@ const readline = require('readline');
 function parseConfig() {
   const args = process.argv.slice(2);
   const config = {
-    host: process.env.SSH_HOST || '178.128.199.28',
+    host: process.env.SSH_HOST || '77.216.184.165',
     port: parseInt(process.env.SSH_PORT || '22', 10),
     username: process.env.SSH_USER || 'root',
     privateKeyPath: process.env.SSH_KEY_PATH || 'D:/keys/antigravity_digitalocean_ubuntu',
@@ -155,7 +155,7 @@ function executeRemoteCommand(command, timeoutMs = 30000) {
 const TOOLS = [
   {
     name: 'ssh_exec',
-    description: 'Execute a bash command on the remote production server (178.128.199.28) over SSH.',
+    description: 'Execute a bash command on the remote production server (77.216.184.165) over SSH.',
     inputSchema: {
       type: 'object',
       properties: {

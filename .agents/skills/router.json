@@ -45,7 +45,7 @@
     "remote_ssh_deployer": {
       "name": "remote_ssh_deployer",
       "path": ".agents/skills/remote_ssh_deployer/SKILL.md",
-      "description": "Production sync and PM2 process deployment to DigitalOcean Droplet 178.128.199.28.",
+      "description": "Production sync and PM2 process deployment to DigitalOcean Droplet 77.216.184.165.",
       "command": "npx tsx core/src/scripts/deployDashboardUpdate.ts"
     },
     "http_verifier": {

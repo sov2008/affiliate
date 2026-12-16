@@ -5,7 +5,7 @@ async function deploy() {
   const ssh = new NodeSSH();
   
   const env = fs.readFileSync('.env', 'utf8');
-  const host = env.match(/DROPLET_IP=["']?([^"'\r\n]+)/)?.[1] || '178.128.199.28';
+  const host = env.match(/DROPLET_IP=["']?([^"'\r\n]+)/)?.[1] || '77.216.184.165';
   const username = env.match(/DROPLET_USER=["']?([^"'\r\n]+)/)?.[1] || 'root';
   
   // Look for SSH key

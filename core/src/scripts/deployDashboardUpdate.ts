@@ -5,7 +5,7 @@ import path from 'path';
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), 'core/.env') });
 
-const host = '178.128.199.28';
+const host = '77.216.184.165';
 const username = 'root';
 const password = process.env.SSH_ROOT_PASSWORD || '';
 

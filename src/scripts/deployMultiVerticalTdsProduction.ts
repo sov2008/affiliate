@@ -5,7 +5,7 @@ import path from 'path';
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), 'core/.env') });
 
-const HOST = process.env.DEPLOY_HOST || '178.128.199.28';
+const HOST = process.env.DEPLOY_HOST || '77.216.184.165';
 const USER = process.env.DEPLOY_USER || 'root';
 const PASS = process.env.SSH_ROOT_PASSWORD || '';
 const REMOTE_PATH = '/var/www/affiliate';
@@ -100,7 +100,7 @@ ls -la ${REMOTE_PATH}/core/.env
 🧭 <b>Multi-Vertical TDS Matrix Activated!</b>
 ━━━━━━━━━━━━━━━━━━
 ⚙️ <b>Services Updated:</b> affiliate-telegram-bot, affiliate-scheduler
-🌐 <b>Host:</b> 178.128.199.28 (PM2 cluster)
+🌐 <b>Host:</b> 77.216.184.165 (PM2 cluster)
 
 📋 <b>Active TDS Vertical Matrix:</b>
 • <b>TikTok Tag (tt_*):</b> <code>${MATRIX_ENV.LOSPOLLOS_TIKTOK_URL}</code>

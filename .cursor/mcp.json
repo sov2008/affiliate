@@ -37,7 +37,7 @@
       "args": [
         "D:\\WEB\\antigravity\\affiliate\\scripts\\mcp-ssh-server.cjs",
         "--host",
-        "178.128.199.28",
+        "77.216.184.165",
         "--port",
         "22",
         "--user",

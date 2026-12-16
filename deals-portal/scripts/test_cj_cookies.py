@@ -10,7 +10,7 @@ print('CJ cookies found on server:', len(cookies), set(cookies))
 """
 
 cmd = f"python3 -c \"{script}\""
-res = subprocess.run(['ssh', '-i', 'do_key.pem', '-o', 'StrictHostKeyChecking=no', 'root@178.128.199.28', cmd], capture_output=True, text=True)
+res = subprocess.run(['ssh', '-i', 'do_key.pem', '-o', 'StrictHostKeyChecking=no', 'root@77.216.184.165', cmd], capture_output=True, text=True)
 print("STDOUT:", res.stdout)
 print("STDERR:", res.stderr)
 

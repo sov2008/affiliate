@@ -108,7 +108,7 @@ def analyze_logs(file_patterns, domain_name):
                                 win['cross_referrals'] += 1
 
                             # External Referrers
-                            if ref and ref != '-' and domain_name not in ref and '178.128.199.28' not in ref:
+                            if ref and ref != '-' and domain_name not in ref and '77.216.184.165' not in ref:
                                 win['referrers'][ref[:90]] += 1
 
         except Exception as e:

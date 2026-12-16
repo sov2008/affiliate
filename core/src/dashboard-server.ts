@@ -696,7 +696,7 @@ app.get('/api/campaigns/export-active-ads', async (req, res) => {
 app.get('/api/scripts/google-ads-sync.js', async (req, res) => {
   try {
     const { generateGoogleAdsSyncScriptCode } = await import('./skills/ads-campaign-exporter-skill');
-    const endpoint = `http://${req.headers.host || '178.128.199.28:5000'}/api/campaigns/export-active-ads`;
+    const endpoint = `http://${req.headers.host || '77.216.184.165:5000'}/api/campaigns/export-active-ads`;
     const basicAuth = 'Basic ' + Buffer.from(`${AUTH_USER}:${AUTH_PASS}`).toString('base64');
     const scriptCode = generateGoogleAdsSyncScriptCode(endpoint, basicAuth);
     res.setHeader('Content-Type', 'application/javascript; charset=utf-8');

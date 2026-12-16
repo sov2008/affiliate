@@ -21,7 +21,7 @@ print('Results for in current:', 'Results for \"' in data)
     });
   });
 }).connect({
-  host: '178.128.199.28',
+  host: '77.216.184.165',
   username: 'root',
   privateKey: fs.readFileSync('./do_key.pem')
 });

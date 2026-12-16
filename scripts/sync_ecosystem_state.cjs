@@ -1,10 +1,10 @@
 /**
  * scripts/sync_ecosystem_state.cjs
  * 
- * Unifies GitHub (`promoradar-portal`), Production Server (`178.128.199.28`),
+ * Unifies GitHub (`promoradar-portal`), Production Server (`77.216.184.165`),
  * and Google Drive (`affiliate` folder: 1XFVlk8CUeiHCJZJsRAc0Shbw3z-fFw7_).
  * 
- * 1. Collects live telemetry from 178.128.199.28 via SSH:
+ * 1. Collects live telemetry from 77.216.184.165 via SSH:
  *    - Current releases symlinks (/var/www/promoradar.store/current, /var/www/flirtcheck.site/current)
  *    - PM2 daemon status, CPU, memory
  *    - Server RAM and Disk usage
@@ -204,8 +204,8 @@ async function syncEcosystem() {
     checkHttp('https://flirtcheck.site/llms.txt')
   ]);
 
-  // 3. Connect to Server (178.128.199.28) for Remote Telemetry
-  console.log('🖥️ [Ecosystem Sync] Fetching remote server telemetry (178.128.199.28)...');
+  // 3. Connect to Server (77.216.184.165) for Remote Telemetry
+  console.log('🖥️ [Ecosystem Sync] Fetching remote server telemetry (77.216.184.165)...');
   const remoteData = await new Promise((resolve) => {
     const conn = new Client();
     conn.on('ready', () => {
@@ -255,7 +255,7 @@ except Exception as e:
     }).on('error', (err) => {
       resolve({ error: err.message });
     }).connect({
-      host: process.env.DO_SSH_HOST || '178.128.199.28',
+      host: process.env.DO_SSH_HOST || '77.216.184.165',
       port: 22,
       username: process.env.DO_SSH_USER || 'root',
       privateKey: fs.readFileSync(SSH_KEY_PATH)
@@ -311,7 +311,7 @@ except Exception as e:
 ---
 
 ## 1. High-Level System Architecture & Live Releases
-- **Target Host:** DigitalOcean Droplet \`178.128.199.28\` (Frankfurt / Ubuntu 24.04 LTS)
+- **Target Host:** DigitalOcean Droplet \`77.216.184.165\` (Frankfurt / Ubuntu 24.04 LTS)
 - **Active Git Commit:** \`${gitCommit}\` (Branch: \`promoradar-portal\`)
 - **PromoRadar Active Release:** \`${promoradarRelease}\`
 - **FlirtCheck Active Release:** \`${flirtcheckRelease}\`

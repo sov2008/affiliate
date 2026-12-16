@@ -28,7 +28,7 @@ sqlite3 /var/www/affiliate/core/data/content_queue.db "SELECT status, count(*) F
     });
   });
 }).connect({
-  host: '178.128.199.28',
+  host: '77.216.184.165',
   port: 22,
   username: 'root',
   password: process.env.SSH_ROOT_PASSWORD || 'AffOps_Root_Secure_2026!k9P2w8'

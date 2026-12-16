@@ -17,7 +17,7 @@ Model Context Protocol (MCP) предоставляет стандартизир
    - Аппаратная и программная защита от записи (`SQLITE_OPEN_READONLY` + парсер SQL-Guardrails).
 2. **Production SSH & PM2 Auditing MCP Server (`scripts/mcp-ssh-server.cjs`)**:
    - Работает на базе асинхронной библиотеки `ssh2`.
-   - Прямое безопасное подключение к боевому узлу DigitalOcean (`178.128.199.28:22`) по закрытому ключу `D:/keys/antigravity_digitalocean_ubuntu`.
+   - Прямое безопасное подключение к боевому узлу DigitalOcean (`77.216.184.165:22`) по закрытому ключу `D:/keys/antigravity_digitalocean_ubuntu`.
    - Непрерывный аудит демонов PM2, логов Nginx, цепочек редиректов TDS и ресурсов сервера без необходимости интерактивных терминальных сессий.
 3. **Browser & Smartlink Validator MCP Server (`scripts/mcp-browser-server.cjs`)**:
    - Работает на базе headless-движка **Playwright Chromium** и нативного Fetch.
@@ -87,7 +87,7 @@ Model Context Protocol (MCP) предоставляет стандартизир
       "args": [
         "D:\\WEB\\antigravity\\affiliate\\scripts\\mcp-ssh-server.cjs",
         "--host",
-        "178.128.199.28",
+        "77.216.184.165",
         "--port",
         "22",
         "--user",
@@ -157,7 +157,7 @@ Model Context Protocol (MCP) предоставляет стандартизир
 {
   "name": "validate_offer_url",
   "arguments": {
-    "url": "http://178.128.199.28:5000/go?cid=campaign_reddit_01&offer=lospollos_dating",
+    "url": "http://77.216.184.165:5000/go?cid=campaign_reddit_01&offer=lospollos_dating",
     "expected_status": 200,
     "follow_redirects": true
   }
@@ -253,7 +253,7 @@ Available tools (2): validate_offer_url, inspect_landing_dom
 ✅ tools/list: PASS
 
 --- Step 3: tools/call: validate_offer_url ---
-Testing target URL: http://178.128.199.28:5000/go?cid=mcp_test_qa&offer=lospollos_dating
+Testing target URL: http://77.216.184.165:5000/go?cid=mcp_test_qa&offer=lospollos_dating
 Validation result summary:
  - Is Valid: true
  - Final URL: https://yex2brk.chemistrydrivensmile.org/rp1pd38?sub1=direct&sub2=guest&cid=mcp_test_qa

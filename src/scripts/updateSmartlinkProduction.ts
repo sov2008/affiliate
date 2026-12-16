@@ -5,7 +5,7 @@ import path from 'path';
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), 'core/.env') });
 
-const HOST = process.env.DEPLOY_HOST || '178.128.199.28';
+const HOST = process.env.DEPLOY_HOST || '77.216.184.165';
 const USER = process.env.DEPLOY_USER || 'root';
 const PASS = process.env.SSH_ROOT_PASSWORD || '';
 const REMOTE_PATH = '/var/www/affiliate';

@@ -1,7 +1,7 @@
 # 🛡️ Системный Аудит и Отчет о Здоровье Пайплайна (System Health Report)
 
 **Дата и время генерации:** 2026-09-01T09:17:26.718Z  
-**Версия узла:** Node.js v24.19.0 | Ubuntu 24.04 (DigitalOcean Droplet `178.128.199.28`)  
+**Версия узла:** Node.js v24.19.0 | Ubuntu 24.04 (DigitalOcean Droplet `77.216.184.165`)  
 **Окружение:** Production & Local Validation Stack  
 
 ---
@@ -60,7 +60,7 @@ npm --prefix core run test:e2e # 32/32 интеграционных тестов
 
 ## 6. 🌐 Статус боевого сервера (Production Node Status)
 
-- **URL панели управления**: [http://178.128.199.28:5000/](http://178.128.199.28:5000/)
+- **URL панели управления**: [http://77.216.184.165:5000/](http://77.216.184.165:5000/)
 - **PM2 Службы**:
   * `affiliate-dashboard`: **online** (Порт 5000)
   * `affiliate-autopilot`: **online** (Цикл 30 мин)

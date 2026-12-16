@@ -4,7 +4,7 @@ import path from 'path';
 
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 
-const HOST = process.env.DEPLOY_HOST || '178.128.199.28';
+const HOST = process.env.DEPLOY_HOST || '77.216.184.165';
 const USER = process.env.DEPLOY_USER || 'root';
 const PASS = process.env.SSH_ROOT_PASSWORD || '';
 
@@ -21,7 +21,7 @@ function runSsh(conn: Client, cmd: string): Promise<string> {
 }
 
 async function main() {
-  console.log('🧹 Проверка и очистка зависших процессов на боевом сервере 178.128.199.28...');
+  console.log('🧹 Проверка и очистка зависших процессов на боевом сервере 77.216.184.165...');
   const conn = new Client();
 
   await new Promise<void>((resolve, reject) => {

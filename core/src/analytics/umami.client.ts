@@ -53,7 +53,7 @@ export class UmamiClient {
   private readonly CACHE_TTL_MS = 15_000; // 15 seconds
 
   private constructor() {
-    this.baseUrl = process.env.UMAMI_API_URL || process.env.UMAMI_HOST || 'http://178.128.199.28:3000';
+    this.baseUrl = process.env.UMAMI_API_URL || process.env.UMAMI_HOST || 'http://77.216.184.165:3000';
     this.username = process.env.UMAMI_USER || 'admin';
     this.password = process.env.UMAMI_PASSWORD || 'umami';
   }

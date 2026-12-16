@@ -15,7 +15,7 @@ const path = require('path');
 const { Client } = require('ssh2');
 
 const SSH_CONFIG = {
-  host: process.env.PROD_SERVER_IP || '178.128.199.28',
+  host: process.env.PROD_SERVER_IP || '77.216.184.165',
   port: 22,
   username: 'root',
   password: process.env.PROD_SERVER_PASSWORD || 'AffOps_Root_Secure_2026!k9P2w8',

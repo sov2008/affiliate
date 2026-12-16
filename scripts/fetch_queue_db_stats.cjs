@@ -27,7 +27,7 @@ pm2 describe affiliate-autonomous-agent | grep -E "status|uptime|restarts|create
     });
   });
 }).connect({
-  host: '178.128.199.28',
+  host: '77.216.184.165',
   port: 22,
   username: 'root',
   password: process.env.SSH_ROOT_PASSWORD || 'AffOps_Root_Secure_2026!k9P2w8'

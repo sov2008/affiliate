@@ -5,7 +5,7 @@ import path from 'path';
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), 'core/.env') });
 
-const HOST = process.env.DEPLOY_HOST || '178.128.199.28';
+const HOST = process.env.DEPLOY_HOST || '77.216.184.165';
 const USER = process.env.DEPLOY_USER || 'root';
 const PASS = process.env.SSH_ROOT_PASSWORD || '';
 const REMOTE_PATH = '/var/www/affiliate';
@@ -127,7 +127,7 @@ curl -s -H "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/53
 ━━━━━━━━━━━━━━━━━━
 👤 <b>Account:</b> u/<code>${identityName}</code>
 🎯 <b>Karma:</b> ${totalKarma}
-🌐 <b>Host:</b> 178.128.199.28 (affiliate-autopilot)
+🌐 <b>Host:</b> 77.216.184.165 (affiliate-autopilot)
 ⚙️ <b>Service Status:</b> ONLINE (PM2)
 
 📋 <b>Active Guardrails:</b>

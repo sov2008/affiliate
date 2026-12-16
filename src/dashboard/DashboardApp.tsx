@@ -55,7 +55,7 @@ export function renderAsciiBar(pct: number, width = 10): string {
 export const DashboardApp: React.FC<{
   apiBaseUrl?: string;
   nodeIp?: string;
-}> = ({ apiBaseUrl = '', nodeIp = '178.128.199.28' }) => {
+}> = ({ apiBaseUrl = '', nodeIp = '77.216.184.165' }) => {
   // 1. Central Telemetry State (Zero Demo Data Rule compliant)
   const [telemetry, setTelemetry] = useState<DashboardTelemetry>({
     todayRevenue: 0.0,

@@ -5,7 +5,7 @@ const ssh2 = require('ssh2');
 
 dotenv.config();
 
-const DO_HOST = process.env.DO_SSH_HOST || process.env.DO_HOST || process.env.DROPLET_IP || '178.128.199.28';
+const DO_HOST = process.env.DO_SSH_HOST || process.env.DO_HOST || process.env.DROPLET_IP || '77.216.184.165';
 const DO_USER = process.env.DO_SSH_USER || process.env.DO_USER || 'root';
 const KEY_PATH = path.resolve(__dirname, '../do_key.pem');
 

@@ -7,7 +7,7 @@ import fs from 'fs';
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), 'core/.env') });
 
-const HOST = process.env.DEPLOY_HOST || '178.128.199.28';
+const HOST = process.env.DEPLOY_HOST || '77.216.184.165';
 const USER = process.env.DEPLOY_USER || 'root';
 const PASS = process.env.SSH_ROOT_PASSWORD || '';
 const REMOTE_PATH = '/var/www/affiliate';
@@ -115,8 +115,8 @@ async function main() {
     await new Promise((r) => setTimeout(r, 3000));
 
     // 4. Verify Live HTTP Endpoint
-    console.log('\n🌐 [4/4] Verifying live endpoint: http://178.128.199.28:5000/avatar.jpg ...');
-    const avatarUrl = 'http://178.128.199.28:5000/avatar.jpg';
+    console.log('\n🌐 [4/4] Verifying live endpoint: http://77.216.184.165:5000/avatar.jpg ...');
+    const avatarUrl = 'http://77.216.184.165:5000/avatar.jpg';
     const resp = await fetch(avatarUrl);
     console.log(`   ✓ HTTP Status: ${resp.status} ${resp.statusText}`);
     console.log(`   ✓ Content-Type: ${resp.headers.get('content-type')}`);

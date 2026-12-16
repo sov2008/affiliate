@@ -12,6 +12,6 @@ with open('/etc/nginx/sites-available/promoradar.store', 'w') as f:
 nginx -t && systemctl reload nginx
 """
 
-res = subprocess.run(['ssh', '-i', 'do_key.pem', '-o', 'StrictHostKeyChecking=no', 'root@178.128.199.28', fix], capture_output=True, text=True)
+res = subprocess.run(['ssh', '-i', 'do_key.pem', '-o', 'StrictHostKeyChecking=no', 'root@77.216.184.165', fix], capture_output=True, text=True)
 print(res.stdout)
 print(res.stderr)

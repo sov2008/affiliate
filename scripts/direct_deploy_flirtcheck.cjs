@@ -4,7 +4,7 @@ const { execSync } = require('child_process');
 const { Client } = require('ssh2');
 
 const distDir = path.resolve(__dirname, '../blog/dist');
-const deployHost = process.env.DO_SSH_HOST || process.env.DO_HOST || process.env.DROPLET_IP || '178.128.199.28';
+const deployHost = process.env.DO_SSH_HOST || process.env.DO_HOST || process.env.DROPLET_IP || '77.216.184.165';
 const deployUser = process.env.DO_SSH_USER || 'root';
 const deployKeyPath = path.resolve(process.env.DO_SSH_KEY_PATH || 'D:/keys/antigravity_digitalocean_ubuntu');
 
@@ -45,7 +45,7 @@ function runCmd(cmd) {
 
 conn.on('ready', async () => {
   try {
-    console.log('✅ SSH Connected to 178.128.199.28');
+    console.log('✅ SSH Connected to 77.216.184.165');
 
     // 1. Tar local dist for ultra-fast single file streaming upload
     const tarPath = path.resolve(__dirname, '../blog/dist.tar.gz');

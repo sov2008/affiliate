@@ -2,14 +2,14 @@
  * scripts/gemini_remote_bridge.cjs
  * 
  * Autonomous 24/7 Remote Control Bridge:
- * Gemini (Google Drive `affiliate` folder) -> Antigravity Local Workspace -> DigitalOcean Server (178.128.199.28)
+ * Gemini (Google Drive `affiliate` folder) -> Antigravity Local Workspace -> DigitalOcean Server (77.216.184.165)
  * 
  * Flow:
  * 1. Polls Google Drive folder `affiliate` (1XFVlk8CUeiHCJZJsRAc0Shbw3z-fFw7_) every 20 seconds.
  * 2. Scans for files named `GEMINI_CMD_*.json` or `GEMINI_TASK.md` with `"status": "PENDING"`.
  * 3. Downloads to `.antigravity/incoming_task.json`.
  * 4. Executes requested commands/tasks:
- *    - type === "shell_or_patch": executes commands locally and/or over SSH on 178.128.199.28.
+ *    - type === "shell_or_patch": executes commands locally and/or over SSH on 77.216.184.165.
  *    - type === "ide_prompt": writes prompt to ACTIVE_GEMINI_PROMPT.md.
  * 5. Updates status to "EXECUTED" on Google Drive.
  * 6. Invokes `scripts/sync_ecosystem_state.cjs` to sync latest SERVER_LIVE_STATUS.md back to Google Drive.

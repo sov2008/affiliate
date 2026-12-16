@@ -52,7 +52,7 @@ jobs:
           DO_KEY: ${{ secrets.DO_SSH_KEY }}
         uses: appleboy/ssh-action@v1.0.3
         with:
-          host: ${{ secrets.DO_HOST || '178.128.199.28' }}
+          host: ${{ secrets.DO_HOST || '77.216.184.165' }}
           username: ${{ secrets.DO_USER || 'root' }}
           key: ${{ secrets.DO_SSH_KEY }}
           script: |
@@ -72,4 +72,4 @@ jobs:
           DO_KEY: ${{ secrets.DO_SSH_KEY }}
         run: |
           echo "ℹ️ DigitalOcean direct SSH deployment skipped: DO_SSH_KEY secret is not defined in repository settings."
-          echo "✅ Production runs independently on DigitalOcean node (178.128.199.28)."
+          echo "✅ Production runs independently on DigitalOcean node (77.216.184.165)."

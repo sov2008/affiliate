@@ -198,7 +198,7 @@ async function runSyncCycle() {
 🏬 <b>Всего магазинов в каталоге:</b> <code>${newStoresCount}</code> (+${newStoresCount - previousStoresCount})
 🎟️ <b>Всего активных купонов:</b> <code>${newDealsCount}</code> (+${newDealsCount - previousDealsCount})
 🌐 <b>Витрина:</b> <a href="https://promoradar.store">promoradar.store</a>
-⚡ <i>Деплой на боевой сервер (178.128.199.28) выполнен, поисковики уведомлены через IndexNow!</i>
+⚡ <i>Деплой на боевой сервер (77.216.184.165) выполнен, поисковики уведомлены через IndexNow!</i>
       `.trim();
       await sendTelegramAlert(publishAlert);
     } catch (deployErr) {

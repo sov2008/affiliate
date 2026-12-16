@@ -8,7 +8,7 @@ import http from 'node:http';
 import https from 'node:https';
 
 const BASE_URL = process.env.PRODUCTION_URL || 'https://flirtcheck.site';
-const TARGET_IP = process.env.DEPLOY_HOST || '178.128.199.28';
+const TARGET_IP = process.env.DEPLOY_HOST || '77.216.184.165';
 
 interface CheckStep {
   name: string;

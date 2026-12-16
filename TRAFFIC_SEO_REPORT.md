@@ -1,7 +1,7 @@
 # Unified Traffic & Search Visibility Report (PromoRadar & FlirtCheck)
 
 > **Generated:** `2026-12-01 15:05:58 UTC` (`2026-12-01 17:05:58 EET`)
-> **Infrastructure Node:** `178.128.199.28` (Ubuntu 24.04 LTS / Nginx / Node.js PM2)  
+> **Infrastructure Node:** `77.216.184.165` (Ubuntu 24.04 LTS / Nginx / Node.js PM2)  
 > **Monitored Domains:**  
 > - **PromoRadar**: `https://promoradar.store` (GA4: `559398262` | GSC: `sc-domain:promoradar.store`)  
 > - **FlirtCheck**: `https://flirtcheck.site` (GA4: `555602756` | GSC: `sc-domain:flirtcheck.site`)  

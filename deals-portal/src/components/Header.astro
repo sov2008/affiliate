@@ -280,7 +280,7 @@ const storesByCategory: Record<string, typeof uniqueStores> = {
                   id={`mega-store-list-${cat.key}`}
                   class={`mega-store-panel ${idx === 0 ? 'grid' : 'hidden'} grid-cols-2 gap-x-2 gap-y-1.5 max-h-[420px] overflow-y-auto pr-1`}
                 >
-                  {(storesByCategory[cat.key] || []).map((store) => (
+                  {(storesByCategory[cat.key] || []).slice(0, 14).map((store) => (
                     <a
                       href={`${base}/stores/${store.slug}/`}
                       class="flex items-center gap-2 p-1.5 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white transition group/store truncate"
@@ -299,6 +299,14 @@ const storesByCategory: Record<string, typeof uniqueStores> = {
                       <span class="text-xs font-medium truncate group-hover/store:text-white">{store.name}</span>
                     </a>
                   ))}
+                  {(storesByCategory[cat.key] || []).length > 14 && (
+                    <a
+                      href={`${base}/stores/`}
+                      class="col-span-2 mt-1 py-1.5 text-center text-xs font-semibold text-indigo-400 hover:text-indigo-300 border-t border-white/10"
+                    >
+                      View all {(storesByCategory[cat.key] || []).length} stores →
+                    </a>
+                  )}
                   {(storesByCategory[cat.key] || []).length === 0 && (
                     <div class="col-span-2 py-4 text-center text-xs text-slate-500">
                       Explore all partner stores in the directory.

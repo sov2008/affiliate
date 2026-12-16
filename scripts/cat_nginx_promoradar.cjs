@@ -8,7 +8,7 @@ conn.on('ready', () => {
     stream.on('close', () => conn.end());
   });
 }).on('error', (e) => console.error(e)).connect({
-  host: '178.128.199.28',
+  host: '77.216.184.165',
   port: 22,
   username: 'root',
   password: 'AffOps_Root_Secure_2026!k9P2w8',

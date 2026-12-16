@@ -6,7 +6,7 @@
  * - https://flirtcheck.site/   (GA4: 555602756 | GSC: sc-domain:flirtcheck.site)
  * 
  * Data Sources:
- * 1. Nginx Production Access Logs (178.128.199.28) - Filtered 200/301/302 human visits, strict /go/ slugs
+ * 1. Nginx Production Access Logs (77.216.184.165) - Filtered 200/301/302 human visits, strict /go/ slugs
  * 2. Google Analytics 4 (GA4 Reporting API) - Active users, sessions, pageviews, geo, bounce rate, key events
  * 3. Google Search Console API (searchanalytics.query) - 7d vs prev 7d, 28d, Top Queries, Top Pages
  * 
@@ -36,7 +36,7 @@ function fmt(num) {
 
 // --- 1. Fetch Remote Nginx Telemetry ---
 async function fetchRemoteNginxStats() {
-  console.log('📡 [1/3] Fetching Nginx Access Log telemetry from server (178.128.199.28)...');
+  console.log('📡 [1/3] Fetching Nginx Access Log telemetry from server (77.216.184.165)...');
   
   if (!fs.existsSync(SSH_KEY_PATH)) {
     throw new Error(`Nginx telemetry SSH key not found at ${SSH_KEY_PATH}`);
@@ -81,7 +81,7 @@ async function fetchRemoteNginxStats() {
     }).on('error', connErr => {
       reject(connErr);
     }).connect({
-      host: '178.128.199.28',
+      host: '77.216.184.165',
       username: 'root',
       privateKey: fs.readFileSync(SSH_KEY_PATH),
       readyTimeout: 15000
@@ -306,7 +306,7 @@ function buildMarkdownReport(nginxData, ga4Data, gscData) {
 
   let md = `# Unified Traffic & Search Visibility Report (PromoRadar & FlirtCheck)\n\n`;
   md += `> **Generated:** \`${nowUtc}\` (\`${nowEet}\`)\n`;
-  md += `> **Infrastructure Node:** \`178.128.199.28\` (Ubuntu 24.04 LTS / Nginx / Node.js PM2)  \n`;
+  md += `> **Infrastructure Node:** \`77.216.184.165\` (Ubuntu 24.04 LTS / Nginx / Node.js PM2)  \n`;
   md += `> **Monitored Domains:**  \n`;
   md += `> - **PromoRadar**: \`https://promoradar.store\` (GA4: \`${PROMORADAR_GA4_PROPERTY}\` | GSC: \`${gscData?.promoradar?.siteUrl || 'sc-domain:promoradar.store'}\`)  \n`;
   md += `> - **FlirtCheck**: \`https://flirtcheck.site\` (GA4: \`${FLIRT_GA4_PROPERTY}\` | GSC: \`${gscData?.flirtcheck?.siteUrl || 'sc-domain:flirtcheck.site'}\`)  \n\n`;

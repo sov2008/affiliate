@@ -35,5 +35,5 @@
 * **ID площадки в Admitad:** `3007248`
 * **Подано заявок на модерацию:** `19 программ`
 * **Постбек-эндпоинт:** `https://flirtcheck.site/api/postback/admitad` (HTTP 200 OK, latency < 3ms)
-* **Сессия Telegram MTProto:** Активна под `@RealJastInCase`, синхронизирована с сервером `178.128.199.28`.
+* **Сессия Telegram MTProto:** Активна под `@RealJastInCase`, синхронизирована с сервером `77.216.184.165`.
 * **Фоновый демон:** `affiliate-admitad-daemon` (автономный цикл синхронизации).

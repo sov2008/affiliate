@@ -8,7 +8,7 @@
 graph TD
     UserTraffic[Целевой трафик FlirtCheck: SEO / Social / US/UK/CA] --> SmartRouter["/go?offer={niche}&cid={cid}"]
     
-    subgraph "FlirtCheck Production (DigitalOcean 178.128.199.28)"
+    subgraph "FlirtCheck Production (DigitalOcean 77.216.184.165)"
         SmartRouter --> TDS[TDS & MAB Routing Engine]
         AdmitadDaemon[affiliate-admitad-daemon]
         PostbackEndpoint["/api/postback/admitad"]

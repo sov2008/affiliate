@@ -2,7 +2,7 @@ import paramiko
 
 ssh = paramiko.SSHClient()
 ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-ssh.connect('178.128.199.28', username='root', key_filename='d:/WEB/antigravity/affiliate/do_key.pem')
+ssh.connect('77.216.184.165', username='root', key_filename='d:/WEB/antigravity/affiliate/do_key.pem')
 
 remote_script = """
 import glob, re, json
@@ -47,7 +47,7 @@ for f in files:
                                 if store:
                                     st["stores"][store] += 1
                                     
-                            if ref and ref != '-' and 'promoradar' not in ref and '178.128.199.28' not in ref:
+                            if ref and ref != '-' and 'promoradar' not in ref and '77.216.184.165' not in ref:
                                 st["referrers"][ref[:70]] += 1
     except Exception as e:
         print('Error:', e)

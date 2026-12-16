@@ -1,6 +1,6 @@
 /**
  * Production Proxy Deploy & PM2 Restart Script
- * Connects to DigitalOcean VPS (178.128.199.28)
+ * Connects to DigitalOcean VPS (77.216.184.165)
  * 1. Pulls latest main branch with proxy integration
  * 2. Updates /var/www/affiliate/.env and /var/www/affiliate/core/.env with REDDIT_PROXY_*
  * 3. Installs undici in /var/www/affiliate/core
@@ -18,7 +18,7 @@ const ROOT = process.cwd();
 dotenv.config({ path: path.join(ROOT, 'core', '.env') });
 dotenv.config({ path: path.join(ROOT, '.env') });
 
-const host = process.env.DEPLOY_HOST || '178.128.199.28';
+const host = process.env.DEPLOY_HOST || '77.216.184.165';
 const user = process.env.DEPLOY_USER || 'root';
 const password = process.env.SSH_ROOT_PASSWORD || '';
 const remotePath = '/var/www/affiliate';

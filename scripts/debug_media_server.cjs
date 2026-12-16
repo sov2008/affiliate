@@ -1,7 +1,7 @@
 const { execSync } = require('child_process');
 
 function runSSH(cmd) {
-  return execSync(`ssh -o StrictHostKeyChecking=no root@178.128.199.28 "${cmd}"`, { encoding: 'utf8' });
+  return execSync(`ssh -o StrictHostKeyChecking=no root@77.216.184.165 "${cmd}"`, { encoding: 'utf8' });
 }
 
 console.log('--- Check promo-media on current release ---');

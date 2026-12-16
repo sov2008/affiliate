@@ -2,12 +2,12 @@ const ssh2 = require('ssh2');
 const fs = require('fs');
 const path = require('path');
 
-const HOST = '178.128.199.28';
+const HOST = '77.216.184.165';
 const USER = 'root';
 const KEY_PATH = 'D:/keys/antigravity_digitalocean_ubuntu';
 
 console.log('🚀 ================================================================');
-console.log('🚀 Production Deployment & MAB Release: 178.128.199.28');
+console.log('🚀 Production Deployment & MAB Release: 77.216.184.165');
 console.log('🚀 ================================================================\n');
 
 if (!fs.existsSync(KEY_PATH)) {

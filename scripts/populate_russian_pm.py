@@ -539,7 +539,7 @@ def populate():
         p5_bids.append(cur.lastrowid)
 
     p5_tasks = [
-        ("Серверный узел DigitalOcean (178.128.199.28)", "2 vCPU, 4.0 ГБ RAM, 2.0 ГБ Swap, 24 ГБ NVMe SSD. Свободно RAM: 2.0+ ГБ (60% запас производительности).", 2),
+        ("Серверный узел DigitalOcean (77.216.184.165)", "2 vCPU, 4.0 ГБ RAM, 2.0 ГБ Swap, 24 ГБ NVMe SSD. Свободно RAM: 2.0+ ГБ (60% запас производительности).", 2),
         ("Пул процессов PM2: 16 активных демонов", "affiliate-dashboard, affiliate-scheduler, affiliate-health-monitor, affiliate-telegram-bot, affiliate-autopilot, affiliate-telegram-userbot, affiliate-social-syndicator, affiliate-pinterest-publisher, affiliate-twitter-publisher, affiliate-support-monitor, affiliate-admitad-daemon, affiliate-autonomous-agent, affiliate-reddit-scout, affiliate-fleet-commander, affiliate-promoradar-worker, cj-promoradar-sync.", 2),
         ("Ночной бэкап баз SQLite (03:00 UTC)", "Полный автоматический дамп content_queue.sqlite и tg_leads.db в архив резервных копий.", 2),
         ("Панель управления операциями (:3456)", "Nginx обратный прокси, systemd-демон с автоматическим перезапуском и закрытая регистрация.", 2)

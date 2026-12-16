@@ -6,7 +6,7 @@ const ROOT = process.cwd();
 dotenv.config({ path: path.join(ROOT, 'core', '.env') });
 dotenv.config({ path: path.join(ROOT, '.env') });
 
-const host = process.env.DEPLOY_HOST || '178.128.199.28';
+const host = process.env.DEPLOY_HOST || '77.216.184.165';
 const user = process.env.DEPLOY_USER || 'root';
 const password = process.env.SSH_ROOT_PASSWORD || '';
 

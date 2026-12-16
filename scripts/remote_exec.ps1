@@ -4,7 +4,7 @@ param (
 $key = "$PSScriptRoot\..\do_key.pem"
 $pinfo = New-Object System.Diagnostics.ProcessStartInfo
 $pinfo.FileName = "ssh.exe"
-$pinfo.Arguments = "-i `"$key`" -o StrictHostKeyChecking=no -o ConnectTimeout=10 root@178.128.199.28 `"$cmd`""
+$pinfo.Arguments = "-i `"$key`" -o StrictHostKeyChecking=no -o ConnectTimeout=10 root@77.216.184.165 `"$cmd`""
 $pinfo.RedirectStandardOutput = $true
 $pinfo.RedirectStandardError = $true
 $pinfo.UseShellExecute = $false

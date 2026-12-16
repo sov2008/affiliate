@@ -105,7 +105,7 @@ export async function exportActiveGoogleAdsScriptPayload(): Promise<GoogleAdsIte
   return items;
 }
 
-export function generateGoogleAdsSyncScriptCode(endpointUrl: string = 'http://178.128.199.28:5000/api/campaigns/export-active-ads', basicAuthToken?: string): string {
+export function generateGoogleAdsSyncScriptCode(endpointUrl: string = 'http://77.216.184.165:5000/api/campaigns/export-active-ads', basicAuthToken?: string): string {
   const user = process.env.DASHBOARD_USER || 'admin';
   const pass = process.env.DASHBOARD_PASS || '';
   const token = basicAuthToken || (pass ? 'Basic ' + Buffer.from(`${user}:${pass}`).toString('base64') : 'Basic ');

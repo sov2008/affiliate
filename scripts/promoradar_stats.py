@@ -20,7 +20,7 @@ for f in files:
                             store = path.split('/stores/')[1].strip('/')
                             if store:
                                 stores[store] += 1
-                        if ref and ref != '-' and 'promoradar' not in ref and '178.128.199.28' not in ref:
+                        if ref and ref != '-' and 'promoradar' not in ref and '77.216.184.165' not in ref:
                             ref_sources[ref[:80]] += 1
     except Exception as e:
         pass

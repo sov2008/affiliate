@@ -5,7 +5,7 @@ import path from 'path';
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), 'core/.env') });
 
-const HOST = process.env.DEPLOY_HOST || '178.128.199.28';
+const HOST = process.env.DEPLOY_HOST || '77.216.184.165';
 const USER = process.env.DEPLOY_USER || 'root';
 const PASS = process.env.SSH_ROOT_PASSWORD || '';
 const REMOTE_PATH = '/var/www/affiliate';
@@ -100,7 +100,7 @@ files.forEach(f => {
 
     // 4. Dispatch Direct Verification Message
     console.log('\n📤 [4/4] Dispatching verification message via Telegram API...');
-    const testMessage = `🚀 <b>Antigravity Affiliate Core Activated!</b>\n\nSystem online on droplet 178.128.199.28. Realtime Reddit/Quora alerts & quiz flow connected.`;
+    const testMessage = `🚀 <b>Antigravity Affiliate Core Activated!</b>\n\nSystem online on droplet 77.216.184.165. Realtime Reddit/Quora alerts & quiz flow connected.`;
     
     // First verify getMe
     const getMeRes = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/getMe`);

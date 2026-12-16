@@ -61,7 +61,7 @@ conn.on('ready', async () => {
   conn.end();
   process.exit(0);
 }).connect({
-  host: '178.128.199.28',
+  host: '77.216.184.165',
   username: 'root',
   privateKey: fs.readFileSync('D:/keys/antigravity_digitalocean_ubuntu')
 });

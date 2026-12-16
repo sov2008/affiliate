@@ -2,7 +2,7 @@ import paramiko
 
 ssh = paramiko.SSHClient()
 ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-ssh.connect('178.128.199.28', username='root', key_filename='d:/WEB/antigravity/affiliate/do_key.pem')
+ssh.connect('77.216.184.165', username='root', key_filename='d:/WEB/antigravity/affiliate/do_key.pem')
 
 remote_code = '''
 import re

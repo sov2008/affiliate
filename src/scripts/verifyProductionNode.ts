@@ -38,7 +38,7 @@ interface AuditResult {
 }
 
 class ProductionHealthAudit {
-  private host = process.env.DEPLOY_HOST || '178.128.199.28';
+  private host = process.env.DEPLOY_HOST || '77.216.184.165';
   private user = process.env.DEPLOY_USER || 'root';
   private pass = process.env.SSH_ROOT_PASSWORD || '';
   private remote = '/var/www/affiliate';

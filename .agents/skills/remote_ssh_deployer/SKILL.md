@@ -1,12 +1,12 @@
 ---
 name: remote_ssh_deployer
-description: Удаленное развертывание, синхронизация с Git и управление процессами PM2 на сервере DigitalOcean (178.128.199.28).
+description: Удаленное развертывание, синхронизация с Git и управление процессами PM2 на сервере DigitalOcean (77.216.184.165).
 ---
 
 # Remote SSH Deployer Skill
 
 ## Назначение
-Автоматизация доставки кода на боевой узел DigitalOcean Droplet (`178.128.199.28`) и управление демонами PM2.
+Автоматизация доставки кода на боевой узел DigitalOcean Droplet (`77.216.184.165`) и управление демонами PM2.
 
 ## Основные скрипты
 - `npx tsx core/src/scripts/deployProduction.ts` — полный цикл CI/CD деплоя

@@ -2,7 +2,7 @@
 
 ## 1. Executive Summary & Architecture
 
-Transform the project into a fully autonomous, self-publishing Dating SEO Content Hub built with Astro 5 SSG, served via Nginx at `https://flirtcheck.site/blog/`. The system operates in an Auto-Pilot mode: AI generates batches of longread articles (10–20 items) with AI-generated covers via NVIDIA NIM FLUX.1-dev, compiles Markdown into Astro content collections, triggers static builds, updates SQLite telemetry, and deploys to DigitalOcean (`178.128.199.28`). All internal monetization CTAs route exclusively through LosPollos Dating Smartlink via cloaked/internal redirects (`/r/...`).
+Transform the project into a fully autonomous, self-publishing Dating SEO Content Hub built with Astro 5 SSG, served via Nginx at `https://flirtcheck.site/blog/`. The system operates in an Auto-Pilot mode: AI generates batches of longread articles (10–20 items) with AI-generated covers via NVIDIA NIM FLUX.1-dev, compiles Markdown into Astro content collections, triggers static builds, updates SQLite telemetry, and deploys to DigitalOcean (`77.216.184.165`). All internal monetization CTAs route exclusively through LosPollos Dating Smartlink via cloaked/internal redirects (`/r/...`).
 
 ---
 
@@ -79,7 +79,7 @@ Transform the project into a fully autonomous, self-publishing Dating SEO Conten
 
 ### Module F: Remote Production Deployment & Nginx Verification
 
-- Target Server: `178.128.199.28` (Ubuntu, Nginx, PM2).
+- Target Server: `77.216.184.165` (Ubuntu, Nginx, PM2).
 - Deploy procedure:
   - Sync codebase and run `npm run build:blog`.
   - Ensure `blog/dist/` is served at `/blog/` with `auth_basic off;`.
@@ -96,7 +96,7 @@ The autonomous agent MUST NOT stop until ALL of the following criteria are valid
 1. `npm run typecheck` in the root repository returns 0 errors.
 2. An automated test generates at least 3 live articles with real images and valid Frontmatter into `blog/src/content/posts/`.
 3. `npm run build:blog` completes successfully with exit code 0, verifying `blog/dist/index.html` and `blog/dist/sitemap-index.xml` exist.
-4. Remote deploy script runs and updates the server `178.128.199.28`.
+4. Remote deploy script runs and updates the server `77.216.184.165`.
 5. Automated HTTP probes verify:
    - `curl -Is https://flirtcheck.site/blog/ | grep -E "HTTP/[12](\.[0-9])? 200"`
    - `curl -Is https://flirtcheck.site/blog/[any-new-slug]/ | grep -E "HTTP/[12](\.[0-9])? 200"`

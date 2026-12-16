@@ -537,7 +537,7 @@ def integrate():
         p5_bids.append(cur.lastrowid)
 
     p5_tasks = [
-        ("DigitalOcean Droplet Fleet (178.128.199.28)", "2 vCPU, 4.0 GB RAM, 2.0 GB Swap, 24 GB NVMe SSD. Current available RAM: 2.3 GB (60% headroom).", 2),
+        ("DigitalOcean Droplet Fleet (77.216.184.165)", "2 vCPU, 4.0 GB RAM, 2.0 GB Swap, 24 GB NVMe SSD. Current available RAM: 2.3 GB (60% headroom).", 2),
         ("PM2 Process Fleet: 16 Active Daemons", "affiliate-dashboard, affiliate-scheduler, affiliate-health-monitor, affiliate-telegram-bot, affiliate-autopilot, affiliate-telegram-userbot, affiliate-social-syndicator, affiliate-pinterest-publisher, affiliate-twitter-publisher, affiliate-support-monitor, affiliate-admitad-daemon, affiliate-autonomous-agent, affiliate-reddit-scout, affiliate-fleet-commander, affiliate-promoradar-worker, cj-promoradar-sync.", 2),
         ("Nightly SQLite Backup Daemon (03:00 UTC)", "Full database dump and backup of content_queue.sqlite and tg_leads.db to /var/log/affiliate_backup.log.", 2),
         ("EVANGELION Operational Dashboard (:3456)", "Nginx reverse proxy with sub_filter branding, systemd service auto-restart, and zero public registration.", 2)
