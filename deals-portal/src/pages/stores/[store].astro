@@ -797,6 +797,9 @@ const pageSeoDescription = totalDeals > 0
               <PartnerBanners storeSlug={store.slug} storeName={store.name} banners={storeBanners} />
             )}
 
+            <!-- FTC / Affiliate Disclosure above coupons -->
+            <AffiliateDisclosure />
+
             <!-- List of Coupons Container -->
             <div id="storeCouponsGrid" class="space-y-4">
               {storeDeals.map((deal, idx) => {
