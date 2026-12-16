@@ -13,6 +13,7 @@ pinterest_cookies.json
 artifacts_admitad/*auth*.json
 artifacts_admitad/*cookies*.json
 artifacts_cj/*
+!artifacts_cj/keep_alive.js
 artifacts_admitad/*.png
 artifacts_admitad/*.jpg
 artifacts_admitad/*.html
