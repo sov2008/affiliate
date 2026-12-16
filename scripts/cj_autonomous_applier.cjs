@@ -14,6 +14,11 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 const dotenv = require('dotenv');
+const {
+  classifyCjPage,
+  resolveCjStateFile,
+  saveCjStorageState
+} = require('./cj_session_lifecycle.cjs');
 
 dotenv.config({ path: path.resolve(__dirname, '../.env') });
 dotenv.config({ path: path.resolve(__dirname, '../core/.env') });
@@ -21,10 +26,9 @@ dotenv.config({ path: path.resolve(__dirname, '../core/.env') });
 const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || process.env.BOT_TOKEN;
 const ADMIN_CHAT_ID = process.env.TELEGRAM_ADMIN_CHAT_ID || process.env.ADMIN_CHAT_ID || '808343978';
 
-const STATE_FILE = path.resolve(__dirname, '../artifacts_admitad/cj_auth_state.json');
+const STATE_FILE = resolveCjStateFile({ rootDir: path.resolve(__dirname, '..') });
 const LOG_FILE = path.resolve(__dirname, '../artifacts_admitad/cj_automator.log');
 const HISTORY_FILE = path.resolve(__dirname, '../artifacts_admitad/cj_applied_history.json');
-const SCREENSHOTS_DIR = path.resolve(__dirname, '../artifacts_admitad');
 
 const PUBLISHER_ID = '8102806';
 const WEBSITE_ID = '101907236';
@@ -75,6 +79,18 @@ function saveHistory(history) {
   }
 }
 
+async function getCjPageStatus(page) {
+  const bodyText = await page.evaluate(() => document.body?.innerText || '');
+  return classifyCjPage(page.url(), bodyText);
+}
+
+async function notifyCjAuthRequired(status) {
+  const message = status === 'manual_confirmation_required'
+    ? '⚠️ <b>[CJ Affiliate Worker]</b> CJ требует ручного подтверждения личности. Воркер остановлен без попыток обхода проверки.'
+    : '⚠️ <b>[CJ Affiliate Worker]</b> Сессия CJ истекла. Выполните повторный вход вручную и сохраните новый cj_auth_state.json; воркер остановлен.';
+  await sendTelegramAlert(message);
+}
+
 async function runAutonomousApplier() {
   log('================================================================');
   log('⚡ STARTING AUTONOMOUS CJ AFFILIATE APPLIER (PROMORADAR)');
@@ -82,30 +98,40 @@ async function runAutonomousApplier() {
 
   if (!fs.existsSync(STATE_FILE)) {
     log('❌ Storage state not found: ' + STATE_FILE);
-    await sendTelegramAlert('⚠️ <b>[CJ Affiliate Worker]</b> Ошибка: отсутствует файл сессии cj_auth_state.json на сервере.');
+    await sendTelegramAlert('⚠️ <b>[CJ Affiliate Worker]</b> Файл сессии не найден. Выполните вход вручную и сохраните cj_auth_state.json.');
     return { success: false, appliedCount: 0 };
   }
 
   const history = loadHistory();
-
-  const browser = await chromium.launch({
-    headless: process.env.DISPLAY ? false : process.platform !== 'win32',
-    args: [
-      '--no-sandbox',
-      '--disable-setuid-sandbox',
-      '--disable-blink-features=AutomationControlled'
-    ]
-  });
-
-  const context = await browser.newContext({
-    storageState: STATE_FILE,
-    userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
-    viewport: { width: 1600, height: 1000 }
-  });
-
-  const page = await context.newPage();
+  let browser;
+  let context;
+  let page;
 
   try {
+    browser = await chromium.launch({
+      headless: process.env.DISPLAY ? false : process.platform !== 'win32',
+      args: [
+        '--no-sandbox',
+        '--disable-setuid-sandbox'
+      ]
+    });
+
+    context = await browser.newContext({
+      storageState: STATE_FILE,
+      viewport: { width: 1600, height: 1000 }
+    });
+
+    page = await context.newPage();
+
+    const findUrl = `https://members.cj.com/member/${PUBLISHER_ID}/publisher/advertisers/findAdvertisers.cj`;
+    await page.goto(findUrl, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    await page.waitForTimeout(3000);
+
+    let sessionStatus = await getCjPageStatus(page);
+    if (sessionStatus !== 'authenticated') {
+      await notifyCjAuthRequired(sessionStatus);
+      return { success: false, appliedCount: 0, reauthRequired: true };
+    }
     // 1. Discovery via Official CJ Advertiser Lookup API (if CJ_API_KEY is set)
     const cjApiKey = process.env.CJ_API_KEY;
     let advertisers = [];
@@ -132,15 +158,7 @@ async function runAutonomousApplier() {
       log(`Found ${advertisers.length} unapplied advertisers via Official CJ API (sorted by 3m EPC).`);
     } else {
       log('Checking CJ Member Area session...');
-      const findUrl = `https://members.cj.com/member/${PUBLISHER_ID}/publisher/advertisers/findAdvertisers.cj`;
-      await page.goto(findUrl, { waitUntil: 'domcontentloaded', timeout: 45000 });
-      await page.waitForTimeout(3000);
-      const currentUrl = page.url();
-      if (currentUrl.includes('signin.cj.com') || currentUrl.includes('login')) {
-        log('❌ CJ session expired: redirected to signin.cj.com');
-        await sendTelegramAlert('⚠️ <b>[CJ Affiliate Worker]</b> Сессия CJ истекла. Требуется обновление токена cj_auth_state.json.');
-        return { success: false, appliedCount: 0 };
-      }
+      log('CJ session is valid.');
     }
 
     // Filter advertisers not yet applied
@@ -156,6 +174,7 @@ async function runAutonomousApplier() {
     log(`Selected ${candidates.length} candidate advertisers for this batch.`);
     if (candidates.length === 0) {
       log('No new candidate advertisers to apply in this batch.');
+      await saveCjStorageState(context, STATE_FILE);
       return { success: true, appliedCount: 0 };
     }
 
@@ -176,11 +195,25 @@ async function runAutonomousApplier() {
         await page.goto(joinUrl, { waitUntil: 'networkidle', timeout: 35000 });
         await page.waitForTimeout(2000);
 
+        sessionStatus = await getCjPageStatus(page);
+        if (sessionStatus !== 'authenticated') {
+          saveHistory(history);
+          await notifyCjAuthRequired(sessionStatus);
+          return { success: false, appliedCount: batchResults.length, reauthRequired: true };
+        }
+
         const submitBtn = await page.$('input[name="a_commit"], input[type="submit"][value*="Accept"], button:has-text("Accept and Apply")');
         if (submitBtn) {
           log(`  Submitting terms acceptance for "${advName}"...`);
           await submitBtn.click();
           await page.waitForTimeout(3000);
+
+          sessionStatus = await getCjPageStatus(page);
+          if (sessionStatus !== 'authenticated') {
+            saveHistory(history);
+            await notifyCjAuthRequired(sessionStatus);
+            return { success: false, appliedCount: batchResults.length, reauthRequired: true };
+          }
         }
 
         const resultText = await page.evaluate(() => document.body.innerText);
@@ -222,6 +255,12 @@ async function runAutonomousApplier() {
         });
 
       } catch (applyErr) {
+        sessionStatus = await getCjPageStatus(page);
+        if (sessionStatus !== 'authenticated') {
+          saveHistory(history);
+          await notifyCjAuthRequired(sessionStatus);
+          return { success: false, appliedCount: batchResults.length, reauthRequired: true };
+        }
         log(`  Error applying to ${advName}: ${applyErr.message}`);
       }
 
@@ -231,24 +270,8 @@ async function runAutonomousApplier() {
     // Save updated history
     saveHistory(history);
 
-    // Save updated session state
-    try {
-      const freshCookies = await context.cookies();
-      const freshState = {
-        cookies: freshCookies,
-        origins: [
-          {
-            origin: 'https://members.cj.com',
-            localStorage: [
-              { name: 'active_company', value: PUBLISHER_ID },
-              { name: 'nav_active_session', value: 'true' }
-            ]
-          }
-        ]
-      };
-      fs.writeFileSync(STATE_FILE, JSON.stringify(freshState, null, 2), 'utf8');
-      log('Updated CJ session state cookies.');
-    } catch {}
+    await saveCjStorageState(context, STATE_FILE);
+    log('Saved updated CJ browser storage state.');
 
     // 4. Dispatch Telegram Notification
     if (batchResults.length > 0) {
@@ -271,21 +294,31 @@ async function runAutonomousApplier() {
 
   } catch (fatalErr) {
     log(`Fatal applier error: ${fatalErr.message}`);
-    await page.screenshot({ path: path.join(SCREENSHOTS_DIR, 'cj_applier_fatal.png') }).catch(() => {});
+    await sendTelegramAlert('⚠️ <b>[CJ Affiliate Worker]</b> Воркер остановлен из-за ошибки запуска или обработки. Проверьте журнал; при проблеме авторизации выполните повторный вход вручную.');
     return { success: false, appliedCount: 0 };
   } finally {
-    await browser.close();
+    if (browser) {
+      try {
+        await browser.close();
+      } catch (closeErr) {
+        log(`Failed to close browser: ${closeErr.message}`);
+      }
+    }
   }
 }
 
 if (require.main === module) {
   runAutonomousApplier().then(res => {
     log(`Worker execution finished with status: ${JSON.stringify(res)}`);
-    process.exit(0);
+    process.exitCode = res.success ? 0 : 1;
   }).catch(err => {
     log(`Top-level crash: ${err.message}`);
-    process.exit(1);
+    process.exitCode = 1;
   });
 }
 
-module.exports = { runAutonomousApplier };
+module.exports = {
+  getCjPageStatus,
+  notifyCjAuthRequired,
+  runAutonomousApplier
+};

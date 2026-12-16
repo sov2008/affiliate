@@ -2,11 +2,20 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 const { Client } = require('ssh2');
+const dotenv = require('dotenv');
+
+dotenv.config({ path: path.resolve(__dirname, '../.env') });
+dotenv.config({ path: path.resolve(__dirname, '../core/.env') });
 
 const LOCAL_STATE_FILE = path.resolve(__dirname, '../artifacts_admitad/cj_auth_state.json');
 const SERVER_REMOTE_PATH = '/var/www/affiliate/artifacts_admitad/cj_auth_state.json';
 
 async function uploadToServer(stateJsonString) {
+  const sshPassword = process.env.SSH_ROOT_PASSWORD;
+  if (!sshPassword) {
+    throw new Error('SSH_ROOT_PASSWORD is not configured in the environment.');
+  }
+
   return new Promise((resolve, reject) => {
     const conn = new Client();
     conn.on('ready', () => {
@@ -35,7 +44,7 @@ async function uploadToServer(stateJsonString) {
       host: '178.128.199.28',
       port: 22,
       username: 'root',
-      password: process.env.SSH_ROOT_PASSWORD || 'AffOps_Root_Secure_2026!k9P2w8'
+      password: sshPassword
     });
   });
 }

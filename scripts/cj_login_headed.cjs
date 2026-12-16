@@ -24,14 +24,7 @@ async function run() {
   try {
     await page.goto('https://members.cj.com/member/publisher/login.cj', { waitUntil: 'domcontentloaded' });
 
-    try {
-      const emailInput = await page.waitForSelector('input[type="email"], #username', { timeout: 10000 });
-      if (emailInput) {
-        await emailInput.fill('sapegin.oleg@gmail.com');
-      }
-    } catch {}
-
-    console.log('Окно открыто. Пожалуйста, введите пароль и пройдите проверку в открывшемся окне Chrome...');
+    console.log('Окно открыто. Войдите в CJ вручную и пройдите требуемые проверки в открывшемся окне Chrome...');
 
     await page.waitForURL(url => url.toString().includes('members.cj.com') && !url.toString().includes('login') && !url.toString().includes('signin.cj.com'), { timeout: 300000 });
 
