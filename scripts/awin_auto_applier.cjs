@@ -160,8 +160,8 @@ async function runAwinAutoApplier() {
           try {
             await page.goto(opp.joinUrl, { waitUntil: 'domcontentloaded', timeout: 25000 }).catch(() => {});
             await page.waitForTimeout(2500);
-            const btn = page.locator('button:has-text("Join"), a:has-text("Join")').first();
-            if (await btn.isVisible({ timeout: 3000 }).catch(() => false)) {
+            const btn = page.locator('button:has-text("Join Programme"), button:has-text("Join"), a:has-text("Join Programme"), a:has-text("Join"), button:has-text("Apply"), [data-testid*="join"]').first();
+            if (await btn.isVisible({ timeout: 4000 }).catch(() => false)) {
               await btn.click();
               await page.waitForTimeout(1500);
               const confirmBtn = page.locator('button:has-text("Join Programme"), button:has-text("Confirm"), button:has-text("Submit"), button:has-text("Accept")').first();
@@ -172,7 +172,8 @@ async function runAwinAutoApplier() {
               appliedCount++;
               log(`⭐ Applied to ${opp.name} (#${appliedCount})`);
             } else {
-              log(`ℹ️ No Join button for ${opp.name} (url: ${page.url()})`);
+              const title = await page.title().catch(() => '');
+              log(`ℹ️ No Join button for ${opp.name} (url: ${page.url()}, title: ${title})`);
             }
           } catch (e) {
             log(`Warning applying to ${opp.name}: ${e.message}`);
