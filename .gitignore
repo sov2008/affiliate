@@ -86,3 +86,10 @@ artifacts_admitad/*.png
 
 data/*.db*
 deals-portal/data/*.db*
+
+# Runtime CPA states & generated build manifests
+artifacts_admitad/ai_onboarded_programs.json
+artifacts_admitad/cj_applied_history.json
+artifacts_admitad/promoradar_sync_state.json
+artifacts_awin/awin_sync_state.json
+deals-portal/src/data/logoManifest.json

@@ -1,0 +1,27 @@
+{
+  "cj": {
+    "acceptAndApplyButtons": [
+      "button:has-text('Accept and Apply')",
+      "button:has-text('Apply to Program')",
+      "a:has-text('Join Program')",
+      "[data-testid='apply-button']"
+    ]
+  },
+  "admitad": {
+    "joinButtons": [
+      "button:has-text('Join')",
+      "button:has-text('Подключиться')",
+      "a.btn-connect",
+      "[ng-click*='connectWebsite']"
+    ]
+  },
+  "awin": {
+    "joinButtons": [
+      "button:has-text('Join Programme')",
+      "button:has-text('Join')",
+      "a:has-text('Join Programme')",
+      "[data-testid='join-programme-btn']"
+    ]
+  }
+}
+
