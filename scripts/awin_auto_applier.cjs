@@ -154,7 +154,7 @@ async function runAwinAutoApplier() {
     if (joinBtnCount === 0) {
       const oppsFile = path.join(__dirname, 'awin_top_opportunities.json');
       if (fs.existsSync(oppsFile)) {
-        const opps = JSON.parse(fs.readFileSync(oppsFile, 'utf8')).slice(0, 15);
+        const opps = JSON.parse(fs.readFileSync(oppsFile, 'utf8')).slice(0, 100);
         log(`📋 Applying via ${opps.length} direct profile URLs from awin_top_opportunities.json...`);
         for (const opp of opps) {
           try {
