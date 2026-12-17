@@ -88,6 +88,27 @@ const storeDeals = rawStoreDeals.filter(d => isOfferActive(d)).map(d => {
   return bHasNumber - aHasNumber;
 });
 
+if (!isRemovedLegacyRoute && !isUnknownStoreRoute && storeDeals.length === 0 && storeAffiliateUrl) {
+  storeDeals.push({
+    id: `partner-offer-${storeCanonicalSlug}`,
+    storeSlug: storeCanonicalSlug,
+    storeName: storeCleanBrand,
+    storeCategory: store.category || 'Shopping & Deals',
+    discountBadge: 'PARTNER OFFER',
+    badge: 'PARTNER OFFER',
+    title: `Official ${storeCleanBrand} Store & Partner Offers`,
+    description: store.description || `Visit the official ${storeCleanBrand} store for current promotions, seasonal savings, and direct partner offers.`,
+    code: '',
+    isExclusive: false,
+    isVerified: true,
+    expiryDate: `${currentYear}-12-31`,
+    isEvergreen: true,
+    affiliateUrl: storeAffiliateUrl,
+    cleanBrand: storeCleanBrand,
+    cleanDomain: storeCleanDomain
+  } as any);
+}
+
 const storeIndexable = isIndexableStore(store, storeDeals);
 const codesCount = storeDeals.filter(d => isRealPromoCode(d.code)).length;
 const dealsCount = storeDeals.filter(d => !isRealPromoCode(d.code)).length;
