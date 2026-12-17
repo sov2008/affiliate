@@ -890,31 +890,48 @@ const homeSchemas = [
       </div>
     </section>
 
-    <!-- Brand Directory Ticker (Mistral AI Grid Style) -->
+    <!-- Brand Directory Ticker (Smooth Physics Marquee) -->
     <section class="border-y border-white/10 bg-[#0a0b0f] overflow-x-hidden">
-      <div class="relative w-full overflow-hidden">
-        <div class="flex w-max animate-mistral-marquee hover:[animation-play-state:paused]">
+      <div
+        id="partnerBrandsViewport"
+        class="relative w-full overflow-hidden select-none cursor-grab active:cursor-grabbing"
+        style="touch-action: pan-y; mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);"
+      >
+        <div
+          id="partnerBrandsTrack"
+          class="flex items-center w-max gap-10 sm:gap-14 px-8 py-8"
+          style="will-change: transform;"
+        >
           {[...deduplicatedTickerStores.slice(0, 18), ...deduplicatedTickerStores.slice(0, 18)].map(store => {
             const googleFav = store.domain ? `https://www.google.com/s2/favicons?domain=${store.domain}&sz=64` : "";
             const localLogo = resolveLocalLogo(store.slug);
+            const isOpaqueBadge = /^(booking-com|bulk)$/i.test(store.slug);
+            const isWordmarkOnly = /^bulk$/i.test(store.slug);
+            const logoFilterClass = isOpaqueBadge
+              ? "grayscale contrast-125 brightness-110 opacity-80 transition-all duration-300 group-hover:grayscale-0 group-hover:contrast-100 group-hover:brightness-100 group-hover:opacity-100"
+              : "grayscale brightness-0 invert opacity-80 transition-all duration-300 group-hover:grayscale-0 group-hover:brightness-100 group-hover:invert-0 group-hover:opacity-100";
             return (
               <a
                 href={`${base}/stores/${store.slug}/`}
                 data-filter-store={store.cleanName}
-                class="group min-w-[190px] sm:min-w-[220px] h-[100px] sm:h-[110px] flex items-center justify-center gap-3 border-r border-white/10 px-6 shrink-0 hover:bg-white/[0.03] transition-colors"
+                draggable="false"
+                class="group flex items-center justify-center gap-3 shrink-0 py-2 transition-opacity"
               >
                 <img
                   src={localLogo}
-                  alt=""
-                  width="28"
-                  height="28"
-                  class="h-7 w-7 object-contain shrink-0 grayscale brightness-0 invert opacity-75 transition-all duration-300 group-hover:grayscale-0 group-hover:brightness-100 group-hover:invert-0 group-hover:opacity-100"
+                  alt={store.cleanName}
+                  width="36"
+                  height="36"
+                  draggable="false"
+                  class={`${isWordmarkOnly ? "h-10 max-w-[120px] w-auto" : "h-9 w-9"} object-contain shrink-0 pointer-events-none ${logoFilterClass}`}
                   loading="lazy"
                   data-fallback-google={googleFav}
                 />
-                <span class="text-sm font-medium tracking-tight text-white/75 group-hover:text-white transition-colors whitespace-nowrap">
-                  {store.cleanName}
-                </span>
+                {!isWordmarkOnly && (
+                  <span class="text-base sm:text-lg font-semibold tracking-tight text-white/80 group-hover:text-white transition-colors whitespace-nowrap">
+                    {store.cleanName}
+                  </span>
+                )}
               </a>
             );
           })}
@@ -935,15 +952,135 @@ const homeSchemas = [
       </div>
     </section>
 
-    <style>
-      @keyframes mistral-marquee {
-        0% { transform: translateX(0); }
-        100% { transform: translateX(-50%); }
-      }
-      .animate-mistral-marquee {
-        animation: mistral-marquee 45s linear infinite;
-      }
-    </style>
+    <script>
+      (() => {
+        const viewport = document.getElementById('partnerBrandsViewport');
+        const track = document.getElementById('partnerBrandsTrack');
+        if (!viewport || !track) return;
+
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const BASE_SPEED = prefersReducedMotion ? 0 : -0.65; // px per frame (~39px/s at 60fps)
+        const DAMPING = 0.08;
+        const INERTIA_FRICTION = 0.94;
+
+        let x = 0;
+        let currentVelocity = BASE_SPEED;
+        let targetVelocity = BASE_SPEED;
+        let isHovered = false;
+        let isDragging = false;
+        let hasDragged = false;
+        let startX = 0;
+        let lastX = 0;
+        let lastTime = 0;
+        let dragVelocity = 0;
+        let wheelVelocity = 0;
+
+        function getHalfWidth() {
+          return track.scrollWidth / 2;
+        }
+
+        function wrapPosition() {
+          const half = getHalfWidth();
+          if (half <= 0) return;
+          if (x <= -half) x += half;
+          if (x > 0) x -= half;
+        }
+
+        viewport.addEventListener('pointerenter', () => {
+          isHovered = true;
+          targetVelocity = 0;
+        });
+
+        viewport.addEventListener('pointerleave', () => {
+          isHovered = false;
+          if (!isDragging) {
+            targetVelocity = BASE_SPEED;
+          }
+        });
+
+        viewport.addEventListener('pointerdown', (e) => {
+          if (e.button !== 0 && e.pointerType === 'mouse') return;
+          isDragging = true;
+          hasDragged = false;
+          startX = e.clientX;
+          lastX = e.clientX;
+          lastTime = performance.now();
+          dragVelocity = 0;
+          wheelVelocity = 0;
+          viewport.setPointerCapture(e.pointerId);
+        });
+
+        viewport.addEventListener('pointermove', (e) => {
+          if (!isDragging) return;
+          const now = performance.now();
+          const dx = e.clientX - lastX;
+          const dt = Math.max(now - lastTime, 1);
+
+          if (Math.abs(e.clientX - startX) > 5) {
+            hasDragged = true;
+          }
+
+          x += dx;
+          wrapPosition();
+          dragVelocity = (dx / dt) * 16.67; // normalize to ~60fps frame
+          lastX = e.clientX;
+          lastTime = now;
+        });
+
+        function endDrag(e) {
+          if (!isDragging) return;
+          isDragging = false;
+          try {
+            if (viewport.hasPointerCapture(e.pointerId)) {
+              viewport.releasePointerCapture(e.pointerId);
+            }
+          } catch {}
+          currentVelocity = Math.max(-28, Math.min(28, dragVelocity));
+          targetVelocity = isHovered ? 0 : BASE_SPEED;
+        }
+
+        viewport.addEventListener('pointerup', endDrag);
+        viewport.addEventListener('pointercancel', endDrag);
+
+        viewport.addEventListener('click', (e) => {
+          if (hasDragged) {
+            e.preventDefault();
+            e.stopPropagation();
+            hasDragged = false;
+          }
+        }, true);
+
+        viewport.addEventListener('wheel', (e) => {
+          const isHorizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+          if (isHorizontal || e.shiftKey) {
+            e.preventDefault();
+            const delta = isHorizontal ? e.deltaX : e.deltaY;
+            wheelVelocity -= delta * 0.18;
+            wheelVelocity = Math.max(-24, Math.min(24, wheelVelocity));
+          }
+        }, { passive: false });
+
+        function tick() {
+          if (!isDragging) {
+            if (Math.abs(wheelVelocity) > 0.05) {
+              x += wheelVelocity;
+              wheelVelocity *= INERTIA_FRICTION;
+            } else {
+              wheelVelocity = 0;
+            }
+
+            currentVelocity += (targetVelocity - currentVelocity) * DAMPING;
+            x += currentVelocity;
+            wrapPosition();
+          }
+
+          track.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
+          requestAnimationFrame(tick);
+        }
+
+        requestAnimationFrame(tick);
+      })();
+    </script>
 
     <!-- Consolidated Curated Spotlight (Pill Tabs: Expiring Soon, In-Stock Gear, Seasonal, Software) -->
     <CuratedSpotlightSection endingSoonDeals={endingSoonDeals} />
