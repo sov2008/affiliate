@@ -86,6 +86,18 @@ const { measurementId = 'G-ZKTJYVZEPT' } = Astro.props;
       }
     }
 
+    // Track direct outbound affiliate clicks (/go/ or rel="sponsored")
+    document.addEventListener('click', function(e) {
+      var target = e.target && e.target.closest ? e.target.closest('a[href*="/go/"], a[rel*="sponsored"]') : null;
+      if (!target) return;
+      var href = target.getAttribute('href') || '';
+      trackEvent('affiliate_click', {
+        event_category: 'Conversion',
+        event_label: target.getAttribute('data-store') || target.textContent.trim().slice(0, 60) || href,
+        link_url: href
+      });
+    }, true);
+
     // Listen to custom window events from coupon-modal.js & deal cards
     window.addEventListener('promoradar_deal_revealed', function(e) {
       var d = e.detail || {};
