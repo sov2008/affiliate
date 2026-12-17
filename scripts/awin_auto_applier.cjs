@@ -154,27 +154,33 @@ async function runAwinAutoApplier() {
     if (joinBtnCount === 0) {
       const oppsFile = path.join(__dirname, 'awin_top_opportunities.json');
       if (fs.existsSync(oppsFile)) {
-        const opps = JSON.parse(fs.readFileSync(oppsFile, 'utf8')).slice(0, 100);
+        const opps = JSON.parse(fs.readFileSync(oppsFile, 'utf8')).slice(0, 20);
         log(`📋 Applying via ${opps.length} direct profile URLs from awin_top_opportunities.json...`);
         for (const opp of opps) {
           try {
             const targetUrl = String(opp.joinUrl || '').replace(/\/awin\/publisher\/\d+\/advertiser\/(\d+)\/profile/, '/merchant-profile/$1');
             await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 25000 }).catch(() => {});
             await page.waitForTimeout(2500);
-            const btn = page.locator('button:has-text("Join Programme"), button:has-text("Join"), a:has-text("Join Programme"), a:has-text("Join"), button:has-text("Apply"), [data-testid*="join"]').first();
+            const btn = page.locator('button:has-text("Join Programme"):not(:has-text("Sign-up")), a:has-text("Join Programme"):not(:has-text("Sign-up")), button:has-text("Apply")').first();
             if (await btn.isVisible({ timeout: 4000 }).catch(() => false)) {
               await btn.click();
               await page.waitForTimeout(1500);
+              if (page.url().includes('publisher-signup')) {
+                log(`⚠️ Redirected to publisher-signup for ${opp.name} — skipping (not logged in on merchant-profile).`);
+                continue;
+              }
               const confirmBtn = page.locator('button:has-text("Join Programme"), button:has-text("Confirm"), button:has-text("Submit"), button:has-text("Accept")').first();
               if (await confirmBtn.isVisible({ timeout: 2500 }).catch(() => false)) {
                 await confirmBtn.click();
                 await page.waitForTimeout(1500);
+                appliedCount++;
+                log(`⭐ Applied to ${opp.name} (#${appliedCount})`);
+              } else {
+                log(`ℹ️ Confirm button not found for ${opp.name} after clicking Join.`);
               }
-              appliedCount++;
-              log(`⭐ Applied to ${opp.name} (#${appliedCount})`);
             } else {
               const title = await page.title().catch(() => '');
-              log(`ℹ️ No Join button for ${opp.name} (url: ${page.url()}, title: ${title})`);
+              log(`ℹ️ No authenticated Join button for ${opp.name} (url: ${page.url()}, title: ${title})`);
             }
           } catch (e) {
             log(`Warning applying to ${opp.name}: ${e.message}`);
