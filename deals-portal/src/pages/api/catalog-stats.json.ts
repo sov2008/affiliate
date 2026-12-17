@@ -1,18 +1,13 @@
 import type { APIRoute } from 'astro';
 import { STORES_DATA, COUPONS_DATA } from '../../data/couponsData';
-import { buildCleanCatalog } from '../../utils/merchantIdentity';
-import { isOfferActive } from '../../utils/offerFilters';
 
 export const prerender = false;
 
 export const GET: APIRoute = async () => {
-  const { cleanStores } = buildCleanCatalog(STORES_DATA, COUPONS_DATA);
-  const activeOffers = COUPONS_DATA.filter((offer) => isOfferActive(offer));
-
   return new Response(
     JSON.stringify({
-      storesCount: cleanStores.length,
-      offersCount: activeOffers.length,
+      storesCount: STORES_DATA.length,
+      offersCount: COUPONS_DATA.length,
       updatedAt: new Date().toISOString()
     }),
     {
@@ -24,4 +19,3 @@ export const GET: APIRoute = async () => {
     }
   );
 };
-
