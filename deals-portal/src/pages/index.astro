@@ -890,47 +890,60 @@ const homeSchemas = [
       </div>
     </section>
 
-    <!-- Brand Directory Ticker (Clean Normalized Brands) -->
-    <div class="border-y border-slate-200/40 dark:border-slate-800/60 bg-slate-950/40 backdrop-blur-md py-4 transition-colors overflow-hidden">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-2.5">
-        <!-- Full-width infinite running ticker track -->
-        <div class="relative w-full overflow-hidden mask-fade-edges">
-          <div class="flex items-center gap-3 overflow-x-hidden no-scrollbar py-1" id="heroStoreTicker" style="will-change: scroll-position;">
-            {deduplicatedTickerStores.slice(0, 18).map(store => {
-              const googleFav = store.domain ? `https://www.google.com/s2/favicons?domain=${store.domain}&sz=64` : '';
-              const localLogo = resolveLocalLogo(store.slug);
-              return (
-                <div class="brand-ticker-slot">
-                  <a
-                    href={`${base}/stores/${store.slug}/`}
-                    data-filter-store={store.cleanName}
-                    class="brand-ticker-item shrink-0 text-xs sm:text-sm font-semibold bg-transparent border-0 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition cursor-pointer inline-flex items-center gap-2"
-                  >
-                    <img
-                      src={localLogo} alt="" width="36" height="36" class="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0 bg-transparent transition-transform duration-200 brand-logo-dresscode"
-                      loading="lazy"
-                      data-fallback-google={googleFav}
-                    />
-                    <span class="brand-name-text whitespace-nowrap font-medium">{store.cleanName}</span>
-                  </a>
-                </div>
-              );
-            })}
-          </div>
+    <!-- Brand Directory Ticker (Mistral AI Grid Style) -->
+    <section class="border-y border-white/10 bg-[#0a0b0f] overflow-x-hidden">
+      <div class="relative w-full overflow-hidden">
+        <div class="flex w-max animate-mistral-marquee hover:[animation-play-state:paused]">
+          {[...deduplicatedTickerStores.slice(0, 18), ...deduplicatedTickerStores.slice(0, 18)].map(store => {
+            const googleFav = store.domain ? `https://www.google.com/s2/favicons?domain=${store.domain}&sz=64` : "";
+            const localLogo = resolveLocalLogo(store.slug);
+            return (
+              <a
+                href={`${base}/stores/${store.slug}/`}
+                data-filter-store={store.cleanName}
+                class="group min-w-[190px] sm:min-w-[220px] h-[100px] sm:h-[110px] flex items-center justify-center gap-3 border-r border-white/10 px-6 shrink-0 hover:bg-white/[0.03] transition-colors"
+              >
+                <img
+                  src={localLogo}
+                  alt=""
+                  width="28"
+                  height="28"
+                  class="h-7 w-7 object-contain shrink-0 grayscale brightness-0 invert opacity-75 transition-all duration-300 group-hover:grayscale-0 group-hover:brightness-100 group-hover:invert-0 group-hover:opacity-100"
+                  loading="lazy"
+                  data-fallback-google={googleFav}
+                />
+                <span class="text-sm font-medium tracking-tight text-white/75 group-hover:text-white transition-colors whitespace-nowrap">
+                  {store.cleanName}
+                </span>
+              </a>
+            );
+          })}
         </div>
+      </div>
 
-        <!-- Sub-ticker navigation & direct catalog link -->
-        <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-600 dark:text-slate-300 px-1 pt-0.5 border-t border-slate-200/40 dark:border-slate-800/40">
-          <span class="font-medium text-[11px] sm:text-xs text-slate-600 dark:text-slate-600 dark:text-slate-300">
+      <!-- Sub-ticker navigation & direct catalog link -->
+      <div class="border-t border-white/10 bg-[#0a0b0f]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+          <span class="text-xs uppercase tracking-wider text-white/50 font-medium">
             Official Partner Brands
           </span>
-          <a href={`${base}/stores/`} class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 whitespace-nowrap inline-flex items-center gap-1">
+          <a href={`${base}/stores/`} class="text-xs uppercase tracking-wider text-white/50 hover:text-white transition-colors shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 font-medium">
             <span>View All {uniqueCleanStoresList.length} Stores</span>
             <span>→</span>
           </a>
         </div>
       </div>
-    </div>
+    </section>
+
+    <style>
+      @keyframes mistral-marquee {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+      }
+      .animate-mistral-marquee {
+        animation: mistral-marquee 45s linear infinite;
+      }
+    </style>
 
     <!-- Consolidated Curated Spotlight (Pill Tabs: Expiring Soon, In-Stock Gear, Seasonal, Software) -->
     <CuratedSpotlightSection endingSoonDeals={endingSoonDeals} />
