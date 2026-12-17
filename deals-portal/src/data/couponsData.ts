@@ -1,5 +1,5 @@
 // Auto-generated unified catalog for PromoRadar
-// Generated on: 2026-12-17T10:43:54.717Z
+// Generated on: 2026-12-17T12:47:48.069Z
 
 export interface Store {
   slug: string;
@@ -141255,5 +141255,23 @@ export const COUPONS_DATA: Coupon[] = [
     "affiliateUrl": "https://rzekl.com/g/9woi9qk14ffa9e3fd87816525dc3e8/?i=3",
     "storeLogoText": "ALIEXPRESS -",
     "terms": "Enter SNNWE02 at checkout and review the merchant page for offer eligibility."
+  },
+  {
+    "id": "net_973500",
+    "storeSlug": "intertop",
+    "storeName": "INTERTOP",
+    "storeCategory": "E-Commerce & Wholesale",
+    "discountBadge": "50% OFF",
+    "title": "Розпродаж до -50% на взуття",
+    "description": "Explore INTERTOP's listed 50% OFF offer. Check the merchant page for eligibility and redemption details before checkout.",
+    "code": "",
+    "isExclusive": false,
+    "isVerified": true,
+    "expiryDate": "2027-03-15",
+    "status": "active",
+    "type": "deal",
+    "affiliateUrl": "https://dkfrh.com/g/mhmapkh3blfa9e3fd878b9f189b651/?i=3",
+    "storeLogoText": "INTERTOP",
+    "terms": "Review the merchant page for offer eligibility and redemption instructions."
   }
 ];
