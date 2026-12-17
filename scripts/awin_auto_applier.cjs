@@ -158,7 +158,8 @@ async function runAwinAutoApplier() {
         log(`📋 Applying via ${opps.length} direct profile URLs from awin_top_opportunities.json...`);
         for (const opp of opps) {
           try {
-            await page.goto(opp.joinUrl, { waitUntil: 'domcontentloaded', timeout: 25000 }).catch(() => {});
+            const targetUrl = String(opp.joinUrl || '').replace(/\/awin\/publisher\/\d+\/advertiser\/(\d+)\/profile/, '/merchant-profile/$1');
+            await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 25000 }).catch(() => {});
             await page.waitForTimeout(2500);
             const btn = page.locator('button:has-text("Join Programme"), button:has-text("Join"), a:has-text("Join Programme"), a:has-text("Join"), button:has-text("Apply"), [data-testid*="join"]').first();
             if (await btn.isVisible({ timeout: 4000 }).catch(() => false)) {

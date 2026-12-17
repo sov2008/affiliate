@@ -75,7 +75,7 @@ async function runAwinSyncCycle() {
           name: p.name,
           region: p.primaryRegion?.countryCode,
           url: p.displayUrl,
-          joinUrl: `https://ui.awin.com/awin/publisher/${AWIN_PUBLISHER_ID}/advertiser/${p.id}/profile`
+          joinUrl: `https://ui.awin.com/merchant-profile/${p.id}`
         }));
       fs.writeFileSync(OPPS_PATH, JSON.stringify(topOpps, null, 2));
       for (const o of topOpps) checkedIds.add(o.id);
