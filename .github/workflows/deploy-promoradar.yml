@@ -41,7 +41,7 @@ jobs:
           cp -r deals-portal/dist/* /tmp/promoradar-pkg/
           cp deals-portal/package.json deals-portal/package-lock.json /tmp/promoradar-pkg/
           mkdir -p /tmp/promoradar-pkg/scripts /tmp/promoradar-pkg/ops-lib
-          cp scripts/ops_collect.mjs /tmp/promoradar-pkg/scripts/
+          cp scripts/ops_collect.mjs scripts/deploy_atomic.sh /tmp/promoradar-pkg/scripts/
           cp -r deals-portal/src/lib/ops/* /tmp/promoradar-pkg/ops-lib/
           tar -czf dist-release.tar.gz -C /tmp/promoradar-pkg .
 
@@ -62,8 +62,9 @@ jobs:
           key: ${{ secrets.DEPLOY_SSH_KEY }}
           script: |
             git -C /var/www/affiliate pull --ff-only origin promoradar-portal || true
-            chmod +x /var/www/affiliate/scripts/deploy_atomic.sh
-            bash /var/www/affiliate/scripts/deploy_atomic.sh --from-artifact /tmp/promoradar-releases/dist-release.tar.gz --sha "${{ github.sha }}"
+            tar -xzf /tmp/promoradar-releases/dist-release.tar.gz -O ./scripts/deploy_atomic.sh > /tmp/deploy_atomic.sh
+            chmod +x /tmp/deploy_atomic.sh
+            bash /tmp/deploy_atomic.sh --from-artifact /tmp/promoradar-releases/dist-release.tar.gz --sha "${{ github.sha }}"
 
       - name: Post-deploy smoke test
         env:
