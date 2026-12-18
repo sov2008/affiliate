@@ -36,7 +36,14 @@ jobs:
         run: npm run build
 
       - name: Package dist artifact
-        run: tar -czf dist-release.tar.gz -C deals-portal dist
+        run: |
+          rm -rf /tmp/promoradar-pkg && mkdir -p /tmp/promoradar-pkg
+          cp -r deals-portal/dist/* /tmp/promoradar-pkg/
+          cp deals-portal/package.json deals-portal/package-lock.json /tmp/promoradar-pkg/
+          mkdir -p /tmp/promoradar-pkg/scripts /tmp/promoradar-pkg/ops-lib
+          cp scripts/ops_collect.mjs /tmp/promoradar-pkg/scripts/
+          cp -r deals-portal/src/lib/ops/* /tmp/promoradar-pkg/ops-lib/
+          tar -czf dist-release.tar.gz -C /tmp/promoradar-pkg .
 
       - name: Upload artifact to Contabo
         uses: appleboy/scp-action@v0.1.7
@@ -72,3 +79,13 @@ jobs:
           [ "$CODE_OPS" = "401" ]
           [ "$CODE_API_NOAUTH" = "401" ]
           [ "$CODE_API_AUTH" = "200" ]
+
+      - name: Auto-rollback on smoke test failure
+        if: failure()
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          script: |
+            bash /var/www/affiliate/scripts/deploy_atomic.sh --rollback

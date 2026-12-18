@@ -65,12 +65,30 @@ RELEASE_DIR="${RELEASES_DIR}/rel_${UTC_TS}_${SHORT_SHA}"
 mkdir -p "${RELEASE_DIR}"
 
 echo "==> Extracting artifact into ${RELEASE_DIR}..."
-tar -xzf "${ARTIFACT_PATH}" -C "${RELEASE_DIR}" --strip-components=1
+tar -xzf "${ARTIFACT_PATH}" -C "${RELEASE_DIR}"
 
 if [[ ! -f "${RELEASE_DIR}/server/entry.mjs" ]]; then
   echo "ERROR: server/entry.mjs missing in ${RELEASE_DIR}"
   rm -rf "${RELEASE_DIR}"
   exit 1
+fi
+
+CACHE_DIR="${SHARED_DIR}/node_modules_cache"
+LOCK_SHA_FILE="${SHARED_DIR}/package-lock.sha256"
+if [[ -f "${RELEASE_DIR}/package-lock.json" ]]; then
+  NEW_SHA="$(sha256sum "${RELEASE_DIR}/package-lock.json" | awk '{print $1}')"
+  OLD_SHA="$(cat "${LOCK_SHA_FILE}" 2>/dev/null || true)"
+  if [[ ! -d "${CACHE_DIR}/node_modules" || "${NEW_SHA}" != "${OLD_SHA}" ]]; then
+    echo "==> Updating shared production node_modules cache..."
+    rm -rf "${CACHE_DIR}"
+    mkdir -p "${CACHE_DIR}"
+    cp "${RELEASE_DIR}/package.json" "${RELEASE_DIR}/package-lock.json" "${CACHE_DIR}/"
+    npm --prefix "${CACHE_DIR}" ci --omit=dev --no-audit --no-fund
+    echo "${NEW_SHA}" > "${LOCK_SHA_FILE}"
+  fi
+  ln -sfn "${CACHE_DIR}/node_modules" "${RELEASE_DIR}/node_modules"
+elif [[ -d "${APP_ROOT}/deals-portal/node_modules" ]]; then
+  ln -sfn "${APP_ROOT}/deals-portal/node_modules" "${RELEASE_DIR}/node_modules"
 fi
 
 if [[ -L "${SSR_LINK}" ]]; then
@@ -88,6 +106,23 @@ else
   HOST=127.0.0.1 PORT="${PORT}" pm2 start "${SSR_LINK}/server/entry.mjs" --name "${PM2_APP}" --cwd "${SSR_LINK}" --node-args="--env-file=${APP_ROOT}/.env"
 fi
 pm2 save
+
+echo "==> Verifying local SSR health on 127.0.0.1:${PORT}..."
+HEALTH_OK=0
+for i in $(seq 1 15); do
+  CODE=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:${PORT}/api/ops-dashboard.json" || true)
+  if [[ "${CODE}" == "401" ]]; then
+    HEALTH_OK=1
+    break
+  fi
+  sleep 1
+done
+
+if [[ "${HEALTH_OK}" -ne 1 ]]; then
+  echo "ERROR: Local SSR health-check failed (last HTTP=${CODE}). Rolling back..."
+  bash "$0" --rollback || true
+  exit 1
+fi
 
 echo "==> Cleaning up old releases (keeping last 5)..."
 cd "${RELEASES_DIR}"
