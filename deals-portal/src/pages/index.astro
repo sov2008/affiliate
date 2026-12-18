@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import BrandLogo from '../components/BrandLogo.astro';
 import CuratedSpotlightSection from '../components/CuratedSpotlightSection.astro';
 import PartnerBannerRotator from '../components/PartnerBannerRotator.astro';
+import SplitFlapDealsBoard from '../components/SplitFlapDealsBoard.astro';
 import homeRotatorBanners from '../data/homeRotatorBanners.json';
 import { cleanBrandName, normalizeDiscountBadge, extractSmartDiscountBadge, isJunkTestOffer, isOfferActive, isRealPromoCode, getOfferExpiryTimestamp, resolveMerchantIdentity, diversifyDealsFeed, getBrandGradient, getUniqueCleanStores, getCanonicalStoreSlug, resolveSmartCategory } from '../utils/dealNormalizer';
 import { getStoreAllowedRegions, detectDealLanguage } from '../utils/regionFilter';
@@ -12,6 +13,7 @@ import { COUPONS_DATA, STORES_DATA } from '../data/couponsData';
 import { STORE_DOMAINS_MAP } from '../data/storeDomains';
 import { resolveLocalLogo } from '../lib/logoResolver';
 import { cleanMerchantDisplayName, sanitizeDealDescription } from '../lib/sanitizeDealCopy';
+import { DEALS_PER_PAGE } from '../utils/dealPagination';
 import { Zap, ShieldCheck, Flame, Clock, BadgeCheck, LockOpen, Filter, ArrowUpRight, Globe, Shield, Gamepad2, Home, Shirt, Plane, Laptop, Car, Coffee, Package, Check, Handshake, Server, Sparkles, Glasses, HeartHandshake, GraduationCap, Baby, Heart } from 'lucide-astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -345,14 +347,14 @@ for (const key of sortedStoreKeys) {
 }
 
 let passIdx = 2;
-while (interleavedDeals.length < 24) {
+while (interleavedDeals.length < DEALS_PER_PAGE) {
   let added = false;
   for (const key of sortedStoreKeys) {
     const deals = storeBuckets.get(key)!;
     if (deals.length > passIdx) {
       interleavedDeals.push(deals[passIdx]);
       added = true;
-      if (interleavedDeals.length >= 24) break;
+      if (interleavedDeals.length >= DEALS_PER_PAGE) break;
     }
   }
   if (!added) break;
@@ -430,6 +432,51 @@ function getExpiryBadge(expiryDateStr: string, isEvergreen = false) {
   }
 }
 
+function cleanSplitBrand(name: string): string {
+  return cleanMerchantDisplayName(name)
+    .replace(/\s*\((US|UK|EU|CA|AU|DE|UA|WW|GLOBAL)\)\s*/gi, ' ')
+    .replace(/\b(US\s*\+|US\+|WW|GLOBAL|UK|EU|CA|AU|DE|UA|CPS|CPA|REVSHARE)\b/gi, ' ')
+    .replace(/[+\-|/]+$/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toUpperCase();
+}
+
+function normalizeSplitDiscount(raw: string): string | null {
+  const s = String(raw || '').replace(/[()]/g, '').trim();
+  if (!s || /^(SPECIAL DEAL|HOT DEAL|PROMO|DEAL|SALE|FREE SHIPPING)$/i.test(s)) return null;
+  const pctMatch = s.match(/(\d+(?:\.\d+)?)\s*%/);
+  if (pctMatch) {
+    const val = Math.round(Number(pctMatch[1]));
+    if (val < 5 || val > 99) return null;
+    const out = `-${val}%`;
+    return out.length <= 4 ? out : null;
+  }
+  const curMatch = s.match(/([$€£])\s*(\d+(?:\.\d+)?)/);
+  if (curMatch) {
+    const val = Math.round(Number(curMatch[2]));
+    if (val < 5 || val > 99) return null;
+    const out = `-${curMatch[1]}${val}`;
+    return out.length <= 4 ? out : null;
+  }
+  return null;
+}
+
+const BANNED_SPLIT_WORDS = new Set(['LATEST', 'DEALS', 'OFFERS', 'HOME', 'SHOP', 'STORE', 'SALE', 'PROMO', 'NEW']);
+const splitFlapItems: Array<[string, string, string]> = [];
+const seenSplitBrands = new Set<string>();
+for (const d of activeCouponsData) {
+  const slug = getCanonicalStoreSlug(d.storeSlug || d.storeName);
+  const brand = cleanSplitBrand(d.storeName);
+  if (!slug || !brand || brand.length > 9 || BANNED_SPLIT_WORDS.has(brand) || seenSplitBrands.has(brand)) continue;
+  const rawDisc = extractSmartDiscountBadge(d.title, d.discountBadge) || d.discountBadge || '';
+  const cleanDisc = normalizeSplitDiscount(rawDisc);
+  if (!cleanDisc) continue;
+  seenSplitBrands.add(brand);
+  splitFlapItems.push([brand, cleanDisc, `${base}/stores/${slug}/`]);
+  if (splitFlapItems.length >= 160) break;
+}
+
 const homeFaqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -490,7 +537,7 @@ const homeSchemas = [
     "mainEntity": {
       "@type": "ItemList",
       "numberOfItems": interleavedDeals.length,
-      "itemListElement": interleavedDeals.slice(0, 24).map((deal, idx) => ({
+      "itemListElement": interleavedDeals.slice(0, DEALS_PER_PAGE).map((deal, idx) => ({
         "@type": "ListItem",
         "position": idx + 1,
         "name": deal.title,
@@ -724,55 +771,8 @@ const homeSchemas = [
                 </div>
               </form>
 
-              <!-- Clean Trending Tags as Text Links -->
-              <div id="heroTrendingRow" class="hero-stagger-item flex flex-wrap items-center gap-2 pt-1 text-xs">
-                <span id="trendingPrefix" class="text-slate-600 dark:text-slate-300 font-medium">Trending:</span>
-                <button type="button" data-chip="Abelssoft" class="trending-chip text-slate-500 dark:text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition font-medium cursor-pointer">Abelssoft (-50%)</button>
-                <span class="text-slate-300 dark:text-slate-700">•</span>
-                <button type="button" data-chip="Touch UA" class="trending-chip text-slate-500 dark:text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition font-medium cursor-pointer">Touch UA (-30%)</button>
-                <span class="text-slate-300 dark:text-slate-700">•</span>
-                <button type="button" data-chip="Alibaba" class="trending-chip text-slate-500 dark:text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition font-medium cursor-pointer">Alibaba (-$20)</button>
-                <span class="text-slate-300 dark:text-slate-700">•</span>
-                <button type="button" data-chip="ExpressVPN" class="trending-chip text-slate-500 dark:text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition font-medium cursor-pointer">ExpressVPN (-81%)</button>
-              </div>
             </div>
-
-            <!-- Borderless Trust Metrics Strip (Centered with Lucide SVG Icons) -->
-            <div id="heroTrustStrip" class="hero-stagger-item flex flex-wrap sm:flex-nowrap items-center justify-center gap-4 sm:gap-6 pt-3 max-w-2xl mx-auto border-t border-slate-200/40 dark:border-white/5">
-              <div class="hero-trust-badge flex items-center gap-2.5">
-                <span class="w-6 h-6 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
-                  <Check class="w-3.5 h-3.5 stroke-[2.5]" />
-                </span>
-                <div class="min-w-0 text-left">
-                  <div class="text-xs font-bold text-slate-900 dark:text-slate-200 whitespace-nowrap">Current Partner Offers</div>
-                  <div class="text-[11px] text-slate-600 dark:text-slate-600 dark:text-slate-300">Terms from network feeds</div>
-                </div>
-              </div>
-
-              <div class="hero-trust-divider hidden sm:block w-px h-6 bg-slate-200/60 dark:bg-white/10 shrink-0"></div>
-
-              <div class="hero-trust-badge flex items-center gap-2.5">
-                <span class="w-6 h-6 rounded-full bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0">
-                  <Zap class="w-3.5 h-3.5 fill-amber-500/20" />
-                </span>
-                <div class="min-w-0 text-left">
-                  <div class="text-xs font-bold text-slate-900 dark:text-slate-200 whitespace-nowrap">Browse Without an Account</div>
-                  <div class="text-[11px] text-slate-600 dark:text-slate-600 dark:text-slate-300">Open offers directly</div>
-                </div>
-              </div>
-
-              <div class="hero-trust-divider hidden sm:block w-px h-6 bg-slate-200/60 dark:bg-white/10 shrink-0"></div>
-
-              <div class="hero-trust-badge flex items-center gap-2.5">
-                <span class="w-6 h-6 rounded-full bg-indigo-500/10 text-indigo-500 flex items-center justify-center shrink-0">
-                  <Handshake class="w-3.5 h-3.5" />
-                </span>
-                <div class="min-w-0 text-left">
-                  <div class="text-xs font-bold text-slate-900 dark:text-slate-200 whitespace-nowrap">Partner Links</div>
-                  <div class="text-[11px] text-slate-600 dark:text-slate-600 dark:text-slate-300">Tracked merchant links</div>
-                </div>
-              </div>
-            </div>
+            <SplitFlapDealsBoard items={splitFlapItems} />
           </div>
 
           <!-- Right Column (5 cols): Deal of the Day Card with Animated Rotation -->
@@ -891,18 +891,18 @@ const homeSchemas = [
     </section>
 
     <!-- Brand Directory Ticker (Seamless Physics Marquee) -->
-    <section class="mt-3 py-2 light-brands-strip dark:bg-transparent border-y border-slate-300/70 dark:border-white/10 overflow-x-hidden">
+    <section class="light-brands-strip dark:bg-transparent border-y border-slate-300/70 dark:border-white/10 overflow-x-hidden">
       <div
         id="partnerBrandsViewport"
-        class="relative w-full overflow-hidden select-none cursor-grab active:cursor-grabbing"
+        class="relative flex min-h-[4rem] w-full items-center overflow-hidden select-none cursor-grab active:cursor-grabbing"
         style="touch-action: pan-y; mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent); -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);"
       >
         <div
           id="partnerBrandsTrack"
-          class="flex items-center w-max gap-10 sm:gap-14 px-8 py-2"
-          style="will-change: transform;"
+          class="flex min-h-[5rem] items-center w-max gap-10 sm:gap-14 px-8 py-3"
+          style="will-change: transform; transform: translate3d(0, 0, 0);"
         >
-          {[...deduplicatedTickerStores.slice(0, 18), ...deduplicatedTickerStores.slice(0, 18)].map(store => {
+          {[...deduplicatedTickerStores.slice(0, 18), ...deduplicatedTickerStores.slice(0, 18)].map((store, idx) => {
             const googleFav = store.domain ? `https://www.google.com/s2/favicons?domain=${store.domain}&sz=64` : "";
             const localLogo = resolveLocalLogo(store.slug);
             const isOpaqueBadge = /^(booking-com|bulk)$/i.test(store.slug);
@@ -924,7 +924,7 @@ const homeSchemas = [
                   height="36"
                   draggable="false"
                   class={`${isWordmarkOnly ? "h-10 max-w-[120px] w-auto" : "h-9 w-9"} object-contain shrink-0 pointer-events-none ${logoFilterClass}`}
-                  loading="lazy"
+                  loading={idx < 8 ? "eager" : "lazy"}
                   data-fallback-google={googleFav}
                 />
                 {!isWordmarkOnly && (
@@ -1104,7 +1104,7 @@ const homeSchemas = [
         </div>
 
         <!-- Core Verticals Category Filter Row -->
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0 flex-1" id="catFilterRow">
+        <div class="flex flex-wrap items-center gap-2 min-w-0 flex-1" id="catFilterRow">
           <button type="button" data-cat="BLACK_FRIDAY" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-bold bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/30 transition cursor-pointer flex items-center gap-1.5"><Flame class="w-4 h-4" /><span>Black Friday Deals</span></button>
           <button type="button" data-cat="ALL" class="main-cat-btn is-active shrink-0 h-10 px-3.5 rounded-xl text-xs font-bold transition cursor-pointer inline-flex items-center">
             All Deals ({activeCouponsData.length})
@@ -1177,8 +1177,8 @@ const homeSchemas = [
       </div>
 
       <!-- Modern 4-Column Responsive Coupon Cards Grid -->
-      <div id="dealsGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 items-stretch" data-total-deals={interleavedDeals.length} data-loaded-page="1" data-total-pages={Math.ceil(interleavedDeals.length / 24)}>
-        {interleavedDeals.slice(0, 16).map((deal, idx) => {
+      <div id="dealsGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch" data-page-size={DEALS_PER_PAGE} data-total-deals={interleavedDeals.length} data-loaded-page="1" data-total-pages={Math.ceil(interleavedDeals.length / DEALS_PER_PAGE)}>
+        {interleavedDeals.slice(0, DEALS_PER_PAGE).map((deal, idx) => {
           const promoCode = isRealPromoCode(deal.code) ? deal.code : '';
           const isCode = Boolean(promoCode);
           const cleanName = cleanMerchantDisplayName(deal.cleanBrand);
@@ -1351,11 +1351,11 @@ const homeSchemas = [
         <!-- Progress Counter -->
         <div class="flex flex-col items-center gap-1.5">
           <span id="paginationProgressText" class="text-xs font-semibold text-slate-500 dark:text-slate-600 dark:text-slate-300">
-            Showing <strong class="text-slate-900 dark:text-white" id="paginationShowingCount">{Math.min(24, interleavedDeals.length)}</strong> of <strong class="text-slate-900 dark:text-white" id="paginationTotalCount">{interleavedDeals.length}</strong> verified offers
+            Showing <strong class="text-slate-900 dark:text-white" id="paginationShowingCount">{Math.min(DEALS_PER_PAGE, interleavedDeals.length)}</strong> of <strong class="text-slate-900 dark:text-white" id="paginationTotalCount">{interleavedDeals.length}</strong> verified offers
           </span>
           <span id="contextPaginationSummary" class="hidden text-xs font-semibold text-slate-500 dark:text-slate-300"></span>
           <div class="h-1.5 w-56 bg-slate-200/90 dark:bg-slate-800 rounded-full overflow-hidden shadow-inner">
-            <div id="paginationProgressBar" class="h-full bg-gradient-to-r from-indigo-500 to-indigo-600 transition-all duration-300" style={`width: ${Math.min(100, Math.round((Math.min(24, interleavedDeals.length) / Math.max(1, interleavedDeals.length)) * 100))}%;`}></div>
+            <div id="paginationProgressBar" class="h-full bg-gradient-to-r from-indigo-500 to-indigo-600 transition-all duration-300" style={`width: ${Math.min(100, Math.round((Math.min(DEALS_PER_PAGE, interleavedDeals.length) / Math.max(1, interleavedDeals.length)) * 100))}%;`}></div>
           </div>
         </div>
 
@@ -1367,9 +1367,9 @@ const homeSchemas = [
             id="loadMoreDealsBtn"
             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs sm:text-[13px] shadow-sm hover:shadow-md transition cursor-pointer"
           >
-            <span>Load Next 24 Deals</span>
+            <span>Load Next {DEALS_PER_PAGE} Deals</span>
             <span class="px-2 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-bold">
-              +{Math.max(0, interleavedDeals.length - 24)}
+              +{Math.max(0, interleavedDeals.length - DEALS_PER_PAGE)}
             </span>
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>

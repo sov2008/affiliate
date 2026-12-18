@@ -1,0 +1,415 @@
+---
+export type CompactSplitFlapItem = [string, string, string]; // [BRAND, DISCOUNT, HREF]
+
+interface Props {
+  items: CompactSplitFlapItem[];
+}
+
+const { items = [] } = Astro.props;
+const BRAND_SLOTS = 9;
+const DISC_SLOTS = 4;
+
+function padBrand(str: string): string[] {
+  const clean = str.trim().replace(/\s+/g, ' ').toUpperCase().slice(0, BRAND_SLOTS);
+  return Array.from({ length: BRAND_SLOTS }, (_, i) => clean[i] || ' ');
+}
+
+function padDiscount(str: string): string[] {
+  const clean = str.trim().toUpperCase().slice(0, DISC_SLOTS);
+  const padLeft = Math.max(0, DISC_SLOTS - clean.length);
+  return Array.from({ length: DISC_SLOTS }, (_, i) => (i < padLeft ? ' ' : clean[i - padLeft] || ' '));
+}
+
+const visibleInitial = items.slice(0, 16);
+---
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap"
+  rel="stylesheet"
+/>
+
+<div
+  id="splitFlapBoard"
+  class="w-full max-w-2xl mt-5"
+  data-items={JSON.stringify(items)}
+  aria-label="Trending Deals Split-Flap Board"
+>
+  <div
+    id="splitFlapGrid"
+    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-2"
+  >
+    {visibleInitial.map(([brand, discount, href], rowIdx) => {
+      const brandChars = padBrand(brand);
+      const discChars = padDiscount(discount);
+      const visibilityClass =
+        rowIdx < 5
+          ? 'flex'
+          : rowIdx < 8
+            ? 'hidden sm:flex'
+            : 'hidden lg:flex';
+      return (
+        <a
+          href={href}
+          data-flap-row={rowIdx}
+          data-brand={brand}
+          data-discount={discount}
+          class={`split-flap-row group items-center justify-between gap-[4px] min-w-0 py-0.5 rounded-[2px] transition-transform duration-150 hover:-translate-y-[1px] focus:outline-none focus-visible:ring-1 focus-visible:ring-indigo-500 ${visibilityClass}`}
+        >
+          <div class="flex items-center gap-[1.5px] flex-1 min-w-0" aria-label={brand}>
+            {brandChars.map((ch, cIdx) => (
+              <span class="sf-tile sf-brand-tile" data-char={ch} data-col={cIdx}>
+                <span class="sf-half sf-top"><span class="sf-glyph">{ch === ' ' ? '\u00A0' : ch}</span></span>
+                <span class="sf-half sf-bot"><span class="sf-glyph">{ch === ' ' ? '\u00A0' : ch}</span></span>
+                <span class="sf-noise" aria-hidden="true"></span>
+                <span class="sf-gap" aria-hidden="true"></span>
+                <span class="sf-hinge sf-hinge-l" aria-hidden="true"></span>
+                <span class="sf-hinge sf-hinge-r" aria-hidden="true"></span>
+              </span>
+            ))}
+          </div>
+
+          <div class="flex items-center gap-[1.5px] shrink-0 w-[54px] sm:w-[52px]" aria-label={discount}>
+            {discChars.map((ch, cIdx) => (
+              <span class="sf-tile sf-disc-tile" data-char={ch} data-col={BRAND_SLOTS + cIdx}>
+                <span class="sf-half sf-top"><span class="sf-glyph">{ch === ' ' ? '\u00A0' : ch}</span></span>
+                <span class="sf-half sf-bot"><span class="sf-glyph">{ch === ' ' ? '\u00A0' : ch}</span></span>
+                <span class="sf-noise" aria-hidden="true"></span>
+                <span class="sf-gap" aria-hidden="true"></span>
+                <span class="sf-hinge sf-hinge-l" aria-hidden="true"></span>
+                <span class="sf-hinge sf-hinge-r" aria-hidden="true"></span>
+              </span>
+            ))}
+          </div>
+        </a>
+      );
+    })}
+  </div>
+</div>
+
+<style>
+  .sf-tile {
+    position: relative;
+    display: inline-block;
+    flex: 1 1 0%;
+    min-width: 0;
+    height: 22px;
+    border-radius: 2px;
+    font-family: 'Barlow Condensed', 'DIN Condensed', 'Arial Narrow', ui-sans-serif, sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 1;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    perspective: 220px;
+    transform-style: preserve-3d;
+    user-select: none;
+    background: #e4e8ef;
+    box-shadow:
+      0 1.5px 2px rgba(15, 23, 42, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      inset 0 -1px 0 rgba(15, 23, 42, 0.14);
+    transition: filter 150ms ease;
+  }
+
+  :global(.dark) .sf-tile {
+    background: #171c26;
+    box-shadow:
+      0 1.5px 2px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.55);
+  }
+
+  .split-flap-row:hover .sf-tile,
+  .split-flap-row:focus-visible .sf-tile {
+    filter: brightness(1.06);
+  }
+
+  :global(.dark) .split-flap-row:hover .sf-tile,
+  :global(.dark) .split-flap-row:focus-visible .sf-tile {
+    filter: brightness(1.18);
+  }
+
+  .sf-half {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 50%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    backface-visibility: hidden;
+  }
+
+  .sf-top {
+    top: 0;
+    align-items: flex-end;
+    border-top-left-radius: 2px;
+    border-top-right-radius: 2px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.5), rgba(15, 23, 42, 0.04));
+  }
+
+  :global(.dark) .sf-top {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.12));
+  }
+
+  .sf-bot {
+    bottom: 0;
+    align-items: flex-start;
+    border-bottom-left-radius: 2px;
+    border-bottom-right-radius: 2px;
+    background: linear-gradient(to bottom, rgba(15, 23, 42, 0.1), rgba(15, 23, 42, 0.02));
+  }
+
+  :global(.dark) .sf-bot {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.36), rgba(0, 0, 0, 0.1));
+  }
+
+  .sf-glyph {
+    display: block;
+    height: 22px;
+    line-height: 22px;
+    text-align: center;
+    color: #1e293b;
+  }
+
+  :global(.dark) .sf-glyph {
+    color: #eaecef;
+  }
+
+  .sf-disc-tile .sf-glyph {
+    color: #b33a3a;
+  }
+
+  :global(.dark) .sf-disc-tile .sf-glyph {
+    color: #d95b5b;
+  }
+
+  .sf-top .sf-glyph {
+    transform: translateY(50%);
+  }
+
+  .sf-bot .sf-glyph {
+    transform: translateY(-50%);
+  }
+
+  .sf-noise {
+    position: absolute;
+    inset: 0;
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='64' height='64' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  }
+
+  .sf-gap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    margin-top: -0.5px;
+    background: rgba(15, 23, 42, 0.18);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  :global(.dark) .sf-gap {
+    background: rgba(0, 0, 0, 0.78);
+  }
+
+  .sf-hinge {
+    position: absolute;
+    top: 50%;
+    width: 1.5px;
+    height: 3px;
+    margin-top: -1.5px;
+    background: rgba(15, 23, 42, 0.25);
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  :global(.dark) .sf-hinge {
+    background: rgba(0, 0, 0, 0.75);
+  }
+
+  .sf-hinge-l { left: 0; }
+  .sf-hinge-r { right: 0; }
+
+  @keyframes sfFlipOut {
+    0% { transform: rotateX(0deg); opacity: 1; }
+    100% { transform: rotateX(-90deg); opacity: 0.35; }
+  }
+
+  @keyframes sfFlipIn {
+    0% { transform: rotateX(90deg); opacity: 0.35; }
+    100% { transform: rotateX(0deg); opacity: 1; }
+  }
+
+  .sf-tile.is-out {
+    animation: sfFlipOut 85ms ease-in forwards;
+  }
+
+  .sf-tile.is-in {
+    animation: sfFlipIn 105ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sf-tile.is-out,
+    .sf-tile.is-in {
+      animation: none !important;
+    }
+  }
+</style>
+
+<script>
+  (function initSplitFlapBoard() {
+    const board = document.getElementById('splitFlapBoard');
+    if (!board) return;
+
+    let allItems = [];
+    try {
+      allItems = JSON.parse(board.getAttribute('data-items') || '[]');
+    } catch {
+      allItems = [];
+    }
+    if (allItems.length <= 16) return;
+
+    const rows = Array.from(board.querySelectorAll('.split-flap-row'));
+    if (!rows.length) return;
+
+    const BRAND_SLOTS = 9;
+    const DISC_SLOTS = 4;
+    const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+
+    const queue = allItems.slice(rows.length);
+    const activeHrefs = new Set(rows.map((r) => r.getAttribute('href') || ''));
+    let lastRowIdx = -1;
+    let isPaused = false;
+    let isVisible = true;
+    let timerId = null;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function padChars(str, len, alignRight = false) {
+      const clean = String(str || '').trim().replace(/\s+/g, ' ').toUpperCase().slice(0, len);
+      if (!alignRight) return Array.from({ length: len }, (_, i) => clean[i] || ' ');
+      const pad = Math.max(0, len - clean.length);
+      return Array.from({ length: len }, (_, i) => (i < pad ? ' ' : clean[i - pad] || ' '));
+    }
+
+    function setTileChar(tile, ch) {
+      tile.setAttribute('data-char', ch);
+      const display = ch === ' ' ? '\u00A0' : ch;
+      const glyphs = tile.querySelectorAll('.sf-glyph');
+      glyphs.forEach((g) => { g.textContent = display; });
+    }
+
+    function animateTile(tile, targetChar, delayMs) {
+      const current = tile.getAttribute('data-char') || ' ';
+      if (current === targetChar) return;
+
+      if (reducedMotion) {
+        setTileChar(tile, targetChar);
+        return;
+      }
+
+      const midChar = targetChar === ' ' ? ' ' : ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
+      setTimeout(() => {
+        tile.classList.add('is-out');
+        setTimeout(() => {
+          tile.classList.remove('is-out');
+          setTileChar(tile, midChar);
+          tile.classList.add('is-in');
+          setTimeout(() => {
+            tile.classList.remove('is-in');
+            if (midChar !== targetChar) {
+              tile.classList.add('is-out');
+              setTimeout(() => {
+                tile.classList.remove('is-out');
+                setTileChar(tile, targetChar);
+                tile.classList.add('is-in');
+                setTimeout(() => tile.classList.remove('is-in'), 110);
+              }, 85);
+            }
+          }, 95);
+        }, 85);
+      }, delayMs);
+    }
+
+    function flipRow() {
+      if (isPaused || !isVisible || document.hidden || queue.length === 0) return;
+
+      const visibleRows = rows.filter((r) => r.offsetParent !== null);
+      if (!visibleRows.length) return;
+
+      let row = visibleRows[Math.floor(Math.random() * visibleRows.length)];
+      if (visibleRows.length > 1 && Number(row.getAttribute('data-flap-row')) === lastRowIdx) {
+        const others = visibleRows.filter((r) => Number(r.getAttribute('data-flap-row')) !== lastRowIdx);
+        row = others[Math.floor(Math.random() * others.length)];
+      }
+
+      const nextIdx = queue.findIndex((item) => !activeHrefs.has(item[2]));
+      if (nextIdx === -1) return;
+      const nextItem = queue.splice(nextIdx, 1)[0];
+
+      const oldHref = row.getAttribute('href') || '';
+      const oldBrand = row.getAttribute('data-brand') || '';
+      const oldDisc = row.getAttribute('data-discount') || '';
+
+      lastRowIdx = Number(row.getAttribute('data-flap-row'));
+      activeHrefs.delete(oldHref);
+      activeHrefs.add(nextItem[2]);
+      queue.push([oldBrand, oldDisc, oldHref]);
+
+      row.setAttribute('href', nextItem[2]);
+      row.setAttribute('data-brand', nextItem[0]);
+      row.setAttribute('data-discount', nextItem[1]);
+
+      const targetChars = [
+        ...padChars(nextItem[0], BRAND_SLOTS, false),
+        ...padChars(nextItem[1], DISC_SLOTS, true),
+      ];
+      const tiles = Array.from(row.querySelectorAll('.sf-tile'));
+      tiles.forEach((tile, idx) => {
+        animateTile(tile, targetChars[idx] || ' ', idx * 28);
+      });
+    }
+
+    function startTimer() {
+      if (timerId) return;
+      timerId = setInterval(flipRow, 2200);
+    }
+
+    function stopTimer() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    board.addEventListener('mouseenter', () => { isPaused = true; });
+    board.addEventListener('mouseleave', () => { isPaused = false; });
+    board.addEventListener('focusin', () => { isPaused = true; });
+    board.addEventListener('focusout', () => { isPaused = false; });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopTimer();
+      else if (isVisible) startTimer();
+    });
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+        if (isVisible && !document.hidden) startTimer();
+        else stopTimer();
+      }, { threshold: 0.05 });
+      io.observe(board);
+    }
+
+    startTimer();
+  })();
+</script>
