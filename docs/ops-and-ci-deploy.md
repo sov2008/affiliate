@@ -57,3 +57,11 @@ ln -sfn /var/www/affiliate/releases/<PREVIOUS_TIMESTAMP>/deals-portal /var/www/a
   - `pm2_restart_spike:<name>` (`infra`, `WARNING`, cooldown 2h, delta >= 3 in 30m)
   - `collector_fail:<source>` (per-domain, `WARNING` at 2 failures, `CRITICAL` escalated at 4+, cooldown 3h)
   - `infra_disk_or_wal_high` (`infra`, `WARNING` disk >= 85% / WAL >= 256MB, `CRITICAL` disk >= 92%, cooldown 4h)
+
+
+## Admitad API Integration (`cpa_admitad` & `apps_admitad`)
+- **Env:** `ADMITAD_CLIENT_ID`, `ADMITAD_CLIENT_SECRET`, `ADMITAD_BASE64_HEADER` (optional), `ADMITAD_WEBSITE_ID`.
+- **OAuth2:** `POST https://api.admitad.com/token/` (`grant_type=client_credentials`, scope `statistics advcampaigns_for_website` with automatic fallback on `invalid_scope`). Token is kept in memory only.
+- **Endpoints:**
+  - `cpa_admitad` (`--only=cpa`): `GET https://api.admitad.com/statistics/actions/` (35-day rolling window, `ops_cpa_transactions`).
+  - `apps_admitad` (`--only=apps`): `GET https://api.admitad.com/advcampaigns/website/<website_id>/` (`active`/`pending`/`declined` -> `ops_applications`).

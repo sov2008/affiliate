@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 import { collectTraffic } from '../deals-portal/src/lib/ops/collectors/trafficCollector.mjs';
 import { collectCjCommissions } from '../deals-portal/src/lib/ops/collectors/cpaCjCommissions.mjs';
+import { collectAdmitadCommissions, collectAdmitadApps } from '../deals-portal/src/lib/ops/collectors/admitadCollector.mjs';
 import { evaluateAlerts } from '../deals-portal/src/lib/ops/alerts/evaluator.mjs';
 import { dispatchTelegramAlerts, sendTestAlert } from '../deals-portal/src/lib/ops/alerts/telegram.mjs';
 
@@ -290,10 +291,18 @@ async function main() {
       const cjStarted = new Date().toISOString();
       const cjRes = await collectCjCommissions({ opsDb: db, dryRun });
       recordRun(cjRes.source, cjRes.status, cjStarted, cjRes.recordsUpserted, cjRes.errorCode || null, cjRes.errorMessage || null);
-      await collectAdmitad();
+      const admStarted = new Date().toISOString();
+      const admRes = await collectAdmitadCommissions({ opsDb: db, dryRun });
+      recordRun(admRes.source, admRes.status, admStarted, admRes.recordsUpserted, admRes.errorCode || null, admRes.errorMessage || null);
     }
     if (runAll || onlyArg === 'apps') {
-      await Promise.allSettled([collectAwin(), collectCj()]);
+      const admAppStarted = new Date().toISOString();
+      const [, , admAppRes] = await Promise.all([
+        collectAwin(),
+        collectCj(),
+        collectAdmitadApps({ opsDb: db, dryRun }),
+      ]);
+      recordRun(admAppRes.source, admAppRes.status, admAppStarted, admAppRes.recordsUpserted, admAppRes.errorCode || null, admAppRes.errorMessage || null);
     }
     if (runAll || onlyArg === 'traffic') {
       const tStarted = new Date().toISOString();

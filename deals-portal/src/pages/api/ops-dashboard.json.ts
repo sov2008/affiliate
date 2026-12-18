@@ -232,12 +232,37 @@ export const GET: APIRoute = async ({ request, url }) => {
           status: sourcesHealth.cpa_cj?.status || 'not_configured',
           appsStatus: sourcesHealth.apps_cj?.status || 'not_configured'
         },
-        admitad: {
-          active: appsByNetwork.admitad.approved,
-          pending: appsByNetwork.admitad.pending,
-          declined: appsByNetwork.admitad.rejected,
-          status: sourcesHealth.cpa_admitad?.status || 'not_configured'
-        }
+        admitad: (() => {
+          const admStatus = sourcesHealth.cpa_admitad?.status || 'not_configured';
+          let approvedUsd: number | null = null;
+          let pendingUsd: number | null = null;
+          let declinedUsd: number | null = null;
+          if (admStatus === 'ok') {
+            try {
+              const rows = db.prepare(`SELECT status, SUM(commission_usd) AS total FROM ops_cpa_transactions WHERE network = 'admitad' AND event_at_utc >= ? GROUP BY status`).all(rangeStartIso) as Array<{ status: string; total: number }>;
+              approvedUsd = 0;
+              pendingUsd = 0;
+              declinedUsd = 0;
+              for (const r of rows) {
+                if (r.status === 'approved') approvedUsd = Number(r.total || 0);
+                else if (r.status === 'pending') pendingUsd = Number(r.total || 0);
+                else if (r.status === 'declined') declinedUsd = Number(r.total || 0);
+              }
+            } catch {
+              approvedUsd = null;
+            }
+          }
+          return {
+            active: appsByNetwork.admitad.approved,
+            pending: appsByNetwork.admitad.pending,
+            declined: appsByNetwork.admitad.rejected,
+            approvedUsd,
+            pendingUsd,
+            declinedUsd,
+            status: admStatus,
+            appsStatus: sourcesHealth.apps_admitad?.status || 'not_configured',
+          };
+        })()
       },
       catalog: {
         storesCount: catalogSnapshot?.total_stores ?? STORES_DATA.length,
