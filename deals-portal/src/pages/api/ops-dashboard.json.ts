@@ -83,6 +83,12 @@ export const GET: APIRoute = async ({ request, url }) => {
   let topStoresByTraffic: Array<{ storeSlug: string; clicks: number; codeCopies: number; network: string; activeOffersCount: number }> = [];
   let cjApprovedUsd: number | null = null;
   let cjPendingUsd: number | null = null;
+  let awinApprovedUsd: number | null = null;
+  let awinPendingUsd: number | null = null;
+  let awinDeclinedUsd: number | null = null;
+  let admitadApprovedUsd: number | null = null;
+  let admitadPendingUsd: number | null = null;
+  let admitadDeclinedUsd: number | null = null;
 
   if (fs.existsSync(dbPath)) {
     const db = new DatabaseSync(dbPath, { readOnly: true });
@@ -186,13 +192,6 @@ export const GET: APIRoute = async ({ request, url }) => {
 
     catalogSnapshot = db.prepare(`SELECT * FROM ops_catalog_snapshots ORDER BY id DESC LIMIT 1`).get();
     infraSnapshot = db.prepare(`SELECT * FROM ops_infra_snapshots ORDER BY id DESC LIMIT 1`).get();
-    let awinApprovedUsd: number | null = null;
-    let awinPendingUsd: number | null = null;
-    let awinDeclinedUsd: number | null = null;
-    let admitadApprovedUsd: number | null = null;
-    let admitadPendingUsd: number | null = null;
-    let admitadDeclinedUsd: number | null = null;
-
     if (sourcesHealth.cpa_awin?.status === 'ok') {
       const rows = db.prepare(`SELECT status, COALESCE(SUM(commission_usd), 0) AS total FROM ops_cpa_transactions WHERE network = 'awin' AND event_at_utc >= ? GROUP BY status`).all(cutoffIso) as Array<{ status: string; total: number }>;
       awinApprovedUsd = 0; awinPendingUsd = 0; awinDeclinedUsd = 0;

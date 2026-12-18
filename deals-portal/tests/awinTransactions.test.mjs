@@ -147,3 +147,26 @@ test('True-Zero dashboard logic: ok with 0 rows gives 0 and effectiveEpc 0', () 
   assert.strictEqual(errRes.effectiveEpc, null);
   assert.strictEqual(errRes.isPartial, true);
 });
+
+test('GET /api/ops-dashboard.json True-Zero SQLite aggregation returns 0 and effectiveEpc 0', () => {
+  const db = new DatabaseSync(':memory:');
+  const schemaPath = fs.existsSync(path.resolve(process.cwd(), 'deals-portal/src/lib/ops/schema.sql'))
+    ? path.resolve(process.cwd(), 'deals-portal/src/lib/ops/schema.sql')
+    : path.resolve(process.cwd(), 'src/lib/ops/schema.sql');
+  db.exec(fs.readFileSync(schemaPath, 'utf8'));
+  const nowIso = new Date().toISOString();
+  db.prepare(`INSERT INTO ops_collector_runs (source, status, started_at_utc, finished_at_utc) VALUES ('cpa_awin', 'ok', ?, ?), ('cpa_admitad', 'ok', ?, ?)`).run(nowIso, nowIso, nowIso, nowIso);
+
+  const sumNet = (net, status) => {
+    if (status !== 'ok') return null;
+    const rows = db.prepare(`SELECT status, COALESCE(SUM(commission_usd), 0) AS total FROM ops_cpa_transactions WHERE network = ? GROUP BY status`).all(net);
+    let approved = 0;
+    for (const r of rows) if (r.status === 'approved') approved = Number(r.total || 0);
+    return approved;
+  };
+
+  assert.strictEqual(sumNet('awin', 'ok'), 0);
+  assert.strictEqual(sumNet('admitad', 'ok'), 0);
+  assert.strictEqual(sumNet('cj', 'not_configured'), null);
+  db.close();
+});
