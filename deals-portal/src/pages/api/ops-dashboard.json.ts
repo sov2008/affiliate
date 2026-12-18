@@ -20,6 +20,14 @@ function getDbPath() {
   );
 }
 
+function getRangeCutoffIso(range: string): string {
+  const now = new Date();
+  if (range === '7d') return new Date(now.getTime() - 7 * 86400_000).toISOString();
+  if (range === '30d') return new Date(now.getTime() - 30 * 86400_000).toISOString();
+  if (range === 'mtd') return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)).toISOString();
+  return new Date(now.getTime() - 24 * 3600_000).toISOString();
+}
+
 async function getPm2Processes() {
   try {
     const { stdout } = await execFileAsync('pm2', ['jlist'], {
@@ -51,7 +59,8 @@ export const GET: APIRoute = async ({ request, url }) => {
 
   const start = Date.now();
   const range = url.searchParams.get('range') || '24h';
-  const trafficMode = url.searchParams.get('trafficMode') || 'clean';
+  const tz = url.searchParams.get('tz') || 'Europe/Kyiv';
+  const trafficMode = url.searchParams.get('trafficMode') === 'raw' ? 'raw' : 'clean';
   const networkFilter = url.searchParams.get('network') || 'all';
   const dbPath = getDbPath();
 
@@ -64,10 +73,21 @@ export const GET: APIRoute = async ({ request, url }) => {
 
   let catalogSnapshot: any = null;
   let infraSnapshot: any = null;
+  let outboundClicks: number | null = null;
+  let rawClicksTotal = 0;
+  let cleanClicksTotal = 0;
+  let codeCopies = 0;
+  let storeFollows = 0;
+  let uniqueSessions = 0;
+  let trafficByChannel: Record<string, number> = {};
+  let topStoresByTraffic: Array<{ storeSlug: string; clicks: number; codeCopies: number; network: string; activeOffersCount: number }> = [];
+  let cjApprovedUsd: number | null = null;
+  let cjPendingUsd: number | null = null;
 
   if (fs.existsSync(dbPath)) {
     const db = new DatabaseSync(dbPath, { readOnly: true });
     db.exec('PRAGMA busy_timeout = 3000;');
+
     const runs = db
       .prepare(
         `SELECT source, status, finished_at_utc, error_code
@@ -88,8 +108,9 @@ export const GET: APIRoute = async ({ request, url }) => {
       .prepare(`SELECT network, status, COUNT(*) as cnt FROM ops_applications GROUP BY network, status`)
       .all() as any[];
 
+    const appSourceMap: Record<string, string> = { awin: 'apps_awin', cj: 'apps_cj', admitad: 'cpa_admitad' };
     for (const net of ['awin', 'cj', 'admitad']) {
-      const srcStatus = sourcesHealth[`cpa_${net}`]?.status;
+      const srcStatus = sourcesHealth[appSourceMap[net]]?.status || sourcesHealth[`cpa_${net}`]?.status;
       if (srcStatus === 'ok' || srcStatus === 'partial') {
         appsByNetwork[net] = { approved: 0, pending: 0, rejected: 0 };
       }
@@ -98,6 +119,68 @@ export const GET: APIRoute = async ({ request, url }) => {
     for (const row of appRows) {
       if (appsByNetwork[row.network] && appsByNetwork[row.network][row.status as 'approved' | 'pending' | 'rejected'] !== null) {
         appsByNetwork[row.network][row.status as 'approved' | 'pending' | 'rejected'] = Number(row.cnt);
+      }
+    }
+
+    const cutoffIso = getRangeCutoffIso(range);
+    if (sourcesHealth.traffic?.status === 'ok' || sourcesHealth.traffic?.status === 'partial') {
+      const tRows = db
+        .prepare(
+          `SELECT source_channel, store_slug, network,
+                  SUM(raw_clicks) as raw_c, SUM(clean_clicks) as clean_c,
+                  SUM(code_copies) as copies, SUM(store_follows) as follows,
+                  SUM(unique_sessions) as sessions
+           FROM ops_traffic_hourly
+           WHERE hour_bucket_utc >= ?
+           GROUP BY source_channel, store_slug, network`
+        )
+        .all(cutoffIso) as any[];
+
+      const offersCountByStore = new Map<string, number>();
+      for (const c of COUPONS_DATA) {
+        offersCountByStore.set(c.storeSlug, (offersCountByStore.get(c.storeSlug) || 0) + 1);
+      }
+
+      const storeAgg = new Map<string, { clicks: number; codeCopies: number; network: string }>();
+      for (const r of tRows) {
+        const rawC = Number(r.raw_c || 0);
+        const cleanC = Number(r.clean_c || 0);
+        const c = trafficMode === 'raw' ? rawC : cleanC;
+        rawClicksTotal += rawC;
+        cleanClicksTotal += cleanC;
+        codeCopies += Number(r.copies || 0);
+        storeFollows += Number(r.follows || 0);
+        uniqueSessions += Number(r.sessions || 0);
+        trafficByChannel[r.source_channel] = (trafficByChannel[r.source_channel] || 0) + c;
+
+        const prev = storeAgg.get(r.store_slug) || { clicks: 0, codeCopies: 0, network: r.network || 'unknown' };
+        prev.clicks += c;
+        prev.codeCopies += Number(r.copies || 0);
+        storeAgg.set(r.store_slug, prev);
+      }
+
+      outboundClicks = trafficMode === 'raw' ? rawClicksTotal : cleanClicksTotal;
+      topStoresByTraffic = [...storeAgg.entries()]
+        .sort((a, b) => b[1].clicks - a[1].clicks)
+        .slice(0, 15)
+        .map(([storeSlug, val]) => ({
+          storeSlug,
+          clicks: val.clicks,
+          codeCopies: val.codeCopies,
+          network: val.network,
+          activeOffersCount: offersCountByStore.get(storeSlug) || 0
+        }));
+    }
+
+    if (sourcesHealth.cpa_cj?.status === 'ok') {
+      const txRows = db
+        .prepare(`SELECT status, SUM(commission_usd) as usd FROM ops_cpa_transactions WHERE network = 'cj' AND event_at_utc >= ? GROUP BY status`)
+        .all(cutoffIso) as any[];
+      cjApprovedUsd = 0;
+      cjPendingUsd = 0;
+      for (const r of txRows) {
+        if (r.status === 'approved') cjApprovedUsd += Number(r.usd || 0);
+        if (r.status === 'pending') cjPendingUsd += Number(r.usd || 0);
       }
     }
 
@@ -111,24 +194,43 @@ export const GET: APIRoute = async ({ request, url }) => {
     staleWhileRevalidateMs: 60_000
   });
 
-  const isPartial = Object.values(sourcesHealth).some((s) => s.status === 'error' || s.status === 'partial');
+  const isPartial =
+    !fs.existsSync(dbPath) ||
+    Object.values(sourcesHealth).some((s) => s.status === 'error' || s.status === 'partial' || s.status === 'not_configured');
+
+  const botFilteredPct = rawClicksTotal > 0 ? Number((((rawClicksTotal - cleanClicksTotal) / rawClicksTotal) * 100).toFixed(1)) : null;
+  const totalUsd = cjApprovedUsd !== null && cjPendingUsd !== null ? cjApprovedUsd + cjPendingUsd : null;
+  const effectiveEpc = outboundClicks && outboundClicks > 0 && totalUsd !== null ? Number((totalUsd / outboundClicks).toFixed(4)) : null;
 
   return new Response(
     JSON.stringify({
       updatedAt: new Date().toISOString(),
-      filters: { range, trafficMode, network: networkFilter },
+      filters: { range, tz, trafficMode, network: networkFilter },
       isPartial,
       sourcesHealth,
+      traffic: {
+        outboundClicks,
+        botFilteredPct,
+        codeCopies,
+        storeFollows,
+        uniqueSessions,
+        effectiveEpc,
+        trafficByChannel,
+        topStoresByTraffic
+      },
       cpa: {
         awin: {
           joined: appsByNetwork.awin.approved,
           pending: appsByNetwork.awin.pending,
           rejected: appsByNetwork.awin.rejected,
-          status: sourcesHealth.cpa_awin?.status || 'not_configured'
+          status: sourcesHealth.apps_awin?.status || sourcesHealth.cpa_awin?.status || 'not_configured'
         },
         cj: {
           joined: appsByNetwork.cj.approved,
-          status: sourcesHealth.cpa_cj?.status || 'not_configured'
+          approvedUsd: cjApprovedUsd,
+          pendingUsd: cjPendingUsd,
+          status: sourcesHealth.cpa_cj?.status || 'not_configured',
+          appsStatus: sourcesHealth.apps_cj?.status || 'not_configured'
         },
         admitad: {
           active: appsByNetwork.admitad.approved,
@@ -139,8 +241,7 @@ export const GET: APIRoute = async ({ request, url }) => {
       },
       catalog: {
         storesCount: catalogSnapshot?.total_stores ?? STORES_DATA.length,
-        offersCount: catalogSnapshot?.active_offers ?? COUPONS_DATA.length,
-        preparedOnboard: 0
+        offersCount: catalogSnapshot?.active_offers ?? COUPONS_DATA.length
       },
       infra: {
         memUsedPct: infraSnapshot?.mem_used_pct ?? 0,

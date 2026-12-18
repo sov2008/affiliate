@@ -207,6 +207,52 @@ for (const [k, v] of Object.entries(getOpsSecurityHeaders('html'))) {
       </div>
     </section>
 
+    <!-- Traffic & Channels -->
+    <section class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Traffic & Channels <span class="text-[11px] font-normal text-slate-500">(Personal Hub authenticated clicks via deal_history)</span></h2>
+        <span id="botFilteredBadge" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">—</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+        <div class="rounded-xl bg-slate-900/70 border border-white/10 p-5">
+          <div id="outboundClicks" class="text-2xl font-bold text-white">—</div>
+          <div class="text-xs text-slate-400 mt-1">Outbound Clicks</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/70 border border-white/10 p-5">
+          <div id="effectiveEpc" class="text-2xl font-bold text-emerald-400">—</div>
+          <div class="text-xs text-slate-400 mt-1">Effective EPC (USD)</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/70 border border-white/10 p-5">
+          <div id="cjApprovedUsd" class="text-2xl font-bold text-emerald-400">—</div>
+          <div class="text-xs text-slate-400 mt-1">CJ Approved (USD)</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/70 border border-white/10 p-5">
+          <div id="cjPendingUsd" class="text-2xl font-bold text-amber-400">—</div>
+          <div class="text-xs text-slate-400 mt-1">CJ Pending (USD)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top 15 Stores by Clicks -->
+    <section class="space-y-3">
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Top 15 Stores by Clicks</h2>
+      <div class="rounded-xl bg-slate-900/70 border border-white/10 overflow-hidden">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-slate-950/60 text-slate-400 border-b">
+            <tr>
+              <th class="px-4 py-3">Store</th>
+              <th class="px-4 py-3">Clicks</th>
+              <th class="px-4 py-3">Active Offers</th>
+              <th class="px-4 py-3">Network</th>
+            </tr>
+          </thead>
+          <tbody id="topStoresBody">
+            <tr><td colspan="4" class="px-4 py-3 text-slate-400">No traffic data yet</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <!-- Server PM2 Processes -->
     <section class="space-y-3">
       <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Server PM2 Processes</h2>
@@ -267,6 +313,26 @@ for (const [k, v] of Object.entries(getOpsSecurityHeaders('html'))) {
         document.getElementById('offersCount').textContent = fmt(data.catalog?.offersCount);
         document.getElementById('memUsedPct').textContent = data.infra?.memUsedPct ? `${data.infra.memUsedPct}%` : '—';
         document.getElementById('walBytes').textContent = data.infra?.sqliteWalBytes !== undefined ? `${Math.round(data.infra.sqliteWalBytes / 1024)} KB` : '—';
+
+        document.getElementById('outboundClicks').textContent = fmt(data.traffic?.outboundClicks);
+        document.getElementById('botFilteredBadge').textContent = data.traffic?.botFilteredPct !== null && data.traffic?.botFilteredPct !== undefined ? `${data.traffic.botFilteredPct}% bots filtered` : '—';
+        document.getElementById('effectiveEpc').textContent = data.traffic?.effectiveEpc !== null && data.traffic?.effectiveEpc !== undefined ? `$${data.traffic.effectiveEpc}` : '—';
+        document.getElementById('cjApprovedUsd').textContent = data.cpa?.cj?.approvedUsd !== null && data.cpa?.cj?.approvedUsd !== undefined ? `$${data.cpa.cj.approvedUsd.toFixed(2)}` : '—';
+        document.getElementById('cjPendingUsd').textContent = data.cpa?.cj?.pendingUsd !== null && data.cpa?.cj?.pendingUsd !== undefined ? `$${data.cpa.cj.pendingUsd.toFixed(2)}` : '—';
+
+        const topBody = document.getElementById('topStoresBody');
+        if (!data.traffic?.topStoresByTraffic?.length) {
+          topBody.innerHTML = '<tr><td colspan="4" class="px-4 py-3 text-slate-400">No traffic data for selected range</td></tr>';
+        } else {
+          topBody.innerHTML = data.traffic.topStoresByTraffic.map(s => `
+            <tr>
+              <td class="px-4 py-2.5 text-white">${s.storeSlug}</td>
+              <td class="px-4 py-2.5">${s.clicks}</td>
+              <td class="px-4 py-2.5">${s.activeOffersCount === 0 ? '<span class="text-rose-400">No active offers</span>' : s.activeOffersCount}</td>
+              <td class="px-4 py-2.5 text-slate-400">${s.network}</td>
+            </tr>
+          `).join('');
+        }
 
         const tbody = document.getElementById('pm2TableBody');
         if (!data.pm2?.length) {
