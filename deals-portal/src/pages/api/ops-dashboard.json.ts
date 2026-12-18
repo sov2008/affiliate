@@ -273,6 +273,29 @@ export const GET: APIRoute = async ({ request, url }) => {
         sqliteWalBytes: infraSnapshot?.sqlite_wal_bytes ?? 0
       },
       pm2: pm2Res.data,
+      recentTransactions: (() => {
+        try {
+          return db.prepare(`SELECT network, advertiser_name, status, commission_usd, currency, event_at_utc FROM ops_cpa_transactions ORDER BY event_at_utc DESC LIMIT 20`).all();
+        } catch {
+          return [];
+        }
+      })(),
+      coreStatus: await (async () => {
+        const fetchLocal = async (p: string) => {
+          try {
+            const r = await fetch(`http://127.0.0.1:3000${p}`, { signal: AbortSignal.timeout(1200) });
+            return r.ok ? await r.json() : null;
+          } catch {
+            return null;
+          }
+        };
+        const [queue, scheduler, estop] = await Promise.all([
+          fetchLocal('/api/queue/stats'),
+          fetchLocal('/api/scheduler/status'),
+          fetchLocal('/api/estop/status'),
+        ]);
+        return { online: Boolean(queue || scheduler || estop), queue, scheduler, estop };
+      })(),
       alerts: (() => {
         try {
           const active = db.prepare(`SELECT rule_key, severity, first_fired_at_utc, last_summary, muted_until_utc FROM ops_alert_state WHERE state = 'firing' ORDER BY severity DESC, first_fired_at_utc DESC`).all();

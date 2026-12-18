@@ -259,6 +259,49 @@ for (const [k, v] of Object.entries(getOpsSecurityHeaders('html'))) {
       </div>
     </section>
 
+    <!-- Core Automation (from affiliate-dashboard) -->
+    <section class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Core Automation (Queue, Scheduler &amp; E-Stop)</h2>
+        <span id="coreOnlineBadge" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">—</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="rounded-xl bg-slate-900/70 border border-white/10 p-5">
+          <div id="coreQueuePending" class="text-2xl font-bold text-white">—</div>
+          <div class="text-xs text-slate-400 mt-1">Content Queue (Pending / Approved)</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/70 border border-white/10 p-5">
+          <div id="coreSchedulerState" class="text-2xl font-bold text-indigo-400">—</div>
+          <div class="text-xs text-slate-400 mt-1">Scheduler Status</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/70 border border-white/10 p-5">
+          <div id="coreEstopState" class="text-2xl font-bold text-emerald-400">—</div>
+          <div class="text-xs text-slate-400 mt-1">Emergency Stop (E-Stop)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent CPA Transactions -->
+    <section class="space-y-3">
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Recent CPA Transactions</h2>
+      <div class="rounded-xl bg-slate-900/70 border border-white/10 overflow-hidden">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-slate-950/60 text-slate-400 border-b">
+            <tr>
+              <th class="px-4 py-3">Network</th>
+              <th class="px-4 py-3">Advertiser</th>
+              <th class="px-4 py-3">Status</th>
+              <th class="px-4 py-3">Commission (USD)</th>
+              <th class="px-4 py-3">Date (UTC)</th>
+            </tr>
+          </thead>
+          <tbody id="recentTxBody">
+            <tr><td colspan="5" class="px-4 py-3 text-slate-400">No transactions yet</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <!-- Server PM2 Processes -->
     <section class="space-y-3">
       <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Server PM2 Processes</h2>
@@ -349,6 +392,34 @@ for (const [k, v] of Object.entries(getOpsSecurityHeaders('html'))) {
           `).join('');
         } else {
           alertBanner.classList.add('hidden');
+        }
+
+        const coreBadge = document.getElementById('coreOnlineBadge');
+        if (data.coreStatus?.online) {
+          coreBadge.textContent = 'Core Online (:3000)';
+          const q = data.coreStatus.queue || {};
+          document.getElementById('coreQueuePending').textContent = `${q.pending ?? 0} / ${q.approved ?? 0}`;
+          const sch = data.coreStatus.scheduler;
+          document.getElementById('coreSchedulerState').textContent = sch ? (sch.enabled || sch.running ? 'ACTIVE' : 'PAUSED') : '—';
+          const estop = data.coreStatus.estop;
+          document.getElementById('coreEstopState').textContent = estop ? (estop.active || estop.triggered ? 'TRIGGERED' : 'ARMED (OK)') : '—';
+        } else {
+          coreBadge.textContent = 'Core Offline';
+        }
+
+        const txBody = document.getElementById('recentTxBody');
+        if (!data.recentTransactions?.length) {
+          txBody.innerHTML = '<tr><td colspan="5" class="px-4 py-3 text-slate-400">No transactions recorded yet</td></tr>';
+        } else {
+          txBody.innerHTML = data.recentTransactions.map(t => `
+            <tr>
+              <td class="px-4 py-2.5 uppercase text-slate-300">${t.network}</td>
+              <td class="px-4 py-2.5 text-white">${t.advertiser_name}</td>
+              <td class="px-4 py-2.5">${t.status}</td>
+              <td class="px-4 py-2.5 text-emerald-400">$${Number(t.commission_usd || 0).toFixed(2)}</td>
+              <td class="px-4 py-2.5 text-slate-400">${(t.event_at_utc || '').slice(0, 19).replace('T', ' ')}</td>
+            </tr>
+          `).join('');
         }
 
         const tbody = document.getElementById('pm2TableBody');

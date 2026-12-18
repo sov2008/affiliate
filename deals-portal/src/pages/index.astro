@@ -515,7 +515,7 @@ const homeSchemas = [
 
 
     <!-- Modern Bento Hero Section -->
-    <section class="relative overflow-visible z-30 bg-slate-100/70 dark:bg-[#0B0F19] text-slate-900 dark:text-white border-b border-slate-200/90 dark:border-slate-800/80 py-10 lg:py-16 transition-colors">
+    <section class="relative overflow-visible z-30 bg-slate-100/70 dark:bg-[#0B0F19] text-slate-900 dark:text-white border-b border-slate-200/90 dark:border-slate-800/80 py-8 lg:py-12 transition-colors">
       <!-- Subtle tactile texture overlay for Light Theme (dot-grid matrix + subtle vignette) -->
       <div class="absolute inset-0 pointer-events-none opacity-60 dark:opacity-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:18px_18px] [mask-image:radial-gradient(ellipse_at_center,black_60%,transparent_100%)]"></div>
       
@@ -891,7 +891,7 @@ const homeSchemas = [
     </section>
 
     <!-- Brand Directory Ticker (Seamless Physics Marquee) -->
-    <section class="mt-3 pt-2 light-brands-strip dark:bg-transparent border-y border-slate-300/70 dark:border-white/10 overflow-x-hidden">
+    <section class="mt-3 light-brands-strip dark:bg-transparent border-y border-slate-300/70 dark:border-white/10 overflow-x-hidden">
       <div
         id="partnerBrandsViewport"
         class="relative w-full overflow-hidden select-none cursor-grab active:cursor-grabbing"
@@ -899,7 +899,7 @@ const homeSchemas = [
       >
         <div
           id="partnerBrandsTrack"
-          class="flex items-center w-max gap-10 sm:gap-14 px-8 py-6"
+          class="flex items-center w-max gap-10 sm:gap-14 px-8 py-4"
           style="will-change: transform;"
         >
           {[...deduplicatedTickerStores.slice(0, 18), ...deduplicatedTickerStores.slice(0, 18)].map(store => {
@@ -939,10 +939,7 @@ const homeSchemas = [
       </div>
 
       <!-- Sub-ticker navigation & direct catalog link -->
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-1 pb-4 flex items-center justify-between">
-        <span class="text-xs uppercase tracking-wider text-slate-500 dark:text-white/50 font-medium">
-          Official Partner Brands
-        </span>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-center">
         <a href={`${base}/stores/`} class="text-xs uppercase tracking-wider text-slate-500 hover:text-slate-900 dark:text-white/50 dark:hover:text-white transition-colors shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 font-medium">
           <span>View All {uniqueCleanStoresList.length} Stores</span>
           <span>→</span>
@@ -1403,7 +1400,7 @@ const homeSchemas = [
       </nav>
 
       <!-- High-Conversion Instant Deal Alert Retention Banner -->
-      <section id="instantDealAlertBanner" class="my-10">
+      <section id="instantDealAlertBanner" class="py-8 md:py-10">
         <div class="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white border border-indigo-500/30 shadow-xl">
           <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-rose-500/10 rounded-full blur-3xl pointer-events-none"></div>
           <div class="absolute -left-10 -top-10 w-48 h-48 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"></div>
@@ -1467,7 +1464,7 @@ const homeSchemas = [
       </div>
 
       <!-- Current offers sourced from active partner feeds -->
-      <section class="mt-16 border-t border-slate-200 pt-10 dark:border-slate-800">
+      <section class="mt-10 border-t border-slate-200 pt-10 dark:border-slate-800">
         <div class="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
             <h2 class="text-xl font-extrabold tracking-tight">Current partner offers</h2>
@@ -1505,7 +1502,7 @@ const homeSchemas = [
         </div>
       </section>
       <!-- The PromoRadar 3-Tier Code Accuracy Guarantee (Offers.com / VoucherCodes / Brad's Deals Standard) -->
-      <section class="mt-14 pt-10 border-t border-slate-200 dark:border-slate-800" id="editorialGuaranteeSection">
+      <section class="mt-10 pt-10 border-t border-slate-200 dark:border-slate-800" id="editorialGuaranteeSection">
         <div class="max-w-6xl mx-auto">
           <!-- Section Heading -->
           <div class="text-center max-w-3xl mx-auto mb-10">
@@ -1605,7 +1602,7 @@ const homeSchemas = [
       </section>
 
       <!-- Trust & Verification Interactive FAQ Accordion -->
-      <section class="mt-14 pt-10 border-t border-slate-200" id="homepageFaqSection">
+      <section class="mt-10 pt-10 pb-8 border-t border-slate-200 dark:border-slate-800" id="homepageFaqSection">
         <div class="max-w-4xl mx-auto">
           <div class="text-center mb-8">
             <span class="text-xs font-bold uppercase tracking-wider bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full border border-indigo-200/60 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border dark:border-indigo-500/30">HOW PROMORADAR WORKS</span>
