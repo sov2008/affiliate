@@ -67,6 +67,14 @@ mkdir -p "${RELEASE_DIR}"
 echo "==> Extracting artifact into ${RELEASE_DIR}..."
 tar -xzf "${ARTIFACT_PATH}" -C "${RELEASE_DIR}"
 
+if [[ -f "${RELEASE_DIR}/scripts/ops_collect.mjs" ]]; then
+  cp "${RELEASE_DIR}/scripts/ops_collect.mjs" "${APP_ROOT}/scripts/ops_collect.mjs"
+fi
+if [[ -d "${RELEASE_DIR}/ops-lib" ]]; then
+  mkdir -p "${APP_ROOT}/deals-portal/src/lib/ops"
+  cp -r "${RELEASE_DIR}/ops-lib/"* "${APP_ROOT}/deals-portal/src/lib/ops/"
+fi
+
 if [[ ! -f "${RELEASE_DIR}/server/entry.mjs" ]]; then
   echo "ERROR: server/entry.mjs missing in ${RELEASE_DIR}"
   rm -rf "${RELEASE_DIR}"

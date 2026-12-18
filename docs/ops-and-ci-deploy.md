@@ -42,3 +42,18 @@ ln -sfn /var/www/affiliate/releases/<PREVIOUS_TIMESTAMP>/deals-portal /var/www/a
 - **Aggregation & Retention:**
   - `trafficCollector.mjs` (`--only=traffic`) aggregates `ops_outbound_events` over a 48h window into `ops_traffic_hourly` with bot-UA filtering, `/ops` exclusion, 20-click/hour per-visitor flood protection, and channel attribution (`organic`, `social`, `referral`, `direct`, `unknown`).
   - `scripts/ops_collect.mjs` automatically purges `ops_outbound_events` older than **14 days**.
+
+
+## Stateful Telegram Alerting Engine
+- **Env:** `OPS_TELEGRAM_BOT_TOKEN || TELEGRAM_BOT_TOKEN`, `OPS_TELEGRAM_CHAT_ID || TELEGRAM_CHAT_ID`.
+- **CLI flags (`scripts/ops_collect.mjs`):**
+  - `--no-alerts`: evaluates rules without sending Telegram messages.
+  - `--test-alert`: sends a silent `[PromoRadar Ops] TEST` message and prints delivery status.
+  - `--mute <rule_key|all> <minutes>`: mutes alert notifications for `<minutes>`.
+- **Rules:**
+  - `cj_session_expired` (`cpa`/`apps`, `CRITICAL`, cooldown 6h)
+  - `catalog_offers_drop` (`catalog`, `CRITICAL`, cooldown 4h, hysteresis >= 92%)
+  - `pm2_process_down:<name>` (`infra`, `CRITICAL`, cooldown 30m, ignores one-shot cron workers)
+  - `pm2_restart_spike:<name>` (`infra`, `WARNING`, cooldown 2h, delta >= 3 in 30m)
+  - `collector_fail:<source>` (per-domain, `WARNING` at 2 failures, `CRITICAL` escalated at 4+, cooldown 3h)
+  - `infra_disk_or_wal_high` (`infra`, `WARNING` disk >= 85% / WAL >= 256MB, `CRITICAL` disk >= 92%, cooldown 4h)

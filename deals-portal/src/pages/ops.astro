@@ -187,6 +187,12 @@ for (const [k, v] of Object.entries(getOpsSecurityHeaders('html'))) {
       </div>
     </section>
 
+    <!-- Active Alerts Banner -->
+    <section id="activeAlertsBanner" class="hidden rounded-xl bg-rose-500/15 border border-rose-500/40 p-4 space-y-2">
+      <div class="text-xs font-semibold uppercase tracking-wider text-rose-300">Active Alerts</div>
+      <div id="activeAlertsList" class="space-y-1 text-xs text-slate-200"></div>
+    </section>
+
     <!-- Catalog & Infra -->
     <section class="grid grid-cols-1 sm:grid-cols-4 gap-4">
       <div class="rounded-xl bg-slate-900/70 border border-white/10 p-5">
@@ -332,6 +338,17 @@ for (const [k, v] of Object.entries(getOpsSecurityHeaders('html'))) {
               <td class="px-4 py-2.5 text-slate-400">${s.network}</td>
             </tr>
           `).join('');
+        }
+
+        const alertBanner = document.getElementById('activeAlertsBanner');
+        const alertList = document.getElementById('activeAlertsList');
+        if (data.alerts?.activeCount > 0) {
+          alertBanner.classList.remove('hidden');
+          alertList.innerHTML = data.alerts.active.map(a => `
+            <div><span class="font-semibold ${a.severity === 'critical' ? 'text-rose-400' : 'text-amber-400'}">[${a.severity.toUpperCase()}]</span> <code>${a.rule_key}</code> — ${a.last_summary || ''}</div>
+          `).join('');
+        } else {
+          alertBanner.classList.add('hidden');
         }
 
         const tbody = document.getElementById('pm2TableBody');

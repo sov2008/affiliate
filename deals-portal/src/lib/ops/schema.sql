@@ -114,3 +114,30 @@ CREATE TABLE IF NOT EXISTS ops_outbound_events (
 
 CREATE INDEX IF NOT EXISTS idx_ops_outbound_created
   ON ops_outbound_events(created_at_utc);
+
+CREATE TABLE IF NOT EXISTS ops_alert_state (
+  rule_key TEXT PRIMARY KEY,
+  state TEXT NOT NULL CHECK(state IN ('ok', 'firing')),
+  severity TEXT NOT NULL CHECK(severity IN ('warning', 'critical')),
+  fingerprint TEXT,
+  consecutive_failures INTEGER NOT NULL DEFAULT 0,
+  first_fired_at_utc TEXT,
+  last_notified_at_utc TEXT,
+  last_resolved_at_utc TEXT,
+  muted_until_utc TEXT,
+  last_summary TEXT,
+  updated_at_utc TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS ops_alert_history (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  created_at_utc TEXT NOT NULL,
+  rule_key TEXT NOT NULL,
+  event_type TEXT NOT NULL CHECK(event_type IN ('firing', 'reminder', 'escalated', 'resolved', 'suppressed_cooldown', 'suppressed_muted', 'send_failed')),
+  severity TEXT NOT NULL,
+  message_summary TEXT NOT NULL,
+  telegram_ok INTEGER NOT NULL DEFAULT 0,
+  error_code TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_ops_alert_history_created
+  ON ops_alert_history(created_at_utc);

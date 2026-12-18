@@ -8,6 +8,8 @@ import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 import { collectTraffic } from '../deals-portal/src/lib/ops/collectors/trafficCollector.mjs';
 import { collectCjCommissions } from '../deals-portal/src/lib/ops/collectors/cpaCjCommissions.mjs';
+import { evaluateAlerts } from '../deals-portal/src/lib/ops/alerts/evaluator.mjs';
+import { dispatchTelegramAlerts, sendTestAlert } from '../deals-portal/src/lib/ops/alerts/telegram.mjs';
 
 const execFileAsync = promisify(execFile);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -241,12 +243,45 @@ function runRetention() {
   const infraCutoff = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
   const runsCutoff = new Date(Date.now() - 60 * 24 * 60 * 60 * 1000).toISOString();
   const outboundCutoff = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString();
+  const alertHistCutoff = new Date(Date.now() - 60 * 24 * 60 * 60 * 1000).toISOString();
   db.prepare('DELETE FROM ops_infra_snapshots WHERE captured_at_utc < ?').run(infraCutoff);
   db.prepare('DELETE FROM ops_collector_runs WHERE finished_at_utc < ?').run(runsCutoff);
   db.prepare('DELETE FROM ops_outbound_events WHERE created_at_utc < ?').run(outboundCutoff);
+  db.prepare('DELETE FROM ops_alert_history WHERE created_at_utc < ?').run(alertHistCutoff);
 }
 
 async function main() {
+  const noAlerts = process.argv.includes('--no-alerts');
+  const isTestAlert = process.argv.includes('--test-alert');
+  const muteIdx = process.argv.indexOf('--mute');
+
+  if (isTestAlert) {
+    const res = await sendTestAlert();
+    console.log('Test alert result:', JSON.stringify(res));
+    return;
+  }
+
+  if (muteIdx !== -1) {
+    const targetRule = process.argv[muteIdx + 1];
+    const mins = Number(process.argv[muteIdx + 2] || 60);
+    if (!targetRule || !Number.isFinite(mins) || mins <= 0) {
+      console.error('Usage: --mute <rule_key|all> <minutes>');
+      process.exit(1);
+    }
+    const untilIso = new Date(Date.now() + mins * 60_000).toISOString();
+    if (targetRule === 'all') {
+      db.prepare('UPDATE ops_alert_state SET muted_until_utc = ?, updated_at_utc = ?').run(untilIso, new Date().toISOString());
+    } else {
+      db.prepare(`
+        INSERT INTO ops_alert_state (rule_key, state, severity, muted_until_utc, updated_at_utc)
+        VALUES (?, 'ok', 'warning', ?, ?)
+        ON CONFLICT(rule_key) DO UPDATE SET muted_until_utc = excluded.muted_until_utc, updated_at_utc = excluded.updated_at_utc
+      `).run(targetRule, untilIso, new Date().toISOString());
+    }
+    console.log(`Muted ${targetRule} until ${untilIso}`);
+    return;
+  }
+
   acquireLock();
   try {
     const runAll = onlyArg === 'all';
@@ -270,6 +305,12 @@ async function main() {
     if (runAll || onlyArg === 'catalog') collectCatalog();
     if (runAll || onlyArg === 'infra') await collectInfra();
     runRetention();
+    try {
+      const alertEvents = evaluateAlerts(db, { only: onlyArg });
+      await dispatchTelegramAlerts(db, alertEvents, { dryRun, noAlerts });
+    } catch (alertErr) {
+      console.error('Alerting non-fatal error:', sanitizeError(alertErr));
+    }
     console.log(`✅ ops_collect (${onlyArg}, dryRun=${dryRun}) finished -> ${DB_PATH}`);
   } finally {
     releaseLock();

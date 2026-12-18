@@ -248,6 +248,15 @@ export const GET: APIRoute = async ({ request, url }) => {
         sqliteWalBytes: infraSnapshot?.sqlite_wal_bytes ?? 0
       },
       pm2: pm2Res.data,
+      alerts: (() => {
+        try {
+          const active = db.prepare(`SELECT rule_key, severity, first_fired_at_utc, last_summary, muted_until_utc FROM ops_alert_state WHERE state = 'firing' ORDER BY severity DESC, first_fired_at_utc DESC`).all();
+          const recentHistory = db.prepare(`SELECT created_at_utc, rule_key, event_type, severity, message_summary, telegram_ok, error_code FROM ops_alert_history ORDER BY id DESC LIMIT 20`).all();
+          return { activeCount: active.length, active, recentHistory };
+        } catch {
+          return { activeCount: 0, active: [], recentHistory: [] };
+        }
+      })(),
       meta: {
         durationMs: Date.now() - start,
         pm2Cached: pm2Res.cached
