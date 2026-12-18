@@ -6,6 +6,8 @@ import { promisify } from 'node:util';
 import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
+import { collectTraffic } from '../deals-portal/src/lib/ops/collectors/trafficCollector.mjs';
+import { collectCjCommissions } from '../deals-portal/src/lib/ops/collectors/cpaCjCommissions.mjs';
 
 const execFileAsync = promisify(execFile);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -115,9 +117,9 @@ async function collectAwin() {
         }
       }
     }
-    recordRun('cpa_awin', 'ok', startedAt, upserted);
+    recordRun('apps_awin', 'ok', startedAt, upserted);
   } catch (err) {
-    recordRun('cpa_awin', 'error', startedAt, upserted, 'AWIN_ERR', sanitizeError(err));
+    recordRun('apps_awin', 'error', startedAt, upserted, 'AWIN_ERR', sanitizeError(err));
   }
 }
 
@@ -164,9 +166,9 @@ async function collectCj() {
       if (blocks.length < 100) break;
       pageNum++;
     }
-    recordRun('cpa_cj', 'ok', startedAt, upserted);
+    recordRun('apps_cj', 'ok', startedAt, upserted);
   } catch (err) {
-    recordRun('cpa_cj', 'error', startedAt, upserted, 'CJ_ERR', sanitizeError(err));
+    recordRun('apps_cj', 'error', startedAt, upserted, 'CJ_ERR', sanitizeError(err));
   }
 }
 
@@ -246,9 +248,22 @@ async function main() {
   acquireLock();
   try {
     const runAll = onlyArg === 'all';
-    if (runAll || onlyArg === 'cpa' || onlyArg === 'apps') {
+    if (runAll || onlyArg === 'cpa') {
       await collectFxRates();
-      await Promise.allSettled([collectAwin(), collectCj(), collectAdmitad()]);
+      const cjStarted = new Date().toISOString();
+      const cjRes = await collectCjCommissions({ opsDb: db, dryRun });
+      recordRun(cjRes.source, cjRes.status, cjStarted, cjRes.recordsUpserted, cjRes.errorCode || null, cjRes.errorMessage || null);
+      await collectAdmitad();
+    }
+    if (runAll || onlyArg === 'apps') {
+      await Promise.allSettled([collectAwin(), collectCj()]);
+    }
+    if (runAll || onlyArg === 'traffic') {
+      const tStarted = new Date().toISOString();
+      const hubDbPath = process.env.OPS_HUB_DB_PATH || process.env.HUB_DB_PATH || process.env.DATABASE_PATH || path.join(ROOT, 'core/data/hub.sqlite');
+      const tRes = await collectTraffic({ opsDb: db, hubDbPath, dryRun });
+      recordRun(tRes.source, tRes.status, tStarted, tRes.recordsUpserted, tRes.errorCode || null, tRes.errorMessage || null);
+      if (dryRun) console.log('Traffic summary:', tRes);
     }
     if (runAll || onlyArg === 'catalog') collectCatalog();
     if (runAll || onlyArg === 'infra') await collectInfra();
