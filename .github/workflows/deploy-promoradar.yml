@@ -1,0 +1,48 @@
+name: Deploy PromoRadar
+
+on:
+  push:
+    branches:
+      - promoradar-portal
+    paths:
+      - 'deals-portal/**'
+      - 'scripts/deploy_atomic.sh'
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: deals-portal/package-lock.json
+
+      - name: Install dependencies
+        working-directory: deals-portal
+        run: npm ci
+
+      - name: Run unit tests
+        run: node --test deals-portal/tests/*.test.mjs
+
+      - name: Build deals-portal
+        working-directory: deals-portal
+        env:
+          NODE_OPTIONS: '--max-old-space-size=4096'
+        run: npm run build
+
+      - name: Package dist artifact
+        run: tar -czf dist-release.tar.gz -C deals-portal dist
+
+      - name: Deploy to production server
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          source: 'dist-release.tar.gz'
+          target: '/var/www/affiliate/releases'
+

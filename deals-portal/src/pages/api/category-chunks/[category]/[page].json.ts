@@ -2,7 +2,7 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { CATEGORY_SLUG_MAP, getCategoryChunks } from '../../../../utils/categoryChunks';
 
-export const prerender = true;
+export const prerender = false;
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const paths: { params: { category: string; page: string } }[] = [];

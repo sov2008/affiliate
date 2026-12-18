@@ -1,5 +1,16 @@
 ---
+import { checkOpsAuth, getOpsSecurityHeaders } from '../lib/opsAuth';
+
 export const prerender = false;
+
+const authResp = checkOpsAuth(Astro.request, 'html');
+if (authResp) {
+  return authResp;
+}
+
+for (const [k, v] of Object.entries(getOpsSecurityHeaders('html'))) {
+  Astro.response.headers.set(k, v);
+}
 ---
 <!DOCTYPE html>
 <html lang="en" class="dark">
@@ -11,23 +22,52 @@ export const prerender = false;
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-[#0a0b0f] text-slate-200 min-h-screen font-sans antialiased">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-    <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <header class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-5">
       <div>
-        <h1 class="text-2xl font-bold text-white tracking-tight">PromoRadar Ops Dashboard</h1>
-        <p class="text-xs text-slate-400 mt-1">100% Live Data · CPA Networks, Catalog Placement & Server PM2</p>
+        <div class="flex items-center gap-3">
+          <h1 class="text-2xl font-bold text-white tracking-tight">PromoRadar Ops Dashboard</h1>
+          <span id="partialBadge" class="hidden text-[11px] px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-semibold">
+            Partial data
+          </span>
+        </div>
+        <p class="text-xs text-slate-400 mt-1">SQLite-backed Telemetry · No-Fake-Zero Policy</p>
       </div>
-      <div class="flex items-center gap-3">
-        <span id="lastUpdated" class="text-xs text-slate-400">Loading...</span>
-        <button id="refreshBtn" class="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition cursor-pointer">
-          Refresh Now
+
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="filterRange" class="bg-slate-900 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-slate-200">
+          <option value="24h">24h</option>
+          <option value="7d">7d</option>
+          <option value="30d">30d</option>
+          <option value="mtd">MTD</option>
+        </select>
+        <select id="filterTz" class="bg-slate-900 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-slate-200">
+          <option value="Europe/Kyiv">Europe/Kyiv</option>
+          <option value="UTC">UTC</option>
+        </select>
+        <select id="filterTraffic" class="bg-slate-900 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-slate-200">
+          <option value="clean">Clean Traffic</option>
+          <option value="raw">Raw Traffic</option>
+        </select>
+        <select id="filterNetwork" class="bg-slate-900 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-slate-200">
+          <option value="all">All Networks</option>
+          <option value="awin">Awin</option>
+          <option value="cj">CJ</option>
+          <option value="admitad">Admitad</option>
+        </select>
+        <span id="lastUpdated" class="text-xs text-slate-400 ml-1">Loading...</span>
+        <button id="refreshBtn" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition cursor-pointer">
+          Refresh
         </button>
       </div>
     </header>
 
+    <!-- Health Strip -->
+    <section id="healthStrip" class="flex flex-wrap gap-2 text-[11px]"></section>
+
     <!-- CPA Networks -->
     <section class="space-y-3">
-      <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">CPA Networks (Applications & Approvals)</h2>
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">CPA Networks (Applications Pipeline)</h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div class="rounded-xl bg-slate-900/70 border border-white/10 p-5 space-y-3">
           <div class="flex items-center justify-between">
@@ -36,15 +76,15 @@ export const prerender = false;
           </div>
           <div class="grid grid-cols-3 gap-2 text-center">
             <div class="bg-slate-950/60 rounded-lg p-2.5">
-              <div id="awinJoined" class="text-xl font-bold text-emerald-400">-</div>
+              <div id="awinJoined" class="text-xl font-bold text-emerald-400">—</div>
               <div class="text-[11px] text-slate-400">Joined</div>
             </div>
             <div class="bg-slate-950/60 rounded-lg p-2.5">
-              <div id="awinPending" class="text-xl font-bold text-amber-400">-</div>
+              <div id="awinPending" class="text-xl font-bold text-amber-400">—</div>
               <div class="text-[11px] text-slate-400">Pending</div>
             </div>
             <div class="bg-slate-950/60 rounded-lg p-2.5">
-              <div id="awinRejected" class="text-xl font-bold text-rose-400">-</div>
+              <div id="awinRejected" class="text-xl font-bold text-rose-400">—</div>
               <div class="text-[11px] text-slate-400">Rejected</div>
             </div>
           </div>
@@ -56,7 +96,7 @@ export const prerender = false;
             <span id="cjStatus" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">...</span>
           </div>
           <div class="bg-slate-950/60 rounded-lg p-3 text-center">
-            <div id="cjJoined" class="text-2xl font-bold text-emerald-400">-</div>
+            <div id="cjJoined" class="text-2xl font-bold text-emerald-400">—</div>
             <div class="text-[11px] text-slate-400">Active Joined Programmes</div>
           </div>
         </div>
@@ -68,15 +108,15 @@ export const prerender = false;
           </div>
           <div class="grid grid-cols-3 gap-2 text-center">
             <div class="bg-slate-950/60 rounded-lg p-2.5">
-              <div id="admitadActive" class="text-xl font-bold text-emerald-400">-</div>
+              <div id="admitadActive" class="text-xl font-bold text-emerald-400">—</div>
               <div class="text-[11px] text-slate-400">Active</div>
             </div>
             <div class="bg-slate-950/60 rounded-lg p-2.5">
-              <div id="admitadPending" class="text-xl font-bold text-amber-400">-</div>
+              <div id="admitadPending" class="text-xl font-bold text-amber-400">—</div>
               <div class="text-[11px] text-slate-400">Pending</div>
             </div>
             <div class="bg-slate-950/60 rounded-lg p-2.5">
-              <div id="admitadDeclined" class="text-xl font-bold text-rose-400">-</div>
+              <div id="admitadDeclined" class="text-xl font-bold text-rose-400">—</div>
               <div class="text-[11px] text-slate-400">Declined</div>
             </div>
           </div>
@@ -84,22 +124,23 @@ export const prerender = false;
       </div>
     </section>
 
-    <!-- Catalog & Placement -->
-    <section class="space-y-3">
-      <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Catalog & Offer Placement</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="rounded-xl bg-slate-900/70 border border-white/10 p-5">
-          <div id="storesCount" class="text-2xl font-bold text-white">-</div>
-          <div class="text-xs text-slate-400 mt-1">Stores in STORES_DATA</div>
-        </div>
-        <div class="rounded-xl bg-slate-900/70 border border-white/10 p-5">
-          <div id="offersCount" class="text-2xl font-bold text-indigo-400">-</div>
-          <div class="text-xs text-slate-400 mt-1">Active Offers in COUPONS_DATA</div>
-        </div>
-        <div class="rounded-xl bg-slate-900/70 border border-white/10 p-5">
-          <div id="preparedOnboard" class="text-2xl font-bold text-amber-400">-</div>
-          <div class="text-xs text-slate-400 mt-1">Prepared in ai_onboarded_programs.json</div>
-        </div>
+    <!-- Catalog & Infra -->
+    <section class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+      <div class="rounded-xl bg-slate-900/70 border border-white/10 p-5">
+        <div id="storesCount" class="text-2xl font-bold text-white">—</div>
+        <div class="text-xs text-slate-400 mt-1">Stores in Catalog</div>
+      </div>
+      <div class="rounded-xl bg-slate-900/70 border border-white/10 p-5">
+        <div id="offersCount" class="text-2xl font-bold text-indigo-400">—</div>
+        <div class="text-xs text-slate-400 mt-1">Active Offers</div>
+      </div>
+      <div class="rounded-xl bg-slate-900/70 border border-white/10 p-5">
+        <div id="memUsedPct" class="text-2xl font-bold text-slate-200">—</div>
+        <div class="text-xs text-slate-400 mt-1">Server Memory Used</div>
+      </div>
+      <div class="rounded-xl bg-slate-900/70 border border-white/10 p-5">
+        <div id="walBytes" class="text-2xl font-bold text-slate-200">—</div>
+        <div class="text-xs text-slate-400 mt-1">SQLite WAL Size</div>
       </div>
     </section>
 
@@ -125,31 +166,47 @@ export const prerender = false;
   </div>
 
   <script>
+    const fmt = (v) => (v === null || v === undefined ? '—' : String(v));
+
     async function loadOps() {
+      const range = document.getElementById('filterRange').value;
+      const tz = document.getElementById('filterTz').value;
+      const trafficMode = document.getElementById('filterTraffic').value;
+      const network = document.getElementById('filterNetwork').value;
       try {
-        const res = await fetch('/api/ops-dashboard.json');
+        const res = await fetch(`/api/ops-dashboard.json?range=${range}&tz=${encodeURIComponent(tz)}&trafficMode=${trafficMode}&network=${network}`);
         const data = await res.json();
         document.getElementById('lastUpdated').textContent = 'Updated: ' + new Date(data.updatedAt).toLocaleTimeString();
+        document.getElementById('partialBadge').classList.toggle('hidden', !data.isPartial);
+
+        const strip = document.getElementById('healthStrip');
+        strip.innerHTML = Object.entries(data.sourcesHealth || {}).map(([src, info]) => {
+          const color = info.status === 'ok' ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+            : info.status === 'not_configured' ? 'bg-slate-800 text-slate-400 border-white/10'
+            : 'bg-rose-500/15 text-rose-300 border-rose-500/30';
+          return `<span class="px-2.5 py-1 rounded-md border ${color}" title="${info.errorCode || ''}">${src}: ${info.status}</span>`;
+        }).join('');
 
         document.getElementById('awinStatus').textContent = data.cpa.awin.status;
-        document.getElementById('awinJoined').textContent = data.cpa.awin.joined;
-        document.getElementById('awinPending').textContent = data.cpa.awin.pending;
-        document.getElementById('awinRejected').textContent = data.cpa.awin.rejected;
+        document.getElementById('awinJoined').textContent = fmt(data.cpa.awin.joined);
+        document.getElementById('awinPending').textContent = fmt(data.cpa.awin.pending);
+        document.getElementById('awinRejected').textContent = fmt(data.cpa.awin.rejected);
 
         document.getElementById('cjStatus').textContent = data.cpa.cj.status;
-        document.getElementById('cjJoined').textContent = data.cpa.cj.joined;
+        document.getElementById('cjJoined').textContent = fmt(data.cpa.cj.joined);
 
         document.getElementById('admitadStatus').textContent = data.cpa.admitad.status;
-        document.getElementById('admitadActive').textContent = data.cpa.admitad.active;
-        document.getElementById('admitadPending').textContent = data.cpa.admitad.pending;
-        document.getElementById('admitadDeclined').textContent = data.cpa.admitad.declined;
+        document.getElementById('admitadActive').textContent = fmt(data.cpa.admitad.active);
+        document.getElementById('admitadPending').textContent = fmt(data.cpa.admitad.pending);
+        document.getElementById('admitadDeclined').textContent = fmt(data.cpa.admitad.declined);
 
-        document.getElementById('storesCount').textContent = data.catalog.storesCount;
-        document.getElementById('offersCount').textContent = data.catalog.offersCount;
-        document.getElementById('preparedOnboard').textContent = data.catalog.preparedOnboard;
+        document.getElementById('storesCount').textContent = fmt(data.catalog?.storesCount);
+        document.getElementById('offersCount').textContent = fmt(data.catalog?.offersCount);
+        document.getElementById('memUsedPct').textContent = data.infra?.memUsedPct ? `${data.infra.memUsedPct}%` : '—';
+        document.getElementById('walBytes').textContent = data.infra?.sqliteWalBytes !== undefined ? `${Math.round(data.infra.sqliteWalBytes / 1024)} KB` : '—';
 
         const tbody = document.getElementById('pm2TableBody');
-        if (!data.pm2.length) {
+        if (!data.pm2?.length) {
           tbody.innerHTML = '<tr><td colspan="4" class="px-4 py-4 text-slate-500">PM2 not available in this environment</td></tr>';
         } else {
           tbody.innerHTML = data.pm2.map(p => `
@@ -158,15 +215,18 @@ export const prerender = false;
               <td class="px-4 py-2.5">
                 <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${p.status === 'online' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">${p.status}</span>
               </td>
-              <td class="px-4 py-2.5 text-slate-300">${p.memMb} MB</td>
+              <td class="px-4 py-2.5 text-slate-300">${Math.round((p.memoryBytes || 0) / 1024 / 1024)} MB</td>
               <td class="px-4 py-2.5 text-slate-400">${p.restarts}</td>
             </tr>
           `).join('');
         }
-      } catch (e) {
+      } catch {
         document.getElementById('lastUpdated').textContent = 'Error loading data';
       }
     }
+    ['filterRange', 'filterTz', 'filterTraffic', 'filterNetwork'].forEach(id => {
+      document.getElementById(id).addEventListener('change', loadOps);
+    });
     document.getElementById('refreshBtn').addEventListener('click', loadOps);
     loadOps();
   </script>

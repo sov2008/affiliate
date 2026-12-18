@@ -1,115 +1,162 @@
 import type { APIRoute } from 'astro';
 import fs from 'node:fs';
 import path from 'node:path';
-import { execSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { DatabaseSync } from 'node:sqlite';
 import { STORES_DATA, COUPONS_DATA } from '../../data/couponsData';
+import { checkOpsAuth, getOpsSecurityHeaders } from '../../lib/opsAuth';
+import { getOrSetSwr } from '../../lib/serverCache';
 
 export const prerender = false;
 
-async function getAwinStats() {
-  const token = process.env.AWIN_API_TOKEN;
-  const pubId = process.env.AWIN_PUBLISHER_ID || '3148787';
-  if (!token) return { joined: 0, pending: 0, rejected: 0, status: 'no_token' };
-  try {
-    const results = await Promise.all(
-      ['joined', 'pending', 'rejected'].map(async (rel) => {
-        const res = await fetch(`https://api.awin.com/publishers/${pubId}/programmes?relationship=${rel}`, {
-          headers: { Authorization: `Bearer ${token}` }
-        });
-        if (!res.ok) return [rel, 0];
-        const data = await res.json();
-        return [rel, Array.isArray(data) ? data.length : 0];
-      })
-    );
-    return { ...Object.fromEntries(results), status: 'ok' };
-  } catch {
-    return { joined: 0, pending: 0, rejected: 0, status: 'error' };
-  }
+const execFileAsync = promisify(execFile);
+
+function getDbPath() {
+  return (
+    process.env.OPS_METRICS_DB_PATH ||
+    process.env.OPS_SQLITE_PATH ||
+    path.resolve(process.cwd(), '../core/data/ops_metrics.sqlite')
+  );
 }
 
-async function getCjStats() {
-  const key = process.env.CJ_API_KEY || process.env.CJ_API_TOKEN;
-  const cid = process.env.CJ_COMPANY_ID || process.env.CJ_CID || '8102806';
-  if (!key) return { joined: 0, status: 'no_token' };
+async function getPm2Processes() {
   try {
-    const res = await fetch(
-      `https://advertiser-lookup.api.cj.com/v2/advertiser-lookup?requestor-cid=${cid}&advertiser-ids=joined&records-per-page=100`,
-      { headers: { Authorization: `Bearer ${key}` } }
-    );
-    if (!res.ok) return { joined: 0, status: `http_${res.status}` };
-    const xml = await res.text();
-    const totalMatch = xml.match(/total-matched="(\d+)"/);
-    const joined = totalMatch ? Number(totalMatch[1]) : (xml.match(/<advertiser>/g) || []).length;
-    return { joined, status: 'ok' };
-  } catch {
-    return { joined: 0, status: 'error' };
-  }
-}
-
-function getAdmitadStats() {
-  try {
-    const logPath = path.resolve(process.cwd(), '../artifacts_admitad/admitad_applier.log');
-    if (!fs.existsSync(logPath)) return { active: 0, pending: 0, declined: 0, status: 'no_log' };
-    const content = fs.readFileSync(logPath, 'utf8');
-    const matches = [...content.matchAll(/Active=(\d+),\s*Pending=(\d+),\s*Declined=(\d+)/g)];
-    if (!matches.length) return { active: 0, pending: 0, declined: 0, status: 'no_data' };
-    const last = matches[matches.length - 1];
-    return {
-      active: Number(last[1]),
-      pending: Number(last[2]),
-      declined: Number(last[3]),
-      status: 'ok'
-    };
-  } catch {
-    return { active: 0, pending: 0, declined: 0, status: 'error' };
-  }
-}
-
-function getPm2Processes() {
-  try {
-    const raw = execSync('pm2 jlist', { encoding: 'utf8', timeout: 3000 });
-    const list = JSON.parse(raw);
+    const { stdout } = await execFileAsync('pm2', ['jlist'], {
+      timeout: 2500,
+      maxBuffer: 2 * 1024 * 1024
+    });
+    const list = JSON.parse(stdout);
+    if (!Array.isArray(list)) return [];
+    const now = Date.now();
     return list.map((p: any) => ({
-      name: p.name,
-      status: p.pm2_env?.status || 'unknown',
-      restarts: p.pm2_env?.restart_time || 0,
-      memMb: p.monit?.memory ? Math.round(p.monit.memory / 1024 / 1024) : 0
+      name: String(p.name || 'unknown'),
+      pm_id: Number(p.pm_id ?? -1),
+      pid: Number(p.pid ?? 0),
+      status: String(p.pm2_env?.status || 'unknown'),
+      uptimeMs: p.pm2_env?.pm_uptime ? Math.max(0, now - Number(p.pm2_env.pm_uptime)) : 0,
+      restarts: Number(p.pm2_env?.restart_time ?? 0),
+      unstableRestarts: Number(p.pm2_env?.unstable_restarts ?? 0),
+      cpu: Number(p.monit?.cpu ?? 0),
+      memoryBytes: Number(p.monit?.memory ?? 0)
     }));
   } catch {
     return [];
   }
 }
 
-export const GET: APIRoute = async () => {
-  const [awin, cj] = await Promise.all([getAwinStats(), getCjStats()]);
-  const admitad = getAdmitadStats();
-  const pm2 = getPm2Processes();
+export const GET: APIRoute = async ({ request, url }) => {
+  const authResp = checkOpsAuth(request, 'json');
+  if (authResp) return authResp;
 
-  let preparedOnboard = 0;
-  try {
-    const onboardPath = path.resolve(process.cwd(), '../artifacts_admitad/ai_onboarded_programs.json');
-    if (fs.existsSync(onboardPath)) {
-      const data = JSON.parse(fs.readFileSync(onboardPath, 'utf8'));
-      preparedOnboard = data.preparedCount || 0;
+  const start = Date.now();
+  const range = url.searchParams.get('range') || '24h';
+  const trafficMode = url.searchParams.get('trafficMode') || 'clean';
+  const networkFilter = url.searchParams.get('network') || 'all';
+  const dbPath = getDbPath();
+
+  const sourcesHealth: Record<string, { status: string; lastRunAt: string | null; errorCode: string | null }> = {};
+  const appsByNetwork: Record<string, { approved: number | null; pending: number | null; rejected: number | null }> = {
+    awin: { approved: null, pending: null, rejected: null },
+    cj: { approved: null, pending: null, rejected: null },
+    admitad: { approved: null, pending: null, rejected: null }
+  };
+
+  let catalogSnapshot: any = null;
+  let infraSnapshot: any = null;
+
+  if (fs.existsSync(dbPath)) {
+    const db = new DatabaseSync(dbPath, { readOnly: true });
+    db.exec('PRAGMA busy_timeout = 3000;');
+    const runs = db
+      .prepare(
+        `SELECT source, status, finished_at_utc, error_code
+         FROM ops_collector_runs
+         WHERE id IN (SELECT MAX(id) FROM ops_collector_runs GROUP BY source)`
+      )
+      .all() as any[];
+
+    for (const r of runs) {
+      sourcesHealth[r.source] = {
+        status: r.status,
+        lastRunAt: r.finished_at_utc,
+        errorCode: r.error_code || null
+      };
     }
-  } catch {}
+
+    const appRows = db
+      .prepare(`SELECT network, status, COUNT(*) as cnt FROM ops_applications GROUP BY network, status`)
+      .all() as any[];
+
+    for (const net of ['awin', 'cj', 'admitad']) {
+      const srcStatus = sourcesHealth[`cpa_${net}`]?.status;
+      if (srcStatus === 'ok' || srcStatus === 'partial') {
+        appsByNetwork[net] = { approved: 0, pending: 0, rejected: 0 };
+      }
+    }
+
+    for (const row of appRows) {
+      if (appsByNetwork[row.network] && appsByNetwork[row.network][row.status as 'approved' | 'pending' | 'rejected'] !== null) {
+        appsByNetwork[row.network][row.status as 'approved' | 'pending' | 'rejected'] = Number(row.cnt);
+      }
+    }
+
+    catalogSnapshot = db.prepare(`SELECT * FROM ops_catalog_snapshots ORDER BY id DESC LIMIT 1`).get();
+    infraSnapshot = db.prepare(`SELECT * FROM ops_infra_snapshots ORDER BY id DESC LIMIT 1`).get();
+    db.close();
+  }
+
+  const pm2Res = await getOrSetSwr('pm2-jlist', getPm2Processes, {
+    ttlMs: 15_000,
+    staleWhileRevalidateMs: 60_000
+  });
+
+  const isPartial = Object.values(sourcesHealth).some((s) => s.status === 'error' || s.status === 'partial');
 
   return new Response(
     JSON.stringify({
       updatedAt: new Date().toISOString(),
-      cpa: { awin, cj, admitad },
-      catalog: {
-        storesCount: STORES_DATA.length,
-        offersCount: COUPONS_DATA.length,
-        preparedOnboard
+      filters: { range, trafficMode, network: networkFilter },
+      isPartial,
+      sourcesHealth,
+      cpa: {
+        awin: {
+          joined: appsByNetwork.awin.approved,
+          pending: appsByNetwork.awin.pending,
+          rejected: appsByNetwork.awin.rejected,
+          status: sourcesHealth.cpa_awin?.status || 'not_configured'
+        },
+        cj: {
+          joined: appsByNetwork.cj.approved,
+          status: sourcesHealth.cpa_cj?.status || 'not_configured'
+        },
+        admitad: {
+          active: appsByNetwork.admitad.approved,
+          pending: appsByNetwork.admitad.pending,
+          declined: appsByNetwork.admitad.rejected,
+          status: sourcesHealth.cpa_admitad?.status || 'not_configured'
+        }
       },
-      pm2
+      catalog: {
+        storesCount: catalogSnapshot?.total_stores ?? STORES_DATA.length,
+        offersCount: catalogSnapshot?.active_offers ?? COUPONS_DATA.length,
+        preparedOnboard: 0
+      },
+      infra: {
+        memUsedPct: infraSnapshot?.mem_used_pct ?? 0,
+        sqliteWalBytes: infraSnapshot?.sqlite_wal_bytes ?? 0
+      },
+      pm2: pm2Res.data,
+      meta: {
+        durationMs: Date.now() - start,
+        pm2Cached: pm2Res.cached
+      }
     }),
     {
       status: 200,
       headers: {
-        'Content-Type': 'application/json; charset=utf-8',
-        'Cache-Control': 'no-store'
+        ...getOpsSecurityHeaders('json'),
+        'Content-Type': 'application/json; charset=utf-8'
       }
     }
   );

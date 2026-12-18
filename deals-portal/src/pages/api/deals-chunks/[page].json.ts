@@ -3,7 +3,7 @@ import type { APIRoute, GetStaticPaths } from 'astro';
 import { getFullInterleavedCatalog } from '../../../utils/buildInterleavedFeed';
 import { renderDealCardHtml, renderInGridBannerHtml } from '../../../utils/renderDealGridItem';
 
-export const prerender = true;
+export const prerender = false;
 
 const DEALS_PER_PAGE = 24; // Clean 24-card grid (4x6 desktop, 3x8 tablet, 2x12 mobile)
 
