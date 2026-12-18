@@ -1,0 +1,174 @@
+---
+export const prerender = false;
+---
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>PromoRadar Ops — CPA, Catalog & Server Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#0a0b0f] text-slate-200 min-h-screen font-sans antialiased">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
+      <div>
+        <h1 class="text-2xl font-bold text-white tracking-tight">PromoRadar Ops Dashboard</h1>
+        <p class="text-xs text-slate-400 mt-1">100% Live Data · CPA Networks, Catalog Placement & Server PM2</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="lastUpdated" class="text-xs text-slate-400">Loading...</span>
+        <button id="refreshBtn" class="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition cursor-pointer">
+          Refresh Now
+        </button>
+      </div>
+    </header>
+
+    <!-- CPA Networks -->
+    <section class="space-y-3">
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">CPA Networks (Applications & Approvals)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="rounded-xl bg-slate-900/70 border border-white/10 p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-white">Awin</span>
+            <span id="awinStatus" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">...</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-slate-950/60 rounded-lg p-2.5">
+              <div id="awinJoined" class="text-xl font-bold text-emerald-400">-</div>
+              <div class="text-[11px] text-slate-400">Joined</div>
+            </div>
+            <div class="bg-slate-950/60 rounded-lg p-2.5">
+              <div id="awinPending" class="text-xl font-bold text-amber-400">-</div>
+              <div class="text-[11px] text-slate-400">Pending</div>
+            </div>
+            <div class="bg-slate-950/60 rounded-lg p-2.5">
+              <div id="awinRejected" class="text-xl font-bold text-rose-400">-</div>
+              <div class="text-[11px] text-slate-400">Rejected</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-slate-900/70 border border-white/10 p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-white">CJ Affiliate</span>
+            <span id="cjStatus" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">...</span>
+          </div>
+          <div class="bg-slate-950/60 rounded-lg p-3 text-center">
+            <div id="cjJoined" class="text-2xl font-bold text-emerald-400">-</div>
+            <div class="text-[11px] text-slate-400">Active Joined Programmes</div>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-slate-900/70 border border-white/10 p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-white">Admitad</span>
+            <span id="admitadStatus" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">...</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-slate-950/60 rounded-lg p-2.5">
+              <div id="admitadActive" class="text-xl font-bold text-emerald-400">-</div>
+              <div class="text-[11px] text-slate-400">Active</div>
+            </div>
+            <div class="bg-slate-950/60 rounded-lg p-2.5">
+              <div id="admitadPending" class="text-xl font-bold text-amber-400">-</div>
+              <div class="text-[11px] text-slate-400">Pending</div>
+            </div>
+            <div class="bg-slate-950/60 rounded-lg p-2.5">
+              <div id="admitadDeclined" class="text-xl font-bold text-rose-400">-</div>
+              <div class="text-[11px] text-slate-400">Declined</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog & Placement -->
+    <section class="space-y-3">
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Catalog & Offer Placement</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="rounded-xl bg-slate-900/70 border border-white/10 p-5">
+          <div id="storesCount" class="text-2xl font-bold text-white">-</div>
+          <div class="text-xs text-slate-400 mt-1">Stores in STORES_DATA</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/70 border border-white/10 p-5">
+          <div id="offersCount" class="text-2xl font-bold text-indigo-400">-</div>
+          <div class="text-xs text-slate-400 mt-1">Active Offers in COUPONS_DATA</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/70 border border-white/10 p-5">
+          <div id="preparedOnboard" class="text-2xl font-bold text-amber-400">-</div>
+          <div class="text-xs text-slate-400 mt-1">Prepared in ai_onboarded_programs.json</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Server PM2 Processes -->
+    <section class="space-y-3">
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Server PM2 Processes</h2>
+      <div class="rounded-xl bg-slate-900/70 border border-white/10 overflow-hidden">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-slate-950/70 text-slate-400 border-b border-white/10">
+            <tr>
+              <th class="px-4 py-3">Process</th>
+              <th class="px-4 py-3">Status</th>
+              <th class="px-4 py-3">Memory</th>
+              <th class="px-4 py-3">Restarts</th>
+            </tr>
+          </thead>
+          <tbody id="pm2TableBody" class="divide-y divide-white/5">
+            <tr><td colspan="4" class="px-4 py-4 text-slate-500">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    async function loadOps() {
+      try {
+        const res = await fetch('/api/ops-dashboard.json');
+        const data = await res.json();
+        document.getElementById('lastUpdated').textContent = 'Updated: ' + new Date(data.updatedAt).toLocaleTimeString();
+
+        document.getElementById('awinStatus').textContent = data.cpa.awin.status;
+        document.getElementById('awinJoined').textContent = data.cpa.awin.joined;
+        document.getElementById('awinPending').textContent = data.cpa.awin.pending;
+        document.getElementById('awinRejected').textContent = data.cpa.awin.rejected;
+
+        document.getElementById('cjStatus').textContent = data.cpa.cj.status;
+        document.getElementById('cjJoined').textContent = data.cpa.cj.joined;
+
+        document.getElementById('admitadStatus').textContent = data.cpa.admitad.status;
+        document.getElementById('admitadActive').textContent = data.cpa.admitad.active;
+        document.getElementById('admitadPending').textContent = data.cpa.admitad.pending;
+        document.getElementById('admitadDeclined').textContent = data.cpa.admitad.declined;
+
+        document.getElementById('storesCount').textContent = data.catalog.storesCount;
+        document.getElementById('offersCount').textContent = data.catalog.offersCount;
+        document.getElementById('preparedOnboard').textContent = data.catalog.preparedOnboard;
+
+        const tbody = document.getElementById('pm2TableBody');
+        if (!data.pm2.length) {
+          tbody.innerHTML = '<tr><td colspan="4" class="px-4 py-4 text-slate-500">PM2 not available in this environment</td></tr>';
+        } else {
+          tbody.innerHTML = data.pm2.map(p => `
+            <tr>
+              <td class="px-4 py-2.5 font-medium text-white">${p.name}</td>
+              <td class="px-4 py-2.5">
+                <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${p.status === 'online' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">${p.status}</span>
+              </td>
+              <td class="px-4 py-2.5 text-slate-300">${p.memMb} MB</td>
+              <td class="px-4 py-2.5 text-slate-400">${p.restarts}</td>
+            </tr>
+          `).join('');
+        }
+      } catch (e) {
+        document.getElementById('lastUpdated').textContent = 'Error loading data';
+      }
+    }
+    document.getElementById('refreshBtn').addEventListener('click', loadOps);
+    loadOps();
+  </script>
+</body>
+</html>
