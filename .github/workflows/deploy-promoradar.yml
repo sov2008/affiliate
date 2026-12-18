@@ -69,16 +69,18 @@ jobs:
         env:
           OPS_ACCESS_TOKEN: ${{ secrets.OPS_ACCESS_TOKEN }}
         run: |
-          sleep 3
-          CODE_ROOT=$(curl -s -o /dev/null -w '%{http_code}' https://promoradar.store/)
-          CODE_OPS=$(curl -sL -o /dev/null -w '%{http_code}' https://promoradar.store/ops/)
-          CODE_API_NOAUTH=$(curl -s -o /dev/null -w '%{http_code}' https://promoradar.store/api/ops-dashboard.json)
-          CODE_API_AUTH=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $OPS_ACCESS_TOKEN" https://promoradar.store/api/ops-dashboard.json)
-          echo "Root=$CODE_ROOT OpsNoAuth=$CODE_OPS ApiNoAuth=$CODE_API_NOAUTH ApiAuth=$CODE_API_AUTH"
-          [ "$CODE_ROOT" = "200" ]
-          [ "$CODE_OPS" = "401" ]
-          [ "$CODE_API_NOAUTH" = "401" ]
-          [ "$CODE_API_AUTH" = "200" ]
+          for i in $(seq 1 5); do
+            CODE_ROOT=$(curl -s -o /dev/null -w '%{http_code}' https://promoradar.store/)
+            CODE_OPS=$(curl -sL -o /dev/null -w '%{http_code}' https://promoradar.store/ops/)
+            CODE_API_NOAUTH=$(curl -s -o /dev/null -w '%{http_code}' https://promoradar.store/api/ops-dashboard.json)
+            CODE_API_AUTH=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $OPS_ACCESS_TOKEN" https://promoradar.store/api/ops-dashboard.json)
+            echo "Attempt $i: Root=$CODE_ROOT OpsNoAuth=$CODE_OPS ApiNoAuth=$CODE_API_NOAUTH ApiAuth=$CODE_API_AUTH"
+            if [ "$CODE_ROOT" = "200" ] && [ "$CODE_OPS" = "401" ] && [ "$CODE_API_NOAUTH" = "401" ] && [ "$CODE_API_AUTH" = "200" ]; then
+              exit 0
+            fi
+            sleep 3
+          done
+          exit 1
 
       - name: Auto-rollback on smoke test failure
         if: failure()
