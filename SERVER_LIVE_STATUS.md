@@ -1,24 +1,25 @@
 # PromoRadar & FlirtCheck — Production Server Live Status Snapshot
-*Generated automatically by `sync_ecosystem_state.cjs` at: 2026-12-18T05:02:33.946Z*
+*Generated automatically by `sync_ecosystem_state.cjs` at: 2026-12-18T10:28:09.255Z*
 
 ---
 
 ## 1. High-Level System Architecture & Live Releases
 - **Target Host:** DigitalOcean Droplet `77.216.184.165` (Frankfurt / Ubuntu 24.04 LTS)
-- **Active Git Commit:** `57d2ca377b81fa0a04bd30082c16d3a256654c3b` (Branch: `promoradar-portal`)
+- **Active Git Commit:** `e855249e8fb5d638e399b00583183239b52570be` (Branch: `promoradar-portal`)
 - **PromoRadar Active Release:** `none`
 - **FlirtCheck Active Release:** `/var/www/flirtcheck.site/releases/rel_1797550212671`
-- **Local Working Tree:** `M deals-portal/src/data/couponsData.ts`
+- **Local Working Tree:** `?? blog/public/images/posts/ghost-banning-and-feed-throttling-forensic-analysis-of-shadowban--0931.webp
+?? blog/src/content/posts/ghost-banning-and-feed-throttling-forensic-analysis-of-shadowban--0931.md`
 
 ---
 
 ## 2. HTTPS Availability & Latency Matrix
 | Service | Target URL | HTTP Status | Response Time | Content Size |
 |---|---|:---:|:---:|:---:|
-| **PromoRadar** | `https://promoradar.store/` | **500** | 407ms | N/A |
-| **PromoRadar** | `https://promoradar.store/llms.txt` | **404** | 376ms | 4.2 KB |
-| **FlirtCheck** | `https://flirtcheck.site/` | **200** | 717ms | 420.4 KB |
-| **FlirtCheck** | `https://flirtcheck.site/llms.txt` | **200** | 456ms | 32.9 KB |
+| **PromoRadar** | `https://promoradar.store/` | **200** | 2342ms | 740.5 KB |
+| **PromoRadar** | `https://promoradar.store/llms.txt` | **200** | 424ms | 7.0 KB |
+| **FlirtCheck** | `https://flirtcheck.site/` | **200** | 933ms | 420.4 KB |
+| **FlirtCheck** | `https://flirtcheck.site/llms.txt` | **200** | 569ms | 32.9 KB |
 
 ---
 
@@ -26,14 +27,14 @@
 ### RAM Allocation (`free -m`)
 ```text
 total        used        free      shared  buff/cache   available
-Mem:           11960        6213        4512          52        1609        5746
+Mem:           11960        3629        7834          48         883        8331
 Swap:           2047           0        2047
 ```
 
 ### Disk Usage (`df -h /`)
 ```text
 Filesystem      Size  Used Avail Use% Mounted on
-/dev/sda1        96G   17G   80G  18% /
+/dev/sda1        96G   19G   78G  20% /
 ```
 
 ---
@@ -41,19 +42,17 @@ Filesystem      Size  Used Avail Use% Mounted on
 ## 4. PM2 Daemon Fleet Status
 | Daemon Name | Status | Uptime | Restarts | Memory | CPU |
 |---|:---:|:---:|:---:|:---:|:---:|
-| `pm2-logrotate` | **ONLINE** | 2860m | 0 | 82.2MB | 0.3% |
-| `promoradar-ssr` | **ONLINE** | 2m | 49 | 174.0MB | 0.1% |
-| `affiliate-dashboard` | **ONLINE** | 2860m | 0 | 218.3MB | 0.4% |
-| `affiliate-scheduler` | **ONLINE** | 2860m | 0 | 191.7MB | 0.4% |
-| `affiliate-health-monitor` | **ONLINE** | 2860m | 0 | 84.0MB | 0.3% |
-| `affiliate-telegram-bot` | **ONLINE** | 2860m | 0 | 98.8MB | 0.6% |
-| `cpa-keepalive` | **ONLINE** | 2859m | 0 | 190.8MB | 0.1% |
-| `blog-syndication` | **ONLINE** | 2859m | 0 | 99.0MB | 0.3% |
-| `cj-promoradar-sync` | **ONLINE** | 2859m | 0 | 70.8MB | 0.3% |
-| `admitad-auto-applier` | **STOPPED** | 3m | 0 | 0MB | 0% |
-| `awin-auto-applier` | **STOPPED** | 3m | 0 | 0MB | 0% |
-| `awin-promoradar-sync` | **STOPPED** | 3m | 0 | 0MB | 0% |
-| `promoradar-auto-publish` | **ONLINE** | 3m | 0 | 3.4MB | 0% |
+| `pm2-logrotate` | **ONLINE** | 3186m | 0 | 82.2MB | 0.3% |
+| `affiliate-scheduler` | **ONLINE** | 3186m | 0 | 191.7MB | 0.2% |
+| `affiliate-health-monitor` | **ONLINE** | 3186m | 0 | 84.0MB | 0.2% |
+| `affiliate-telegram-bot` | **ONLINE** | 3186m | 0 | 98.8MB | 0.3% |
+| `cpa-keepalive` | **ONLINE** | 3184m | 0 | 191.2MB | 0.2% |
+| `blog-syndication` | **ONLINE** | 3184m | 0 | 99.0MB | 0.2% |
+| `cj-promoradar-sync` | **ONLINE** | 3184m | 0 | 70.8MB | 0.2% |
+| `admitad-auto-applier` | **STOPPED** | 28m | 0 | 0MB | 0% |
+| `awin-auto-applier` | **STOPPED** | 28m | 0 | 0MB | 0% |
+| `awin-promoradar-sync` | **STOPPED** | 88m | 0 | 0MB | 0% |
+| `promoradar-ssr` | **ONLINE** | 12m | 35 | 180.6MB | 16% |
 
 ---
 
@@ -65,16 +64,16 @@ Filesystem      Size  Used Avail Use% Mounted on
 
 ## 6. Recent Git Commits on `promoradar-portal`
 ```text
-57d2ca3 feat: add live Ops Dashboard (/ops) and /api/ops-dashboard.json
-79ceeaa feat(blog): publish autonomous investigative articles & forensic assets [skip ci]
-3b7be3e chore(catalog): automated continuous CPA multi-network catalog sync [skip ci]
-0a98133 feat(blog): publish autonomous investigative articles & forensic assets [skip ci]
-0704774 fix: strict Awin Join verification and test batch of 20
-94714b4 feat: increase Awin auto-applier batch size from 15 to 100
-5464ad2 fix: use /merchant-profile/{id} URL for Awin programme applications
-f9ba89d fix: expand Awin Join button selectors and add page title diagnostics
-e45cfce feat: track outbound affiliate_click events in GA4
-03f34aa feat: soft low-glare light mode, section textures, and elevated cards
+e855249 fix(ops): fix cutoffIso scope for True-Zero 0 in ops-dashboard and polish mobile grid
+8762fbd feat(ops): add Awin transactions collector (cpa_awin) with 35d split window
+eae486d feat(ops): merge affiliate-dashboard core status and recent transactions into /ops
+74ecc19 fix(ops): return true-zero 0 instead of null when cpa_admitad status is ok
+6482e36 feat(ops): add Admitad OAuth2 collector for transactions and applications
+30ad2b9 feat(ops): add stateful Telegram alerting engine with hysteresis and cooldowns
+db16a89 fix(ci): execute deploy_atomic.sh directly from release tarball
+3b762c9 fix(ci): retry external smoke test up to 15s
+fda018b fix(ci): cache production node_modules, add local health-check and auto-rollback
+eba7ac0 feat(ops): add anonymous outbound click tracker and 14d retention
 ```
 
 ---
