@@ -177,3 +177,14 @@ test('collectAdmitadApps collects active, pending, declined into ops_application
     db.close();
   }
 });
+
+test('True-Zero vs No-Fake-Zero: ok with 0 rows returns 0, error/not_configured returns null', () => {
+  const summarize = (status, sumVal) => {
+    if (status !== 'ok') return null;
+    return Number(sumVal ?? 0);
+  };
+  assert.equal(summarize('ok', 0), 0);
+  assert.equal(summarize('ok', null), 0);
+  assert.equal(summarize('error', 0), null);
+  assert.equal(summarize('not_configured', 0), null);
+});

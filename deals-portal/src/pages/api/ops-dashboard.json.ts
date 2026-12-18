@@ -239,7 +239,7 @@ export const GET: APIRoute = async ({ request, url }) => {
           let declinedUsd: number | null = null;
           if (admStatus === 'ok') {
             try {
-              const rows = db.prepare(`SELECT status, SUM(commission_usd) AS total FROM ops_cpa_transactions WHERE network = 'admitad' AND event_at_utc >= ? GROUP BY status`).all(rangeStartIso) as Array<{ status: string; total: number }>;
+              const rows = db.prepare(`SELECT status, COALESCE(SUM(commission_usd), 0) AS total FROM ops_cpa_transactions WHERE network = 'admitad' AND event_at_utc >= ? GROUP BY status`).all(cutoffIso) as Array<{ status: string; total: number }>;
               approvedUsd = 0;
               pendingUsd = 0;
               declinedUsd = 0;
