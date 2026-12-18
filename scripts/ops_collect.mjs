@@ -240,8 +240,10 @@ function runRetention() {
   if (dryRun) return;
   const infraCutoff = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
   const runsCutoff = new Date(Date.now() - 60 * 24 * 60 * 60 * 1000).toISOString();
+  const outboundCutoff = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString();
   db.prepare('DELETE FROM ops_infra_snapshots WHERE captured_at_utc < ?').run(infraCutoff);
   db.prepare('DELETE FROM ops_collector_runs WHERE finished_at_utc < ?').run(runsCutoff);
+  db.prepare('DELETE FROM ops_outbound_events WHERE created_at_utc < ?').run(outboundCutoff);
 }
 
 async function main() {

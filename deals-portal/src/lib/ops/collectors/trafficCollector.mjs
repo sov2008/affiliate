@@ -39,43 +39,35 @@ export function toHourBucketUtc(isoOrDate) {
   return d.toISOString().slice(0, 13) + ':00:00Z';
 }
 
-export async function collectTraffic({ opsDb, hubDbPath, dryRun = false }) {
-  if (!hubDbPath || !fs.existsSync(hubDbPath)) {
+export async function collectTraffic({ opsDb, dryRun = false }) {
+  if (!opsDb) {
     return {
       source: 'traffic',
       status: 'not_configured',
       recordsUpserted: 0,
       errorCode: 'SOURCE_DB_MISSING',
-      errorMessage: 'Hub SQLite database file not found'
+      errorMessage: 'Ops SQLite database not initialized'
     };
   }
 
-  let hubDb;
   try {
-    hubDb = new DatabaseSync(hubDbPath, { readOnly: true });
-    hubDb.exec('PRAGMA busy_timeout = 3000;');
+    const cutoffIso = new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString();
+    const rows = opsDb
+      .prepare(
+        `SELECT created_at_utc, event_type, store_slug, network, page_path, referrer, utm_source, utm_medium, user_agent, visitor_hash
+         FROM ops_outbound_events
+         WHERE created_at_utc >= ?`
+      )
+      .all(cutoffIso);
 
-    const tables = hubDb
-      .prepare(`SELECT name FROM sqlite_master WHERE type='table'`)
-      .all()
-      .map((r) => r.name);
-
-    const targetTable = ['deal_history', 'click_events', 'clicks', 'user_history', 'tracking_events'].find((t) => tables.includes(t));
-    if (!targetTable) {
+    if (!rows.length) {
       return {
         source: 'traffic',
-        status: 'not_configured',
+        status: 'ok',
         recordsUpserted: 0,
-        errorCode: 'SOURCE_TABLE_MISSING',
-        errorMessage: 'No click tracking table found in hub DB'
+        meta: { rawClicks: 0, cleanClicks: 0, botFilteredPct: 0, buckets: 0 }
       };
     }
-
-    const cutoffMs = Date.now() - 48 * 60 * 60 * 1000;
-    const cutoffIso = new Date(cutoffMs).toISOString();
-    const rows = targetTable === 'deal_history'
-      ? hubDb.prepare(`SELECT user_id, deal_slug, merchant_slug, status, updated_at FROM deal_history WHERE updated_at >= ?`).all(cutoffMs)
-      : hubDb.prepare(`SELECT * FROM ${targetTable} WHERE COALESCE(created_at, event_at, timestamp, '') >= ?`).all(cutoffIso);
 
     const buckets = new Map();
     const minVelocity = new Map();
@@ -85,17 +77,16 @@ export async function collectTraffic({ opsDb, hubDbPath, dryRun = false }) {
     let cleanClicks = 0;
 
     for (const row of rows) {
-      const rawTs = row.updated_at ?? row.created_at ?? row.event_at ?? row.timestamp ?? Date.now();
-      const ts = typeof rawTs === 'number' ? new Date(rawTs).toISOString() : String(rawTs);
+      const ts = String(row.created_at_utc || new Date().toISOString());
       const hourBucket = toHourBucketUtc(ts);
-      const minBucket = String(ts).slice(0, 16);
-      const actor = String(row.session_id || row.ip_hash || row.user_id || '');
+      const minBucket = ts.slice(0, 16);
+      const actor = String(row.visitor_hash || '');
       const ua = row.user_agent || '';
-      const pagePath = row.page_path || row.path || '';
+      const pagePath = row.page_path || '';
       const channel = classifySourceChannel(row.referrer, row.utm_medium, row.utm_source);
-      const storeSlug = String(row.store_slug || row.merchant_slug || 'unknown') || 'unknown';
+      const storeSlug = String(row.store_slug || 'unknown') || 'unknown';
       const network = String(row.network || 'unknown') || 'unknown';
-      const eventType = String(row.event_type || 'click').toLowerCase();
+      const eventType = String(row.event_type || 'outbound_click').toLowerCase();
 
       const key = `${hourBucket}|${channel}|${storeSlug}|${network}`;
       if (!buckets.has(key)) {
@@ -192,10 +183,6 @@ export async function collectTraffic({ opsDb, hubDbPath, dryRun = false }) {
       errorCode: 'TRAFFIC_ERR',
       errorMessage: String(err?.message || err).slice(0, 200)
     };
-  } finally {
-    try {
-      hubDb?.close();
-    } catch {}
   }
 }
 

@@ -30,3 +30,15 @@ ln -sfn /var/www/affiliate/releases/<PREVIOUS_TIMESTAMP>/deals-portal /var/www/a
 ## 6. KPI Formulas & Bot Filter
 - **Bot Filter (`clean_clicks`):** excludes known Bot User-Agents, internal `/ops` & `/api/ops-*` paths, and velocity spikes (`> 30` clicks/min or `> 100` clicks/hour per session).
 - **Effective EPC:** `(approvedUsd + pendingUsd) / outboundClicks` (`null` if `outboundClicks === 0` or all CPA sources failed).
+
+
+## Anonymous Outbound Click Tracker (`POST /api/track/click`)
+- **Purpose:** Captures 100% of anonymous SEO outbound clicks (`outbound_click`), promo code copies (`code_copy`), and store follows (`store_follow`) via `navigator.sendBeacon('/api/track/click', ...)` without `/go/...` redirects or CPA link tampering.
+- **Privacy & Security:**
+  - Accepts `application/json` and `text/plain` up to `2048` bytes (`413 Payload Too Large` otherwise).
+  - Validates `Origin` / `Referer` against `promoradar.store` (plus `localhost` / `127.0.0.1` in dev; `403 Forbidden` otherwise).
+  - Never stores raw IP addresses: computes a daily salted `visitor_hash` (`SHA-256(ip + '|' + ua + '|' + YYYY-MM-DD + '|' + OPS_TRACK_SALT).slice(0, 24)`).
+  - Writes directly to `ops_outbound_events` in `ops_metrics.sqlite` (`WAL`, `busy_timeout = 3000`) and always returns `204 No Content` (SQLite errors are logged without failing the user request).
+- **Aggregation & Retention:**
+  - `trafficCollector.mjs` (`--only=traffic`) aggregates `ops_outbound_events` over a 48h window into `ops_traffic_hourly` with bot-UA filtering, `/ops` exclusion, 20-click/hour per-visitor flood protection, and channel attribution (`organic`, `social`, `referral`, `direct`, `unknown`).
+  - `scripts/ops_collect.mjs` automatically purges `ops_outbound_events` older than **14 days**.

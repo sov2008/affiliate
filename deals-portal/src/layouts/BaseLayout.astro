@@ -216,6 +216,62 @@ const resolvedOgImage = ogImage ? (ogImage.startsWith('http') ? ogImage : `${sit
           }
         }
       });
+
+      // Anonymous Outbound & Engagement Tracker (/api/track/click)
+      (() => {
+        try {
+          const sp = new URLSearchParams(window.location.search);
+          const us = sp.get('utm_source');
+          const um = sp.get('utm_medium');
+          if (us) sessionStorage.setItem('pr_utm_source', us);
+          if (um) sessionStorage.setItem('pr_utm_medium', um);
+        } catch {}
+
+        function sendTrack(eventType: string, el: HTMLElement) {
+          const href = el.getAttribute('href') || '';
+          const goMatch = href.match(/\/go\/([^/?#]+)/);
+          const storeSlug = el.getAttribute('data-store') || el.getAttribute('data-store-slug') || goMatch?.[1] || 'unknown';
+          const dealId = el.getAttribute('data-deal-id') || el.getAttribute('data-id') || null;
+          const network = el.getAttribute('data-network') || 'unknown';
+          let utmSource = null;
+          let utmMedium = null;
+          try {
+            utmSource = sessionStorage.getItem('pr_utm_source');
+            utmMedium = sessionStorage.getItem('pr_utm_medium');
+          } catch {}
+
+          const body = JSON.stringify({
+            eventType,
+            storeSlug,
+            dealId,
+            network,
+            pagePath: window.location.pathname,
+            referrer: document.referrer || null,
+            utmSource,
+            utmMedium
+          });
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon('/api/track/click', new Blob([body], { type: 'text/plain' }));
+          } else {
+            fetch('/api/track/click', { method: 'POST', body, keepalive: true, headers: { 'Content-Type': 'text/plain' } }).catch(() => {});
+          }
+        }
+
+        const handleEvent = (e: Event) => {
+          const t = e.target as HTMLElement | null;
+          if (!t?.closest) return;
+          const outEl = t.closest('a[href*="/go/"], a[rel*="sponsored"], [data-track-outbound]') as HTMLElement | null;
+          if (outEl) { sendTrack('outbound_click', outEl); return; }
+          if (e.type === 'click') {
+            const copyEl = t.closest('[data-copy-code], .copy-code-btn') as HTMLElement | null;
+            if (copyEl) { sendTrack('code_copy', copyEl); return; }
+            const followEl = t.closest('[data-follow-store], .follow-store-btn') as HTMLElement | null;
+            if (followEl) { sendTrack('store_follow', followEl); }
+          }
+        };
+        document.addEventListener('click', handleEvent, true);
+        document.addEventListener('auxclick', handleEvent, true);
+      })();
     </script>
   </body>
 </html>

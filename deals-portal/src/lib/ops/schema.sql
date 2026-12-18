@@ -96,3 +96,21 @@ CREATE TABLE IF NOT EXISTS ops_fx_rates (
   UNIQUE(rate_date, currency)
 );
 
+
+CREATE TABLE IF NOT EXISTS ops_outbound_events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  created_at_utc TEXT NOT NULL,
+  event_type TEXT NOT NULL CHECK(event_type IN ('outbound_click', 'code_copy', 'store_follow')),
+  store_slug TEXT NOT NULL,
+  deal_id TEXT,
+  network TEXT NOT NULL DEFAULT 'unknown',
+  page_path TEXT NOT NULL,
+  referrer TEXT,
+  utm_source TEXT,
+  utm_medium TEXT,
+  user_agent TEXT,
+  visitor_hash TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_ops_outbound_created
+  ON ops_outbound_events(created_at_utc);
