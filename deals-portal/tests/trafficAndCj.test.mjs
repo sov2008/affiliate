@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
+import { fileURLToPath } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import {
   isBotUserAgent,
@@ -16,7 +17,7 @@ import {
   collectCjCommissions
 } from '../src/lib/ops/collectors/cpaCjCommissions.mjs';
 
-const SCHEMA_PATH = path.resolve('d:/WEB/antigravity/affiliate/deals-portal/src/lib/ops/schema.sql');
+const SCHEMA_PATH = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src/lib/ops/schema.sql');
 
 test('trafficCollector filters bots, internal paths, and attributes channels', () => {
   assert.equal(isBotUserAgent('Mozilla/5.0 (compatible; Googlebot/2.1)'), true);
