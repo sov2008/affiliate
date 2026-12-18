@@ -515,7 +515,7 @@ const homeSchemas = [
 
 
     <!-- Modern Bento Hero Section -->
-    <section class="relative overflow-visible z-30 bg-slate-100/70 dark:bg-[#0B0F19] text-slate-900 dark:text-white border-b border-slate-200/90 dark:border-slate-800/80 py-8 lg:py-12 transition-colors">
+    <section class="relative overflow-visible z-30 bg-slate-100/70 dark:bg-[#0B0F19] text-slate-900 dark:text-white border-b border-slate-200/90 dark:border-slate-800/80 py-8 lg:py-10 transition-colors">
       <!-- Subtle tactile texture overlay for Light Theme (dot-grid matrix + subtle vignette) -->
       <div class="absolute inset-0 pointer-events-none opacity-60 dark:opacity-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:18px_18px] [mask-image:radial-gradient(ellipse_at_center,black_60%,transparent_100%)]"></div>
       
@@ -531,7 +531,7 @@ const homeSchemas = [
               <span id="heroH1Main" data-i18n="heroHeadlineMain" class="hero-headline-animated-gradient">Verified Promo Codes &amp;</span> <span id="heroH1Highlight" data-i18n="heroHeadlineHighlight" class="hero-headline-savings-gradient">Instant Checkout Savings</span>
             </h1>
 
-            <p id="heroSubtitleText" data-i18n="heroSubtitle" class="hero-stagger-item text-slate-700 dark:text-slate-300 text-base sm:text-lg mt-3 max-w-xl mx-auto lg:mx-0 font-normal leading-relaxed text-center lg:text-left">
+            <p id="heroSubtitleText" data-i18n="heroSubtitle" class="hero-stagger-item text-slate-700 dark:text-slate-300 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 font-normal leading-relaxed text-center lg:text-left">
               Hand-tested coupons, exclusive vouchers, and direct merchant discounts across {uniqueCleanStoresList.length.toLocaleString()}+ verified stores. Updated hourly and verified at cart.
             </p>
 
@@ -557,7 +557,7 @@ const homeSchemas = [
                       type="text"
                       autocomplete="off"
                       placeholder="Search stores, brands, or deals..."
-                      class="w-full h-12 leading-normal pl-11 pr-10 rounded-xl bg-white dark:bg-white/10 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-400 text-sm font-medium border border-slate-200 dark:border-white/15 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm backdrop-blur-sm box-border flex items-center"
+                      class="w-full h-10 leading-normal pl-11 pr-10 rounded-xl bg-white dark:bg-white/10 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-400 text-sm font-medium border border-slate-200 dark:border-white/15 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm backdrop-blur-sm box-border flex items-center"
                     />
                     <button
                       id="heroSearchClearBtn"
@@ -575,7 +575,7 @@ const homeSchemas = [
                     <button
                       id="heroRegionDropdownBtn"
                       type="button"
-                      class="h-12 leading-none px-3 sm:px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/20 text-slate-800 dark:text-white font-bold text-xs border border-slate-200 dark:border-white/15 transition flex items-center gap-1.5 cursor-pointer shrink-0 shadow-sm box-border max-w-[130px] sm:max-w-none"
+                      class="h-10 leading-none px-3 sm:px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/20 text-slate-800 dark:text-white font-bold text-xs border border-slate-200 dark:border-white/15 transition flex items-center gap-1.5 cursor-pointer shrink-0 shadow-sm box-border max-w-[130px] sm:max-w-none"
                       title="Select Target Region"
                       aria-haspopup="listbox"
                       aria-expanded="false"
@@ -660,7 +660,7 @@ const homeSchemas = [
                   <button
                     id="mainHeroSearchBtn"
                     type="button"
-                    class="h-12 leading-none px-5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition shrink-0 shadow-lg shadow-indigo-600/30 cursor-pointer flex items-center justify-center box-border"
+                    class="h-10 leading-none px-5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition shrink-0 shadow-lg shadow-indigo-600/30 cursor-pointer flex items-center justify-center box-border"
                   >
                     <span id="findDealsBtnText">Find Deals</span>
                   </button>
@@ -891,7 +891,7 @@ const homeSchemas = [
     </section>
 
     <!-- Brand Directory Ticker (Seamless Physics Marquee) -->
-    <section class="mt-3 light-brands-strip dark:bg-transparent border-y border-slate-300/70 dark:border-white/10 overflow-x-hidden">
+    <section class="mt-3 py-2 light-brands-strip dark:bg-transparent border-y border-slate-300/70 dark:border-white/10 overflow-x-hidden">
       <div
         id="partnerBrandsViewport"
         class="relative w-full overflow-hidden select-none cursor-grab active:cursor-grabbing"
@@ -899,7 +899,7 @@ const homeSchemas = [
       >
         <div
           id="partnerBrandsTrack"
-          class="flex items-center w-max gap-10 sm:gap-14 px-8 py-4"
+          class="flex items-center w-max gap-10 sm:gap-14 px-8 py-2"
           style="will-change: transform;"
         >
           {[...deduplicatedTickerStores.slice(0, 18), ...deduplicatedTickerStores.slice(0, 18)].map(store => {
@@ -915,7 +915,7 @@ const homeSchemas = [
                 href={`${base}/stores/${store.slug}/`}
                 data-filter-store={store.cleanName}
                 draggable="false"
-                class="group flex items-center justify-center gap-3 shrink-0 py-2 transition-opacity"
+                class="group flex items-center justify-center gap-3 shrink-0 py-1 transition-opacity"
               >
                 <img
                   src={localLogo}
@@ -939,7 +939,7 @@ const homeSchemas = [
       </div>
 
       <!-- Sub-ticker navigation & direct catalog link -->
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-center">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-center">
         <a href={`${base}/stores/`} class="text-xs uppercase tracking-wider text-slate-500 hover:text-slate-900 dark:text-white/50 dark:hover:text-white transition-colors shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 font-medium">
           <span>View All {uniqueCleanStoresList.length} Stores</span>
           <span>→</span>
@@ -1081,7 +1081,7 @@ const homeSchemas = [
     <PartnerBannerRotator />
 
     <!-- Main Deals Filter & Grid Container -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Filter Toolbar Bento Console: Compact Category Filter + Grid Search -->
       <div id="filterConsoleWrapper" class="sticky top-[68px] z-30 backdrop-blur-xl bg-white/95 dark:bg-slate-900/95 border border-slate-200/90 dark:border-slate-800/90 p-3 mb-6 transition shadow-md rounded-2xl flex flex-col md:flex-row items-stretch md:items-center gap-3">
@@ -1092,7 +1092,7 @@ const homeSchemas = [
             type="text"
             id="gridStoreFilterInput"
             placeholder="Filter by brand or code..."
-            class="w-full pl-9 pr-7 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 font-medium transition"
+            class="w-full h-10 pl-9 pr-7 rounded-xl text-xs bg-slate-50 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 font-medium transition"
             autocomplete="off"
           />
           <button
@@ -1104,65 +1104,65 @@ const homeSchemas = [
         </div>
 
         <!-- Core Verticals Category Filter Row -->
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 flex-1" id="catFilterRow">
-          <button type="button" data-cat="BLACK_FRIDAY" class="main-cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/30 transition cursor-pointer flex items-center gap-1.5"><Flame class="w-4 h-4" /><span>Black Friday Deals</span></button>
-          <button type="button" data-cat="ALL" class="main-cat-btn is-active shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0 flex-1" id="catFilterRow">
+          <button type="button" data-cat="BLACK_FRIDAY" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-bold bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/30 transition cursor-pointer flex items-center gap-1.5"><Flame class="w-4 h-4" /><span>Black Friday Deals</span></button>
+          <button type="button" data-cat="ALL" class="main-cat-btn is-active shrink-0 h-10 px-3.5 rounded-xl text-xs font-bold transition cursor-pointer inline-flex items-center">
             All Deals ({activeCouponsData.length})
           </button>
-          <button type="button" data-cat="Privacy & Security" class="main-cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
+          <button type="button" data-cat="Privacy & Security" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center">
             <span class="inline-flex items-center gap-1.5"><Shield class="w-4 h-4" /> <span>Privacy &amp; VPN</span></span>
           </button>
-          <button type="button" data-cat="Gaming, Media & Software" class="main-cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
+          <button type="button" data-cat="Gaming, Media & Software" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center">
             <span class="inline-flex items-center gap-1.5"><Gamepad2 class="w-4 h-4" /> <span>Software &amp; AI</span></span>
           </button>
-          <button type="button" data-cat="Web Hosting & Domains" class="main-cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
+          <button type="button" data-cat="Web Hosting & Domains" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center">
             <span class="inline-flex items-center gap-1.5"><Server class="w-4 h-4" /> <span>Hosting &amp; Cloud</span></span>
           </button>
-          <button type="button" data-cat="Travel & Tours" class="main-cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
+          <button type="button" data-cat="Travel & Tours" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center">
             <span class="inline-flex items-center gap-1.5"><Plane class="w-4 h-4" /> <span>Travel &amp; Flights</span></span>
           </button>
-          <button type="button" data-cat="Electronics & Gadgets" class="main-cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
+          <button type="button" data-cat="Electronics & Gadgets" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center">
             <span class="inline-flex items-center gap-1.5"><Laptop class="w-4 h-4" /> <span>Electronics &amp; Power</span></span>
           </button>
-          <button type="button" data-cat="Home & Living" class="main-cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
+          <button type="button" data-cat="Home & Living" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center">
             <span class="inline-flex items-center gap-1.5"><Home class="w-4 h-4" /> <span>Home &amp; Furniture</span></span>
           </button>
-          <button type="button" data-cat="Fashion & Apparel" class="main-cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
+          <button type="button" data-cat="Fashion & Apparel" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center">
             <span class="inline-flex items-center gap-1.5"><Shirt class="w-4 h-4" /> <span>Fashion &amp; Shoes</span></span>
           </button>
-          <button type="button" data-cat="Beauty & Fragrances" class="main-cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
+          <button type="button" data-cat="Beauty & Fragrances" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center">
             <span class="inline-flex items-center gap-1.5"><Sparkles class="w-4 h-4" /> <span>Beauty &amp; Fragrances</span></span>
           </button>
-          <button type="button" data-cat="Eyewear & Health" class="main-cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
+          <button type="button" data-cat="Eyewear & Health" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center">
             <span class="inline-flex items-center gap-1.5"><Glasses class="w-4 h-4" /> <span>Eyewear &amp; Health</span></span>
           </button>
-          <button type="button" data-cat="Auto, Dashcams & Mobility" class="main-cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
+          <button type="button" data-cat="Auto, Dashcams & Mobility" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center">
             <span class="inline-flex items-center gap-1.5"><Car class="w-4 h-4" /> <span>Auto &amp; Dashcams</span></span>
           </button>
-          <button type="button" data-cat="Food, Beverage & Nutrition" class="main-cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
+          <button type="button" data-cat="Food, Beverage & Nutrition" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center">
             <span class="inline-flex items-center gap-1.5"><Coffee class="w-4 h-4" /> <span>Food &amp; Nutrition</span></span>
           </button>
-          <button type="button" data-cat="Insurance & Finance" class="main-cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
+          <button type="button" data-cat="Insurance & Finance" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center">
             <span class="inline-flex items-center gap-1.5"><HeartHandshake class="w-4 h-4" /> <span>Finance &amp; Insurance</span></span>
           </button>
-          <button type="button" data-cat="Education & Learning" class="main-cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
+          <button type="button" data-cat="Education & Learning" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center">
             <span class="inline-flex items-center gap-1.5"><GraduationCap class="w-4 h-4" /> <span>Education &amp; Coding</span></span>
           </button>
-          <button type="button" data-cat="Kids & Toys" class="main-cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
+          <button type="button" data-cat="Kids & Toys" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center">
             <span class="inline-flex items-center gap-1.5"><Baby class="w-4 h-4" /> <span>Kids &amp; Toys</span></span>
           </button>
-          <button type="button" data-cat="Dating & Lifestyle" class="main-cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
+          <button type="button" data-cat="Dating & Lifestyle" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center">
             <span class="inline-flex items-center gap-1.5"><Heart class="w-4 h-4" /> <span>Dating &amp; Lifestyle</span></span>
           </button>
-          <button type="button" data-cat="E-Commerce & Wholesale" class="main-cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
+          <button type="button" data-cat="E-Commerce & Wholesale" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center">
             <span class="inline-flex items-center gap-1.5"><Package class="w-4 h-4" /> <span>E-Commerce &amp; B2B</span></span>
           </button>
         </div>
       </div>
 
       <!-- Results Count & Live Meta -->
-      <div class="flex items-center justify-between mb-4 px-1">
-        <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 px-1">
+        <div class="flex flex-wrap items-center gap-2">
           <h2 class="text-lg font-extrabold text-slate-900">Verified Promo Codes &amp; Active Vouchers</h2>
           <span id="dealsGridCount" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border dark:border-indigo-500/30">
             {activeCouponsData.length} verified offers
@@ -1289,7 +1289,7 @@ const homeSchemas = [
                     {deal.title}
                   </a>
                 </h3>
-                <p class="text-xs text-slate-500 dark:text-slate-600 dark:text-slate-300 leading-relaxed mt-1 line-clamp-6 min-h-[6rem] font-medium">
+                <p class="text-xs text-slate-500 dark:text-slate-600 dark:text-slate-300 leading-relaxed mt-1 line-clamp-3 sm:min-h-[3.75rem] font-medium">
                   {sanitizeDealDescription(deal.description, isCode ? promoCode : null)}
                 </p>
               </div>
@@ -1347,7 +1347,7 @@ const homeSchemas = [
       </div>
 
       <!-- Premium Accessible Deals Pagination & Batch Loader -->
-      <nav id="loadMoreContainer" class="mt-12 mb-6 flex flex-col items-center gap-4" aria-label="Deals catalog pagination">
+      <nav id="loadMoreContainer" class="mt-8 mb-6 flex flex-col items-center gap-4" aria-label="Deals catalog pagination">
         <!-- Progress Counter -->
         <div class="flex flex-col items-center gap-1.5">
           <span id="paginationProgressText" class="text-xs font-semibold text-slate-500 dark:text-slate-600 dark:text-slate-300">
@@ -1400,7 +1400,7 @@ const homeSchemas = [
       </nav>
 
       <!-- High-Conversion Instant Deal Alert Retention Banner -->
-      <section id="instantDealAlertBanner" class="py-8 md:py-10">
+      <section id="instantDealAlertBanner" class="py-6 md:py-8">
         <div class="relative overflow-hidden rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white border border-indigo-500/30 shadow-xl">
           <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-rose-500/10 rounded-full blur-3xl pointer-events-none"></div>
           <div class="absolute -left-10 -top-10 w-48 h-48 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"></div>
@@ -1427,13 +1427,13 @@ const homeSchemas = [
                   type="text"
                   required
                   placeholder="Enter email or @telegram..."
-                  class="w-full pl-3.5 pr-3 py-2.5 rounded-xl bg-white/10 text-white placeholder-slate-400 text-xs font-medium border border-white/20 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:bg-white/15 transition shadow-inner"
+                  class="w-full h-10 pl-3.5 pr-3 rounded-xl bg-white/10 text-white placeholder-slate-400 text-xs font-medium border border-white/20 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:bg-white/15 transition shadow-inner"
                 />
               </div>
               <button
                 type="submit"
                 id="dealAlertSubmitBtn"
-                class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white font-extrabold text-xs shadow-md shadow-emerald-950/40 transition cursor-pointer shrink-0 active:scale-95"
+                class="h-10 px-5 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white font-extrabold text-xs shadow-md shadow-emerald-950/40 transition cursor-pointer shrink-0 active:scale-95 inline-flex items-center justify-center"
               >
                 <span>Get Free Alerts ⚡</span>
               </button>
@@ -1464,18 +1464,18 @@ const homeSchemas = [
       </div>
 
       <!-- Current offers sourced from active partner feeds -->
-      <section class="mt-10 border-t border-slate-200 pt-10 dark:border-slate-800">
-        <div class="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-          <div>
+      <section class="mt-8 border-t border-slate-200 pt-8 dark:border-slate-800">
+        <div class="mb-5 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+          <div class="flex flex-col gap-1.5">
             <h2 class="text-xl font-extrabold tracking-tight">Current partner offers</h2>
-            <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">Browse offers currently supplied by active partner feeds.</p>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Browse offers currently supplied by active partner feeds.</p>
           </div>
           <a href={`${base}/compare/`} class="text-xs font-bold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400">
             Browse all offers →
           </a>
         </div>
 
-        <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-3 items-stretch">
           {STORES_DATA
             .filter(store => activeCouponsData.some(deal => deal.storeSlug === store.slug))
             .slice(0, 3)
@@ -1483,7 +1483,7 @@ const homeSchemas = [
               const offer = activeCouponsData.find(deal => deal.storeSlug === store.slug);
               if (!offer) return null;
               return (
-                <article class="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                <article class="h-full rounded-2xl border border-slate-200 bg-white p-5 flex flex-col dark:border-slate-800 dark:bg-slate-900">
                   <div class="mb-4 flex items-center gap-3">
                     <BrandLogo store={store} size="md" />
                     <div>
@@ -1491,9 +1491,9 @@ const homeSchemas = [
                       <p class="text-xs text-slate-500 dark:text-slate-400">{store.category}</p>
                     </div>
                   </div>
-                  <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">{offer.title}</p>
+                  <p class="text-sm font-semibold text-slate-800 dark:text-slate-200 line-clamp-2 min-h-[2.5rem]">{offer.title}</p>
                   <p class="mt-2 text-xs font-bold text-indigo-600 dark:text-indigo-400">{offer.discountBadge}</p>
-                  <a href={`${base}/stores/${store.slug}/`} class="mt-4 inline-flex text-xs font-bold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400">
+                  <a href={`${base}/stores/${store.slug}/`} class="mt-auto pt-4 inline-flex text-xs font-bold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400">
                     View current offers →
                   </a>
                 </article>
@@ -1502,26 +1502,26 @@ const homeSchemas = [
         </div>
       </section>
       <!-- The PromoRadar 3-Tier Code Accuracy Guarantee (Offers.com / VoucherCodes / Brad's Deals Standard) -->
-      <section class="mt-10 pt-10 border-t border-slate-200 dark:border-slate-800" id="editorialGuaranteeSection">
+      <section class="mt-8 pt-8 border-t border-slate-200 dark:border-slate-800" id="editorialGuaranteeSection">
         <div class="max-w-6xl mx-auto">
           <!-- Section Heading -->
-          <div class="text-center max-w-3xl mx-auto mb-10">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-400/15 border border-amber-200/90 dark:border-amber-400/30 text-amber-900 dark:text-amber-300 text-xs font-extrabold mb-3 shadow-xs">
+          <div class="text-center max-w-3xl mx-auto mb-8 flex flex-col items-center gap-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-400/15 border border-amber-200/90 dark:border-amber-400/30 text-amber-900 dark:text-amber-300 text-xs font-extrabold shadow-xs">
               <span class="text-amber-500">🛡️</span>
               <span>PROMORADAR EDITORIAL TRUST &amp; VERIFICATION SEAL</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
               Why Shoppers Trust PromoRadar Over Scraping Sites
             </h2>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               In an internet flooded with expired codes and fake clickbait vouchers, PromoRadar operates like an independent testing bureau. Every discount is verified before it earns our editorial seal.
             </p>
           </div>
 
           <!-- 3-Tier Bento Grid -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8 items-stretch">
             <!-- Tier 1 -->
-            <div class="guarantee-bento-card p-6 rounded-3xl transition flex flex-col justify-between relative overflow-hidden group">
+            <div class="guarantee-bento-card h-full p-6 rounded-3xl transition flex flex-col justify-between relative overflow-hidden group">
               <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-indigo-500/10 rounded-full pointer-events-none group-hover:scale-125 transition-transform"></div>
               <div>
                 <div class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 font-black text-sm flex items-center justify-center mb-4 border border-indigo-200/70 dark:border-indigo-500/30">
@@ -1534,13 +1534,13 @@ const homeSchemas = [
                   Our QA team loads real items into store shopping carts across target geos (US, EU, UAE, Global) to confirm that promo codes deduct the exact promised savings.
                 </p>
               </div>
-              <div class="pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
+              <div class="mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
                 <span>✓</span> Hand-tested checkout validation
               </div>
             </div>
 
             <!-- Tier 2 -->
-            <div class="guarantee-bento-card p-6 rounded-3xl transition flex flex-col justify-between relative overflow-hidden group">
+            <div class="guarantee-bento-card h-full p-6 rounded-3xl transition flex flex-col justify-between relative overflow-hidden group">
               <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-emerald-500/10 rounded-full pointer-events-none group-hover:scale-125 transition-transform"></div>
               <div>
                 <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400 font-black text-sm flex items-center justify-center mb-4 border border-emerald-200/70 dark:border-emerald-500/30">
@@ -1553,13 +1553,13 @@ const homeSchemas = [
                   We maintain direct partnerships via Admitad and CJ Affiliate. When an advertiser changes discount rates or campaign terms, expired offers are updated immediately.
                 </p>
               </div>
-              <div class="pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+              <div class="mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
                 <span>✓</span> Zero scraped or fake coupons
               </div>
             </div>
 
             <!-- Tier 3 -->
-            <div class="guarantee-bento-card p-6 rounded-3xl transition flex flex-col justify-between relative overflow-hidden group">
+            <div class="guarantee-bento-card h-full p-6 rounded-3xl transition flex flex-col justify-between relative overflow-hidden group">
               <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-amber-500/10 rounded-full pointer-events-none group-hover:scale-125 transition-transform"></div>
               <div>
                 <div class="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950/80 text-amber-600 dark:text-amber-400 font-black text-sm flex items-center justify-center mb-4 border border-amber-200/70 dark:border-amber-500/30">
@@ -1572,7 +1572,7 @@ const homeSchemas = [
                   Shoppers can record whether an offer worked for them. We do not display an aggregate success rate without verified totals.
                 </p>
               </div>
-              <div class="pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
+              <div class="mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
                 <span>✓</span> Individual feedback only
               </div>
             </div>
@@ -1602,20 +1602,20 @@ const homeSchemas = [
       </section>
 
       <!-- Trust & Verification Interactive FAQ Accordion -->
-      <section class="mt-10 pt-10 pb-8 border-t border-slate-200 dark:border-slate-800" id="homepageFaqSection">
+      <section class="mt-8 pt-8 pb-8 border-t border-slate-200 dark:border-slate-800" id="homepageFaqSection">
         <div class="max-w-4xl mx-auto">
-          <div class="text-center mb-8">
+          <div class="text-center mb-8 flex flex-col items-center gap-2">
             <span class="text-xs font-bold uppercase tracking-wider bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full border border-indigo-200/60 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border dark:border-indigo-500/30">HOW PROMORADAR WORKS</span>
-            <h2 class="text-2xl font-black text-slate-900 tracking-tight mt-2">Frequently Asked Questions</h2>
-            <p class="text-xs text-slate-500 mt-1">Everything you need to know about Admitad partner links, promo code verification, and regional voucher rules.</p>
+            <h2 class="text-2xl font-black text-slate-900 tracking-tight">Frequently Asked Questions</h2>
+            <p class="text-xs text-slate-500">Everything you need to know about Admitad partner links, promo code verification, and regional voucher rules.</p>
           </div>
 
           <div class="space-y-3" id="faqAccordionContainer">
             <!-- FAQ 1 -->
             <div class="faq-item bg-white border border-slate-200 rounded-2xl overflow-hidden transition shadow-sm">
-              <button type="button" class="faq-toggle-btn w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm text-slate-900 hover:text-indigo-600 transition">
+              <button type="button" class="faq-toggle-btn w-full min-h-14 px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm text-slate-900 hover:text-indigo-600 transition">
                 <span>How does PromoRadar test and verify promo codes?</span>
-                <span class="faq-chevron text-slate-600 dark:text-slate-300 text-xs font-black transition-transform duration-200">▼</span>
+                <span class="faq-chevron inline-flex h-5 w-5 shrink-0 items-center justify-center text-slate-600 dark:text-slate-300 text-xs font-black transition-transform duration-200">▼</span>
               </button>
               <div class="faq-content hidden px-5 pb-4 text-xs text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
                 Our verification engine and QA team test coupon combinations directly in the merchant shopping cart before publishing. We verify code validity, minimum basket thresholds, expiration dates, and merchant restrictions to ensure you never waste time on broken codes.
@@ -1624,9 +1624,9 @@ const homeSchemas = [
 
             <!-- FAQ 2 -->
             <div class="faq-item bg-white border border-slate-200 rounded-2xl overflow-hidden transition shadow-sm">
-              <button type="button" class="faq-toggle-btn w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm text-slate-900 hover:text-indigo-600 transition">
+              <button type="button" class="faq-toggle-btn w-full min-h-14 px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm text-slate-900 hover:text-indigo-600 transition">
                 <span>Why do some merchant deals not require a code?</span>
-                <span class="faq-chevron text-slate-600 dark:text-slate-300 text-xs font-black transition-transform duration-200">▼</span>
+                <span class="faq-chevron inline-flex h-5 w-5 shrink-0 items-center justify-center text-slate-600 dark:text-slate-300 text-xs font-black transition-transform duration-200">▼</span>
               </button>
               <div class="faq-content hidden px-5 pb-4 text-xs text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
                 Direct Deals, seasonal clearance markdowns, and free trial promotions are activated automatically when you click our verified partner link. The discount applies immediately at checkout without requiring manual voucher code entry.
@@ -1635,9 +1635,9 @@ const homeSchemas = [
 
             <!-- FAQ 3 -->
             <div class="faq-item bg-white border border-slate-200 rounded-2xl overflow-hidden transition shadow-sm">
-              <button type="button" class="faq-toggle-btn w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm text-slate-900 hover:text-indigo-600 transition">
+              <button type="button" class="faq-toggle-btn w-full min-h-14 px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm text-slate-900 hover:text-indigo-600 transition">
                 <span>How do Admitad official partner links work?</span>
-                <span class="faq-chevron text-slate-600 dark:text-slate-300 text-xs font-black transition-transform duration-200">▼</span>
+                <span class="faq-chevron inline-flex h-5 w-5 shrink-0 items-center justify-center text-slate-600 dark:text-slate-300 text-xs font-black transition-transform duration-200">▼</span>
               </button>
               <div class="faq-content hidden px-5 pb-4 text-xs text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
                 PromoRadar is connected directly to official affiliate feeds via Admitad and licensed merchant affiliate programs. When you click our links, you are safely routed to the authentic merchant store, and we may earn a small referral commission at no additional cost to you.
@@ -1646,9 +1646,9 @@ const homeSchemas = [
 
             <!-- FAQ 4 -->
             <div class="faq-item bg-white border border-slate-200 rounded-2xl overflow-hidden transition shadow-sm">
-              <button type="button" class="faq-toggle-btn w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm text-slate-900 hover:text-indigo-600 transition">
+              <button type="button" class="faq-toggle-btn w-full min-h-14 px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm text-slate-900 hover:text-indigo-600 transition">
                 <span>Are promo codes valid in all countries and currencies?</span>
-                <span class="faq-chevron text-slate-600 dark:text-slate-300 text-xs font-black transition-transform duration-200">▼</span>
+                <span class="faq-chevron inline-flex h-5 w-5 shrink-0 items-center justify-center text-slate-600 dark:text-slate-300 text-xs font-black transition-transform duration-200">▼</span>
               </button>
               <div class="faq-content hidden px-5 pb-4 text-xs text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
                 Each coupon card displays a geographic region badge (such as 🌍 Worldwide, 🇦🇪 UAE &amp; MENA, 🇺🇦 UA, 🇺🇸 US, or 🇪🇺 EU). Some vouchers feature currency-specific savings (e.g. 3,000 UAH or 350 AED) that apply only when checking out in those regional storefronts.
@@ -1657,9 +1657,9 @@ const homeSchemas = [
 
             <!-- FAQ 5 -->
             <div class="faq-item bg-white border border-slate-200 rounded-2xl overflow-hidden transition shadow-sm">
-              <button type="button" class="faq-toggle-btn w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm text-slate-900 hover:text-indigo-600 transition">
+              <button type="button" class="faq-toggle-btn w-full min-h-14 px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm text-slate-900 hover:text-indigo-600 transition">
                 <span>Can promo codes be combined with seasonal sales or clearance items?</span>
-                <span class="faq-chevron text-slate-600 dark:text-slate-300 text-xs font-black transition-transform duration-200">▼</span>
+                <span class="faq-chevron inline-flex h-5 w-5 shrink-0 items-center justify-center text-slate-600 dark:text-slate-300 text-xs font-black transition-transform duration-200">▼</span>
               </button>
               <div class="faq-content hidden px-5 pb-4 text-xs text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
                 In most cases, merchant promo codes stack on top of catalog price cuts, flash sales, and free shipping allowances. Click the "Terms ▾" toggle on any card to inspect individual store stackability rules.
@@ -1668,9 +1668,9 @@ const homeSchemas = [
 
             <!-- FAQ 6 -->
             <div class="faq-item bg-white border border-slate-200 rounded-2xl overflow-hidden transition shadow-sm">
-              <button type="button" class="faq-toggle-btn w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm text-slate-900 hover:text-indigo-600 transition">
+              <button type="button" class="faq-toggle-btn w-full min-h-14 px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm text-slate-900 hover:text-indigo-600 transition">
                 <span>What should I do if a promo code fails at checkout?</span>
-                <span class="faq-chevron text-slate-600 dark:text-slate-300 text-xs font-black transition-transform duration-200">▼</span>
+                <span class="faq-chevron inline-flex h-5 w-5 shrink-0 items-center justify-center text-slate-600 dark:text-slate-300 text-xs font-black transition-transform duration-200">▼</span>
               </button>
               <div class="faq-content hidden px-5 pb-4 text-xs text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
                 First verify that your cart meets the minimum purchase amount and does not contain excluded brands. You can also vote "👎 No" inside our reveal modal to flag the voucher for automated re-verification by our team.
@@ -1683,7 +1683,7 @@ const homeSchemas = [
     </div>
   </main>
 
-  <Footer />
+  <Footer compactTopSpacing />
 
   <!-- Universal Click-to-Reveal Coupon Modal is now mounted globally via BaseLayout / CouponRevealModal.astro -->
 

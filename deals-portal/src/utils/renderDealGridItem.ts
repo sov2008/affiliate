@@ -286,7 +286,7 @@ export function renderDealCardHtml(deal: EnrichedDealItem, idx: number, base: st
             ${escapeHtml(deal.title)}
           </a>
         </h3>
-        <p class="text-xs text-slate-500 dark:text-slate-600 dark:text-slate-300 leading-relaxed mt-1 line-clamp-6 min-h-[6rem] font-medium">
+        <p class="text-xs text-slate-500 dark:text-slate-600 dark:text-slate-300 leading-relaxed mt-1 line-clamp-3 sm:min-h-[3.75rem] font-medium">
           ${escapeHtml(deal.description)}
         </p>
       </div>
