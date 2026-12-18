@@ -45,7 +45,9 @@ function releaseLock() {
 }
 
 fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
+acquireLock();
 const db = new DatabaseSync(DB_PATH);
+db.exec('PRAGMA busy_timeout = 10000;');
 db.exec(fs.readFileSync(SCHEMA_PATH, 'utf8'));
 
 function sanitizeError(err) {

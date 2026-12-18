@@ -186,6 +186,33 @@ export const GET: APIRoute = async ({ request, url }) => {
 
     catalogSnapshot = db.prepare(`SELECT * FROM ops_catalog_snapshots ORDER BY id DESC LIMIT 1`).get();
     infraSnapshot = db.prepare(`SELECT * FROM ops_infra_snapshots ORDER BY id DESC LIMIT 1`).get();
+    let awinApprovedUsd: number | null = null;
+    let awinPendingUsd: number | null = null;
+    let awinDeclinedUsd: number | null = null;
+    let admitadApprovedUsd: number | null = null;
+    let admitadPendingUsd: number | null = null;
+    let admitadDeclinedUsd: number | null = null;
+
+    if (sourcesHealth.cpa_awin?.status === 'ok') {
+      const rows = db.prepare(`SELECT status, COALESCE(SUM(commission_usd), 0) AS total FROM ops_cpa_transactions WHERE network = 'awin' AND event_at_utc >= ? GROUP BY status`).all(cutoffIso) as Array<{ status: string; total: number }>;
+      awinApprovedUsd = 0; awinPendingUsd = 0; awinDeclinedUsd = 0;
+      for (const r of rows) {
+        if (r.status === 'approved') awinApprovedUsd = Number(r.total || 0);
+        else if (r.status === 'pending') awinPendingUsd = Number(r.total || 0);
+        else if (r.status === 'declined') awinDeclinedUsd = Number(r.total || 0);
+      }
+    }
+
+    if (sourcesHealth.cpa_admitad?.status === 'ok') {
+      const rows = db.prepare(`SELECT status, COALESCE(SUM(commission_usd), 0) AS total FROM ops_cpa_transactions WHERE network = 'admitad' AND event_at_utc >= ? GROUP BY status`).all(cutoffIso) as Array<{ status: string; total: number }>;
+      admitadApprovedUsd = 0; admitadPendingUsd = 0; admitadDeclinedUsd = 0;
+      for (const r of rows) {
+        if (r.status === 'approved') admitadApprovedUsd = Number(r.total || 0);
+        else if (r.status === 'pending') admitadPendingUsd = Number(r.total || 0);
+        else if (r.status === 'declined') admitadDeclinedUsd = Number(r.total || 0);
+      }
+    }
+
     db.close();
   }
 
@@ -200,6 +227,10 @@ export const GET: APIRoute = async ({ request, url }) => {
 
   const botFilteredPct = rawClicksTotal > 0 ? Number((((rawClicksTotal - cleanClicksTotal) / rawClicksTotal) * 100).toFixed(1)) : null;
   const totalUsd = cjApprovedUsd !== null && cjPendingUsd !== null ? cjApprovedUsd + cjPendingUsd : null;
+  const hasAnyOkCpa = [sourcesHealth.cpa_cj?.status, sourcesHealth.cpa_awin?.status, sourcesHealth.cpa_admitad?.status].includes('ok');
+  const totalUsd = hasAnyOkCpa
+    ? (cjApprovedUsd || 0) + (cjPendingUsd || 0) + (awinApprovedUsd || 0) + (awinPendingUsd || 0) + (admitadApprovedUsd || 0) + (admitadPendingUsd || 0)
+    : null;
   const effectiveEpc = outboundClicks && outboundClicks > 0 && totalUsd !== null ? Number((totalUsd / outboundClicks).toFixed(4)) : null;
 
   return new Response(
@@ -219,37 +250,16 @@ export const GET: APIRoute = async ({ request, url }) => {
         topStoresByTraffic
       },
       cpa: {
-        awin: (() => {
-          const awinStatus = sourcesHealth.cpa_awin?.status || 'not_configured';
-          let approvedUsd: number | null = null;
-          let pendingUsd: number | null = null;
-          let declinedUsd: number | null = null;
-          if (awinStatus === 'ok') {
-            try {
-              const rows = db.prepare(`SELECT status, COALESCE(SUM(commission_usd), 0) AS total FROM ops_cpa_transactions WHERE network = 'awin' AND event_at_utc >= ? GROUP BY status`).all(getRangeCutoffIso(range)) as Array<{ status: string; total: number }>;
-              approvedUsd = 0;
-              pendingUsd = 0;
-              declinedUsd = 0;
-              for (const r of rows) {
-                if (r.status === 'approved') approvedUsd = Number(r.total || 0);
-                else if (r.status === 'pending') pendingUsd = Number(r.total || 0);
-                else if (r.status === 'declined') declinedUsd = Number(r.total || 0);
-              }
-            } catch {
-              approvedUsd = null;
-            }
-          }
-          return {
-            joined: appsByNetwork.awin.approved,
-            pending: appsByNetwork.awin.pending,
-            rejected: appsByNetwork.awin.rejected,
-            approvedUsd,
-            pendingUsd,
-            declinedUsd,
-            status: awinStatus,
-            appsStatus: sourcesHealth.apps_awin?.status || 'not_configured',
-          };
-        })(),
+        awin: {
+          joined: appsByNetwork.awin.approved,
+          pending: appsByNetwork.awin.pending,
+          rejected: appsByNetwork.awin.rejected,
+          approvedUsd: awinApprovedUsd,
+          pendingUsd: awinPendingUsd,
+          declinedUsd: awinDeclinedUsd,
+          status: sourcesHealth.cpa_awin?.status || 'not_configured',
+          appsStatus: sourcesHealth.apps_awin?.status || 'not_configured',
+        },
         cj: {
           joined: appsByNetwork.cj.approved,
           approvedUsd: cjApprovedUsd,
@@ -257,37 +267,16 @@ export const GET: APIRoute = async ({ request, url }) => {
           status: sourcesHealth.cpa_cj?.status || 'not_configured',
           appsStatus: sourcesHealth.apps_cj?.status || 'not_configured'
         },
-        admitad: (() => {
-          const admStatus = sourcesHealth.cpa_admitad?.status || 'not_configured';
-          let approvedUsd: number | null = null;
-          let pendingUsd: number | null = null;
-          let declinedUsd: number | null = null;
-          if (admStatus === 'ok') {
-            try {
-              const rows = db.prepare(`SELECT status, COALESCE(SUM(commission_usd), 0) AS total FROM ops_cpa_transactions WHERE network = 'admitad' AND event_at_utc >= ? GROUP BY status`).all(getRangeCutoffIso(range)) as Array<{ status: string; total: number }>;
-              approvedUsd = 0;
-              pendingUsd = 0;
-              declinedUsd = 0;
-              for (const r of rows) {
-                if (r.status === 'approved') approvedUsd = Number(r.total || 0);
-                else if (r.status === 'pending') pendingUsd = Number(r.total || 0);
-                else if (r.status === 'declined') declinedUsd = Number(r.total || 0);
-              }
-            } catch {
-              approvedUsd = null;
-            }
-          }
-          return {
-            active: appsByNetwork.admitad.approved,
-            pending: appsByNetwork.admitad.pending,
-            declined: appsByNetwork.admitad.rejected,
-            approvedUsd,
-            pendingUsd,
-            declinedUsd,
-            status: admStatus,
-            appsStatus: sourcesHealth.apps_admitad?.status || 'not_configured',
-          };
-        })()
+        admitad: {
+          active: appsByNetwork.admitad.approved,
+          pending: appsByNetwork.admitad.pending,
+          declined: appsByNetwork.admitad.rejected,
+          approvedUsd: admitadApprovedUsd,
+          pendingUsd: admitadPendingUsd,
+          declinedUsd: admitadDeclinedUsd,
+          status: sourcesHealth.cpa_admitad?.status || 'not_configured',
+          appsStatus: sourcesHealth.apps_admitad?.status || 'not_configured',
+        }
       },
       catalog: {
         storesCount: catalogSnapshot?.total_stores ?? STORES_DATA.length,

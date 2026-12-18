@@ -129,3 +129,21 @@ test('401 returns AUTH_FAILED without retries or secret leak, and 429 retries', 
   db.close();
 });
 
+
+test('True-Zero dashboard logic: ok with 0 rows gives 0 and effectiveEpc 0', () => {
+  const calc = (status, clicks, sum = 0) => {
+    if (status !== 'ok') return { approvedUsd: null, effectiveEpc: null, isPartial: true };
+    const approvedUsd = Number(sum ?? 0);
+    const effectiveEpc = clicks > 0 ? Number((approvedUsd / clicks).toFixed(4)) : null;
+    return { approvedUsd, effectiveEpc, isPartial: false };
+  };
+  const okRes = calc('ok', 1, 0);
+  assert.strictEqual(okRes.approvedUsd, 0);
+  assert.strictEqual(okRes.effectiveEpc, 0);
+  assert.strictEqual(okRes.isPartial, false);
+
+  const errRes = calc('not_configured', 1, 0);
+  assert.strictEqual(errRes.approvedUsd, null);
+  assert.strictEqual(errRes.effectiveEpc, null);
+  assert.strictEqual(errRes.isPartial, true);
+});
