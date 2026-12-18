@@ -1,6 +1,7 @@
 // deals-portal/src/utils/categoryChunks.ts
 import { getFullInterleavedCatalog } from './buildInterleavedFeed';
-import { renderDealCardHtml, renderInGridBannerHtml, type EnrichedDealItem, type InGridPartnerBannerItem } from './renderDealGridItem';
+import { renderDealCardHtml, type EnrichedDealItem, type InGridPartnerBannerItem } from './renderDealGridItem';
+import { DEALS_PER_PAGE } from './dealPagination';
 
 export const CATEGORY_SLUG_MAP: Record<string, { name: string; matchVerticals: string[] }> = {
   'black-friday': {
@@ -130,7 +131,7 @@ export interface CategoryPageChunk {
   html: string;
 }
 
-export const DEALS_PER_CATEGORY_PAGE = 24; // Clean 24-card grid (4x6 desktop, 3x8 tablet, 2x12 mobile)
+export const DEALS_PER_CATEGORY_PAGE = DEALS_PER_PAGE;
 
 export function getCategoryChunks(categorySlug: string): CategoryPageChunk[] {
   const { interleavedDeals } = getFullInterleavedCatalog();

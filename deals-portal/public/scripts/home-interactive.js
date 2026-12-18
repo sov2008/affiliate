@@ -131,7 +131,7 @@ const baseUrl = "";
       'E-Commerce & Wholesale': ['E-Commerce & Wholesale']
     };
 
-    let PAGE_SIZE = 24;
+    const PAGE_SIZE = Number(gridContainer?.dataset.pageSize) || 16;
     let visibleLimit = PAGE_SIZE;
 
     function escapeHtml(str) {
@@ -359,7 +359,7 @@ const baseUrl = "";
                 ${escapeHtml(deal.t)}
               </a>
             </h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mt-1 line-clamp-6 min-h-[6rem] font-medium">
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mt-1 line-clamp-3 sm:min-h-[3.75rem] font-medium">
               ${escapeHtml(deal.desc)}
             </p>
           </div>
@@ -449,7 +449,7 @@ const baseUrl = "";
 
       const btn = document.getElementById('loadMoreDealsBtn');
       const labelSpan = btn?.querySelector('span:nth-child(1)');
-      const originalText = labelSpan ? labelSpan.textContent : 'Load Next 24 Deals';
+      const originalText = labelSpan ? labelSpan.textContent : `Load Next ${PAGE_SIZE} Deals`;
       isLoadingChunk = true;
       if (labelSpan) labelSpan.textContent = 'Loading category deals...';
       if (btn) btn.style.pointerEvents = 'none';
@@ -621,7 +621,7 @@ const baseUrl = "";
       const btn = document.getElementById('loadMoreDealsBtn');
       const labelSpan = btn?.querySelector('span:nth-child(1)');
       const badgeSpan = btn?.querySelector('span:nth-child(2)');
-      const originalText = labelSpan ? labelSpan.textContent : 'Load Next 24 Deals';
+      const originalText = labelSpan ? labelSpan.textContent : `Load Next ${PAGE_SIZE} Deals`;
 
       isLoadingChunk = true;
       if (labelSpan) labelSpan.textContent = 'Loading partner offers...';
@@ -640,7 +640,7 @@ const baseUrl = "";
 
           reinitializeGridInteractions();
           updatePaginationUI(cards.length, totalCatalogDeals, false);
-          showToast(`Loaded 24 more partner offers (${Math.min(currentLoadedPage * PAGE_SIZE, totalCatalogDeals)} of ${totalCatalogDeals})`);
+          showToast(`Loaded ${data.itemsCount || PAGE_SIZE} more partner offers (${Math.min(currentLoadedPage * PAGE_SIZE, totalCatalogDeals)} of ${totalCatalogDeals})`);
 
           if (currentLoadedPage < totalPagesCount) {
             const prefetchUrl = `/api/deals-chunks/${currentLoadedPage + 1}.json`;
@@ -1470,9 +1470,9 @@ const baseUrl = "";
       currentCategory = catParam;
       document.querySelectorAll('.main-cat-btn').forEach(b => {
         if (b.getAttribute('data-cat') === currentCategory) {
-          b.className = 'main-cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-sm dark:bg-indigo-600 dark:text-white dark:border-indigo-500 transition cursor-pointer';
+          b.className = 'main-cat-btn shrink-0 h-10 px-3.5 inline-flex items-center rounded-xl text-xs font-bold bg-slate-900 text-white shadow-sm dark:bg-indigo-600 dark:text-white dark:border-indigo-500 transition cursor-pointer';
         } else {
-          b.className = 'main-cat-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200/80 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700 dark:hover:bg-slate-700 transition cursor-pointer';
+          b.className = 'main-cat-btn shrink-0 h-10 px-3.5 inline-flex items-center rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200/80 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700 dark:hover:bg-slate-700 transition cursor-pointer';
         }
       });
       filterDeals();

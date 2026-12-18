@@ -1,11 +1,10 @@
 // deals-portal/src/pages/api/deals-chunks/[page].json.ts
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { getFullInterleavedCatalog } from '../../../utils/buildInterleavedFeed';
-import { renderDealCardHtml, renderInGridBannerHtml } from '../../../utils/renderDealGridItem';
+import { renderDealCardHtml } from '../../../utils/renderDealGridItem';
+import { DEALS_PER_PAGE } from '../../../utils/dealPagination';
 
 export const prerender = false;
-
-const DEALS_PER_PAGE = 24; // Clean 24-card grid (4x6 desktop, 3x8 tablet, 2x12 mobile)
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const { interleavedDeals, totalDeals } = getFullInterleavedCatalog();
