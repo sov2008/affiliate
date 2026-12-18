@@ -468,12 +468,12 @@ const seenSplitBrands = new Set<string>();
 for (const d of activeCouponsData) {
   const slug = getCanonicalStoreSlug(d.storeSlug || d.storeName);
   const brand = cleanSplitBrand(d.storeName);
-  if (!slug || !brand || brand.length > 9 || BANNED_SPLIT_WORDS.has(brand) || seenSplitBrands.has(brand)) continue;
+  if (!slug || !brand || brand.length > 8 || BANNED_SPLIT_WORDS.has(brand) || seenSplitBrands.has(brand)) continue;
   const rawDisc = extractSmartDiscountBadge(d.title, d.discountBadge) || d.discountBadge || '';
   const cleanDisc = normalizeSplitDiscount(rawDisc);
   if (!cleanDisc) continue;
   seenSplitBrands.add(brand);
-  splitFlapItems.push([brand, cleanDisc, `${base}/stores/${slug}/`]);
+  splitFlapItems.push([brand, cleanDisc, `${base}/stores/${slug}/`, resolveLocalLogo(slug) || '']);
   if (splitFlapItems.length >= 160) break;
 }
 
