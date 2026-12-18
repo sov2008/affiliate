@@ -22,3 +22,11 @@
 ln -sfn /var/www/affiliate/releases/<PREVIOUS_TIMESTAMP>/deals-portal /var/www/affiliate/current && pm2 restart promoradar-ssr
 ```
 
+
+## 5. Traffic & CJ GraphQL Variables
+- `OPS_HUB_DB_PATH`: Path to Personal Hub SQLite DB (`deal_history` table: `user_id`, `deal_slug`, `merchant_slug`, `status`, `updated_at`), opened strictly in `readOnly: true` + `PRAGMA busy_timeout = 3000`.
+- `CJ_PERSONAL_ACCESS_TOKEN`, `CJ_CID`: CJ Commission Detail GraphQL API (`https://commissions.api.cj.com/query`).
+
+## 6. KPI Formulas & Bot Filter
+- **Bot Filter (`clean_clicks`):** excludes known Bot User-Agents, internal `/ops` & `/api/ops-*` paths, and velocity spikes (`> 30` clicks/min or `> 100` clicks/hour per session).
+- **Effective EPC:** `(approvedUsd + pendingUsd) / outboundClicks` (`null` if `outboundClicks === 0` or all CPA sources failed).

@@ -60,7 +60,7 @@ export async function collectTraffic({ opsDb, hubDbPath, dryRun = false }) {
       .all()
       .map((r) => r.name);
 
-    const targetTable = ['click_events', 'clicks', 'user_history', 'tracking_events'].find((t) => tables.includes(t));
+    const targetTable = ['deal_history', 'click_events', 'clicks', 'user_history', 'tracking_events'].find((t) => tables.includes(t));
     if (!targetTable) {
       return {
         source: 'traffic',
@@ -71,10 +71,11 @@ export async function collectTraffic({ opsDb, hubDbPath, dryRun = false }) {
       };
     }
 
-    const cutoffIso = new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString();
-    const rows = hubDb
-      .prepare(`SELECT * FROM ${targetTable} WHERE COALESCE(created_at, event_at, timestamp, '') >= ?`)
-      .all(cutoffIso);
+    const cutoffMs = Date.now() - 48 * 60 * 60 * 1000;
+    const cutoffIso = new Date(cutoffMs).toISOString();
+    const rows = targetTable === 'deal_history'
+      ? hubDb.prepare(`SELECT user_id, deal_slug, merchant_slug, status, updated_at FROM deal_history WHERE updated_at >= ?`).all(cutoffMs)
+      : hubDb.prepare(`SELECT * FROM ${targetTable} WHERE COALESCE(created_at, event_at, timestamp, '') >= ?`).all(cutoffIso);
 
     const buckets = new Map();
     const minVelocity = new Map();
@@ -84,7 +85,8 @@ export async function collectTraffic({ opsDb, hubDbPath, dryRun = false }) {
     let cleanClicks = 0;
 
     for (const row of rows) {
-      const ts = row.created_at || row.event_at || row.timestamp || new Date().toISOString();
+      const rawTs = row.updated_at ?? row.created_at ?? row.event_at ?? row.timestamp ?? Date.now();
+      const ts = typeof rawTs === 'number' ? new Date(rawTs).toISOString() : String(rawTs);
       const hourBucket = toHourBucketUtc(ts);
       const minBucket = String(ts).slice(0, 16);
       const actor = String(row.session_id || row.ip_hash || row.user_id || '');
