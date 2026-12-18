@@ -228,10 +228,10 @@ export const GET: APIRoute = async ({ request, url }) => {
   const botFilteredPct = rawClicksTotal > 0 ? Number((((rawClicksTotal - cleanClicksTotal) / rawClicksTotal) * 100).toFixed(1)) : null;
   const totalUsd = cjApprovedUsd !== null && cjPendingUsd !== null ? cjApprovedUsd + cjPendingUsd : null;
   const hasAnyOkCpa = [sourcesHealth.cpa_cj?.status, sourcesHealth.cpa_awin?.status, sourcesHealth.cpa_admitad?.status].includes('ok');
-  const totalUsd = hasAnyOkCpa
+  const totalAllUsd = hasAnyOkCpa
     ? (cjApprovedUsd || 0) + (cjPendingUsd || 0) + (awinApprovedUsd || 0) + (awinPendingUsd || 0) + (admitadApprovedUsd || 0) + (admitadPendingUsd || 0)
     : null;
-  const effectiveEpc = outboundClicks && outboundClicks > 0 && totalUsd !== null ? Number((totalUsd / outboundClicks).toFixed(4)) : null;
+  const effectiveEpc = outboundClicks && outboundClicks > 0 && totalAllUsd !== null ? Number((totalAllUsd / outboundClicks).toFixed(4)) : null;
 
   return new Response(
     JSON.stringify({
