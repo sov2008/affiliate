@@ -219,12 +219,37 @@ export const GET: APIRoute = async ({ request, url }) => {
         topStoresByTraffic
       },
       cpa: {
-        awin: {
-          joined: appsByNetwork.awin.approved,
-          pending: appsByNetwork.awin.pending,
-          rejected: appsByNetwork.awin.rejected,
-          status: sourcesHealth.apps_awin?.status || sourcesHealth.cpa_awin?.status || 'not_configured'
-        },
+        awin: (() => {
+          const awinStatus = sourcesHealth.cpa_awin?.status || 'not_configured';
+          let approvedUsd: number | null = null;
+          let pendingUsd: number | null = null;
+          let declinedUsd: number | null = null;
+          if (awinStatus === 'ok') {
+            try {
+              const rows = db.prepare(`SELECT status, COALESCE(SUM(commission_usd), 0) AS total FROM ops_cpa_transactions WHERE network = 'awin' AND event_at_utc >= ? GROUP BY status`).all(cutoffIso) as Array<{ status: string; total: number }>;
+              approvedUsd = 0;
+              pendingUsd = 0;
+              declinedUsd = 0;
+              for (const r of rows) {
+                if (r.status === 'approved') approvedUsd = Number(r.total || 0);
+                else if (r.status === 'pending') pendingUsd = Number(r.total || 0);
+                else if (r.status === 'declined') declinedUsd = Number(r.total || 0);
+              }
+            } catch {
+              approvedUsd = null;
+            }
+          }
+          return {
+            joined: appsByNetwork.awin.approved,
+            pending: appsByNetwork.awin.pending,
+            rejected: appsByNetwork.awin.rejected,
+            approvedUsd,
+            pendingUsd,
+            declinedUsd,
+            status: awinStatus,
+            appsStatus: sourcesHealth.apps_awin?.status || 'not_configured',
+          };
+        })(),
         cj: {
           joined: appsByNetwork.cj.approved,
           approvedUsd: cjApprovedUsd,

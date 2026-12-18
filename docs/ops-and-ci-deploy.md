@@ -65,3 +65,10 @@ ln -sfn /var/www/affiliate/releases/<PREVIOUS_TIMESTAMP>/deals-portal /var/www/a
 - **Endpoints:**
   - `cpa_admitad` (`--only=cpa`): `GET https://api.admitad.com/statistics/actions/` (35-day rolling window, `ops_cpa_transactions`).
   - `apps_admitad` (`--only=apps`): `GET https://api.admitad.com/advcampaigns/website/<website_id>/` (`active`/`pending`/`declined` -> `ops_applications`).
+
+
+## Awin Transactions API Collector (`cpa_awin`)
+- **Env:** `AWIN_API_TOKEN` (fallback `AWIN_TOKEN`), `AWIN_PUBLISHER_ID` (fallback `AWIN_ACCOUNT_ID`).
+- **Auth:** `Authorization: Bearer <token>` header only (no query string token).
+- **Window:** 35-day rolling window split into 2 chunks (`[now-35d..now-18d]`, `[now-18d..now]`) to respect Awin's 31-day limit (`timezone=UTC`, `dateType=transaction`).
+- **Separation:** `cpa_awin` (`--only=cpa`) collects transactions into `ops_cpa_transactions`; `apps_awin` (`--only=apps`) collects joined/pending programs into `ops_applications`.

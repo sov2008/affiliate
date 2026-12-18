@@ -9,6 +9,7 @@ import dotenv from 'dotenv';
 import { collectTraffic } from '../deals-portal/src/lib/ops/collectors/trafficCollector.mjs';
 import { collectCjCommissions } from '../deals-portal/src/lib/ops/collectors/cpaCjCommissions.mjs';
 import { collectAdmitadCommissions, collectAdmitadApps } from '../deals-portal/src/lib/ops/collectors/admitadCollector.mjs';
+import { collectAwinTransactions } from '../deals-portal/src/lib/ops/collectors/cpaAwinTransactions.mjs';
 import { evaluateAlerts } from '../deals-portal/src/lib/ops/alerts/evaluator.mjs';
 import { dispatchTelegramAlerts, sendTestAlert } from '../deals-portal/src/lib/ops/alerts/telegram.mjs';
 
@@ -294,6 +295,9 @@ async function main() {
       const admStarted = new Date().toISOString();
       const admRes = await collectAdmitadCommissions({ opsDb: db, dryRun });
       recordRun(admRes.source, admRes.status, admStarted, admRes.recordsUpserted, admRes.errorCode || null, admRes.errorMessage || null);
+      const awinTxStarted = new Date().toISOString();
+      const awinTxRes = await collectAwinTransactions({ opsDb: db, dryRun });
+      recordRun(awinTxRes.source, awinTxRes.status, awinTxStarted, awinTxRes.recordsUpserted, awinTxRes.errorCode || null, awinTxRes.errorMessage || null);
     }
     if (runAll || onlyArg === 'apps') {
       const admAppStarted = new Date().toISOString();

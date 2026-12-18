@@ -8,6 +8,7 @@ const CRON_WORKERS = new Set([
 const COLLECTOR_DOMAIN_MAP = {
   cpa_cj: 'cpa',
   cpa_admitad: 'cpa',
+  cpa_awin: 'cpa',
   fx_rates: 'cpa',
   apps_cj: 'apps',
   apps_awin: 'apps',
