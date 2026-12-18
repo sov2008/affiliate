@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { COUPONS_DATA, STORES_DATA } from '../../data/couponsData';
 
-export const prerender = true;
+export const prerender = false;
 
 const BANNED_TLD_REGEX = /\.(ru|by|kz|su|xn--p1ai|xn--90ais)(\/|$|\?)/i;
 const BANNED_GEO_REGEX = /\b(BY|RU|KZ|RUS|BLR|KAZ|Belarus|Russia|Kazakhstan|Беларусь|Белоруссия|Россия|Казахстан|РФ)\b/i;
