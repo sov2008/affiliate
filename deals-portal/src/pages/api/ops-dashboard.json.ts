@@ -143,6 +143,9 @@ export const GET: APIRoute = async ({ request, url }) => {
   let admitadApprovedUsd: number | null = null;
   let admitadPendingUsd: number | null = null;
   let admitadDeclinedUsd: number | null = null;
+  let recentTransactions: any[] = [];
+  let activeAlerts: any[] = [];
+  let recentAlertHistory: any[] = [];
 
   if (fs.existsSync(dbPath)) {
     const db = new DatabaseSync(dbPath, { readOnly: true });
@@ -266,6 +269,26 @@ export const GET: APIRoute = async ({ request, url }) => {
       }
     }
 
+    try {
+      recentTransactions = db
+        .prepare(`SELECT network, advertiser_name, status, commission_usd, currency, event_at_utc FROM ops_cpa_transactions ORDER BY event_at_utc DESC LIMIT 20`)
+        .all() as any[];
+    } catch {
+      recentTransactions = [];
+    }
+
+    try {
+      activeAlerts = db
+        .prepare(`SELECT rule_key, severity, first_fired_at_utc, last_summary, muted_until_utc FROM ops_alert_state WHERE state = 'firing' ORDER BY severity DESC, first_fired_at_utc DESC`)
+        .all() as any[];
+      recentAlertHistory = db
+        .prepare(`SELECT created_at_utc, rule_key, event_type, severity, message_summary, telegram_ok, error_code FROM ops_alert_history ORDER BY id DESC LIMIT 20`)
+        .all() as any[];
+    } catch {
+      activeAlerts = [];
+      recentAlertHistory = [];
+    }
+
     db.close();
   }
 
@@ -341,38 +364,128 @@ export const GET: APIRoute = async ({ request, url }) => {
       },
       affiliateAudit: readAffiliateAuditStatus(),
       pm2: pm2Res.data,
-      recentTransactions: (() => {
-        try {
-          return db.prepare(`SELECT network, advertiser_name, status, commission_usd, currency, event_at_utc FROM ops_cpa_transactions ORDER BY event_at_utc DESC LIMIT 20`).all();
-        } catch {
-          return [];
-        }
-      })(),
+      recentTransactions,
       coreStatus: await (async () => {
+        const coreBaseUrl = (process.env.CORE_API_URL || 'http://127.0.0.1:5000').replace(/\/+$/, '');
         const fetchLocal = async (p: string) => {
           try {
-            const r = await fetch(`http://127.0.0.1:3000${p}`, { signal: AbortSignal.timeout(1200) });
+            const r = await fetch(`${coreBaseUrl}${p}`, { signal: AbortSignal.timeout(1200) });
             return r.ok ? await r.json() : null;
           } catch {
             return null;
           }
         };
-        const [queue, scheduler, estop] = await Promise.all([
+        const [queueRaw, schedulerRaw, estopRaw] = await Promise.all([
           fetchLocal('/api/queue/stats'),
           fetchLocal('/api/scheduler/status'),
           fetchLocal('/api/estop/status'),
         ]);
-        return { online: Boolean(queue || scheduler || estop), queue, scheduler, estop };
-      })(),
-      alerts: (() => {
-        try {
-          const active = db.prepare(`SELECT rule_key, severity, first_fired_at_utc, last_summary, muted_until_utc FROM ops_alert_state WHERE state = 'firing' ORDER BY severity DESC, first_fired_at_utc DESC`).all();
-          const recentHistory = db.prepare(`SELECT created_at_utc, rule_key, event_type, severity, message_summary, telegram_ok, error_code FROM ops_alert_history ORDER BY id DESC LIMIT 20`).all();
-          return { activeCount: active.length, active, recentHistory };
-        } catch {
-          return { activeCount: 0, active: [], recentHistory: [] };
+
+        if (queueRaw || schedulerRaw || estopRaw) {
+          const stats = queueRaw?.stats || queueRaw || {};
+          const sch = schedulerRaw?.scheduler || schedulerRaw || {};
+          return {
+            online: true,
+            source: coreBaseUrl.replace(/^https?:\/\/127\.0\.0\.1/, ''),
+            queue: {
+              pending: Number(stats.pending ?? stats.pendingApproval ?? 0),
+              approved: Number(stats.approved ?? 0),
+              dispatched: Number(stats.dispatched ?? 0),
+              total: Number(stats.total ?? 0),
+            },
+            scheduler: schedulerRaw
+              ? {
+                  enabled: Boolean(sch.isRunning ?? sch.enabled ?? sch.running ?? sch.status === 'RUNNING'),
+                  running: Boolean(sch.isRunning ?? sch.running ?? sch.status === 'RUNNING'),
+                  status: String(sch.status || (sch.isRunning ? 'RUNNING' : 'PAUSED')),
+                }
+              : null,
+            estop: estopRaw
+              ? {
+                  active: Boolean(estopRaw.isHalted ?? estopRaw.active ?? estopRaw.triggered),
+                  triggered: Boolean(estopRaw.isHalted ?? estopRaw.triggered ?? estopRaw.active),
+                }
+              : null,
+          };
         }
+
+        // Fallback: read live SQLite content_queue_v2, EMERGENCY_STOP.lock, and PM2 scheduler status directly
+        const repoRoot = resolveRepoRoot();
+        const coreDataDir = path.join(repoRoot, 'core/data');
+        const queueDbPath = process.env.SQLITE_DB_PATH || path.join(coreDataDir, 'content_queue.sqlite');
+        const estopCandidates = [
+          path.join(coreDataDir, 'EMERGENCY_STOP.lock'),
+          path.join(coreDataDir, 'halt.flag'),
+        ];
+        const schedulerProc = (pm2Res.data || []).find((p: any) => p.name === 'affiliate-scheduler');
+        const schedulerOnline = schedulerProc?.status === 'online';
+
+        let queueStats: { pending: number; approved: number; dispatched: number; total: number } | null = null;
+        if (fs.existsSync(queueDbPath)) {
+          try {
+            const qdb = new DatabaseSync(queueDbPath, { readOnly: true });
+            qdb.exec('PRAGMA busy_timeout = 3000;');
+            const rows = qdb
+              .prepare(`SELECT status, COUNT(*) AS count FROM content_queue_v2 GROUP BY status`)
+              .all() as Array<{ status: string; count: number }>;
+            qdb.close();
+            let pending = 0;
+            let approved = 0;
+            let dispatched = 0;
+            let total = 0;
+            for (const r of rows) {
+              const cnt = Number(r.count || 0);
+              total += cnt;
+              if (r.status === 'PENDING' || r.status === 'PENDING_APPROVAL') pending += cnt;
+              else if (r.status === 'APPROVED') approved += cnt;
+              else if (r.status === 'DISPATCHED') dispatched += cnt;
+            }
+            queueStats = { pending, approved, dispatched, total };
+          } catch {
+            queueStats = null;
+          }
+        }
+
+        let estopTriggered = false;
+        for (const f of estopCandidates) {
+          if (fs.existsSync(f)) {
+            if (f.endsWith('.flag')) {
+              estopTriggered = true;
+              break;
+            }
+            try {
+              const parsed = JSON.parse(fs.readFileSync(f, 'utf8'));
+              if (parsed?.isHalted) {
+                estopTriggered = true;
+                break;
+              }
+            } catch {
+              estopTriggered = true;
+              break;
+            }
+          }
+        }
+
+        const fallbackOnline = Boolean(queueStats || schedulerOnline);
+        return {
+          online: fallbackOnline,
+          source: fallbackOnline ? 'DB/PM2' : null,
+          queue: queueStats,
+          scheduler: schedulerProc
+            ? {
+                enabled: schedulerOnline,
+                running: schedulerOnline,
+                status: schedulerOnline ? 'RUNNING' : String(schedulerProc.status || 'STOPPED').toUpperCase(),
+              }
+            : null,
+          estop: fallbackOnline ? { active: estopTriggered, triggered: estopTriggered } : null,
+        };
       })(),
+      alerts: {
+        activeCount: activeAlerts.length,
+        active: activeAlerts,
+        recentHistory: recentAlertHistory,
+      },
       meta: {
         durationMs: Date.now() - start,
         pm2Cached: pm2Res.cached

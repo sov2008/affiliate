@@ -39,13 +39,70 @@ const PIPELINE_PATH = path.join(__dirname, 'pipeline.mjs');
 
 const VALID_SLOTS = new Set(['daily', 'weekly', 'monthly', 'guide']);
 
-function parseSlot(argv) {
+function parseArgs(argv) {
+  let slot = 'daily';
+  let force = false;
   for (const arg of argv) {
     if (arg.startsWith('--slot=')) {
-      return arg.slice('--slot='.length).trim().toLowerCase();
+      slot = arg.slice('--slot='.length).trim().toLowerCase();
+    } else if (arg === '--force') {
+      force = true;
     }
   }
-  return 'daily';
+  return { slot, force };
+}
+
+function hasRecentPostForSlot(db, slot) {
+  const now = new Date();
+  if (slot === 'daily') {
+    const todayPrefix = now.toISOString().slice(0, 10);
+    return db
+      .prepare(
+        `SELECT id, slug, status, COALESCE(published_at, updated_at) AS ts
+         FROM blog_posts
+         WHERE post_type = 'daily' AND status != 'archived'
+           AND substr(COALESCE(published_at, updated_at), 1, 10) = ?
+         LIMIT 1`
+      )
+      .get(todayPrefix);
+  }
+  if (slot === 'weekly') {
+    const cutoff = new Date(now.getTime() - 6 * 86400_000).toISOString();
+    return db
+      .prepare(
+        `SELECT id, slug, status, COALESCE(published_at, updated_at) AS ts
+         FROM blog_posts
+         WHERE post_type = 'weekly' AND status != 'archived'
+           AND COALESCE(published_at, updated_at) >= ?
+         LIMIT 1`
+      )
+      .get(cutoff);
+  }
+  if (slot === 'monthly') {
+    const monthPrefix = now.toISOString().slice(0, 7);
+    return db
+      .prepare(
+        `SELECT id, slug, status, COALESCE(published_at, updated_at) AS ts
+         FROM blog_posts
+         WHERE post_type = 'monthly' AND status != 'archived'
+           AND substr(COALESCE(published_at, updated_at), 1, 7) = ?
+         LIMIT 1`
+      )
+      .get(monthPrefix);
+  }
+  if (slot === 'guide') {
+    const cutoff = new Date(now.getTime() - 2 * 86400_000).toISOString();
+    return db
+      .prepare(
+        `SELECT id, slug, status, COALESCE(published_at, updated_at) AS ts
+         FROM blog_posts
+         WHERE post_type = 'guide' AND status != 'archived'
+           AND COALESCE(published_at, updated_at) >= ?
+         LIMIT 1`
+      )
+      .get(cutoff);
+  }
+  return null;
 }
 
 function getToggleForSlot(settings, slot) {
@@ -57,7 +114,7 @@ function getToggleForSlot(settings, slot) {
 
 function main() {
   loadDotEnv();
-  const slot = parseSlot(process.argv.slice(2));
+  const { slot, force } = parseArgs(process.argv.slice(2));
   if (!VALID_SLOTS.has(slot)) {
     console.error(`[cron_runner] Invalid --slot=${slot}`);
     process.exit(1);
@@ -76,6 +133,7 @@ function main() {
   db.pragma('journal_mode = WAL');
   db.pragma('busy_timeout = 15000');
 
+  let shouldRun = true;
   try {
     const tenMinAgo = new Date(Date.now() - 10 * 60 * 1000).toISOString();
     const running = db
@@ -83,7 +141,17 @@ function main() {
       .get(slot, tenMinAgo);
     if (running) {
       console.log(`[cron_runner] SKIP: "${slot}" run #${running.id} already running since ${running.created_at}`);
+      shouldRun = false;
       return;
+    }
+
+    if (!force) {
+      const existing = hasRecentPostForSlot(db, slot);
+      if (existing) {
+        console.log(`[cron_runner] SKIP: "${slot}" idempotent guard hit (post #${existing.id} "${existing.slug}" at ${existing.ts}). Pass --force to override.`);
+        shouldRun = false;
+        return;
+      }
     }
 
     const dailyLimit = Number(settings.daily_post_limit ?? 3);
@@ -98,12 +166,19 @@ function main() {
 
     if (autoEnabled && publishedToday >= dailyLimit) {
       console.log(`[cron_runner] SKIP: daily_post_limit reached (${publishedToday}/${dailyLimit})`);
+      shouldRun = false;
       return;
     }
 
-    console.log(`[cron_runner] Executing slot=${slot} publish=${publishMode} publishedToday=${publishedToday}/${dailyLimit}`);
+    console.log(`[cron_runner] Executing slot=${slot} publish=${publishMode} force=${force} publishedToday=${publishedToday}/${dailyLimit}`);
   } finally {
-    db.close();
+    try {
+      db.close();
+    } catch {}
+  }
+
+  if (!shouldRun) {
+    process.exit(0);
   }
 
   execFileSync(process.execPath, [PIPELINE_PATH, `--type=${slot}`, `--publish=${publishMode}`], {
@@ -111,6 +186,7 @@ function main() {
     stdio: 'inherit',
     env: { ...process.env },
   });
+  process.exit(0);
 }
 
 main();

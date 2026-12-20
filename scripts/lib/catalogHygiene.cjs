@@ -40,7 +40,8 @@ const KNOWN_BRAND_ALIASES = new Set([
   'vitavitee',
   'schnelltest-store',
   'mulberry-king',
-  'megapopust-hr-si'
+  'megapopust-hr-si',
+  'flightfud'
 ]);
 
 const FORCE_REMOVE_SLUGS = new Set([
@@ -229,3 +230,4 @@ module.exports = {
   isSyntheticOrCorruptedStore,
   filterValidCatalogEntries
 };
+

@@ -153,7 +153,8 @@ const KNOWN_BRAND_ALIASES = {
   'braceability': ['onlinesports.com'],
   'genmert-inc': ['bellelish.com'],
   'ecobasics': ['survey-matt.com'],
-  'oyo-vacation-homes-eu-default': ['belvilla.it', 'belvilla.com']
+  'oyo-vacation-homes-eu-default': ['belvilla.it', 'belvilla.com'],
+  'flightfud': ['drinkbonvoyage.com']
 };
 
 // STRICT BANNED INTERMEDIARY TDS / SMARTLINKS ON PROMORADAR (RULE 5)
@@ -808,7 +809,7 @@ async function auditAllLinks() {
   const exitCode = isHealthy ? 0 : 1;
   const topFailures = [];
   for (const d of deadLinkDetails) {
-    if (topFailures.length >= 15) break;
+    if (topFailures.length >= 50) break;
     topFailures.push({
       type: 'DEAD',
       storeSlug: d.storeSlug || (Array.isArray(d.stores) ? d.stores[0] : '') || '',
@@ -817,7 +818,7 @@ async function auditAllLinks() {
     });
   }
   for (const m of rule5Details) {
-    if (topFailures.length >= 15) break;
+    if (topFailures.length >= 50) break;
     topFailures.push({
       type: 'RULE5',
       storeSlug: m.storeSlug || '',

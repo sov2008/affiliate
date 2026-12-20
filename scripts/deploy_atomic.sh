@@ -250,12 +250,37 @@ if [[ -f "${APP_ROOT}/scripts/blog/pipeline.mjs" ]]; then
   node "${APP_ROOT}/scripts/blog/pipeline.mjs" --backfill-og || echo "  -> WARNING: --backfill-og exited non-zero"
 fi
 
-# Register / reload blog cron workers and Rule 12 link audit cron (without restarting unrelated PM2 workers)
+# Register missing blog cron workers and Rule 12 link audit cron ONLY (avoid pm2 startOrReload on every deploy, which immediately fires cron_restart scripts)
 if [[ -f "${APP_ROOT}/ecosystem.config.cjs" ]]; then
-  BLOG_APPS="promoradar-blog-daily,promoradar-blog-weekly,promoradar-blog-monthly,promoradar-blog-guide,promoradar-link-audit"
-  pm2 startOrReload "${APP_ROOT}/ecosystem.config.cjs" --only "${BLOG_APPS}" --update-env || \
-    echo "  -> WARNING: pm2 startOrReload for blog/audit crons exited non-zero"
-  pm2 save || true
+  MISSING_CRONS="$(pm2 jlist 2>/dev/null | node -e "
+    const targets = [
+      'promoradar-blog-daily',
+      'promoradar-blog-weekly',
+      'promoradar-blog-monthly',
+      'promoradar-blog-guide',
+      'promoradar-link-audit'
+    ];
+    let raw = '';
+    process.stdin.on('data', (c) => raw += c);
+    process.stdin.on('end', () => {
+      let existing = new Set();
+      try {
+        const list = JSON.parse(raw || '[]');
+        if (Array.isArray(list)) {
+          existing = new Set(list.map((p) => String(p.name || '')));
+        }
+      } catch {}
+      console.log(targets.filter((t) => !existing.has(t)).join(','));
+    });
+  " 2>/dev/null || echo "")"
+  if [[ -n "${MISSING_CRONS}" ]]; then
+    echo "  -> Registering missing PM2 cron apps: ${MISSING_CRONS}"
+    pm2 start "${APP_ROOT}/ecosystem.config.cjs" --only "${MISSING_CRONS}" --update-env || \
+      echo "  -> WARNING: pm2 start for missing cron apps exited non-zero"
+    pm2 save || true
+  else
+    echo "  -> All PM2 blog/audit cron apps already registered; skipping reload to avoid firing cron_restart."
+  fi
 fi
 
 # Auto-trigger Rule 12 affiliate link audit (non-blocking) when status is missing or failing and no fresh (<15m) lockfile exists

@@ -523,11 +523,11 @@ for (const [k, v] of Object.entries(getOpsSecurityHeaders('html'))) {
 
         const coreBadge = document.getElementById('coreOnlineBadge');
         if (data.coreStatus?.online) {
-          coreBadge.textContent = 'Core Online (:3000)';
-          const q = data.coreStatus.queue || {};
-          document.getElementById('coreQueuePending').textContent = `${q.pending ?? 0} / ${q.approved ?? 0}`;
+          coreBadge.textContent = `Core Online (${data.coreStatus.source || ':5000'})`;
+          const q = data.coreStatus.queue;
+          document.getElementById('coreQueuePending').textContent = q ? `${q.pending ?? 0} / ${q.approved ?? 0}` : '—';
           const sch = data.coreStatus.scheduler;
-          document.getElementById('coreSchedulerState').textContent = sch ? (sch.enabled || sch.running ? 'ACTIVE' : 'PAUSED') : '—';
+          document.getElementById('coreSchedulerState').textContent = sch ? (sch.status || (sch.enabled || sch.running ? 'ACTIVE' : 'PAUSED')) : '—';
           const estop = data.coreStatus.estop;
           document.getElementById('coreEstopState').textContent = estop ? (estop.active || estop.triggered ? 'TRIGGERED' : 'ARMED (OK)') : '—';
         } else {

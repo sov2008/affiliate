@@ -24202,7 +24202,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-5725175?url=http%3A%2F%2Fwww.braceability.com"
+    "primaryAffiliateUrl": "https://www.braceability.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "intego-antivirus-security",
@@ -91327,7 +91327,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-5725175?url=http%3A%2F%2Fwww.braceability.com",
+    "affiliateUrl": "https://www.braceability.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "BRACEABILITY",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
