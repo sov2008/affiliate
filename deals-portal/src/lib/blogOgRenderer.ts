@@ -63,20 +63,31 @@ export function isValidOgSlug(slug: string): boolean {
   return SLUG_RE.test(slug);
 }
 
+function resolveRepoRoot(): string {
+  const candidates = [
+    process.env.PROMORADAR_ROOT,
+    process.cwd(),
+    path.resolve(process.cwd(), '..'),
+    path.resolve(process.cwd(), '../..'),
+    '/var/www/affiliate',
+  ].filter(Boolean) as string[];
+
+  for (const dir of candidates) {
+    if (
+      fs.existsSync(path.join(dir, 'core/data')) ||
+      fs.existsSync(path.join(dir, 'scripts/blog/pipeline.mjs'))
+    ) {
+      return dir;
+    }
+  }
+  return path.resolve(process.cwd(), '..');
+}
+
 export function getBlogOgDir(): string {
   if (process.env.BLOG_OG_DIR && process.env.BLOG_OG_DIR.trim()) {
     return path.resolve(process.env.BLOG_OG_DIR.trim());
   }
-  const cwd = process.cwd();
-  if (path.basename(cwd) === 'deals-portal') {
-    return path.resolve(cwd, '../core/data/blog-og');
-  }
-  const siblingDealsPortal = path.resolve(cwd, 'deals-portal');
-  if (fs.existsSync(siblingDealsPortal)) {
-    return path.resolve(cwd, 'core/data/blog-og');
-  }
-  const here = path.dirname(fileURLToPath(import.meta.url));
-  return path.resolve(here, '../../../core/data/blog-og');
+  return path.join(resolveRepoRoot(), 'core/data/blog-og');
 }
 
 function findFontFile(filename: string): string {

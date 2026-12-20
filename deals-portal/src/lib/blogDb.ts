@@ -125,11 +125,31 @@ const DEFAULT_AUTHOR: BlogAuthor = {
 let dbInstance: Database.Database | null = null;
 let dbResolvedPath: string | null = null;
 
+function resolveRepoRoot(): string {
+  const candidates = [
+    process.env.PROMORADAR_ROOT,
+    process.cwd(),
+    path.resolve(process.cwd(), '..'),
+    path.resolve(process.cwd(), '../..'),
+    '/var/www/affiliate',
+  ].filter(Boolean) as string[];
+
+  for (const dir of candidates) {
+    if (
+      fs.existsSync(path.join(dir, 'core/data')) ||
+      fs.existsSync(path.join(dir, 'scripts/blog/pipeline.mjs'))
+    ) {
+      return dir;
+    }
+  }
+  return path.resolve(process.cwd(), '..');
+}
+
 export function resolveBlogDbPath(): string {
   if (process.env.BLOG_DB_PATH && process.env.BLOG_DB_PATH.trim().length > 0) {
     return path.resolve(process.env.BLOG_DB_PATH.trim());
   }
-  return path.resolve(process.cwd(), '../core/data/blog.sqlite');
+  return path.join(resolveRepoRoot(), 'core/data/blog.sqlite');
 }
 
 function initSchema(db: Database.Database): void {
