@@ -8,7 +8,15 @@ import { loadBlogSettings, loadDotEnv } from './llm_router.mjs';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '../..');
+const PROMORADAR_ROOT = process.env.PROMORADAR_ROOT ? path.resolve(process.env.PROMORADAR_ROOT) : ROOT;
 const require = createRequire(import.meta.url);
+
+// Load .env from repo root before reading process.env.* paths/keys
+loadDotEnv(path.join(PROMORADAR_ROOT, '.env'));
+if (PROMORADAR_ROOT !== '/var/www/affiliate') {
+  loadDotEnv('/var/www/affiliate/.env');
+}
+
 const Database = require(path.join(ROOT, 'deals-portal/node_modules/better-sqlite3'));
 
 const BLOG_DB_PATH = process.env.BLOG_DB_PATH
@@ -45,7 +53,11 @@ function main() {
   fs.mkdirSync(path.dirname(BLOG_DB_PATH), { recursive: true });
   const settings = loadBlogSettings(BLOG_DB_PATH);
   const autoEnabled = getToggleForSlot(settings, slot);
-  const publishMode = autoEnabled ? 'auto' : 'draft';
+  if (!autoEnabled) {
+    console.log(`[cron_runner] SKIP: slot "${slot}" is toggled off in blog_settings.`);
+    process.exit(0);
+  }
+  const publishMode = 'auto';
 
   const db = new Database(BLOG_DB_PATH);
   db.pragma('journal_mode = WAL');

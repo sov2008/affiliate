@@ -220,37 +220,66 @@ module.exports = {
         ...sharedEnv,
         TWITTER_PUBLISH_INTERVAL_MINUTES: "30"
       }
+    },
+    {
+      name: "promoradar-blog-daily",
+      script: "../scripts/blog/cron_runner.mjs",
+      args: "--slot=daily",
+      cwd: coreDir,
+      instances: 1,
+      cron_restart: "0 8 * * *",
+      autorestart: false,
+      watch: false,
+      out_file: path.join(logsDir, "pm2-blog-daily-out.log"),
+      error_file: path.join(logsDir, "pm2-blog-daily-error.log"),
+      merge_logs: true,
+      time: true,
+      env: { ...sharedEnv }
+    },
+    {
+      name: "promoradar-blog-weekly",
+      script: "../scripts/blog/cron_runner.mjs",
+      args: "--slot=weekly",
+      cwd: coreDir,
+      instances: 1,
+      cron_restart: "0 9 * * 1",
+      autorestart: false,
+      watch: false,
+      out_file: path.join(logsDir, "pm2-blog-weekly-out.log"),
+      error_file: path.join(logsDir, "pm2-blog-weekly-error.log"),
+      merge_logs: true,
+      time: true,
+      env: { ...sharedEnv }
+    },
+    {
+      name: "promoradar-blog-monthly",
+      script: "../scripts/blog/cron_runner.mjs",
+      args: "--slot=monthly",
+      cwd: coreDir,
+      instances: 1,
+      cron_restart: "0 10 1 * *",
+      autorestart: false,
+      watch: false,
+      out_file: path.join(logsDir, "pm2-blog-monthly-out.log"),
+      error_file: path.join(logsDir, "pm2-blog-monthly-error.log"),
+      merge_logs: true,
+      time: true,
+      env: { ...sharedEnv }
+    },
+    {
+      name: "promoradar-blog-guide",
+      script: "../scripts/blog/cron_runner.mjs",
+      args: "--slot=guide",
+      cwd: coreDir,
+      instances: 1,
+      cron_restart: "0 11 * * 3,6",
+      autorestart: false,
+      watch: false,
+      out_file: path.join(logsDir, "pm2-blog-guide-out.log"),
+      error_file: path.join(logsDir, "pm2-blog-guide-error.log"),
+      merge_logs: true,
+      time: true,
+      env: { ...sharedEnv }
     }
-    // Blog engine scheduled jobs (enable on Contabo after setting NVIDIA_API_KEY & OPS_ACCESS_TOKEN):
-    // ,{
-    //   name: "promoradar-blog-daily",
-    //   script: "../scripts/blog/cron_runner.mjs",
-    //   args: "--slot=daily",
-    //   cwd: coreDir,
-    //   cron_restart: "0 8 * * *",
-    //   autorestart: false,
-    //   watch: false,
-    //   env: { ...sharedEnv }
-    // },
-    // {
-    //   name: "promoradar-blog-weekly",
-    //   script: "../scripts/blog/cron_runner.mjs",
-    //   args: "--slot=weekly",
-    //   cwd: coreDir,
-    //   cron_restart: "0 9 * * 1",
-    //   autorestart: false,
-    //   watch: false,
-    //   env: { ...sharedEnv }
-    // },
-    // {
-    //   name: "promoradar-blog-monthly",
-    //   script: "../scripts/blog/cron_runner.mjs",
-    //   args: "--slot=monthly",
-    //   cwd: coreDir,
-    //   cron_restart: "0 10 1 * *",
-    //   autorestart: false,
-    //   watch: false,
-    //   env: { ...sharedEnv }
-    // }
   ]
 };

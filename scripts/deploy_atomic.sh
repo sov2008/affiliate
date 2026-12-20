@@ -132,6 +132,94 @@ if [[ "${HEALTH_OK}" -ne 1 ]]; then
   exit 1
 fi
 
+echo "==> Provisioning blog storage, Nginx config, SQLite migration, WebP previews, and PM2 blog crons..."
+mkdir -p "${APP_ROOT}/core/data/blog-og"
+
+# Safe Nginx sync (non-destructive)
+SRC_NGINX="${APP_ROOT}/ops/nginx-promoradar.conf"
+if [[ -f "${SRC_NGINX}" ]]; then
+  ACTIVE_NGINX=""
+  for candidate in \
+    /etc/nginx/sites-enabled/promoradar.conf \
+    /etc/nginx/sites-enabled/promoradar.store \
+    /etc/nginx/sites-available/promoradar.conf; do
+    if [[ -e "${candidate}" ]]; then
+      ACTIVE_NGINX="$(readlink -f "${candidate}")"
+      break
+    fi
+  done
+
+  if [[ -n "${ACTIVE_NGINX}" ]]; then
+    NGINX_SUDO=""
+    if [[ "$(id -u)" -ne 0 ]]; then
+      NGINX_SUDO="sudo -n"
+    fi
+    if ! cmp -s "${SRC_NGINX}" "${ACTIVE_NGINX}"; then
+      BACKUP_NGINX="/tmp/nginx-promoradar.conf.bak.$(date -u +%Y%m%d%H%M%S)"
+      if ${NGINX_SUDO} cp "${ACTIVE_NGINX}" "${BACKUP_NGINX}" 2>/dev/null && \
+         ${NGINX_SUDO} cp "${SRC_NGINX}" "${ACTIVE_NGINX}" 2>/dev/null; then
+        if ${NGINX_SUDO} nginx -t >/dev/null 2>&1; then
+          ${NGINX_SUDO} systemctl reload nginx >/dev/null 2>&1 || ${NGINX_SUDO} nginx -s reload >/dev/null 2>&1 || true
+          echo "  -> Nginx config synced and reloaded: ${ACTIVE_NGINX}"
+        else
+          ${NGINX_SUDO} cp "${BACKUP_NGINX}" "${ACTIVE_NGINX}" 2>/dev/null || true
+          echo "  -> WARNING: nginx -t failed; restored backup ${BACKUP_NGINX}"
+        fi
+      else
+        echo "  -> WARNING: insufficient privileges to update ${ACTIVE_NGINX}; skipping Nginx sync"
+      fi
+    else
+      echo "  -> Nginx config already up to date: ${ACTIVE_NGINX}"
+    fi
+  else
+    echo "  -> WARNING: active promoradar Nginx config not found; skipping Nginx sync"
+  fi
+fi
+
+# Idempotent blog SQLite migration
+if [[ -f "${APP_ROOT}/scripts/migrate_blog_to_sqlite.cjs" ]]; then
+  node "${APP_ROOT}/scripts/migrate_blog_to_sqlite.cjs" || echo "  -> WARNING: migrate_blog_to_sqlite.cjs exited non-zero"
+fi
+
+# Fast WebP OG backfill (skips existing files)
+if [[ -f "${APP_ROOT}/scripts/blog/pipeline.mjs" ]]; then
+  node "${APP_ROOT}/scripts/blog/pipeline.mjs" --backfill-og || echo "  -> WARNING: --backfill-og exited non-zero"
+fi
+
+# Register / reload blog cron workers only (without restarting unrelated PM2 workers)
+if [[ -f "${APP_ROOT}/ecosystem.config.cjs" ]]; then
+  BLOG_APPS="promoradar-blog-daily,promoradar-blog-weekly,promoradar-blog-monthly,promoradar-blog-guide"
+  pm2 startOrReload "${APP_ROOT}/ecosystem.config.cjs" --only "${BLOG_APPS}" --update-env || \
+    echo "  -> WARNING: pm2 startOrReload for blog crons exited non-zero"
+  pm2 save || true
+fi
+
+# First-boot auto-seed (non-blocking) if 0 published daily posts exist
+if [[ -f "${APP_ROOT}/core/data/blog.sqlite" && -f "${APP_ROOT}/scripts/blog/cron_runner.mjs" ]]; then
+  DAILY_CNT="$(node -e "
+    try {
+      const DB = require('${APP_ROOT}/deals-portal/node_modules/better-sqlite3');
+      const db = new DB('${APP_ROOT}/core/data/blog.sqlite', { readonly: true });
+      const row = db.prepare(\"SELECT COUNT(*) AS cnt FROM blog_posts WHERE post_type = 'daily' AND status = 'published'\").get();
+      db.close();
+      console.log(row ? row.cnt : 0);
+    } catch { console.log(0); }
+  " 2>/dev/null || echo "0")"
+  if [[ "${DAILY_CNT}" == "0" ]]; then
+    echo "  -> First-boot auto-seed: spawning detached daily radar run..."
+    nohup node "${APP_ROOT}/scripts/blog/cron_runner.mjs" --slot=daily >/dev/null 2>&1 &
+  else
+    echo "  -> Blog already has ${DAILY_CNT} published daily post(s); skipping auto-seed."
+  fi
+fi
+
+# Local blog & WebP OG smoke check
+BLOG_CODE="$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:${PORT}/blog/" || true)"
+OG_HDR="$(curl -sI "http://127.0.0.1:${PORT}/og/blog/best-vpn-deals-and-long-term-subscription-savings-2026.webp" || true)"
+OG_CODE="$(echo "${OG_HDR}" | head -n1 | awk '{print $2}')"
+OG_CT="$(echo "${OG_HDR}" | grep -i '^content-type:' | head -n1 | tr -d '\r' | awk '{print $2}')"
+echo "  -> Blog smoke check: /blog/=${BLOG_CODE} OG=${OG_CODE:-000} (${OG_CT:-unknown})"
+
 echo "==> Cleaning up old releases (keeping last 5)..."
 cd "${RELEASES_DIR}"
 ls -1dt rel_* 2>/dev/null | tail -n +6 | xargs -r rm -rf

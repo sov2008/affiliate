@@ -13,7 +13,15 @@ import { renderBlogPreviewsBatch, renderSingleBlogPreview } from './render_og.mj
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '../..');
+const PROMORADAR_ROOT = process.env.PROMORADAR_ROOT ? path.resolve(process.env.PROMORADAR_ROOT) : ROOT;
 const require = createRequire(import.meta.url);
+
+// Load .env from repo root before reading process.env.* paths/keys
+loadDotEnv(path.join(PROMORADAR_ROOT, '.env'));
+if (PROMORADAR_ROOT !== '/var/www/affiliate') {
+  loadDotEnv('/var/www/affiliate/.env');
+}
+
 const Database = require(path.join(ROOT, 'deals-portal/node_modules/better-sqlite3'));
 
 const BLOG_DB_PATH = process.env.BLOG_DB_PATH
@@ -22,6 +30,9 @@ const BLOG_DB_PATH = process.env.BLOG_DB_PATH
 const QUEUE_DB_PATH = process.env.CONTENT_QUEUE_DB_PATH
   ? path.resolve(process.env.CONTENT_QUEUE_DB_PATH)
   : path.join(ROOT, 'core/data/content_queue.sqlite');
+const BLOG_OG_DIR = process.env.BLOG_OG_DIR && process.env.BLOG_OG_DIR.trim()
+  ? path.resolve(process.env.BLOG_OG_DIR.trim())
+  : path.join(ROOT, 'core/data/blog-og');
 const INDEXNOW_SCRIPT = path.join(ROOT, 'scripts/submit_promoradar_indexnow.cjs');
 
 const VALID_TYPES = new Set(['daily', 'weekly', 'monthly', 'guide', 'comparison']);
@@ -36,10 +47,12 @@ function parseArgs(argv) {
     dryRun: false,
     runId: null,
     backfillOg: false,
+    force: false,
   };
   for (const arg of argv) {
     if (arg === '--dry-run') opts.dryRun = true;
     else if (arg === '--backfill-og') opts.backfillOg = true;
+    else if (arg === '--force') opts.force = true;
     else if (arg.startsWith('--type=')) opts.type = arg.slice('--type='.length).toLowerCase().trim();
     else if (arg.startsWith('--topic=')) opts.topic = arg.slice('--topic='.length).trim();
     else if (arg.startsWith('--category=')) opts.category = arg.slice('--category='.length).trim();
@@ -255,9 +268,8 @@ function triggerIndexNow() {
   }
 }
 
-async function runBackfillOg() {
+async function runBackfillOg(force = false) {
   const db = openBlogDb();
-  const catalog = loadLiveCatalog();
   const rows = db
     .prepare('SELECT id, slug, post_type, category_slug, title, published_at, updated_at FROM blog_posts ORDER BY id ASC')
     .all();
@@ -268,8 +280,21 @@ async function runBackfillOg() {
     return;
   }
 
+  fs.mkdirSync(BLOG_OG_DIR, { recursive: true });
+  const pendingRows = force
+    ? rows
+    : rows.filter((row) => !fs.existsSync(path.join(BLOG_OG_DIR, `${row.slug}.webp`)));
+
+  if (pendingRows.length === 0) {
+    console.log(`[backfill-og] All ${rows.length} WebP previews already exist in ${BLOG_OG_DIR} (use --force to regenerate).`);
+    db.close();
+    return;
+  }
+
+  console.log(`[backfill-og] Rendering ${pendingRows.length}/${rows.length} missing WebP previews (force=${force})...`);
+  const catalog = loadLiveCatalog();
   const getStores = db.prepare('SELECT store_slug FROM blog_post_stores WHERE post_id = ? ORDER BY sort_order ASC');
-  const items = rows.map((row) => {
+  const items = pendingRows.map((row) => {
     const storeRows = getStores.all(row.id);
     let maxDiscount = 0;
     let verifiedDrops = 0;
@@ -345,7 +370,7 @@ async function main() {
   const opts = parseArgs(process.argv.slice(2));
 
   if (opts.backfillOg) {
-    await runBackfillOg();
+    await runBackfillOg(opts.force);
     return;
   }
 
