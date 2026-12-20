@@ -32,7 +32,19 @@ function resolveTsxBin() {
 export function renderBlogPreviewsBatch(items) {
   if (!Array.isArray(items) || items.length === 0) return [];
 
-  const rendererUrl = pathToFileURL(path.join(DEALS_PORTAL, 'src', 'lib', 'blogOgRenderer.ts')).href;
+  const nodeModulesDirs = resolveNodeModulesDirs();
+  const activeNmDir = nodeModulesDirs.find((d) => fs.existsSync(path.join(d, 'satori'))) || path.join(DEALS_PORTAL, 'node_modules');
+  const ssrBase = path.dirname(activeNmDir);
+
+  const srcRendererPath = path.join(DEALS_PORTAL, 'src', 'lib', 'blogOgRenderer.ts');
+  const useTempRendererCopy = ssrBase !== DEALS_PORTAL && fs.existsSync(activeNmDir);
+  const tmpRenderer = path.join(ssrBase, `.tmp_og_renderer_${process.pid}.ts`);
+  const effectiveRendererPath = useTempRendererCopy ? tmpRenderer : srcRendererPath;
+  if (useTempRendererCopy) {
+    fs.copyFileSync(srcRendererPath, tmpRenderer);
+  }
+
+  const rendererUrl = pathToFileURL(effectiveRendererPath).href;
   const runnerScript = `
 import { renderBlogPreview } from ${JSON.stringify(rendererUrl)};
 const raw = await new Promise((resolve, reject) => {
@@ -50,26 +62,28 @@ for (const item of items) {
 process.stdout.write(JSON.stringify(results));
 `;
 
-  const tmpRunner = path.join(ROOT, 'core/data/.tmp_og_runner.mts');
-  fs.mkdirSync(path.dirname(tmpRunner), { recursive: true });
+  const tmpRunner = path.join(ssrBase, `.tmp_og_runner_${process.pid}.mts`);
   fs.writeFileSync(tmpRunner, runnerScript, 'utf8');
 
-  const nodePath = resolveNodeModulesDirs()
+  const nodePath = nodeModulesDirs
     .concat(process.env.NODE_PATH ? [process.env.NODE_PATH] : [])
     .join(path.delimiter);
   const tsxBin = resolveTsxBin();
 
   try {
     const out = execFileSync(process.execPath, [tsxBin, tmpRunner], {
-      cwd: DEALS_PORTAL,
+      cwd: ssrBase,
       input: JSON.stringify(items),
       encoding: 'utf8',
-      env: { ...process.env, NODE_PATH: nodePath },
+      env: { ...process.env, PROMORADAR_ROOT: ROOT, NODE_PATH: nodePath },
       maxBuffer: 10 * 1024 * 1024,
     });
     return JSON.parse(out.trim());
   } finally {
     try { fs.unlinkSync(tmpRunner); } catch {}
+    if (useTempRendererCopy) {
+      try { fs.unlinkSync(tmpRenderer); } catch {}
+    }
   }
 }
 
