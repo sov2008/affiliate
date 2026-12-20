@@ -355,8 +355,8 @@ export const GET: APIRoute = async ({ request, url }) => {
         }
       },
       catalog: {
-        storesCount: catalogSnapshot?.total_stores ?? STORES_DATA.length,
-        offersCount: catalogSnapshot?.active_offers ?? COUPONS_DATA.length
+        storesCount: STORES_DATA.length,
+        offersCount: COUPONS_DATA.length
       },
       infra: {
         memUsedPct: infraSnapshot?.mem_used_pct ?? 0,

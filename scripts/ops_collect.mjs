@@ -188,13 +188,37 @@ async function collectAdmitad() {
   recordRun('cpa_admitad', 'ok', startedAt, 0);
 }
 
+function resolveRepoRoot() {
+  const candidates = [
+    process.env.PROMORADAR_ROOT,
+    ROOT,
+    '/var/www/affiliate'
+  ].filter(Boolean);
+  for (const dir of candidates) {
+    if (fs.existsSync(path.join(dir, 'deals-portal/src/data/couponsData.ts'))) {
+      return dir;
+    }
+  }
+  return ROOT;
+}
+
 function collectCatalog() {
   const startedAt = new Date().toISOString();
   try {
-    const tsPath = path.join(ROOT, 'deals-portal/src/data/couponsData.ts');
+    const repoRoot = resolveRepoRoot();
+    const tsPath = path.join(repoRoot, 'deals-portal/src/data/couponsData.ts');
     const ts = fs.readFileSync(tsPath, 'utf8');
-    const totalStores = (ts.match(/"slug":\s*"[^"]+"/g) || []).length;
-    const activeOffers = (ts.match(/"storeSlug":\s*"[^"]+"/g) || []).length;
+    let totalStores = 0;
+    let activeOffers = 0;
+    const sMatch = ts.match(/export const STORES_DATA[^=]*=\s*(\[[\s\S]*?\n\]);/);
+    const cMatch = ts.match(/export const COUPONS_DATA[^=]*=\s*(\[[\s\S]*?\n\]);/);
+    if (sMatch && cMatch) {
+      totalStores = JSON.parse(sMatch[1]).length;
+      activeOffers = JSON.parse(cMatch[1]).length;
+    } else {
+      totalStores = (ts.match(/"slug":\s*"[^"]+"/g) || []).length;
+      activeOffers = (ts.match(/"storeSlug":\s*"[^"]+"/g) || []).length;
+    }
     if (!dryRun) {
       db.prepare(`
         INSERT INTO ops_catalog_snapshots (captured_at_utc, network, total_stores, stores_with_active_offers, active_offers, sync_status)

@@ -130,32 +130,11 @@ const INTERMEDIATE_TRACKING_DOMAINS = [
 // Rotating 5-letter Admitad short-redirector pattern (e.g. ujhjj.com, bjpql.com, tsygg.com)
 const ROTATING_ADMITAD_RE = /^[a-z]{5}\.com$/i;
 
+const { KNOWN_BRAND_ALIAS_DOMAINS } = require('./lib/catalogHygiene.cjs');
+
 // Verified legitimate brand aliases / rebrands / parent-subsidiary mappings
-// Preserves real affiliate commissions instead of stripping working links.
-const KNOWN_BRAND_ALIASES = {
-  'diecast1': ['diecastmodelswholesale.com'],
-  'wargaming': ['worldoftanks.eu', 'wargaming.net'],
-  'iseehair': ['bgmgirl.com'],
-  'lcdlc': ['lacasadelascarcasas.es'],
-  'facial-co-au': ['ry.com.au'],
-  'prettynailshop24': ['jolifin.de'],
-  'zeromarkup-us-canada': ['scorebig.com'],
-  'shenzhen-aotule-electronics-technology-co-ltd': ['atotodirect.com', 'myatoto.com'],
-  'dawsylicious-tannning': ['houseofdawson.co'],
-  'shoe-shop-com': ['pavers.co.uk'],
-  'shrooms-super-store': ['shrumfuzed.com'],
-  'oyo-vacation-homes-eu-default-new': ['belvilla.it', 'belvilla.com'],
-  'wearebelive': ['scuolazoo.com'],
-  'vitavitee': ['biomarkt-derenburg.de'],
-  'schnelltest-store': ['auwaldbio.de'],
-  'mulberry-king': ['dragon888s.com'],
-  'megapopust-hr-si': ['megazbritje.com'],
-  'braceability': ['onlinesports.com'],
-  'genmert-inc': ['bellelish.com'],
-  'ecobasics': ['survey-matt.com'],
-  'oyo-vacation-homes-eu-default': ['belvilla.it', 'belvilla.com'],
-  'flightfud': ['drinkbonvoyage.com']
-};
+// Shared from scripts/lib/catalogHygiene.cjs (single source of truth).
+const KNOWN_BRAND_ALIASES = KNOWN_BRAND_ALIAS_DOMAINS;
 
 // STRICT BANNED INTERMEDIARY TDS / SMARTLINKS ON PROMORADAR (RULE 5)
 const BANNED_LINK_DOMAINS = [

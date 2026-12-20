@@ -24186,7 +24186,7 @@ export const STORES_DATA: Store[] = [
     "logoText": "BRACEABILITY",
     "shortDesc": "Verified BraceAbility discount codes, seasonal promotions, and partner savings on official orders.",
     "fullDesc": "BraceAbility is a premier brand in Beauty & Fragrances, offering premium products, dedicated customer service, and reliable fulfillment. PromoRadar shoppers get access to verified promotions and seasonal vouchers with confirmed activation.",
-    "websiteUrl": "http://www.braceability.com",
+    "websiteUrl": "https://www.braceability.com",
     "howToApply": [
       "Select the active BraceAbility promotional deal or coupon on PromoRadar.",
       "Click \"Claim Deal\" to activate the verified partner discount.",

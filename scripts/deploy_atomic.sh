@@ -179,6 +179,12 @@ if [[ -d "${BUNDLE_DIR}" ]]; then
   fi
 fi
 
+# Refresh ops_metrics.sqlite catalog snapshot immediately so /ops/ KPIs match deployed couponsData.ts
+if [[ -f "${APP_ROOT}/scripts/ops_collect.mjs" ]]; then
+  timeout 20 env PROMORADAR_ROOT="${APP_ROOT}" node "${APP_ROOT}/scripts/ops_collect.mjs" --only=catalog || \
+    echo "  -> WARNING: ops_collect.mjs --only=catalog exited non-zero"
+fi
+
 # Safe Nginx sync (non-destructive)
 SRC_NGINX="${APP_ROOT}/ops/nginx-promoradar.conf"
 if [[ -f "${SRC_NGINX}" ]]; then
@@ -286,6 +292,14 @@ fi
 # Auto-trigger Rule 12 affiliate link audit (non-blocking) when status is missing or failing and no fresh (<15m) lockfile exists
 AUDIT_STATUS_FILE="${APP_ROOT}/core/data/affiliate_audit_status.json"
 AUDIT_LOCK_FILE="${APP_ROOT}/core/data/affiliate_audit.lock"
+if [[ -f "${AUDIT_STATUS_FILE}" ]]; then
+  node -e "
+    try {
+      const s = JSON.parse(require('fs').readFileSync('${AUDIT_STATUS_FILE}', 'utf8'));
+      console.log('  -> Existing Rule 12 audit status:', 'status=' + s.status, 'pass=' + (s.pass ?? s.passCount ?? '?'), 'warn=' + (s.warn ?? s.warnCount ?? '?'), 'failDead=' + (s.failDead ?? s.deadLinks ?? '?'), 'failRule5=' + (s.failRule5 ?? s.brandMismatches ?? '?'));
+    } catch {}
+  " 2>/dev/null || true
+fi
 if [[ -f "${APP_ROOT}/scripts/audit_affiliate_links.cjs" ]]; then
   AUDIT_LOCK_FRESH=0
   if [[ -f "${AUDIT_LOCK_FILE}" ]] && [[ -n "$(find "${AUDIT_LOCK_FILE}" -mmin -15 2>/dev/null || true)" ]]; then

@@ -7,6 +7,7 @@ on:
     paths:
       - 'deals-portal/**'
       - 'scripts/deploy_atomic.sh'
+      - 'scripts/ops_collect.mjs'
       - 'scripts/audit_affiliate_links.cjs'
       - 'scripts/lib/catalogHygiene.cjs'
       - 'scripts/blog/**'

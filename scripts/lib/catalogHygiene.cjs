@@ -16,33 +16,47 @@
  * - Never weakens RU/BY/KZ ban filters (enforced separately in catalog_validator.cjs).
  */
 
+// Always rejected even if websiteUrl looks real (commission/terms/demo/insolvent/cj-partner markers)
+const HARD_SYNTHETIC_SLUG_RE = /(^cj-partner-\d+|commision|commission|bonus-tiers|default-payout|rs-s2s|program-term|default-commission|-default-|new-prog\d|coupon-cashback-offer|^public-terms$|^term$|-demo$|-insolvent$|^base-\d+$|^\d+-base-to-\d+$)/i;
+// Rejected when websiteUrl is missing or itself synthetic/invalid (allows real brands like 5-sens, bond-no-9, 12-travel, *-affiliate-program)
+const SOFT_SYNTHETIC_SLUG_RE = /(^\d+-|-\d+$|^\d+$|affiliate-program|standard-\d|^base-\d|^financial-hub|customers-.*avg-order)/i;
+// Backwards-compatible combined regex export
 const SYNTHETIC_SLUG_RE = /(^\d+-|-\d+$|^\d+$|^cj-partner-\d+|commision|commission|bonus-tiers|default-payout|affiliate-program|rs-s2s|standard-\d|^base-\d|^financial-hub|customers-.*avg-order|program-term|default-commission|-default-|new-prog\d|coupon-cashback-offer|^public-terms$|^term$|-demo$|-insolvent$)/i;
-const SYNTHETIC_HOST_RE = /(-program-term|-default-|-commission-|-payout-|-affiliate-program|-rs-s2s-|^pricerunner-item\.com$|^pricerunner\.com$|^term\.com$|^public-terms\.com$|^base-\d+\.com$|^22-base-to-25\.com$|^4-20-27-cpa\.com$)/i;
+const SYNTHETIC_HOST_RE = /(-program-term|-default-|-commission-|-payout-|-affiliate-program|-rs-s2s-|-standard-terms|-tiers-|^pricerunner-item\.com$|^pricerunner\.com$|^term\.com$|^public-terms\.com$|^base-\d+\.com$|^22-base-to-\d+\.com$|^4-20-27-cpa\.com$)/i;
+const SYNTHETIC_HOST_LABEL_RE = /(^base-\d+|^\d+-base-|^\d+-\d+|^\d+-[a-z0-9-]{7,}|-\d+$|^\d+$|commision|commission|bonus-tiers|default-payout|affiliate-program|rs-s2s|program-term|default-commission|-default-|new-prog\d|coupon-cashback-offer|^public-terms$|^term$|-demo$|-insolvent$)/i;
 const NETWORK_OR_PARKED_HOST_RE = /(awin1|anrdoezrs|tkqlhce|dpbolvw|jdoqocy|kqzyfj|admitad|rzekl|tjzuh|mylead|cj\.com|domains\.atom\.com)/i;
 const ROTATING_TRACKER_RE = /^([a-z]{5}\.com|.*go2cloud\.org|.*trackmytarget\.com|.*flashtalking\.com|.*affilired\.com|ficca2021\.com)$/i;
 const PERMANENT_DEAD_RE = /^(HTTP_404|HTTP_410|getaddrinfo ENOTFOUND)/;
 const PLACEHOLDER_HOST_RE = /^(localhost|127\.0\.0\.1|0\.0\.0\.0|example\.(com|org|net)|test\.(com|org|net)|placeholder\.\w+|invalid\.\w+|tbd\.\w+|none\.\w+|na\.\w+)$/i;
 
-const KNOWN_BRAND_ALIASES = new Set([
-  'diecast1',
-  'wargaming',
-  'iseehair',
-  'lcdlc',
-  'facial-co-au',
-  'prettynailshop24',
-  'zeromarkup-us-canada',
-  'shenzhen-aotule-electronics-technology-co-ltd',
-  'dawsylicious-tannning',
-  'shoe-shop-com',
-  'shrooms-super-store',
-  'oyo-vacation-homes-eu-default-new',
-  'wearebelive',
-  'vitavitee',
-  'schnelltest-store',
-  'mulberry-king',
-  'megapopust-hr-si',
-  'flightfud'
-]);
+// Single source of truth for verified legitimate brand aliases / rebrands / parent-subsidiary mappings.
+// Shared with scripts/audit_affiliate_links.cjs to prevent drift.
+const KNOWN_BRAND_ALIAS_DOMAINS = {
+  'diecast1': ['diecastmodelswholesale.com'],
+  'wargaming': ['worldoftanks.eu', 'wargaming.net'],
+  'iseehair': ['bgmgirl.com'],
+  'lcdlc': ['lacasadelascarcasas.es'],
+  'facial-co-au': ['ry.com.au'],
+  'prettynailshop24': ['jolifin.de'],
+  'zeromarkup-us-canada': ['scorebig.com'],
+  'shenzhen-aotule-electronics-technology-co-ltd': ['atotodirect.com', 'myatoto.com'],
+  'dawsylicious-tannning': ['houseofdawson.co'],
+  'shoe-shop-com': ['pavers.co.uk'],
+  'shrooms-super-store': ['shrumfuzed.com'],
+  'oyo-vacation-homes-eu-default-new': ['belvilla.it', 'belvilla.com'],
+  'oyo-vacation-homes-eu-default': ['belvilla.it', 'belvilla.com'],
+  'wearebelive': ['scuolazoo.com'],
+  'vitavitee': ['biomarkt-derenburg.de'],
+  'schnelltest-store': ['auwaldbio.de'],
+  'mulberry-king': ['dragon888s.com'],
+  'megapopust-hr-si': ['megazbritje.com'],
+  'braceability': ['onlinesports.com'],
+  'genmert-inc': ['bellelish.com'],
+  'ecobasics': ['survey-matt.com'],
+  'flightfud': ['drinkbonvoyage.com']
+};
+
+const KNOWN_BRAND_ALIASES = new Set(Object.keys(KNOWN_BRAND_ALIAS_DOMAINS));
 
 const FORCE_REMOVE_SLUGS = new Set([
   'alioune-demo',
@@ -84,7 +98,7 @@ function isRealWebsiteUrl(url) {
     if (PLACEHOLDER_HOST_RE.test(host)) return false;
     if (NETWORK_OR_PARKED_HOST_RE.test(host)) return false;
     if (SYNTHETIC_HOST_RE.test(host)) return false;
-    if (SYNTHETIC_SLUG_RE.test(host.split('.')[0])) return false;
+    if (SYNTHETIC_HOST_LABEL_RE.test(host.split('.')[0])) return false;
     if (host.includes('-terms') || host.includes('-default') || host.includes('avg-order')) return false;
     return true;
   } catch {
@@ -114,20 +128,32 @@ function getSyntheticStoreRejection(store) {
   }
 
   const isKnownAlias = KNOWN_BRAND_ALIASES.has(slug);
+  const hasRealWebsite = isRealWebsiteUrl(websiteUrl);
 
   if (!isKnownAlias) {
-    if (SYNTHETIC_SLUG_RE.test(slug)) {
+    if (HARD_SYNTHETIC_SLUG_RE.test(slug)) {
       return { rejected: true, reason: `SYNTHETIC_SLUG:${slug}` };
     }
-    if (name && SYNTHETIC_SLUG_RE.test(name.toLowerCase().replace(/\s+/g, '-'))) {
+    if (name && HARD_SYNTHETIC_SLUG_RE.test(name.toLowerCase().replace(/\s+/g, '-'))) {
       return { rejected: true, reason: `SYNTHETIC_NAME:${name}` };
     }
     if (/\b(default\s+commission|program\s+terms?|bonus\s+tiers?|rs\s+s2s|insolvent|demo\s+store)\b/i.test(name)) {
       return { rejected: true, reason: `SYNTHETIC_NAME_PHRASE:${name}` };
     }
+    // Soft slug/name heuristics only reject when websiteUrl is missing or not a real merchant site
+    if (!hasRealWebsite) {
+      if (SOFT_SYNTHETIC_SLUG_RE.test(slug)) {
+        return { rejected: true, reason: `SYNTHETIC_SLUG:${slug}` };
+      }
+      if (name && SOFT_SYNTHETIC_SLUG_RE.test(name.toLowerCase().replace(/\s+/g, '-'))) {
+        return { rejected: true, reason: `SYNTHETIC_NAME:${name}` };
+      }
+    }
   }
 
-  if (cleanDomain && (SYNTHETIC_HOST_RE.test(cleanDomain) || NETWORK_OR_PARKED_HOST_RE.test(cleanDomain))) {
+  // Only reject on cleanDomain when websiteUrl is NOT a real merchant URL
+  // (avoids dropping real brands like surfshark, dhgate, corel whose cleanDomain had stale CJ term text)
+  if (!hasRealWebsite && cleanDomain && (SYNTHETIC_HOST_RE.test(cleanDomain) || NETWORK_OR_PARKED_HOST_RE.test(cleanDomain))) {
     return { rejected: true, reason: `SYNTHETIC_CLEAN_DOMAIN:${cleanDomain}` };
   }
 
@@ -135,7 +161,7 @@ function getSyntheticStoreRejection(store) {
   if (!candidateUrl) {
     return { rejected: true, reason: 'MISSING_WEBSITE_URL' };
   }
-  if (!isRealWebsiteUrl(candidateUrl)) {
+  if (!hasRealWebsite && !isRealWebsiteUrl(candidateUrl)) {
     // Allow known aliases if they only fail slug-prefix heuristic on a clean real domain
     if (isKnownAlias && /^https?:\/\//i.test(candidateUrl)) {
       try {
@@ -218,10 +244,14 @@ function filterValidCatalogEntries(stores = [], coupons = []) {
 
 module.exports = {
   SYNTHETIC_SLUG_RE,
+  HARD_SYNTHETIC_SLUG_RE,
+  SOFT_SYNTHETIC_SLUG_RE,
   SYNTHETIC_HOST_RE,
+  SYNTHETIC_HOST_LABEL_RE,
   NETWORK_OR_PARKED_HOST_RE,
   ROTATING_TRACKER_RE,
   PERMANENT_DEAD_RE,
+  KNOWN_BRAND_ALIAS_DOMAINS,
   KNOWN_BRAND_ALIASES,
   FORCE_REMOVE_SLUGS,
   withUtm,
