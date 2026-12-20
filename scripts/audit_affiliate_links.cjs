@@ -839,16 +839,18 @@ async function auditAllLinks() {
 }
 
 if (require.main === module) {
+  let exitCode = 1;
   auditAllLinks()
     .then((success) => {
-      process.exitCode = success ? 0 : 1;
+      exitCode = success ? 0 : 1;
     })
     .catch((err) => {
       console.error('Fatal link auditor error:', err);
-      process.exitCode = 1;
+      exitCode = 1;
     })
     .finally(() => {
       cleanupLockFile();
+      process.exit(exitCode);
     });
 }
 

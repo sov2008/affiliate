@@ -37,10 +37,78 @@ for (const [k, v] of Object.entries(getOpsSecurityHeaders('html'))) {
     .gap-4 { gap: 1rem; }
     .grid { display: grid; }
     .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    @media (min-width: 640px) { .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-    @media (min-width: 768px) { .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    @media (min-width: 1024px) { .lg\:flex-row { flex-direction: row; } .lg\:items-center { align-items: center; } }
+    .grid-infra-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-core-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-ops-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-infra-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 768px) {
+      .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-core-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-ops-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .lg\:flex-row { flex-direction: row; }
+      .lg\:items-center { align-items: center; }
+      .grid-infra-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+    .ops-blog-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 0.5rem;
+      background: #4f46e5;
+      color: #ffffff;
+      border: 1px solid rgba(129, 140, 248, 0.5);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 150ms ease;
+    }
+    .ops-blog-btn:hover { background: #4338ca; }
+    .ops-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.25rem 0.625rem;
+      border-radius: 0.375rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 11px;
+      line-height: 1.25;
+    }
+    .ops-dot {
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 9999px;
+      flex-shrink: 0;
+    }
+    .ops-dot-ok { background: #34d399; }
+    .ops-dot-warn { background: #fbbf24; }
+    .ops-dot-err { background: #fb7185; }
+    .ops-dot-muted { background: #94a3b8; }
+    .ops-meta-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.15rem 0.5rem;
+      border-radius: 0.375rem;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 11px;
+      color: #cbd5e1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .ops-badge-ok { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .ops-badge-warn { background: rgba(245, 158, 11, 0.15); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .ops-badge-err { background: rgba(244, 63, 94, 0.15); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.3); }
+    .ops-badge-idle { background: rgba(100, 116, 139, 0.18); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.25); }
+    .ops-empty-row { padding: 0.65rem 1rem; color: #94a3b8; font-size: 0.75rem; }
+    .divide-y > tr + tr { border-top: 1px solid rgba(255, 255, 255, 0.06); }
     .rounded-xl { border-radius: 0.75rem; }
     .rounded-lg { border-radius: 0.5rem; }
     .rounded-md { border-radius: 0.375rem; }
@@ -115,14 +183,18 @@ for (const [k, v] of Object.entries(getOpsSecurityHeaders('html'))) {
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
     <header class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-5">
       <div>
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           <h1 class="text-2xl font-bold text-white tracking-tight">PromoRadar Ops Dashboard</h1>
-          <a href="/ops/blog" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-white/10 font-semibold" style="text-decoration:none;">Blog Admin →</a>
-          <span id="partialBadge" class="hidden text-[11px] px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-semibold">
+          <a href="/ops/blog/" class="ops-blog-btn">Blog Studio</a>
+          <span id="partialBadge" class="hidden text-[11px] px-2.5 py-0.5 rounded-full ops-badge-warn font-semibold">
             Partial data
           </span>
         </div>
-        <p class="text-xs text-slate-400 mt-1">SQLite-backed Telemetry · No-Fake-Zero Policy</p>
+        <div class="flex flex-wrap items-center gap-2 mt-1">
+          <p class="text-xs text-slate-400">SQLite-backed Telemetry · No-Fake-Zero Policy</p>
+          <span id="activeReleaseBadge" class="hidden ops-meta-badge"></span>
+          <span id="catalogUpdatedBadge" class="hidden ops-meta-badge"></span>
+        </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
@@ -222,7 +294,7 @@ for (const [k, v] of Object.entries(getOpsSecurityHeaders('html'))) {
     </section>
 
     <!-- Catalog & Infra -->
-    <section class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+    <section class="grid grid-infra-5 gap-4">
       <div class="rounded-xl bg-slate-900/70 border border-white/10 p-5">
         <div id="storesCount" class="text-2xl font-bold text-white">—</div>
         <div class="text-xs text-slate-400 mt-1">Stores in Catalog</div>
@@ -234,6 +306,10 @@ for (const [k, v] of Object.entries(getOpsSecurityHeaders('html'))) {
       <div class="rounded-xl bg-slate-900/70 border border-white/10 p-5">
         <div id="memUsedPct" class="text-2xl font-bold text-slate-200">—</div>
         <div class="text-xs text-slate-400 mt-1">Server Memory Used</div>
+      </div>
+      <div class="rounded-xl bg-slate-900/70 border border-white/10 p-5">
+        <div id="diskUsedPct" class="text-2xl font-bold text-slate-200">—</div>
+        <div id="diskFreeSub" class="text-xs text-slate-400 mt-1">Disk Used</div>
       </div>
       <div class="rounded-xl bg-slate-900/70 border border-white/10 p-5">
         <div id="walBytes" class="text-2xl font-bold text-slate-200">—</div>
@@ -281,7 +357,7 @@ for (const [k, v] of Object.entries(getOpsSecurityHeaders('html'))) {
             </tr>
           </thead>
           <tbody id="topStoresBody">
-            <tr><td colspan="4" class="px-4 py-3 text-slate-400">No traffic data yet</td></tr>
+            <tr><td colspan="4" class="ops-empty-row">No traffic data yet</td></tr>
           </tbody>
         </table>
       </div>
@@ -332,7 +408,7 @@ for (const [k, v] of Object.entries(getOpsSecurityHeaders('html'))) {
         <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Core Automation (Queue, Scheduler &amp; E-Stop)</h2>
         <span id="coreOnlineBadge" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">—</span>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="grid grid-core-3 gap-4">
         <div class="rounded-xl bg-slate-900/70 border border-white/10 p-5">
           <div id="coreQueuePending" class="text-2xl font-bold text-white">—</div>
           <div class="text-xs text-slate-400 mt-1">Content Queue (Pending / Approved)</div>
@@ -344,6 +420,45 @@ for (const [k, v] of Object.entries(getOpsSecurityHeaders('html'))) {
         <div class="rounded-xl bg-slate-900/70 border border-white/10 p-5">
           <div id="coreEstopState" class="text-2xl font-bold text-emerald-400">—</div>
           <div class="text-xs text-slate-400 mt-1">Emergency Stop (E-Stop)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog & Alerts Overview -->
+    <section class="grid grid-ops-2 gap-4">
+      <div class="rounded-xl bg-slate-900/70 border border-white/10 p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Blog &amp; Auto-Publishing</h2>
+          <a href="/ops/blog/" class="ops-blog-btn">Manage in Blog Studio →</a>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+          <div class="bg-slate-950/60 rounded-lg p-2.5">
+            <div id="blogPublished" class="text-xl font-bold text-emerald-400">—</div>
+            <div class="text-[11px] text-slate-400">Published</div>
+          </div>
+          <div class="bg-slate-950/60 rounded-lg p-2.5">
+            <div id="blogDrafts" class="text-xl font-bold text-amber-400">—</div>
+            <div class="text-[11px] text-slate-400">Drafts Pending</div>
+          </div>
+          <div class="bg-slate-950/60 rounded-lg p-2.5">
+            <div id="blogLastDaily" class="text-sm font-bold text-white" style="line-height:1.75rem;">—</div>
+            <div class="text-[11px] text-slate-400">Last Daily Radar</div>
+          </div>
+          <div class="bg-slate-950/60 rounded-lg p-2.5">
+            <div id="blogWebpCount" class="text-xl font-bold text-indigo-400">—</div>
+            <div class="text-[11px] text-slate-400">WebP Previews</div>
+          </div>
+        </div>
+        <div id="blogLastPostMeta" class="text-[11px] text-slate-400 truncate">No published post data yet</div>
+      </div>
+
+      <div class="rounded-xl bg-slate-900/70 border border-white/10 p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Telegram Alerts &amp; Incidents</h2>
+          <span id="alertsSummaryBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ops-badge-ok">All Quiet</span>
+        </div>
+        <div id="recentAlertsList" class="space-y-1.5 text-xs text-slate-300">
+          <div class="text-slate-400">No recent alert transitions recorded.</div>
         </div>
       </div>
     </section>
@@ -363,7 +478,7 @@ for (const [k, v] of Object.entries(getOpsSecurityHeaders('html'))) {
             </tr>
           </thead>
           <tbody id="recentTxBody">
-            <tr><td colspan="5" class="px-4 py-3 text-slate-400">No transactions yet</td></tr>
+            <tr><td colspan="5" class="ops-empty-row">No transactions yet</td></tr>
           </tbody>
         </table>
       </div>
@@ -371,7 +486,10 @@ for (const [k, v] of Object.entries(getOpsSecurityHeaders('html'))) {
 
     <!-- Server PM2 Processes -->
     <section class="space-y-3">
-      <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Server PM2 Processes</h2>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Server PM2 Processes</h2>
+        <span id="pm2TotalRam" class="ops-meta-badge">Total RAM: —</span>
+      </div>
       <div class="rounded-xl bg-slate-900/70 border border-white/10 overflow-hidden">
         <table class="w-full text-left text-xs">
           <thead class="bg-slate-950/70 text-slate-400 border-b border-white/10">
@@ -404,12 +522,33 @@ for (const [k, v] of Object.entries(getOpsSecurityHeaders('html'))) {
         document.getElementById('lastUpdated').textContent = 'Updated: ' + new Date(data.updatedAt).toLocaleTimeString();
         document.getElementById('partialBadge').classList.toggle('hidden', !data.isPartial);
 
+        const relBadge = document.getElementById('activeReleaseBadge');
+        if (data.infra?.activeRelease) {
+          relBadge.textContent = `Release: ${data.infra.activeRelease}`;
+          relBadge.classList.remove('hidden');
+        } else {
+          relBadge.classList.add('hidden');
+        }
+        const catBadge = document.getElementById('catalogUpdatedBadge');
+        if (data.infra?.catalogUpdatedAt) {
+          catBadge.textContent = `Catalog: ${new Date(data.infra.catalogUpdatedAt).toLocaleString()}`;
+          catBadge.classList.remove('hidden');
+        } else {
+          catBadge.classList.add('hidden');
+        }
+
+        const escHtml = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
         const strip = document.getElementById('healthStrip');
         strip.innerHTML = Object.entries(data.sourcesHealth || {}).map(([src, info]) => {
-          const color = info.status === 'ok' ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
-            : info.status === 'not_configured' ? 'bg-slate-800 text-slate-400 border-white/10'
-            : 'bg-rose-500/15 text-rose-300 border-rose-500/30';
-          return `<span class="px-2.5 py-1 rounded-md border ${color}" title="${info.errorCode || ''}">${src}: ${info.status}</span>`;
+          const st = info.status;
+          const pillCls = st === 'ok' ? 'ops-badge-ok'
+            : st === 'not_configured' ? 'ops-badge-warn'
+            : 'ops-badge-err';
+          const dotCls = st === 'ok' ? 'ops-dot-ok'
+            : st === 'not_configured' ? 'ops-dot-warn'
+            : 'ops-dot-err';
+          const tip = info.errorMessage || info.errorCode || '';
+          return `<span class="ops-pill ${pillCls}" title="${escHtml(tip)}"><span class="ops-dot ${dotCls}"></span>${escHtml(src)}: ${escHtml(st)}</span>`;
         }).join('');
 
         document.getElementById('awinStatus').textContent = data.cpa.awin.status;
@@ -428,6 +567,8 @@ for (const [k, v] of Object.entries(getOpsSecurityHeaders('html'))) {
         document.getElementById('storesCount').textContent = fmt(data.catalog?.storesCount);
         document.getElementById('offersCount').textContent = fmt(data.catalog?.offersCount);
         document.getElementById('memUsedPct').textContent = data.infra?.memUsedPct ? `${data.infra.memUsedPct}%` : '—';
+        document.getElementById('diskUsedPct').textContent = data.infra?.diskUsedPct !== null && data.infra?.diskUsedPct !== undefined ? `${data.infra.diskUsedPct}%` : '—';
+        document.getElementById('diskFreeSub').textContent = data.infra?.diskFreeGb !== null && data.infra?.diskFreeGb !== undefined ? `Disk Used (${data.infra.diskFreeGb} GB free)` : 'Disk Used';
         document.getElementById('walBytes').textContent = data.infra?.sqliteWalBytes !== undefined ? `${Math.round(data.infra.sqliteWalBytes / 1024)} KB` : '—';
 
         document.getElementById('outboundClicks').textContent = fmt(data.traffic?.outboundClicks);
@@ -438,7 +579,7 @@ for (const [k, v] of Object.entries(getOpsSecurityHeaders('html'))) {
 
         const topBody = document.getElementById('topStoresBody');
         if (!data.traffic?.topStoresByTraffic?.length) {
-          topBody.innerHTML = '<tr><td colspan="4" class="px-4 py-3 text-slate-400">No traffic data for selected range</td></tr>';
+          topBody.innerHTML = '<tr><td colspan="4" class="ops-empty-row">No traffic data for selected range</td></tr>';
         } else {
           topBody.innerHTML = data.traffic.topStoresByTraffic.map(s => `
             <tr>
@@ -534,9 +675,38 @@ for (const [k, v] of Object.entries(getOpsSecurityHeaders('html'))) {
           coreBadge.textContent = 'Core Offline';
         }
 
+        const blog = data.blogSummary || {};
+        document.getElementById('blogPublished').textContent = blog.available ? fmt(blog.publishedCount) : '—';
+        document.getElementById('blogDrafts').textContent = blog.available ? fmt(blog.draftCount) : '—';
+        document.getElementById('blogLastDaily').textContent = blog.lastDailyDate || '—';
+        document.getElementById('blogWebpCount').textContent = blog.webpCount !== undefined ? fmt(blog.webpCount) : '—';
+        document.getElementById('blogLastPostMeta').textContent = blog.lastPostTitle
+          ? `Latest: ${blog.lastPostTitle}${blog.lastPostAt ? ' · ' + new Date(blog.lastPostAt).toLocaleString() : ''}`
+          : (blog.available ? 'No published blog posts yet.' : 'blog.sqlite not available.');
+
+        const rAlerts = data.recentAlerts || { activeCount: data.alerts?.activeCount || 0, items: (data.alerts?.recentHistory || []).slice(0, 5) };
+        const alertsBadge = document.getElementById('alertsSummaryBadge');
+        if (Number(rAlerts.activeCount || 0) > 0) {
+          alertsBadge.textContent = `${rAlerts.activeCount} Active`;
+          alertsBadge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full ops-badge-err';
+        } else {
+          alertsBadge.textContent = 'All Quiet';
+          alertsBadge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full ops-badge-ok';
+        }
+        const recentAlertsEl = document.getElementById('recentAlertsList');
+        if (!rAlerts.items?.length) {
+          recentAlertsEl.innerHTML = '<div class="text-slate-400">No recent alert transitions recorded.</div>';
+        } else {
+          recentAlertsEl.innerHTML = rAlerts.items.map((a) => {
+            const evCls = a.event_type === 'resolved' ? 'text-emerald-400' : a.severity === 'critical' ? 'text-rose-400' : 'text-amber-400';
+            const ts = (a.created_at_utc || '').slice(0, 16).replace('T', ' ');
+            return `<div class="flex items-center justify-between gap-2 text-[11px] border-t border-white/5 pt-1"><span class="truncate"><span class="font-semibold ${evCls}">[${escHtml(String(a.event_type || 'event').toUpperCase())}]</span> <code>${escHtml(a.rule_key)}</code> — ${escHtml(a.message_summary || '')}</span><span class="text-slate-500" style="white-space:nowrap;">${escHtml(ts)}</span></div>`;
+          }).join('');
+        }
+
         const txBody = document.getElementById('recentTxBody');
         if (!data.recentTransactions?.length) {
-          txBody.innerHTML = '<tr><td colspan="5" class="px-4 py-3 text-slate-400">No transactions recorded yet</td></tr>';
+          txBody.innerHTML = '<tr><td colspan="5" class="ops-empty-row">No transactions recorded yet</td></tr>';
         } else {
           txBody.innerHTML = data.recentTransactions.map(t => `
             <tr>
@@ -549,20 +719,30 @@ for (const [k, v] of Object.entries(getOpsSecurityHeaders('html'))) {
           `).join('');
         }
 
+        const isCronApp = (name) => /^promoradar-blog-|^promoradar-link-audit$|-sync$|-applier$/.test(String(name || ''));
         const tbody = document.getElementById('pm2TableBody');
+        const totalRamEl = document.getElementById('pm2TotalRam');
         if (!data.pm2?.length) {
-          tbody.innerHTML = '<tr><td colspan="4" class="px-4 py-4 text-slate-500">PM2 not available in this environment</td></tr>';
+          totalRamEl.textContent = 'Total RAM: —';
+          tbody.innerHTML = '<tr><td colspan="4" class="ops-empty-row">PM2 not available in this environment</td></tr>';
         } else {
-          tbody.innerHTML = data.pm2.map(p => `
+          const totalMb = Math.round(data.pm2.reduce((sum, p) => sum + Number(p.memoryBytes || 0), 0) / 1024 / 1024);
+          totalRamEl.textContent = `Total RAM: ${totalMb} MB`;
+          tbody.innerHTML = data.pm2.map(p => {
+            const isOnline = p.status === 'online';
+            const isIdleCron = !isOnline && p.status === 'stopped' && isCronApp(p.name);
+            const badgeCls = isOnline ? 'ops-badge-ok' : isIdleCron ? 'ops-badge-idle' : 'ops-badge-err';
+            const badgeTxt = isIdleCron ? 'cron · idle' : p.status;
+            return `
             <tr>
-              <td class="px-4 py-2.5 font-medium text-white">${p.name}</td>
+              <td class="px-4 py-2.5 font-medium text-white">${escHtml(p.name)}</td>
               <td class="px-4 py-2.5">
-                <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${p.status === 'online' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">${p.status}</span>
+                <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${badgeCls}">${escHtml(badgeTxt)}</span>
               </td>
               <td class="px-4 py-2.5 text-slate-300">${Math.round((p.memoryBytes || 0) / 1024 / 1024)} MB</td>
               <td class="px-4 py-2.5 text-slate-400">${p.restarts}</td>
-            </tr>
-          `).join('');
+            </tr>`;
+          }).join('');
         }
       } catch {
         document.getElementById('lastUpdated').textContent = 'Error loading data';

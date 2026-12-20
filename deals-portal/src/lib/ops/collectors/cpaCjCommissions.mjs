@@ -71,19 +71,23 @@ async function fetchWithRetry(fetchFn, url, options, maxRetries = 2) {
 
 export async function collectCjCommissions({
   opsDb,
-  token = process.env.CJ_PERSONAL_ACCESS_TOKEN || process.env.CJ_API_KEY || process.env.CJ_API_TOKEN,
+  token = process.env.CJ_PERSONAL_ACCESS_TOKEN || process.env.CJ_API_TOKEN || process.env.CJ_DEV_KEY || process.env.CJ_API_KEY,
   cid = process.env.CJ_CID || process.env.CJ_COMPANY_ID || process.env.CJ_PUBLISHER_ID,
   pubCurrency = process.env.CJ_PUB_CURRENCY || 'USD',
   dryRun = false,
   fetchFn = fetch
 } = {}) {
   if (!token || !cid) {
+    const missingVars = [];
+    if (!token) missingVars.push('CJ_PERSONAL_ACCESS_TOKEN|CJ_API_TOKEN|CJ_DEV_KEY|CJ_API_KEY');
+    if (!cid) missingVars.push('CJ_CID|CJ_COMPANY_ID|CJ_PUBLISHER_ID');
     return {
       source: 'cpa_cj',
       status: 'not_configured',
       recordsUpserted: 0,
       errorCode: 'NO_CREDENTIALS',
-      errorMessage: 'Missing CJ token or publisher CID'
+      missingVars,
+      errorMessage: `Missing env: ${missingVars.join(', ')}`
     };
   }
 

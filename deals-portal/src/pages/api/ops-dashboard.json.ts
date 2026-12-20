@@ -118,7 +118,7 @@ export const GET: APIRoute = async ({ request, url }) => {
   const networkFilter = url.searchParams.get('network') || 'all';
   const dbPath = getDbPath();
 
-  const sourcesHealth: Record<string, { status: string; lastRunAt: string | null; errorCode: string | null }> = {};
+  const sourcesHealth: Record<string, { status: string; lastRunAt: string | null; errorCode: string | null; errorMessage: string | null }> = {};
   const appsByNetwork: Record<string, { approved: number | null; pending: number | null; rejected: number | null }> = {
     awin: { approved: null, pending: null, rejected: null },
     cj: { approved: null, pending: null, rejected: null },
@@ -153,7 +153,7 @@ export const GET: APIRoute = async ({ request, url }) => {
 
     const runs = db
       .prepare(
-        `SELECT source, status, finished_at_utc, error_code
+        `SELECT source, status, finished_at_utc, error_code, error_message
          FROM ops_collector_runs
          WHERE id IN (SELECT MAX(id) FROM ops_collector_runs GROUP BY source)`
       )
@@ -163,7 +163,8 @@ export const GET: APIRoute = async ({ request, url }) => {
       sourcesHealth[r.source] = {
         status: r.status,
         lastRunAt: r.finished_at_utc,
-        errorCode: r.error_code || null
+        errorCode: r.error_code || null,
+        errorMessage: r.error_message || null
       };
     }
 
@@ -309,6 +310,99 @@ export const GET: APIRoute = async ({ request, url }) => {
     : null;
   const effectiveEpc = outboundClicks && outboundClicks > 0 && totalAllUsd !== null ? Number((totalAllUsd / outboundClicks).toFixed(4)) : null;
 
+  // Read-only Blog & OG preview telemetry
+  const blogSummary = (() => {
+    const out = {
+      available: false,
+      publishedCount: 0,
+      draftCount: 0,
+      lastDailyDate: null as string | null,
+      lastPostTitle: null as string | null,
+      lastPostAt: null as string | null,
+      webpCount: 0
+    };
+    try {
+      const repoRoot = resolveRepoRoot();
+      const blogDbPath = path.join(repoRoot, 'core/data/blog.sqlite');
+      const ogDir = path.join(repoRoot, 'core/data/blog-og');
+      if (fs.existsSync(ogDir)) {
+        out.webpCount = fs.readdirSync(ogDir).filter((f) => f.toLowerCase().endsWith('.webp')).length;
+      }
+      if (fs.existsSync(blogDbPath)) {
+        const bdb = new DatabaseSync(blogDbPath, { readOnly: true });
+        bdb.exec('PRAGMA busy_timeout = 2000;');
+        const counts = bdb
+          .prepare(`SELECT status, COUNT(*) AS cnt FROM blog_posts GROUP BY status`)
+          .all() as Array<{ status: string; cnt: number }>;
+        for (const r of counts) {
+          if (r.status === 'published') out.publishedCount += Number(r.cnt || 0);
+          else if (r.status === 'draft') out.draftCount += Number(r.cnt || 0);
+        }
+        const lastDaily = bdb
+          .prepare(
+            `SELECT substr(COALESCE(published_at, updated_at), 1, 10) AS d
+             FROM blog_posts
+             WHERE post_type = 'daily' AND status = 'published'
+             ORDER BY COALESCE(published_at, updated_at) DESC
+             LIMIT 1`
+          )
+          .get() as { d?: string } | undefined;
+        out.lastDailyDate = lastDaily?.d || null;
+
+        const lastPost = bdb
+          .prepare(
+            `SELECT title, COALESCE(published_at, updated_at) AS ts
+             FROM blog_posts
+             WHERE status = 'published'
+             ORDER BY COALESCE(published_at, updated_at) DESC
+             LIMIT 1`
+          )
+          .get() as { title?: string; ts?: string } | undefined;
+        out.lastPostTitle = lastPost?.title || null;
+        out.lastPostAt = lastPost?.ts || null;
+        bdb.close();
+        out.available = true;
+      }
+    } catch {
+      // Safe fallback when blog.sqlite or blog-og is absent/unreadable
+    }
+    return out;
+  })();
+
+  // Safe disk, active release, and catalog mtime telemetry
+  let diskUsedPct: number | null = null;
+  let diskFreeGb: number | null = null;
+  try {
+    const s = fs.statfsSync('/');
+    if (s && s.blocks > 0) {
+      diskUsedPct = Number((((s.blocks - s.bfree) / s.blocks) * 100).toFixed(1));
+      diskFreeGb = Number(((s.bavail * s.bsize) / (1024 ** 3)).toFixed(1));
+    }
+  } catch {
+    diskUsedPct = null;
+    diskFreeGb = null;
+  }
+
+  let activeRelease: string | null = null;
+  for (const link of ['/var/www/promoradar.store/current', '/var/www/promoradar.store/ssr']) {
+    try {
+      if (fs.existsSync(link)) {
+        activeRelease = path.basename(fs.realpathSync(link));
+        break;
+      }
+    } catch {}
+  }
+
+  let catalogUpdatedAt: string | null = null;
+  try {
+    const couponsPath = path.join(resolveRepoRoot(), 'deals-portal/src/data/couponsData.ts');
+    if (fs.existsSync(couponsPath)) {
+      catalogUpdatedAt = fs.statSync(couponsPath).mtime.toISOString();
+    }
+  } catch {
+    catalogUpdatedAt = null;
+  }
+
   return new Response(
     JSON.stringify({
       updatedAt: new Date().toISOString(),
@@ -360,7 +454,16 @@ export const GET: APIRoute = async ({ request, url }) => {
       },
       infra: {
         memUsedPct: infraSnapshot?.mem_used_pct ?? 0,
-        sqliteWalBytes: infraSnapshot?.sqlite_wal_bytes ?? 0
+        sqliteWalBytes: infraSnapshot?.sqlite_wal_bytes ?? 0,
+        diskUsedPct,
+        diskFreeGb,
+        activeRelease,
+        catalogUpdatedAt
+      },
+      blogSummary,
+      recentAlerts: {
+        activeCount: activeAlerts.length,
+        items: recentAlertHistory.slice(0, 5)
       },
       affiliateAudit: readAffiliateAuditStatus(),
       pm2: pm2Res.data,

@@ -287,6 +287,59 @@ if [[ -f "${APP_ROOT}/ecosystem.config.cjs" ]]; then
   else
     echo "  -> All PM2 blog/audit cron apps already registered; skipping reload to avoid firing cron_restart."
   fi
+
+  # Safe stale-cron PID cleanup (NEVER pm2 stop, which disables cron_restart).
+  # Sends SIGTERM to cron workers stuck 'online' > 20 min so PM2 transitions them to 'stopped' (0 MB) with cron_restart armed.
+  AUDIT_LOCK_PATH="${APP_ROOT}/core/data/affiliate_audit.lock"
+  STALE_CRONS="$(pm2 jlist 2>/dev/null | node -e "
+    const fs = require('fs');
+    const targets = new Set([
+      'promoradar-blog-daily',
+      'promoradar-blog-weekly',
+      'promoradar-blog-monthly',
+      'promoradar-blog-guide',
+      'promoradar-link-audit'
+    ]);
+    const MAX_AGE_MS = 20 * 60 * 1000;
+    const lockPath = process.argv[1];
+    let lockFresh = false;
+    try {
+      if (fs.existsSync(lockPath)) {
+        const st = fs.statSync(lockPath);
+        lockFresh = (Date.now() - st.mtimeMs) < MAX_AGE_MS;
+      }
+    } catch {}
+    let raw = '';
+    process.stdin.on('data', (c) => raw += c);
+    process.stdin.on('end', () => {
+      try {
+        const list = JSON.parse(raw || '[]');
+        const now = Date.now();
+        for (const p of Array.isArray(list) ? list : []) {
+          const name = String(p.name || '');
+          if (!targets.has(name)) continue;
+          if (p.pm2_env?.status !== 'online') continue;
+          const pid = Number(p.pid || 0);
+          if (!pid) continue;
+          const upMs = p.pm2_env?.pm_uptime ? (now - Number(p.pm2_env.pm_uptime)) : 0;
+          if (upMs <= MAX_AGE_MS) continue;
+          if (name === 'promoradar-link-audit' && lockFresh) continue;
+          const memMb = Math.round(Number(p.monit?.memory || 0) / 1024 / 1024);
+          console.log(name + '|' + pid + '|' + Math.round(upMs / 60000) + '|' + memMb);
+        }
+      } catch {}
+    });
+  " "${AUDIT_LOCK_PATH}" 2>/dev/null || true)"
+  if [[ -n "${STALE_CRONS}" ]]; then
+    while IFS='|' read -r CNAME CPID CMIN CMEM; do
+      [[ -z "${CPID}" ]] && continue
+      if kill -TERM "${CPID}" 2>/dev/null; then
+        echo "  -> Reclaimed stale cron PID: ${CNAME} (pid=${CPID}, uptime=${CMIN}m, mem=${CMEM}MB)"
+      fi
+    done <<< "${STALE_CRONS}"
+  else
+    echo "  -> No stale (>20m) hung PM2 cron workers detected."
+  fi
 fi
 
 # Auto-trigger Rule 12 affiliate link audit (non-blocking) when status is missing or failing and no fresh (<15m) lockfile exists
