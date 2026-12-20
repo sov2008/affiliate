@@ -113,8 +113,8 @@ const DEFAULT_SETTINGS: BlogSettings = {
   daily_post_limit: 3,
   dedup_threshold: 0.85,
   nim_writer_model: 'qwen/qwen4-35b-a3b',
-  nim_judge_model: 'nvidia/nemotron-3.5-bolt-e4b',
-  nim_embed_model: 'nvidia/nemotron-3.5-embed-1b',
+  nim_judge_model: 'qwen/qwen4-35b-a3b',
+  nim_embed_model: '',
 };
 
 const DEFAULT_AUTHOR: BlogAuthor = {

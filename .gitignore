@@ -57,6 +57,7 @@ content_queue.db
 core/core/
 /data/*.json
 core/data/*.json
+core/data/blog-og/
 core/data/learning/
 core/dist-backup-*/
 core/storage/

@@ -56,6 +56,9 @@ Disallow: /api/
 Disallow: /account
 
 Sitemap: https://promoradar.store/sitemap.xml
+Sitemap: https://promoradar.store/blog/sitemap.xml
 
 Disallow: /ops
+Disallow: /ops/
+Disallow: /api/ops/
 Disallow: /api/ops-dashboard.json

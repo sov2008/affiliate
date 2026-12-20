@@ -138,12 +138,14 @@ async function auditAllLinks() {
   const content = fs.readFileSync(DATA_FILE, 'utf8');
 
   // Extract STORES_DATA
-  const storesMatch = content.match(/export const STORES_DATA: StoreProfile\[\] = (\[[\s\S]*?\n\];)/);
+  const storesMatch = content.match(/export const STORES_DATA(?:\s*:\s*[^=]+)?\s*=\s*(\[[\s\S]*?\n\];)/);
+  if (!storesMatch) throw new Error('Failed to parse STORES_DATA from couponsData.ts');
   const evalStores = new Function('return ' + storesMatch[1].replace(/;$/, ''));
   const stores = evalStores();
 
   // Extract COUPONS_DATA
-  const couponsMatch = content.match(/export const COUPONS_DATA: CouponDeal\[\] = (\[[\s\S]*?\n\];)/);
+  const couponsMatch = content.match(/export const COUPONS_DATA(?:\s*:\s*[^=]+)?\s*=\s*(\[[\s\S]*?\n\];)/);
+  if (!couponsMatch) throw new Error('Failed to parse COUPONS_DATA from couponsData.ts');
   const evalCoupons = new Function('return ' + couponsMatch[1].replace(/;$/, ''));
   const coupons = evalCoupons();
 

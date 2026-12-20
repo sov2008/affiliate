@@ -1,0 +1,871 @@
+---
+import { checkOpsAuth, getOpsSecurityHeaders } from '../../lib/opsAuth';
+
+export const prerender = false;
+
+const authResp = checkOpsAuth(Astro.request, 'html');
+if (authResp) {
+  const headers = new Headers(authResp.headers);
+  headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+  headers.set('Cache-Control', 'private, no-store');
+  return new Response(authResp.body, {
+    status: authResp.status,
+    statusText: authResp.statusText,
+    headers,
+  });
+}
+
+for (const [k, v] of Object.entries(getOpsSecurityHeaders('html'))) {
+  Astro.response.headers.set(k, v);
+}
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+---
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>PromoRadar Ops — Blog Studio & Content Engine</title>
+  <style is:global>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #0a0b0f;
+      color: #e2e8f0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    a { color: #818cf8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 82rem; margin: 0 auto; padding: 1.75rem 1rem 3rem; }
+    .header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1.25rem;
+    }
+    .nav-pills { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .pill-link {
+      font-size: 0.75rem; font-weight: 600; padding: 0.35rem 0.75rem; border-radius: 0.5rem;
+      border: 1px solid rgba(255,255,255,0.12); background: #0f172a; color: #cbd5e1;
+    }
+    .pill-link.active { background: #4f46e5; border-color: #6366f1; color: #fff; }
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.75rem;
+    }
+    .tab-btn {
+      font: inherit; font-size: 0.8rem; font-weight: 600; padding: 0.45rem 0.9rem;
+      border-radius: 0.5rem; border: 1px solid rgba(255,255,255,0.1);
+      background: #0f172a; color: #94a3b8; cursor: pointer;
+    }
+    .tab-btn.active { background: #4f46e5; color: #fff; border-color: #6366f1; }
+    .panel { display: none; margin-top: 1.25rem; }
+    .panel.active { display: block; }
+    .grid { display: grid; gap: 1rem; }
+    .grid-kpi { grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); }
+    .grid-2 { grid-template-columns: 1fr; }
+    @media (min-width: 900px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+    .grid-editor { grid-template-columns: 1fr; }
+    @media (min-width: 1024px) { .grid-editor { grid-template-columns: 1.5fr 1fr; } }
+    .card {
+      background: rgba(15,23,42,0.72); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 0.75rem; padding: 1.15rem;
+    }
+    .kpi-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; }
+    .kpi-value { font-size: 1.5rem; font-weight: 700; margin-top: 0.2rem; color: #fff; }
+    .text-emerald { color: #34d399; }
+    .text-amber { color: #fbbf24; }
+    .text-rose { color: #fb7185; }
+    .text-indigo { color: #818cf8; }
+    .text-muted { color: #94a3b8; font-size: 0.78rem; }
+    .btn {
+      font: inherit; font-size: 0.78rem; font-weight: 600; padding: 0.45rem 0.85rem;
+      border-radius: 0.5rem; border: 1px solid rgba(255,255,255,0.12);
+      background: #1e293b; color: #e2e8f0; cursor: pointer;
+    }
+    .btn:hover { background: #334155; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: #4f46e5; border-color: #6366f1; color: #fff; }
+    .btn-primary:hover { background: #4338ca; }
+    .btn-emerald { background: rgba(16,185,129,0.18); border-color: rgba(16,185,129,0.45); color: #6ee7b7; }
+    .btn-amber { background: rgba(245,158,11,0.18); border-color: rgba(245,158,11,0.45); color: #fcd34d; }
+    .btn-danger { background: rgba(244,63,94,0.15); border-color: rgba(244,63,94,0.45); color: #fda4af; }
+    .btn-sm { font-size: 0.7rem; padding: 0.28rem 0.55rem; border-radius: 0.375rem; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 1rem; }
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%; background: #020617; color: #e2e8f0;
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 0.5rem;
+      padding: 0.45rem 0.65rem; font: inherit; font-size: 0.82rem;
+    }
+    textarea { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; min-height: 280px; }
+    .field { margin-bottom: 0.75rem; }
+    .field label { display: flex; justify-content: space-between; font-size: 0.74rem; color: #cbd5e1; font-weight: 600; margin-bottom: 0.25rem; }
+    .table-wrap { overflow-x: auto; border: 1px solid rgba(255,255,255,0.08); border-radius: 0.75rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.78rem; text-align: left; }
+    th {
+      background: #0f172a; color: #94a3b8; font-weight: 600; font-size: 0.7rem;
+      text-transform: uppercase; letter-spacing: 0.04em; padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    td { padding: 0.6rem 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.06); vertical-align: middle; }
+    .badge {
+      display: inline-block; padding: 0.14rem 0.45rem; border-radius: 0.35rem;
+      font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+    }
+    .b-published, .b-ok { background: rgba(16,185,129,0.18); color: #34d399; }
+    .b-draft, .b-scheduled { background: rgba(245,158,11,0.18); color: #fbbf24; }
+    .b-running { background: rgba(99,102,241,0.22); color: #a5b4fc; }
+    .b-failed, .b-rejected, .b-archived { background: rgba(244,63,94,0.18); color: #fb7185; }
+    .b-type { background: #1e293b; color: #cbd5e1; }
+    .toast {
+      position: fixed; bottom: 1.25rem; right: 1.25rem; z-index: 99;
+      background: #0f172a; border: 1px solid rgba(99,102,241,0.5); color: #f8fafc;
+      padding: 0.65rem 1rem; border-radius: 0.6rem; font-size: 0.8rem;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.45); display: none;
+    }
+    .toast.show { display: block; }
+    .toast.err { border-color: rgba(244,63,94,0.7); color: #fecdd3; }
+    .og-preview {
+      width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 0.6rem;
+      border: 1px solid rgba(255,255,255,0.12); background: #020617;
+    }
+    .checkbox-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; color: #e2e8f0; margin-bottom: 0.45rem; }
+    .checkbox-row input { width: auto; }
+    .actions-cell { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+          <h1 style="margin:0;font-size:1.4rem;color:#fff;">PromoRadar Blog Studio</h1>
+          <span id="runningPill" class="badge b-running" style="display:none;">Pipeline Running...</span>
+        </div>
+        <div class="text-muted">SQLite Editorial CMS · NVIDIA NIM Pipeline · Live Catalog Verification</div>
+      </div>
+      <div class="nav-pills">
+        <a href="/ops" class="pill-link">← CPA Ops</a>
+        <a href="/ops/blog" class="pill-link active">Blog Studio</a>
+        <a href="/blog/" target="_blank" class="pill-link">Public Blog ↗</a>
+        <button id="refreshAllBtn" class="btn btn-sm">Refresh</button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Blog Admin Tabs">
+      <button class="tab-btn active" data-tab="overview">1. Overview</button>
+      <button class="tab-btn" data-tab="posts">2. Posts</button>
+      <button class="tab-btn" data-tab="editor">3. Editor</button>
+      <button class="tab-btn" data-tab="studio">4. AI Studio &amp; Settings</button>
+    </nav>
+
+    <!-- TAB 1: OVERVIEW -->
+    <section id="tab-overview" class="panel active">
+      <div class="grid grid-kpi">
+        <div class="card"><div class="kpi-label">Published</div><div id="kpiPublished" class="kpi-value text-emerald">0</div></div>
+        <div class="card"><div class="kpi-label">Draft</div><div id="kpiDraft" class="kpi-value text-amber">0</div></div>
+        <div class="card"><div class="kpi-label">Scheduled</div><div id="kpiScheduled" class="kpi-value text-indigo">0</div></div>
+        <div class="card"><div class="kpi-label">Daily</div><div id="kpiDaily" class="kpi-value">0</div></div>
+        <div class="card"><div class="kpi-label">Weekly</div><div id="kpiWeekly" class="kpi-value">0</div></div>
+        <div class="card"><div class="kpi-label">Monthly</div><div id="kpiMonthly" class="kpi-value">0</div></div>
+        <div class="card"><div class="kpi-label">Stale (&gt;14d)</div><div id="kpiStale" class="kpi-value text-rose">0</div></div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:1rem;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+            <strong style="font-size:0.9rem;">Quick Pipeline Actions</strong>
+            <button id="reverifyAllBtn" class="btn btn-amber btn-sm">Re-verify All Stale</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+            <button class="btn btn-primary" data-quick-gen="daily">Run Daily Radar</button>
+            <button class="btn btn-emerald" data-quick-gen="weekly">Run Weekly Digest</button>
+            <button class="btn" data-quick-gen="monthly">Run Monthly Index</button>
+          </div>
+          <p class="text-muted" style="margin-top:0.75rem;margin-bottom:0;">
+            Background runs return 202 Accepted immediately and finish in ~2–3 min. Poll status live in AI Studio.
+          </p>
+        </div>
+        <div class="card">
+          <strong style="font-size:0.9rem;">Active NIM Models &amp; Latest Run</strong>
+          <div id="overviewModels" class="text-muted" style="margin-top:0.6rem;">Loading...</div>
+          <div id="overviewLastRun" class="text-muted" style="margin-top:0.5rem;">—</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: POSTS -->
+    <section id="tab-posts" class="panel">
+      <div class="toolbar">
+        <select id="filterType" style="width:140px;">
+          <option value="all">All Types</option>
+          <option value="daily">Daily</option>
+          <option value="weekly">Weekly</option>
+          <option value="monthly">Monthly</option>
+          <option value="guide">Guide</option>
+          <option value="comparison">Comparison</option>
+        </select>
+        <select id="filterStatus" style="width:140px;">
+          <option value="all">All Statuses</option>
+          <option value="published">Published</option>
+          <option value="draft">Draft</option>
+          <option value="scheduled">Scheduled</option>
+          <option value="archived">Archived</option>
+        </select>
+        <input id="filterSearch" type="text" placeholder="Search title, slug, category..." style="width:240px;" />
+        <button id="applyFilterBtn" class="btn btn-sm">Filter</button>
+        <button id="newPostBtn" class="btn btn-primary btn-sm" style="margin-left:auto;">+ New Post</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Title / Slug</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Verified</th>
+              <th>Updated</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="postsTbody">
+            <tr><td colspan="6" class="text-muted">Loading posts...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: EDITOR -->
+    <section id="tab-editor" class="panel">
+      <div class="grid grid-editor">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+            <strong id="editorHeading" style="font-size:0.95rem;">New Post</strong>
+            <div style="display:flex;gap:0.4rem;">
+              <button id="editorResetBtn" class="btn btn-sm">Clear</button>
+              <button id="editorSaveBtn" class="btn btn-primary btn-sm">Save Post</button>
+            </div>
+          </div>
+          <input id="edId" type="hidden" />
+          <div class="field">
+            <label for="edTitle"><span>Title</span><span id="edTitleLen">0 chars</span></label>
+            <input id="edTitle" type="text" placeholder="Post headline (<= 72 chars recommended)" />
+          </div>
+          <div class="grid grid-2" style="gap:0.65rem;">
+            <div class="field">
+              <label for="edSeoTitle"><span>SEO Title</span></label>
+              <input id="edSeoTitle" type="text" placeholder="Optional SERP title" />
+            </div>
+            <div class="field">
+              <label for="edSlug"><span>Slug</span></label>
+              <input id="edSlug" type="text" placeholder="auto-from-title" />
+            </div>
+          </div>
+          <div class="grid grid-2" style="gap:0.65rem;">
+            <div class="field">
+              <label for="edType"><span>Type</span></label>
+              <select id="edType">
+                <option value="guide">guide</option>
+                <option value="comparison">comparison</option>
+                <option value="daily">daily</option>
+                <option value="weekly">weekly</option>
+                <option value="monthly">monthly</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="edCategory"><span>Category Slug</span></label>
+              <input id="edCategory" type="text" placeholder="vpn-and-security" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="edExcerpt"><span>Excerpt</span><span id="edOverlapWarn" class="text-muted">Overlap: 0%</span></label>
+            <input id="edExcerpt" type="text" placeholder="Short summary distinct from title" />
+          </div>
+          <div class="field">
+            <label for="edMetaDesc"><span>Meta Description</span><span id="edMetaLen">0 / 160</span></label>
+            <input id="edMetaDesc" type="text" placeholder="115-165 chars recommended" />
+          </div>
+          <div class="grid grid-2" style="gap:0.65rem;">
+            <div class="field">
+              <label for="edRobots"><span>Robots Meta</span></label>
+              <select id="edRobots">
+                <option value="index, follow">index, follow</option>
+                <option value="noindex, follow">noindex, follow</option>
+                <option value="noindex, nofollow">noindex, nofollow</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="edStatus"><span>Status</span></label>
+              <select id="edStatus">
+                <option value="draft">draft</option>
+                <option value="scheduled">scheduled</option>
+                <option value="published">published</option>
+                <option value="archived">archived</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="edStores"><span>Linked Store Slugs (Verified Perks, comma-separated)</span></label>
+            <input id="edStores" type="text" placeholder="nordvpn, surfshark, expressvpn" />
+          </div>
+          <div class="field">
+            <label for="edContent">
+              <span>Content Markdown</span>
+              <span style="display:flex;gap:0.35rem;align-items:center;">
+                <input id="widgetSlugInput" type="text" placeholder="store_slug" style="width:130px;padding:0.18rem 0.4rem;font-size:0.72rem;" />
+                <button id="insertWidgetBtn" type="button" class="btn btn-sm">Insert Deal Widget</button>
+              </span>
+            </label>
+            <textarea id="edContent" placeholder="## Headline&#10;&#10;Write markdown content...&#10;&#10;{{deal_widget:hostinger}}"></textarea>
+          </div>
+        </div>
+
+        <div class="card">
+          <strong style="font-size:0.9rem;">OG Preview WebP</strong>
+          <div style="margin-top:0.65rem;">
+            <img id="edOgImg" class="og-preview" src="/og-default.png" alt="OG Preview" />
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.75rem;">
+            <button id="edRegenOgBtn" class="btn btn-sm" disabled>Regenerate OG</button>
+            <button id="edReverifyBtn" class="btn btn-amber btn-sm" disabled>Re-verify Stores</button>
+            <a id="edOpenLink" href="#" target="_blank" class="btn btn-sm" style="display:none;">Open Live ↗</a>
+          </div>
+          <div id="edOgMeta" class="text-muted" style="margin-top:0.6rem;">Save a post first to render and preview its 1200×630 WebP card.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: AI STUDIO & SETTINGS -->
+    <section id="tab-studio" class="panel">
+      <div class="grid grid-2">
+        <div class="card">
+          <strong style="font-size:0.95rem;">AI Guide / Comparison Generator</strong>
+          <div class="field" style="margin-top:0.75rem;">
+            <label for="genType"><span>Post Type</span></label>
+            <select id="genType">
+              <option value="guide">guide</option>
+              <option value="comparison">comparison</option>
+              <option value="daily">daily</option>
+              <option value="weekly">weekly</option>
+              <option value="monthly">monthly</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="genTopic"><span>Topic</span></label>
+            <input id="genTopic" type="text" placeholder="e.g., Best VPN Deals for Remote Work 2026" />
+          </div>
+          <div class="grid grid-2" style="gap:0.65rem;">
+            <div class="field">
+              <label for="genCategory"><span>Category Slug</span></label>
+              <input id="genCategory" type="text" placeholder="vpn-and-security" />
+            </div>
+            <div class="field">
+              <label for="genPublishMode"><span>Publish Mode</span></label>
+              <select id="genPublishMode">
+                <option value="draft">Draft (review first)</option>
+                <option value="published">Published (immediate)</option>
+                <option value="auto">Auto (use settings)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="genStores"><span>Target Store Slugs (comma-separated)</span></label>
+            <input id="genStores" type="text" placeholder="nordvpn, surfshark, expressvpn" />
+          </div>
+          <button id="genSubmitBtn" class="btn btn-primary">Start Generation Run</button>
+        </div>
+
+        <div class="card">
+          <strong style="font-size:0.95rem;">Blog Engine Settings</strong>
+          <div style="margin-top:0.75rem;">
+            <label class="checkbox-row"><input id="setAutoDaily" type="checkbox" /> Auto-publish Daily</label>
+            <label class="checkbox-row"><input id="setAutoWeekly" type="checkbox" /> Auto-publish Weekly</label>
+            <label class="checkbox-row"><input id="setAutoMonthly" type="checkbox" /> Auto-publish Monthly</label>
+            <label class="checkbox-row"><input id="setAutoGuides" type="checkbox" /> Auto-publish Guides</label>
+            <label class="checkbox-row"><input id="setIndexNow" type="checkbox" /> IndexNow enabled</label>
+            <div class="grid grid-2" style="gap:0.65rem;margin-top:0.5rem;">
+              <div class="field">
+                <label for="setDailyLimit"><span>Daily Post Limit</span></label>
+                <input id="setDailyLimit" type="number" min="0" max="50" step="1" />
+              </div>
+              <div class="field">
+                <label for="setDedup"><span>Dedup Threshold</span></label>
+                <input id="setDedup" type="number" min="0.1" max="0.99" step="0.01" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="setWriter"><span>NIM Writer Model</span></label>
+              <input id="setWriter" type="text" />
+            </div>
+            <div class="field">
+              <label for="setJudge"><span>NIM Judge Model</span></label>
+              <input id="setJudge" type="text" />
+            </div>
+            <div class="field">
+              <label for="setEmbed"><span>NIM Embed Model (empty = local Jaccard)</span></label>
+              <input id="setEmbed" type="text" />
+            </div>
+            <button id="saveSettingsBtn" class="btn btn-emerald">Save Settings</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+          <strong style="font-size:0.95rem;">Pipeline Runs (Latest 30)</strong>
+          <button id="refreshRunsBtn" class="btn btn-sm">Refresh Runs</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Model</th>
+                <th>Post</th>
+                <th>Tokens</th>
+                <th>Duration</th>
+                <th>Reason / Time</th>
+              </tr>
+            </thead>
+            <tbody id="runsTbody">
+              <tr><td colspan="8" class="text-muted">Loading runs...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script is:inline>
+    const state = {
+      posts: [],
+      counts: {},
+      settings: {},
+      runs: [],
+      pollTimer: null,
+    };
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function showToast(msg, isErr = false) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'toast show' + (isErr ? ' err' : '');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.className = 'toast'; }, 3500);
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
+      document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === `tab-${name}`));
+    }
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    async function api(url, opts = {}) {
+      const res = await fetch(url, {
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
+        ...opts,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      return data;
+    }
+
+    function normTokens(str) {
+      return new Set(String(str || '').toLowerCase().replace(/[^a-z0-9\s]+/g, ' ').split(/\s+/).filter((t) => t.length > 2));
+    }
+
+    function updateEditorCounters() {
+      const title = document.getElementById('edTitle').value;
+      const excerpt = document.getElementById('edExcerpt').value;
+      const meta = document.getElementById('edMetaDesc').value;
+      document.getElementById('edTitleLen').textContent = `${title.length} chars`;
+      document.getElementById('edMetaLen').textContent = `${meta.length} / 160`;
+      const a = normTokens(title);
+      const b = normTokens(excerpt);
+      let overlap = 0;
+      if (a.size && b.size) {
+        let shared = 0;
+        a.forEach((t) => { if (b.has(t)) shared++; });
+        overlap = Math.round((shared / Math.min(a.size, b.size)) * 100);
+      }
+      const warn = document.getElementById('edOverlapWarn');
+      warn.textContent = `Overlap: ${overlap}%` + (overlap > 50 ? ' (warning: >50%)' : '');
+      warn.style.color = overlap > 50 ? '#fbbf24' : '#94a3b8';
+    }
+
+    ['edTitle', 'edExcerpt', 'edMetaDesc'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', updateEditorCounters);
+    });
+
+    function clearEditor() {
+      document.getElementById('editorHeading').textContent = 'New Post';
+      document.getElementById('edId').value = '';
+      document.getElementById('edTitle').value = '';
+      document.getElementById('edSeoTitle').value = '';
+      document.getElementById('edSlug').value = '';
+      document.getElementById('edType').value = 'guide';
+      document.getElementById('edCategory').value = 'guides';
+      document.getElementById('edExcerpt').value = '';
+      document.getElementById('edMetaDesc').value = '';
+      document.getElementById('edRobots').value = 'index, follow';
+      document.getElementById('edStatus').value = 'draft';
+      document.getElementById('edStores').value = '';
+      document.getElementById('edContent').value = '';
+      document.getElementById('edOgImg').src = '/og-default.png';
+      document.getElementById('edOgMeta').textContent = 'Save a post first to render and preview its 1200×630 WebP card.';
+      document.getElementById('edRegenOgBtn').disabled = true;
+      document.getElementById('edReverifyBtn').disabled = true;
+      document.getElementById('edOpenLink').style.display = 'none';
+      updateEditorCounters();
+    }
+
+    function populateEditor(p) {
+      document.getElementById('editorHeading').textContent = `Edit Post #${p.id}`;
+      document.getElementById('edId').value = p.id;
+      document.getElementById('edTitle').value = p.title || '';
+      document.getElementById('edSeoTitle').value = p.seo_title || '';
+      document.getElementById('edSlug').value = p.slug || '';
+      document.getElementById('edType').value = p.post_type || 'guide';
+      document.getElementById('edCategory').value = p.category_slug || '';
+      document.getElementById('edExcerpt').value = p.excerpt || '';
+      document.getElementById('edMetaDesc').value = p.meta_description || '';
+      document.getElementById('edRobots').value = p.robots_meta || 'index, follow';
+      document.getElementById('edStatus').value = p.status || 'draft';
+      document.getElementById('edStores').value = (p.store_slugs || []).join(', ');
+      document.getElementById('edContent').value = p.content_md || '';
+      const ogSrc = p.og_image_path ? `${p.og_image_path}?t=${Date.now()}` : '/og-default.png';
+      document.getElementById('edOgImg').src = ogSrc;
+      document.getElementById('edOgMeta').textContent = `Path: ${p.og_image_path || 'none'} · Verified: ${(p.verified_at || 'never').slice(0, 19).replace('T', ' ')}`;
+      document.getElementById('edRegenOgBtn').disabled = false;
+      document.getElementById('edReverifyBtn').disabled = false;
+      const openLink = document.getElementById('edOpenLink');
+      openLink.href = `/blog/${p.slug}/`;
+      openLink.style.display = 'inline-block';
+      updateEditorCounters();
+      switchTab('editor');
+    }
+
+    function renderOverview() {
+      const c = state.counts || {};
+      document.getElementById('kpiPublished').textContent = c.published ?? 0;
+      document.getElementById('kpiDraft').textContent = c.draft ?? 0;
+      document.getElementById('kpiScheduled').textContent = c.scheduled ?? 0;
+      document.getElementById('kpiDaily').textContent = c.daily ?? 0;
+      document.getElementById('kpiWeekly').textContent = c.weekly ?? 0;
+      document.getElementById('kpiMonthly').textContent = c.monthly ?? 0;
+      document.getElementById('kpiStale').textContent = c.stale_14d ?? 0;
+      const s = state.settings || {};
+      document.getElementById('overviewModels').innerHTML =
+        `Writer: <strong>${esc(s.nim_writer_model || '—')}</strong><br/>Judge: <strong>${esc(s.nim_judge_model || '—')}</strong><br/>Embed: <strong>${esc(s.nim_embed_model || 'local Jaccard fallback')}</strong>`;
+      const last = (state.runs || [])[0];
+      document.getElementById('overviewLastRun').innerHTML = last
+        ? `Last Run #${last.id}: <span class="badge b-${esc(last.status)}">${esc(last.status)}</span> ${esc(last.run_type)} (${esc((last.created_at || '').slice(0, 19).replace('T', ' '))})`
+        : 'No pipeline runs recorded yet.';
+    }
+
+    function renderPosts() {
+      const tb = document.getElementById('postsTbody');
+      if (!state.posts.length) {
+        tb.innerHTML = '<tr><td colspan="6" class="text-muted">No matching posts found.</td></tr>';
+        return;
+      }
+      tb.innerHTML = state.posts.map((p) => {
+        const toggleLabel = p.status === 'published' ? 'Draft' : 'Publish';
+        const verified = p.verified_at ? p.verified_at.slice(0, 10) : '—';
+        const updated = (p.updated_at || '').slice(0, 10);
+        return `
+          <tr>
+            <td>
+              <div style="font-weight:600;color:#fff;">${esc(p.title)}</div>
+              <div class="text-muted">${esc(p.slug)}</div>
+            </td>
+            <td><span class="badge b-type">${esc(p.post_type)}</span></td>
+            <td><span class="badge b-${esc(p.status)}">${esc(p.status)}</span></td>
+            <td class="text-muted">${esc(verified)}</td>
+            <td class="text-muted">${esc(updated)}</td>
+            <td class="actions-cell">
+              <button class="btn btn-sm" data-act="edit" data-id="${p.id}">Edit</button>
+              <button class="btn btn-sm btn-emerald" data-act="toggle" data-id="${p.id}" data-next="${p.status === 'published' ? 'draft' : 'published'}">${toggleLabel}</button>
+              <button class="btn btn-sm" data-act="og" data-id="${p.id}">OG</button>
+              <button class="btn btn-sm btn-amber" data-act="reverify" data-id="${p.id}">Re-verify</button>
+              <a class="btn btn-sm" href="/blog/${encodeURIComponent(p.slug)}/" target="_blank">Open</a>
+              <button class="btn btn-sm btn-danger" data-act="delete" data-id="${p.id}">Del</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderRuns(hasRunning) {
+      const pill = document.getElementById('runningPill');
+      pill.style.display = hasRunning ? 'inline-block' : 'none';
+      const tb = document.getElementById('runsTbody');
+      if (!state.runs.length) {
+        tb.innerHTML = '<tr><td colspan="8" class="text-muted">No runs recorded yet.</td></tr>';
+        return;
+      }
+      tb.innerHTML = state.runs.map((r) => {
+        const dur = r.duration_ms ? `${(r.duration_ms / 1000).toFixed(1)}s` : '—';
+        const toks = r.prompt_tokens || r.completion_tokens ? `${r.prompt_tokens || 0}/${r.completion_tokens || 0}` : '—';
+        const postLink = r.post_slug ? `<a href="/blog/${encodeURIComponent(r.post_slug)}/" target="_blank">${esc(r.post_slug)}</a>` : '—';
+        const detail = r.reject_reason ? esc(r.reject_reason) : esc((r.created_at || '').slice(0, 19).replace('T', ' '));
+        return `
+          <tr>
+            <td>#${r.id}</td>
+            <td><span class="badge b-type">${esc(r.run_type)}</span></td>
+            <td><span class="badge b-${esc(r.status)}">${esc(r.status)}</span></td>
+            <td class="text-muted">${esc(r.model || '—')}</td>
+            <td>${postLink}</td>
+            <td class="text-muted">${toks}</td>
+            <td class="text-muted">${dur}</td>
+            <td class="text-muted">${detail}</td>
+          </tr>
+        `;
+      }).join('');
+
+      if (hasRunning && !state.pollTimer) {
+        state.pollTimer = setInterval(async () => {
+          await loadRuns();
+        }, 3000);
+      } else if (!hasRunning && state.pollTimer) {
+        clearInterval(state.pollTimer);
+        state.pollTimer = null;
+        loadPosts();
+      }
+    }
+
+    async function loadPosts() {
+      const type = document.getElementById('filterType').value;
+      const status = document.getElementById('filterStatus').value;
+      const search = document.getElementById('filterSearch').value.trim();
+      const qs = new URLSearchParams({ type, status, search });
+      const data = await api(`/api/ops/blog/posts?${qs}`);
+      state.posts = data.posts || [];
+      state.counts = data.counts || {};
+      renderPosts();
+      renderOverview();
+    }
+
+    async function loadRuns() {
+      const data = await api('/api/ops/blog/runs');
+      state.runs = data.runs || [];
+      renderRuns(Boolean(data.hasRunning));
+      renderOverview();
+    }
+
+    async function loadSettings() {
+      const data = await api('/api/ops/blog/settings');
+      const s = data.settings || {};
+      state.settings = s;
+      document.getElementById('setAutoDaily').checked = Boolean(s.auto_publish_daily);
+      document.getElementById('setAutoWeekly').checked = Boolean(s.auto_publish_weekly);
+      document.getElementById('setAutoMonthly').checked = Boolean(s.auto_publish_monthly);
+      document.getElementById('setAutoGuides').checked = Boolean(s.auto_publish_guides);
+      document.getElementById('setIndexNow').checked = Boolean(s.indexnow_enabled);
+      document.getElementById('setDailyLimit').value = s.daily_post_limit ?? 3;
+      document.getElementById('setDedup').value = s.dedup_threshold ?? 0.75;
+      document.getElementById('setWriter').value = s.nim_writer_model || '';
+      document.getElementById('setJudge').value = s.nim_judge_model || '';
+      document.getElementById('setEmbed').value = s.nim_embed_model || '';
+      renderOverview();
+    }
+
+    async function loadAll() {
+      try {
+        await Promise.all([loadPosts(), loadRuns(), loadSettings()]);
+      } catch (err) {
+        showToast(err.message || 'Failed loading data', true);
+      }
+    }
+
+    document.getElementById('refreshAllBtn').addEventListener('click', loadAll);
+    document.getElementById('applyFilterBtn').addEventListener('click', loadPosts);
+    document.getElementById('refreshRunsBtn').addEventListener('click', loadRuns);
+    document.getElementById('newPostBtn').addEventListener('click', () => { clearEditor(); switchTab('editor'); });
+    document.getElementById('editorResetBtn').addEventListener('click', clearEditor);
+
+    document.getElementById('insertWidgetBtn').addEventListener('click', () => {
+      const slug = document.getElementById('widgetSlugInput').value.trim().toLowerCase();
+      if (!slug) return showToast('Enter a store slug first', true);
+      const ta = document.getElementById('edContent');
+      const snippet = `\n{{deal_widget:${slug}}}\n`;
+      const start = ta.selectionStart ?? ta.value.length;
+      const end = ta.selectionEnd ?? ta.value.length;
+      ta.value = ta.value.slice(0, start) + snippet + ta.value.slice(end);
+      ta.focus();
+    });
+
+    document.getElementById('editorSaveBtn').addEventListener('click', async () => {
+      const id = document.getElementById('edId').value;
+      const payload = {
+        title: document.getElementById('edTitle').value.trim(),
+        seo_title: document.getElementById('edSeoTitle').value.trim(),
+        slug: document.getElementById('edSlug').value.trim(),
+        post_type: document.getElementById('edType').value,
+        category_slug: document.getElementById('edCategory').value.trim(),
+        excerpt: document.getElementById('edExcerpt').value.trim(),
+        meta_description: document.getElementById('edMetaDesc').value.trim(),
+        robots_meta: document.getElementById('edRobots').value,
+        status: document.getElementById('edStatus').value,
+        store_slugs: document.getElementById('edStores').value.split(',').map((s) => s.trim()).filter(Boolean),
+        content_md: document.getElementById('edContent').value,
+      };
+      try {
+        const res = id
+          ? await api(`/api/ops/blog/posts/${id}`, { method: 'PATCH', body: JSON.stringify(payload) })
+          : await api('/api/ops/blog/posts', { method: 'POST', body: JSON.stringify(payload) });
+        showToast(id ? `Post #${id} saved` : `Post #${res.post.id} created`);
+        populateEditor(res.post);
+        await loadPosts();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    document.getElementById('edRegenOgBtn').addEventListener('click', async () => {
+      const id = document.getElementById('edId').value;
+      if (!id) return;
+      try {
+        const res = await api(`/api/ops/blog/posts/${id}/regenerate-og`, { method: 'POST' });
+        document.getElementById('edOgImg').src = `${res.og_image_path}?t=${Date.now()}`;
+        showToast(`OG regenerated (${(res.bytes / 1024).toFixed(1)} KB)`);
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    document.getElementById('edReverifyBtn').addEventListener('click', async () => {
+      const id = document.getElementById('edId').value;
+      if (!id) return;
+      try {
+        const res = await api(`/api/ops/blog/posts/${id}/reverify`, { method: 'POST' });
+        document.getElementById('edStores').value = (res.kept_stores || []).join(', ');
+        showToast(`Verified: ${res.kept_count} kept, ${res.dropped_count} dropped`);
+        await loadPosts();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    document.getElementById('postsTbody').addEventListener('click', async (ev) => {
+      const btn = ev.target.closest('button[data-act]');
+      if (!btn) return;
+      const id = btn.dataset.id;
+      const act = btn.dataset.act;
+      try {
+        if (act === 'edit') {
+          const data = await api(`/api/ops/blog/posts/${id}`);
+          populateEditor(data.post);
+        } else if (act === 'toggle') {
+          await api(`/api/ops/blog/posts/${id}`, { method: 'PATCH', body: JSON.stringify({ status: btn.dataset.next }) });
+          showToast(`Status updated to ${btn.dataset.next}`);
+          await loadPosts();
+        } else if (act === 'og') {
+          const res = await api(`/api/ops/blog/posts/${id}/regenerate-og`, { method: 'POST' });
+          showToast(`OG regenerated (${(res.bytes / 1024).toFixed(1)} KB)`);
+        } else if (act === 'reverify') {
+          const res = await api(`/api/ops/blog/posts/${id}/reverify`, { method: 'POST' });
+          showToast(`Verified #${id}: ${res.kept_count} kept, ${res.dropped_count} dropped`);
+          await loadPosts();
+        } else if (act === 'delete') {
+          if (!confirm(`Delete post #${id} and its OG WebP?`)) return;
+          await api(`/api/ops/blog/posts/${id}`, { method: 'DELETE' });
+          showToast(`Deleted post #${id}`);
+          await loadPosts();
+        }
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    document.querySelectorAll('[data-quick-gen]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const type = btn.dataset.quickGen;
+        try {
+          const res = await api('/api/ops/blog/generate', {
+            method: 'POST',
+            body: JSON.stringify({ type, publishMode: 'auto' }),
+          });
+          showToast(`Queued ${type} run #${res.runId}`);
+          await loadRuns();
+        } catch (err) {
+          showToast(err.message, true);
+        }
+      });
+    });
+
+    document.getElementById('reverifyAllBtn').addEventListener('click', async () => {
+      const staleCutoff = Date.now() - 14 * 86400000;
+      const targets = state.posts.filter(
+        (p) => p.status === 'published' && (!p.verified_at || Date.parse(p.verified_at) < staleCutoff)
+      );
+      if (!targets.length) return showToast('No stale published posts (>14d)');
+      let ok = 0;
+      for (const p of targets) {
+        try {
+          await api(`/api/ops/blog/posts/${p.id}/reverify`, { method: 'POST' });
+          ok++;
+        } catch {}
+      }
+      showToast(`Re-verified ${ok}/${targets.length} stale posts`);
+      await loadPosts();
+    });
+
+    document.getElementById('genSubmitBtn').addEventListener('click', async () => {
+      const payload = {
+        type: document.getElementById('genType').value,
+        topic: document.getElementById('genTopic').value.trim(),
+        category: document.getElementById('genCategory').value.trim(),
+        publishMode: document.getElementById('genPublishMode').value,
+        stores: document.getElementById('genStores').value.split(',').map((s) => s.trim()).filter(Boolean),
+      };
+      try {
+        const res = await api('/api/ops/blog/generate', { method: 'POST', body: JSON.stringify(payload) });
+        showToast(`Started ${payload.type} run #${res.runId} (polling...)`);
+        await loadRuns();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    document.getElementById('saveSettingsBtn').addEventListener('click', async () => {
+      const payload = {
+        auto_publish_daily: document.getElementById('setAutoDaily').checked,
+        auto_publish_weekly: document.getElementById('setAutoWeekly').checked,
+        auto_publish_monthly: document.getElementById('setAutoMonthly').checked,
+        auto_publish_guides: document.getElementById('setAutoGuides').checked,
+        indexnow_enabled: document.getElementById('setIndexNow').checked,
+        daily_post_limit: Number(document.getElementById('setDailyLimit').value),
+        dedup_threshold: Number(document.getElementById('setDedup').value),
+        nim_writer_model: document.getElementById('setWriter').value.trim(),
+        nim_judge_model: document.getElementById('setJudge').value.trim(),
+        nim_embed_model: document.getElementById('setEmbed').value.trim(),
+      };
+      try {
+        await api('/api/ops/blog/settings', { method: 'PATCH', body: JSON.stringify(payload) });
+        showToast('Settings saved');
+        await loadSettings();
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
+    loadAll();
+  </script>
+</body>
+</html>
+

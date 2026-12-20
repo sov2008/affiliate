@@ -221,5 +221,36 @@ module.exports = {
         TWITTER_PUBLISH_INTERVAL_MINUTES: "30"
       }
     }
+    // Blog engine scheduled jobs (enable on Contabo after setting NVIDIA_API_KEY & OPS_ACCESS_TOKEN):
+    // ,{
+    //   name: "promoradar-blog-daily",
+    //   script: "../scripts/blog/cron_runner.mjs",
+    //   args: "--slot=daily",
+    //   cwd: coreDir,
+    //   cron_restart: "0 8 * * *",
+    //   autorestart: false,
+    //   watch: false,
+    //   env: { ...sharedEnv }
+    // },
+    // {
+    //   name: "promoradar-blog-weekly",
+    //   script: "../scripts/blog/cron_runner.mjs",
+    //   args: "--slot=weekly",
+    //   cwd: coreDir,
+    //   cron_restart: "0 9 * * 1",
+    //   autorestart: false,
+    //   watch: false,
+    //   env: { ...sharedEnv }
+    // },
+    // {
+    //   name: "promoradar-blog-monthly",
+    //   script: "../scripts/blog/cron_runner.mjs",
+    //   args: "--slot=monthly",
+    //   cwd: coreDir,
+    //   cron_restart: "0 10 1 * *",
+    //   autorestart: false,
+    //   watch: false,
+    //   env: { ...sharedEnv }
+    // }
   ]
 };

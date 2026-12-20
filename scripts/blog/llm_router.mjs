@@ -16,8 +16,8 @@ const DEFAULT_DB_PATH = process.env.BLOG_DB_PATH
 
 const DEFAULT_MODELS = {
   writer: 'qwen/qwen4-35b-a3b',
-  judge: 'nvidia/nemotron-3.5-bolt-e4b',
-  embed: 'nvidia/nemotron-3.5-embed-1b',
+  judge: 'qwen/qwen4-35b-a3b',
+  embed: '',
 };
 
 const MIN_SPACING_MS = 4500; // ~13 RPM max, keeping safely under ~12 RPM with retry jitter
@@ -277,7 +277,7 @@ export async function judgeQuality(messages, opts = {}) {
     ...opts,
     model: judgeModel,
     temperature: 0.1,
-    maxTokens: 600,
+    maxTokens: 1500,
   });
 }
 
@@ -291,7 +291,8 @@ export async function createEmbedding(text, opts = {}) {
   if (!nimKey) return null;
 
   const baseUrl = (process.env.NVIDIA_NIM_BASE_URL || 'https://integrate.api.nvidia.com/v1').replace(/\/+$/, '');
-  const model = opts.model || settings.nim_embed_model || DEFAULT_MODELS.embed;
+  const model = opts.model ?? settings.nim_embed_model ?? DEFAULT_MODELS.embed;
+  if (!model) return null;
   const input = String(text || '').slice(0, 4000).trim();
   if (!input) return null;
 

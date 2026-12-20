@@ -77,6 +77,26 @@ function estimateReadTimeMin(contentMd) {
   return Math.max(2, Math.round(words / 210));
 }
 
+function normalizeTokenSet(text) {
+  return new Set(
+    String(text || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]+/g, ' ')
+      .split(/\s+/)
+      .filter((t) => t.length > 2)
+  );
+}
+
+function jaccardSimilarity(a, b) {
+  if (!a.size || !b.size) return 0;
+  let intersection = 0;
+  for (const tok of a) {
+    if (b.has(tok)) intersection++;
+  }
+  const union = a.size + b.size - intersection;
+  return union === 0 ? 0 : intersection / union;
+}
+
 function buildWriterMessages(type, factSheet, opts, retryReason = '') {
   const system = [
     'You are the lead editor of PromoRadar, a verified coupon and deals intelligence desk.',
@@ -355,13 +375,15 @@ async function main() {
       `[pipeline] type=${opts.type} dryRun=${opts.dryRun} activeStores=${factSheet.metrics.activeStores} activeDeals=${factSheet.metrics.activeDeals} maxDiscount=${factSheet.metrics.maxDiscount}%`
     );
 
-    // Optional embedding dedup check for guide/comparison
+    // Optional embedding dedup check with local token Jaccard fallback for guide/comparison
     let candidateEmbedding = null;
     if (opts.type === 'guide' || opts.type === 'comparison') {
       const seedText = `${opts.topic || opts.category || opts.type} ${(factSheet.featuredStores || []).map((s) => s.name).join(' ')}`;
-      candidateEmbedding = await createEmbedding(seedText);
+      const embedModel = String(settings.nim_embed_model || '').trim();
+      candidateEmbedding = embedModel ? await createEmbedding(seedText) : null;
+      const threshold = Number(settings.dedup_threshold) || 0.75;
+
       if (candidateEmbedding) {
-        const threshold = Number(settings.dedup_threshold) || 0.85;
         const existing = db
           .prepare("SELECT id, slug, title, embedding_json FROM blog_posts WHERE post_type IN ('guide','comparison') AND embedding_json IS NOT NULL")
           .all();
@@ -377,6 +399,25 @@ async function main() {
               return;
             }
           } catch {}
+        }
+      } else {
+        const jaccardThreshold = Number(settings.dedup_threshold) || 0.75;
+        const candidateTokens = normalizeTokenSet(`${opts.topic || ''} ${opts.category || ''} ${(opts.stores || []).join(' ')}`);
+        if (candidateTokens.size > 0) {
+          const existing = db
+            .prepare("SELECT id, slug, title FROM blog_posts WHERE post_type IN ('guide','comparison')")
+            .all();
+          for (const row of existing) {
+            const existingTokens = normalizeTokenSet(`${row.title || ''} ${String(row.slug || '').replace(/-/g, ' ')}`);
+            const sim = jaccardSimilarity(candidateTokens, existingTokens);
+            if (sim >= jaccardThreshold) {
+              const reason = `Duplicate (local Jaccard) of #${row.id} (${row.slug}), jaccard=${sim.toFixed(3)} >= ${jaccardThreshold}`;
+              console.log(`[pipeline] SKIP: ${reason}`);
+              finishRun(db, runId, { status: 'rejected', rejectReason: reason, durationMs: Date.now() - startedAt });
+              db.close();
+              return;
+            }
+          }
         }
       }
     }
