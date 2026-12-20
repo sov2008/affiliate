@@ -53,7 +53,13 @@ const KNOWN_BRAND_ALIAS_DOMAINS = {
   'braceability': ['onlinesports.com'],
   'genmert-inc': ['bellelish.com'],
   'ecobasics': ['survey-matt.com'],
-  'flightfud': ['drinkbonvoyage.com']
+  'flightfud': ['drinkbonvoyage.com'],
+  'e3-foods-affiliate-program-us': ['e3energycubes.com'],
+  'a-life-without-blemishes': ['porefavor.co.uk'],
+  'fount': ['checkout.flykitt.com', 'flykitt.com'],
+  'genexus-international': ['bobilosangeles.com'],
+  'skn-collections': ['emilyvolaski.com'],
+  'small-big-brands': ['erojoy.com']
 };
 
 const KNOWN_BRAND_ALIASES = new Set(Object.keys(KNOWN_BRAND_ALIAS_DOMAINS));
@@ -69,7 +75,14 @@ const FORCE_REMOVE_SLUGS = new Set([
   '032613',
   'new-prog1-for-new-cx',
   'coupon-cashback-offer',
-  'hopegoo-default-commission-terms-v2'
+  'hopegoo-default-commission-terms-v2',
+  'bk-footwear-nl',
+  'cellreturn',
+  'livenobs-us',
+  'moda-di-andrea-us',
+  'the-flower-remedy',
+  'rebalance-health',
+  'riti-health'
 ]);
 
 function withUtm(url) {
