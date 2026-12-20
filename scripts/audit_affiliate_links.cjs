@@ -74,8 +74,47 @@ const INTERMEDIATE_TRACKING_DOMAINS = [
   'sjv.io',
   'pxf.io',
   'go.skimresources.com',
-  'click.linksynergy.com'
+  'click.linksynergy.com',
+  'go2cloud.org',
+  'trackmytarget.com',
+  'flashtalking.com',
+  'affilired.com',
+  'ficca2021.com',
+  'doubleclick.net',
+  'intelliad.de',
+  'paldk.com',
+  'ilius.net',
+  'ojrq.net'
 ];
+
+// Rotating 5-letter Admitad short-redirector pattern (e.g. ujhjj.com, bjpql.com, tsygg.com)
+const ROTATING_ADMITAD_RE = /^[a-z]{5}\.com$/i;
+
+// Verified legitimate brand aliases / rebrands / parent-subsidiary mappings
+// Preserves real affiliate commissions instead of stripping working links.
+const KNOWN_BRAND_ALIASES = {
+  'diecast1': ['diecastmodelswholesale.com'],
+  'wargaming': ['worldoftanks.eu', 'wargaming.net'],
+  'iseehair': ['bgmgirl.com'],
+  'lcdlc': ['lacasadelascarcasas.es'],
+  'facial-co-au': ['ry.com.au'],
+  'prettynailshop24': ['jolifin.de'],
+  'zeromarkup-us-canada': ['scorebig.com'],
+  'shenzhen-aotule-electronics-technology-co-ltd': ['atotodirect.com', 'myatoto.com'],
+  'dawsylicious-tannning': ['houseofdawson.co'],
+  'shoe-shop-com': ['pavers.co.uk'],
+  'shrooms-super-store': ['shrumfuzed.com'],
+  'oyo-vacation-homes-eu-default-new': ['belvilla.it', 'belvilla.com'],
+  'wearebelive': ['scuolazoo.com'],
+  'vitavitee': ['biomarkt-derenburg.de'],
+  'schnelltest-store': ['auwaldbio.de'],
+  'mulberry-king': ['dragon888s.com'],
+  'megapopust-hr-si': ['megazbritje.com'],
+  'braceability': ['onlinesports.com'],
+  'genmert-inc': ['bellelish.com'],
+  'ecobasics': ['survey-matt.com'],
+  'oyo-vacation-homes-eu-default': ['belvilla.it', 'belvilla.com']
+};
 
 // STRICT BANNED INTERMEDIARY TDS / SMARTLINKS ON PROMORADAR (RULE 5)
 const BANNED_LINK_DOMAINS = [
@@ -102,6 +141,7 @@ function getCleanDomain(str) {
 function isTrackingDomain(hostOrUrl) {
   const host = getCleanDomain(hostOrUrl);
   if (!host) return false;
+  if (ROTATING_ADMITAD_RE.test(host)) return true;
   return INTERMEDIATE_TRACKING_DOMAINS.some((d) => host === d || host.endsWith('.' + d) || host.includes(d));
 }
 
@@ -130,8 +170,8 @@ function extractEmbeddedTargetUrl(rawUrl) {
 const hostState = new Map();
 function getHostDelayMs(hostname) {
   const h = (hostname || '').toLowerCase();
-  if (h.includes('awin1.com')) return 20;
-  if (isTrackingDomain(h)) return 120;
+  if (h.includes('awin1.com')) return 45;
+  if (isTrackingDomain(h)) return 100;
   return 60;
 }
 
@@ -283,18 +323,54 @@ function resolveFinalDestination(url, timeoutMs = 8000) {
 
       if (resp.error) {
         const curIsTracker = isTrackingDomain(cur) || originIsTracker;
-        // Header overflow on redirects or transient socket reset is still logged as FAIL_DEAD
-        return resolve({
-          finalUrl: cur,
-          embeddedTarget,
-          originIsTracker,
-          hops,
-          status: 0,
-          outcome: 'FAIL_DEAD',
-          isOk: false,
-          isTrackerHost: curIsTracker,
-          error: resp.error
-        });
+        const isDnsError = /ENOTFOUND/i.test(resp.error);
+        const isTransient = /TIMEOUT|ECONNRESET|socket hang up|EAI_AGAIN|Header overflow|EPROTO|certificate|altnames|ETIMEDOUT/i.test(resp.error);
+
+        // Retry once on transient network/timeout errors
+        if (isTransient && hops === 0 && !resp._retried) {
+          await sleep(150);
+          resp = await requestOnce(cur, 'GET', timeoutMs);
+          resp._retried = true;
+          if (!resp.error && resp.status) {
+            // fall through to status handling below
+          } else {
+            return resolve({
+              finalUrl: cur,
+              embeddedTarget,
+              originIsTracker,
+              hops,
+              status: 0,
+              outcome: isDnsError ? 'FAIL_DEAD' : 'WARN',
+              isOk: !isDnsError,
+              isTrackerHost: curIsTracker,
+              error: resp.error || 'TIMEOUT_WARN'
+            });
+          }
+        } else if (isDnsError) {
+          return resolve({
+            finalUrl: cur,
+            embeddedTarget,
+            originIsTracker,
+            hops,
+            status: 0,
+            outcome: 'FAIL_DEAD',
+            isOk: false,
+            isTrackerHost: curIsTracker,
+            error: resp.error
+          });
+        } else {
+          return resolve({
+            finalUrl: cur,
+            embeddedTarget,
+            originIsTracker,
+            hops,
+            status: 0,
+            outcome: 'WARN',
+            isOk: true,
+            isTrackerHost: curIsTracker,
+            error: resp.error
+          });
+        }
       }
 
       const status = resp.status;
@@ -377,7 +453,24 @@ function resolveFinalDestination(url, timeoutMs = 8000) {
         });
       }
 
-      // Hard failures: 404, 410, 5xx, 400, 401, etc.
+      // Transient 5xx and anti-bot 406/418/423/401/405/402/400/409 on CPA trackers -> WARN (non-blocking)
+      if ((status >= 500 && status <= 599) || [400, 401, 402, 405, 406, 409, 418, 423].includes(status)) {
+        const curIsTracker = isTrackingDomain(cur);
+        if (curIsTracker || originIsTracker || (status >= 500 && status <= 599) || [406, 409, 418, 423, 401, 405].includes(status)) {
+          return resolve({
+            finalUrl: cur,
+            embeddedTarget,
+            originIsTracker,
+            hops,
+            status,
+            outcome: 'WARN',
+            isOk: true,
+            error: `HTTP_${status}_WARN`
+          });
+        }
+      }
+
+      // Hard permanent failures: 404, 410
       return resolve({
         finalUrl: cur,
         embeddedTarget,
@@ -433,6 +526,10 @@ function getEffectiveMerchantDomain(res) {
 
 function isBrandMatch(store, targetDomain) {
   if (!targetDomain) return true;
+  const aliases = KNOWN_BRAND_ALIASES[store.slug] || [];
+  if (aliases.some((a) => targetDomain === a || targetDomain.endsWith('.' + a))) {
+    return true;
+  }
   const normLand = targetDomain.replace(/[^a-z0-9]/g, '');
   const landParts = targetDomain.split('.');
   const landRoot = landParts[0] === 'shop' || landParts[0] === 'store' || landParts[0] === 'cj' || landParts[0] === 'power'

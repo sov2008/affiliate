@@ -1083,42 +1083,6 @@ export const STORES_DATA: Store[] = [
     ]
   },
   {
-    "slug": "abelssoft",
-    "name": "Abelssoft",
-    "category": "Gaming, Media & Software",
-    "logoText": "ABELSSOFT",
-    "shortDesc": "Award-winning Windows utility software, privacy tools, system optimization, and media security utilities.",
-    "fullDesc": "Abelssoft provides market-leading solutions in electronics & gadgets, emphasizing hardware innovation, certified component reliability, factory direct warranty backing, and seamless peripheral compatibility. Shoppers choose Abelssoft to upgrade home, office, and travel setups with precision-engineered equipment at manufacturer direct rates. Our deal verification desk monitors active promotions, seasonal campaigns, and checkout vouchers daily to guarantee that every listed coupon works reliably in live shopping carts.",
-    "websiteUrl": "https://www.abelssoft.com",
-    "cleanDomain": "abelssoft.de",
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-15402312-1684513856000",
-    "howToApply": [
-      "Select your desired items on Abelssoft and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Abelssoft coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Abelssoft are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does Abelssoft release new discounts?",
-        "answer": "Abelssoft frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a Abelssoft promo code?",
-        "answer": "Abelssoft frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on Abelssoft and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified Abelssoft promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
     "slug": "megogo-pl",
     "name": "MEGOGO PL",
     "category": "E-Commerce & Wholesale",
@@ -2091,42 +2055,6 @@ export const STORES_DATA: Store[] = [
     ]
   },
   {
-    "slug": "base-4",
-    "name": "Online Store",
-    "category": "E-Commerce & Wholesale",
-    "logoText": "BASE4",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Online Store.",
-    "fullDesc": "Online Store is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Online Store online shoppers. Online Store is known for verified service reliability, transparent customer support, and direct manufacturer pricing. Our deal verification desk tests checkout coupons and direct seasonal markdown offers across partner channels to ensure shoppers save effortlessly without encountering expired codes.",
-    "websiteUrl": "https://base-4.com",
-    "cleanDomain": "base-4.com",
-    "primaryAffiliateUrl": "https://www.jdoqocy.com/click-101907236-17349544-1789540891000",
-    "howToApply": [
-      "Select your desired items on Online Store and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Online Store coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Online Store are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does Online Store release new discounts?",
-        "answer": "Online Store frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a Online Store promo code?",
-        "answer": "Online Store frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on Online Store and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified Online Store promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
     "slug": "creality",
     "name": "Creality 3D",
     "category": "Electronics & Gadgets",
@@ -2232,42 +2160,6 @@ export const STORES_DATA: Store[] = [
       "Select your desired items on Core Arsynl and proceed to checkout.",
       "Review your cart summary and locate the promo code or discount voucher box.",
       "Enter the verified Core Arsynl promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "financial-hub",
-    "name": "General Retail",
-    "category": "E-Commerce & Wholesale",
-    "logoText": "42027CPA",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for General Retail.",
-    "fullDesc": "General Retail is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for General Retail online shoppers. General Retail is known for verified service reliability, transparent customer support, and direct manufacturer pricing. Our deal verification desk tests checkout coupons and direct seasonal markdown offers across partner channels to ensure shoppers save effortlessly without encountering expired codes.",
-    "websiteUrl": "https://4-20-27-cpa.com",
-    "cleanDomain": "4-20-27-cpa.com",
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-17352225-1790990160000",
-    "howToApply": [
-      "Select your desired items on General Retail and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are General Retail coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for General Retail are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does General Retail release new discounts?",
-        "answer": "General Retail frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a General Retail promo code?",
-        "answer": "General Retail frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on General Retail and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified General Retail promo code from PromoRadar and click apply to see your final savings."
     ]
   },
   {
@@ -4215,78 +4107,6 @@ export const STORES_DATA: Store[] = [
     ]
   },
   {
-    "slug": "22-base-to-25",
-    "name": "Direct Retail Hub",
-    "category": "E-Commerce & Wholesale",
-    "logoText": "22BASETO25",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Direct Retail Hub.",
-    "fullDesc": "Direct Retail Hub is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Direct Retail Hub online shoppers.",
-    "websiteUrl": "https://22-base-to-25.com",
-    "cleanDomain": "22-base-to-25.com",
-    "primaryAffiliateUrl": "https://www.jdoqocy.com/click-101907236-10365197-1584403632000",
-    "howToApply": [
-      "Select your desired items on Direct Retail Hub and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Direct Retail Hub coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Direct Retail Hub are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does Direct Retail Hub release new discounts?",
-        "answer": "Direct Retail Hub frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a Direct Retail Hub promo code?",
-        "answer": "Direct Retail Hub frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on Direct Retail Hub and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified Direct Retail Hub promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "get-1-of-order-on-new-customers-0-5-of-order-on-returning-customers-4k-avg-order-size",
-    "name": "Get of Order on New Customers, 0. of Order on Returning Customers (4k avg order size)",
-    "category": "E-Commerce & Wholesale",
-    "logoText": "GET1OFORDERO",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Get 1% of Order on New Customers, 0.5% of Order on Returning Customers (4k avg order size).",
-    "fullDesc": "Get 1% of Order on New Customers, 0.5% of Order on Returning Customers (4k avg order size) is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Get 1% of Order on New Customers, 0.5% of Order on Returning Customers (4k avg order size) online shoppers.",
-    "websiteUrl": "https://get-1-of-order-on-new-customers-0-5-of-order-on-returning-customers-4k-avg-order-size.com",
-    "cleanDomain": "get-1-of-order-on-new-customers-0-5-of-order-on-returning-customers-4k-avg-order-size.com",
-    "primaryAffiliateUrl": "https://www.kqzyfj.com/click-101907236-11167246-1648691174000",
-    "howToApply": [
-      "Select your desired items on Get of Order on New Customers, 0. of Order on Returning Customers (4k avg order size) and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Get of Order on New Customers, 0. of Order on Returning Customers (4k avg order size) coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Get of Order on New Customers, 0. of Order on Returning Customers (4k avg order size) are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does Get of Order on New Customers, 0. of Order on Returning Customers (4k avg order size) release new discounts?",
-        "answer": "Get of Order on New Customers, 0. of Order on Returning Customers (4k avg order size) frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a Get of Order on New Customers, 0. of Order on Returning Customers (4k avg order size) promo code?",
-        "answer": "Get of Order on New Customers, 0. of Order on Returning Customers (4k avg order size) frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on Get of Order on New Customers, 0. of Order on Returning Customers (4k avg order size) and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified Get of Order on New Customers, 0. of Order on Returning Customers (4k avg order size) promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
     "slug": "pandahall",
     "name": "PandaHall",
     "category": "Fashion & Apparel",
@@ -4752,78 +4572,6 @@ export const STORES_DATA: Store[] = [
       "Select your desired items on eharmony and proceed to checkout.",
       "Review your cart summary and locate the promo code or discount voucher box.",
       "Enter the verified eharmony promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "pricerunner",
-    "name": "PriceRunner",
-    "category": "E-Commerce & Wholesale",
-    "logoText": "PRICERUNNER",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for PriceRunner.",
-    "fullDesc": "PriceRunner is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for PriceRunner online shoppers.",
-    "websiteUrl": "https://pricerunner.com",
-    "cleanDomain": "pricerunner.com",
-    "primaryAffiliateUrl": "https://www.dpbolvw.net/click-101907236-11785328-1444327682000",
-    "howToApply": [
-      "Select your desired items on PriceRunner and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are PriceRunner coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for PriceRunner are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does PriceRunner release new discounts?",
-        "answer": "PriceRunner frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a PriceRunner promo code?",
-        "answer": "PriceRunner frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on PriceRunner and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified PriceRunner promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "pricerunner-item",
-    "name": "PriceRunner Item",
-    "category": "E-Commerce & Wholesale",
-    "logoText": "PRICERUNNERI",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for PriceRunner Item.",
-    "fullDesc": "PriceRunner Item is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for PriceRunner Item online shoppers.",
-    "websiteUrl": "https://pricerunner-item.com",
-    "cleanDomain": "pricerunner-item.com",
-    "primaryAffiliateUrl": "https://www.kqzyfj.com/click-101907236-15734489",
-    "howToApply": [
-      "Select your desired items on PriceRunner Item and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are PriceRunner Item coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for PriceRunner Item are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does PriceRunner Item release new discounts?",
-        "answer": "PriceRunner Item frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a PriceRunner Item promo code?",
-        "answer": "PriceRunner Item frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on PriceRunner Item and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified PriceRunner Item promo code from PromoRadar and click apply to see your final savings."
     ]
   },
   {
@@ -5797,7 +5545,7 @@ export const STORES_DATA: Store[] = [
     "fullDesc": "Vagamo US is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Vagamo US online shoppers.",
     "websiteUrl": "https://vagamo.com",
     "cleanDomain": "vagamo.com",
-    "primaryAffiliateUrl": "https://rthsu.com/g/0lyhuakd0efa9e3fd8786ac117ee14/",
+    "primaryAffiliateUrl": "https://vagamo.com/?utm_source=promoradar&utm_medium=affiliate",
     "howToApply": [
       "Select your desired items on Vagamo US and proceed to checkout.",
       "Locate the promotional voucher or coupon code field on the payment screen.",
@@ -6471,7 +6219,7 @@ export const STORES_DATA: Store[] = [
     "fullDesc": "MyHeritage DNA is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for MyHeritage DNA online shoppers.",
     "websiteUrl": "https://www.myheritage.com/",
     "cleanDomain": "myheritage.com",
-    "primaryAffiliateUrl": "https://naiawork.com/g/kmz7w822ucfa9e3fd878e403a0fd30/",
+    "primaryAffiliateUrl": "https://www.myheritage.com/?utm_source=promoradar&utm_medium=affiliate",
     "howToApply": [
       "Select your desired items on MyHeritage DNA and proceed to checkout.",
       "Locate the promotional voucher or coupon code field on the payment screen.",
@@ -8191,42 +7939,6 @@ export const STORES_DATA: Store[] = [
     ]
   },
   {
-    "slug": "latest-standard-5",
-    "name": "Latest",
-    "category": "E-Commerce & Wholesale",
-    "logoText": "LATESTSTANDA",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Latest Standard 5%.",
-    "fullDesc": "Latest Standard 5% is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Latest Standard 5% online shoppers.",
-    "websiteUrl": "https://latest-standard-5.com",
-    "cleanDomain": "latest-standard-5.com",
-    "primaryAffiliateUrl": "https://www.kqzyfj.com/click-101907236-15569259-1692114764000",
-    "howToApply": [
-      "Select your desired items on Latest and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Latest coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Latest are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does Latest release new discounts?",
-        "answer": "Latest frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a Latest promo code?",
-        "answer": "Latest frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on Latest and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified Latest promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
     "slug": "air-serbia",
     "name": "Air Serbia",
     "category": "Travel & Tours",
@@ -9613,33 +9325,6 @@ export const STORES_DATA: Store[] = [
     ]
   },
   {
-    "slug": "3-commision-30d-referral",
-    "name": "3 % commision_30d referral",
-    "category": "E-Commerce & Wholesale",
-    "logoText": "3COMMISION30",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for 3 % commision_30d referral.",
-    "fullDesc": "3 % commision_30d referral is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for 3 % commision_30d referral online shoppers.",
-    "websiteUrl": "https://3-commision-30d-referral.com",
-    "cleanDomain": "3-commision-30d-referral.com",
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-15737131-1711057828000",
-    "howToApply": [
-      "Select your desired items on 3 % commision_30d referral and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are 3 % commision_30d referral coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for 3 % commision_30d referral are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "Can I get free shipping with a 3 % commision_30d referral promo code?",
-        "answer": "3 % commision_30d referral frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ]
-  },
-  {
     "slug": "yuplay",
     "name": "YUPLAY",
     "category": "E-Commerce & Wholesale",
@@ -9770,32 +9455,6 @@ export const STORES_DATA: Store[] = [
     ],
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=63766&id=3148787",
     "cleanDomain": "millionkm.com"
-  },
-  {
-    "slug": "asseia",
-    "name": "asseia",
-    "category": "Fashion & Apparel",
-    "logoText": "ASSEIA",
-    "shortDesc": "Official asseia verified promotions, seasonal discounts, and instant online savings across Clothing.",
-    "fullDesc": "asseia is a recognized leader in Clothing, delivering premium quality products and dedicated customer support across United States of America. Customers benefit from dependable delivery, transparent pricing, and exclusive seasonal voucher discounts.",
-    "websiteUrl": "https://www.asseia.com/",
-    "howToApply": [
-      "Select the active asseia promotional deal or discount voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate the verified partner promotion.",
-      "Paste the discount code at checkout on asseia to secure your savings instantly."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem my asseia discount voucher?",
-        "answer": "Click through our verified link to unlock the promotional offer automatically, then enter any provided code during checkout."
-      },
-      {
-        "question": "Are these asseia deals verified?",
-        "answer": "Yes, all coupon codes and promotional sales are validated daily directly through the official partner network."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=81517&id=3148787",
-    "cleanDomain": "asseia.com"
   },
   {
     "slug": "capri-watch",
@@ -15440,32 +15099,6 @@ export const STORES_DATA: Store[] = [
     "cleanDomain": "cieluxe.com"
   },
   {
-    "slug": "id-swiss-botanicals-usa",
-    "name": "ID Swiss Botanicals USA",
-    "category": "Beauty & Fragrances",
-    "logoText": "ID SWISS BOTAN",
-    "shortDesc": "Official ID Swiss Botanicals USA verified promotions, seasonal discounts, and instant online savings across Health & Beauty.",
-    "fullDesc": "ID Swiss Botanicals USA is a recognized provider in Health & Beauty, delivering premium quality products and dedicated customer support across United States of America. Customers benefit from dependable delivery, transparent pricing, and exclusive seasonal voucher discounts.",
-    "websiteUrl": "https://idswissbotanicalsusa.com",
-    "howToApply": [
-      "Select the active ID Swiss Botanicals USA promotional deal or discount voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate the verified partner promotion.",
-      "Paste the discount code at checkout on ID Swiss Botanicals USA to secure your savings instantly."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem my ID Swiss Botanicals USA discount voucher?",
-        "answer": "Click through our verified link to unlock the promotional offer automatically, then enter any provided code during checkout."
-      },
-      {
-        "question": "Are these ID Swiss Botanicals USA deals verified?",
-        "answer": "Yes, all coupon codes and promotional sales are validated daily directly through the official partner network."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=57589&id=3148787",
-    "cleanDomain": "idswissbotanicalsusa.com"
-  },
-  {
     "slug": "farmhouse-fresh",
     "name": "FarmHouse Fresh",
     "category": "Beauty & Fragrances",
@@ -20256,7 +19889,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7892263?url=https%3A%2F%2Fkaerworld.com%2F"
+    "primaryAffiliateUrl": "https://kaerworld.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "mova",
@@ -20281,7 +19914,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7906138?url=https%3A%2F%2Fus.mova.tech"
+    "primaryAffiliateUrl": "https://us.mova.tech/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "x-sense",
@@ -20306,7 +19939,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7286313?url=https%3A%2F%2Fwww.x-sense.com"
+    "primaryAffiliateUrl": "https://www.x-sense.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "suntransfers-com",
@@ -20331,7 +19964,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-4727627?url=https%3A%2F%2Fwww.suntransfers.com%2F"
+    "primaryAffiliateUrl": "https://www.suntransfers.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "twopages",
@@ -20356,7 +19989,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7835575?url=https%3A%2F%2Ftwopagescurtains.com%2F"
+    "primaryAffiliateUrl": "https://twopagescurtains.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "ereleases-press-release-distribution",
@@ -20381,7 +20014,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-3131357?url=http%3A%2F%2Fwww.ereleases.com"
+    "primaryAffiliateUrl": "http://www.ereleases.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "peoplefinders",
@@ -20406,7 +20039,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-2268827?url=https%3A%2F%2Fwww.peoplefinders.com"
+    "primaryAffiliateUrl": "https://www.peoplefinders.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "vip-cars-global",
@@ -20481,7 +20114,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-2387410?url=http%3A%2F%2Fcarmellimo.com%2FAffApp%2FJob_FromTo.jsp%3FaffLink%3DCJ"
+    "primaryAffiliateUrl": "http://carmellimo.com/AffApp/Job_FromTo.jsp?affLink=CJ&utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "aurzen",
@@ -20506,7 +20139,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7895424?url=https%3A%2F%2Faurzen.com%2F"
+    "primaryAffiliateUrl": "https://aurzen.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "nilight-led-light",
@@ -20531,7 +20164,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7897821?url=https%3A%2F%2Fwww.nilight.com"
+    "primaryAffiliateUrl": "https://www.nilight.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "diecast",
@@ -20556,7 +20189,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-2357926?url=http%3A%2F%2Fwww.diecastmodelswholesale.com"
+    "primaryAffiliateUrl": "http://www.diecastmodelswholesale.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "the-tight-spot",
@@ -20581,7 +20214,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-3926812?url=http%3A%2F%2Fthetightspot.com%2F"
+    "primaryAffiliateUrl": "http://thetightspot.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "otos-hr",
@@ -20606,7 +20239,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-6197951?url=https%3A%2F%2Fotos.hr%2F"
+    "primaryAffiliateUrl": "https://otos.hr/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "partnerboost-amazon-marketplace",
@@ -20656,7 +20289,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-3266946?url=https%3A%2F%2Fwww.kaspersky.ca%2F"
+    "primaryAffiliateUrl": "https://www.kaspersky.ca/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "o-o-software",
@@ -20731,7 +20364,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7746047?url=https%3A%2F%2Fwww.amazon.com%2Fstores%2FLightupeveryconer%2Fpage%2FC4776285-41B7-4406-A7A4-8968540AE4DE"
+    "primaryAffiliateUrl": "https://www.amazon.com/stores/Lightupeveryconer/page/C4776285-41B7-4406-A7A4-8968540AE4DE?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "answear-si",
@@ -20756,7 +20389,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-6174607?url=https%3A%2F%2Fanswear.si%2F"
+    "primaryAffiliateUrl": "https://answear.si/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "gabiona-eu",
@@ -20781,7 +20414,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7892856?url=https%3A%2F%2Fwww.gabiona.de"
+    "primaryAffiliateUrl": "https://www.gabiona.de/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "restoro",
@@ -20806,7 +20439,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-5272663?url=https%3A%2F%2Fwww.restoro.com%2F"
+    "primaryAffiliateUrl": "https://www.restoro.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "stdcheck-com",
@@ -20856,7 +20489,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7863791?url=http%3A%2F%2Ferommy.com"
+    "primaryAffiliateUrl": "http://erommy.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "carla-car-rental",
@@ -20881,7 +20514,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7466061?url=https%3A%2F%2Frentcarla.com"
+    "primaryAffiliateUrl": "https://rentcarla.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "smartcredit",
@@ -20931,7 +20564,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-1875857?url=http%3A%2F%2Fwww.trampolinepartsandsupply.com"
+    "primaryAffiliateUrl": "http://www.trampolinepartsandsupply.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "click-grow",
@@ -20956,7 +20589,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-4297609?url=http%3A%2F%2Fwww.clickandgrow.com%2F",
+    "primaryAffiliateUrl": "http://www.clickandgrow.com/?utm_source=promoradar&utm_medium=affiliate",
     "cleanDomain": "clickandgrow.com"
   },
   {
@@ -21008,7 +20641,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7552520?url=https%3A%2F%2Fwww.reallygoodstuff.com%2F"
+    "primaryAffiliateUrl": "https://www.reallygoodstuff.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "lawdepot",
@@ -21033,7 +20666,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-4544498?url=http%3A%2F%2Fwww.lawdepot.com"
+    "primaryAffiliateUrl": "http://www.lawdepot.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "dormeo-home-romania",
@@ -21058,7 +20691,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-5398189?url=https%3A%2F%2Fwww.dormeo.ro%2F"
+    "primaryAffiliateUrl": "https://www.dormeo.ro/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "switchbot",
@@ -21108,7 +20741,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-904674?url=http%3A%2F%2Fwww.perfumania.com"
+    "primaryAffiliateUrl": "http://www.perfumania.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "arangrant",
@@ -21133,7 +20766,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7226122?url=https%3A%2F%2Farangrant.com%2Fen-us%2F"
+    "primaryAffiliateUrl": "https://arangrant.com/en-us/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "klimakoncept-hr",
@@ -21158,7 +20791,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-6358049?url=https%3A%2F%2Fwww.klimakoncept.hr%2F"
+    "primaryAffiliateUrl": "https://www.klimakoncept.hr/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "surprice-caradise-car-rentals",
@@ -21208,7 +20841,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-1826017?url=https%3A%2F%2Fpower.tenergy.com%2F",
+    "primaryAffiliateUrl": "https://power.tenergy.com/?utm_source=promoradar&utm_medium=affiliate",
     "cleanDomain": "tenergy.com"
   },
   {
@@ -21260,7 +20893,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7287203?url=https%3A%2F%2Fwww.fragranceshop.com%2F"
+    "primaryAffiliateUrl": "https://www.fragranceshop.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "zinio",
@@ -21285,7 +20918,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7483525?url=https%3A%2F%2Fwww.zinio.com%2F"
+    "primaryAffiliateUrl": "https://www.zinio.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "ecosmetics-com",
@@ -21310,7 +20943,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-5384937?url=https%3A%2F%2Fwww.ecosmetics.com"
+    "primaryAffiliateUrl": "https://www.ecosmetics.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "stylevana-affiliate-program",
@@ -21335,7 +20968,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7819130?url=https%3A%2F%2Fwww.stylevana.com"
+    "primaryAffiliateUrl": "https://www.stylevana.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "peekaboo-early-gender-dna-test-empowerdx-spermcheck-test",
@@ -21360,7 +20993,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-6031771?url=https%3A%2F%2Fempowerdxlab.com"
+    "primaryAffiliateUrl": "https://empowerdxlab.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "justflowers-com",
@@ -21385,7 +21018,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-729207?url=http%3A%2F%2Fwww.JustFlowers.com%2Faffiliates"
+    "primaryAffiliateUrl": "http://www.justflowers.com/affiliates?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "heivy",
@@ -21410,7 +21043,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-6009556?url=https%3A%2F%2Fheivy.com"
+    "primaryAffiliateUrl": "https://heivy.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "biba",
@@ -21836,7 +21469,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are validated daily directly through the official partner network."
       }
     ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=124866&id=3148787"
+    "primaryAffiliateUrl": "https://www.economybookings.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "economy-bookings-ca",
@@ -21861,7 +21494,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are validated daily directly through the official partner network."
       }
     ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=124868&id=3148787"
+    "primaryAffiliateUrl": "https://www.economybookings.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "eydology",
@@ -23076,33 +22709,6 @@ export const STORES_DATA: Store[] = [
     ]
   },
   {
-    "slug": "naga",
-    "name": "Naga",
-    "category": "E-Commerce & Wholesale",
-    "logoText": "NAGA",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Naga.",
-    "fullDesc": "Naga is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Naga online shoppers.",
-    "websiteUrl": "https://naga.com",
-    "cleanDomain": "naga.com",
-    "primaryAffiliateUrl": "https://cafxq.com/g/xeokmvvyj1fa9e3fd87895dffe8bc5/",
-    "howToApply": [
-      "Select your desired items on Naga and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Naga coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Naga are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "Can I get free shipping with a Naga promo code?",
-        "answer": "Naga frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ]
-  },
-  {
     "slug": "enlisted-cpp",
     "name": "Enlisted",
     "category": "E-Commerce & Wholesale",
@@ -23314,7 +22920,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-4727627?url=https%3A%2F%2Fwww.suntransfers.com%2F"
+    "primaryAffiliateUrl": "https://www.suntransfers.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "bluetti",
@@ -23339,7 +22945,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-6191107?url=https%3A%2F%2Fwww.bluettipower.com"
+    "primaryAffiliateUrl": "https://www.bluettipower.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "carmellimo",
@@ -23364,7 +22970,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-2387410?url=http%3A%2F%2Fcarmellimo.com%2FAffApp%2FJob_FromTo.jsp%3FaffLink%3DCJ"
+    "primaryAffiliateUrl": "http://carmellimo.com/AffApp/Job_FromTo.jsp?affLink=CJ&utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "oando-software",
@@ -23414,7 +23020,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-8004940?url=https%3A%2F%2Ffufugaga.com%2F"
+    "primaryAffiliateUrl": "https://fufugaga.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "oyo",
@@ -23439,7 +23045,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7695687?url=http%3A%2F%2Fwww.oyorooms.com%2Fgb",
+    "primaryAffiliateUrl": "http://www.oyorooms.com/gb?utm_source=promoradar&utm_medium=affiliate",
     "cleanDomain": "oyorooms.com"
   },
   {
@@ -23490,7 +23096,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-4297609?url=http%3A%2F%2Fwww.clickandgrow.com%2F",
+    "primaryAffiliateUrl": "http://www.clickandgrow.com/?utm_source=promoradar&utm_medium=affiliate",
     "cleanDomain": "clickandgrow.com"
   },
   {
@@ -23516,7 +23122,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-904674?url=http%3A%2F%2Fwww.perfumania.com"
+    "primaryAffiliateUrl": "http://www.perfumania.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "surprice-and-caradise-car-rentals",
@@ -23566,7 +23172,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-5384937?url=https%3A%2F%2Fwww.ecosmetics.com"
+    "primaryAffiliateUrl": "https://www.ecosmetics.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "justflowers",
@@ -23591,7 +23197,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-729207?url=http%3A%2F%2Fwww.JustFlowers.com%2Faffiliates"
+    "primaryAffiliateUrl": "http://www.justflowers.com/affiliates?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "hidemy-name",
@@ -23616,7 +23222,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-5887918?url=https%3A%2F%2Fhide.mn"
+    "primaryAffiliateUrl": "https://hide.mn/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "ilks-eu",
@@ -23641,7 +23247,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-5987355?url=https%3A%2F%2Filks.eu%2F"
+    "primaryAffiliateUrl": "https://ilks.eu/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "omneky",
@@ -23666,7 +23272,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7943215?url=https%3A%2F%2Fwww.omneky.com%2F"
+    "primaryAffiliateUrl": "https://www.omneky.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "weekend-in-italy",
@@ -23717,7 +23323,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7221134?url=https%3A%2F%2Fwww.netart.com%2F"
+    "primaryAffiliateUrl": "https://www.netart.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "bathmate",
@@ -23742,7 +23348,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-6146589?url=https%3A%2F%2Fbathmatedirect.com%2F"
+    "primaryAffiliateUrl": "https://bathmatedirect.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "kinship",
@@ -23817,7 +23423,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7438712?url=https%3A%2F%2Finfimobile.com"
+    "primaryAffiliateUrl": "https://infimobile.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "contabo-com",
@@ -23842,7 +23448,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-4639721?url=https%3A%2F%2Fcontabo.com%2F"
+    "primaryAffiliateUrl": "https://contabo.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "fanttik",
@@ -23867,7 +23473,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7423961?url=https%3A%2F%2Ffanttik.com%2F"
+    "primaryAffiliateUrl": "https://fanttik.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "motel6",
@@ -23892,7 +23498,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7624468?url=https%3A%2F%2Fwww.motel6.com%2F"
+    "primaryAffiliateUrl": "https://www.motel6.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "rse-isee-hair-bgmgirl-and-wigfever",
@@ -23917,7 +23523,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7721121?url=http%3A%2F%2Fwww.iseehair.com"
+    "primaryAffiliateUrl": "http://www.iseehair.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "instant-funding",
@@ -23942,7 +23548,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7582450?url=https%3A%2F%2Finstantfunding.io%2F"
+    "primaryAffiliateUrl": "https://instantfunding.io/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "groundluxe",
@@ -23967,7 +23573,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7681501?url=https%3A%2F%2Fgroundluxe.com%2F",
+    "primaryAffiliateUrl": "https://groundluxe.com/?utm_source=promoradar&utm_medium=affiliate",
     "cleanDomain": "groundluxe.com"
   },
   {
@@ -24019,7 +23625,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-6248437?url=https%3A%2F%2Fwww.travelup.com"
+    "primaryAffiliateUrl": "https://www.travelup.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "bc-babycare",
@@ -24044,7 +23650,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7582444?url=https%3A%2F%2Fwww.bcbabycare.com%2F",
+    "primaryAffiliateUrl": "https://www.bcbabycare.com/?utm_source=promoradar&utm_medium=affiliate",
     "cleanDomain": "shopbabycare.com"
   },
   {
@@ -24070,7 +23676,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-3468748?url=http%3A%2F%2Fsilvergoldbull.com"
+    "primaryAffiliateUrl": "http://silvergoldbull.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "ovago",
@@ -24095,7 +23701,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-6880275?url=https%3A%2F%2Fovago.com%2F"
+    "primaryAffiliateUrl": "https://ovago.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "topizbor-ba",
@@ -24120,7 +23726,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-6246658?url=https%3A%2F%2Ftopizbor.ba%2F"
+    "primaryAffiliateUrl": "https://topizbor.ba/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "ehome-hr-si",
@@ -24145,7 +23751,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-6860988?url=https%3A%2F%2Fehome.hr%2F"
+    "primaryAffiliateUrl": "https://ehome.hr/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "expondo-gmbh",
@@ -24170,7 +23776,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-5320945?url=https%3A%2F%2Fwww.expondo.co.uk%2F"
+    "primaryAffiliateUrl": "https://www.expondo.co.uk/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "hugyourlife-europe",
@@ -24195,7 +23801,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-6480914?url=https%3A%2F%2Fhugyourlife.hr%2F"
+    "primaryAffiliateUrl": "https://hugyourlife.hr/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "gameseal",
@@ -24220,7 +23826,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7571703?url=https%3A%2F%2Fgameseal.com"
+    "primaryAffiliateUrl": "https://gameseal.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "accorplus",
@@ -24245,7 +23851,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-6884817?url=https%3A%2F%2Fwww.accorplus.com%2F"
+    "primaryAffiliateUrl": "https://www.accorplus.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "world-of-tanks",
@@ -24270,7 +23876,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-6739875?url=http%3A%2F%2Fwww.wargaming.net"
+    "primaryAffiliateUrl": "http://www.wargaming.net/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "herbspro",
@@ -24295,7 +23901,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-2750761?url=https%3A%2F%2Fwww.herbspro.com%2F"
+    "primaryAffiliateUrl": "https://www.herbspro.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "dream-pairs-bruno-marc-nortiv-8-and-allswift-shoes",
@@ -24320,7 +23926,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-6258731?url=https%3A%2F%2Fdreampairs.com"
+    "primaryAffiliateUrl": "https://dreampairs.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "trinity-road-websites",
@@ -24345,7 +23951,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-2871603?url=http%3A%2F%2Fwww.TrinityRoad.com"
+    "primaryAffiliateUrl": "http://www.trinityroad.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "mikronis-hr",
@@ -24370,7 +23976,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-6157834?url=https%3A%2F%2Fwww.mikronis.hr%2F"
+    "primaryAffiliateUrl": "https://www.mikronis.hr/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "greatergood",
@@ -24395,7 +24001,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-4046728?url=https%3A%2F%2Fgreatergood.com%2Fpages%2Fshop"
+    "primaryAffiliateUrl": "https://greatergood.com/pages/shop?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "sharaf-dg-mena",
@@ -24420,7 +24026,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7734375?url=http%3A%2F%2Fuae.sharafdg.com"
+    "primaryAffiliateUrl": "http://uae.sharafdg.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "xplora",
@@ -24445,7 +24051,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-6756445?url=https%3A%2F%2Fshop.myxplora.com%2F",
+    "primaryAffiliateUrl": "https://shop.myxplora.com/?utm_source=promoradar&utm_medium=affiliate",
     "cleanDomain": "myxplora.com"
   },
   {
@@ -24471,7 +24077,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-2709631?url=http%3A%2F%2Fwww.sky-tours.com"
+    "primaryAffiliateUrl": "http://www.sky-tours.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "horow-na",
@@ -24496,7 +24102,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-8041662?url=https%3A%2F%2Fwww.horow.com"
+    "primaryAffiliateUrl": "https://www.horow.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "vcm-samsungglobal",
@@ -24521,7 +24127,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-3482950?url=http%3A%2F%2Fwww.samsungandroid.com"
+    "primaryAffiliateUrl": "http://www.samsungandroid.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "topoak-overland",
@@ -24546,7 +24152,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-8048365?url=https%3A%2F%2Ftopoakoverland.com%2F"
+    "primaryAffiliateUrl": "https://topoakoverland.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "chow-sang-sang",
@@ -24571,7 +24177,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-6536042?url=https%3A%2F%2Fwww.chowsangsang.com%2Fen%2Fhome"
+    "primaryAffiliateUrl": "https://www.chowsangsang.com/en/home?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "braceability",
@@ -24621,7 +24227,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-3519202?url=http%3A%2F%2Fwww.intego.com%2F"
+    "primaryAffiliateUrl": "http://www.intego.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "kaspersky-apac",
@@ -24646,7 +24252,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-6162463?url=http%3A%2F%2Fwww.kaspersky.com"
+    "primaryAffiliateUrl": "http://www.kaspersky.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "treat-my-uti",
@@ -24671,7 +24277,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7035805?url=https%3A%2F%2Fwww.treatmyuti.com%2F"
+    "primaryAffiliateUrl": "https://www.treatmyuti.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "lofree",
@@ -24696,7 +24302,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-8071147?url=https%3A%2F%2Fwww.lofree.co%2F"
+    "primaryAffiliateUrl": "https://www.lofree.co/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "ksp-performance",
@@ -24721,7 +24327,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7686542?url=https%3A%2F%2Fwww.kspmotor.com",
+    "primaryAffiliateUrl": "https://www.kspmotor.com/?utm_source=promoradar&utm_medium=affiliate",
     "cleanDomain": "kspperformance.com"
   },
   {
@@ -24747,7 +24353,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-6892836?url=https%3A%2F%2Fskinners.cz%2F"
+    "primaryAffiliateUrl": "https://skinners.cz/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "jeulia-jewelry",
@@ -24772,7 +24378,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-4675103?url=https%3A%2F%2Fwww.jeulia.com%2F"
+    "primaryAffiliateUrl": "https://www.jeulia.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "bannerbuzz-canada",
@@ -24797,7 +24403,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7687303?url=https%3A%2F%2Fwww.bannerbuzz.ca%2F"
+    "primaryAffiliateUrl": "https://www.bannerbuzz.ca/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "thermana-europe",
@@ -24872,7 +24478,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-6896222?url=https%3A%2F%2Fupdf.com"
+    "primaryAffiliateUrl": "https://updf.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "telemach-hr",
@@ -24897,7 +24503,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7428989?url=https%3A%2F%2Ftelemach.hr%2F"
+    "primaryAffiliateUrl": "https://telemach.hr/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "oedro",
@@ -24922,7 +24528,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7455332?url=https%3A%2F%2Fwww.oedro.com%2F"
+    "primaryAffiliateUrl": "https://www.oedro.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "zchocolat",
@@ -25023,7 +24629,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7341377?url=https%3A%2F%2Fwww.zepter.cz%2F"
+    "primaryAffiliateUrl": "https://www.zepter.cz/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "mr-key-shop",
@@ -25073,7 +24679,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-6917385?url=https%3A%2F%2Favidlove.com%2F"
+    "primaryAffiliateUrl": "https://avidlove.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "flowerdelivery",
@@ -25098,7 +24704,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-1407656?url=http%3A%2F%2Fflowerdelivery.com%2Faffiliates",
+    "primaryAffiliateUrl": "http://flowerdelivery.com/affiliates?utm_source=promoradar&utm_medium=affiliate",
     "cleanDomain": "flowerdelivery.com"
   },
   {
@@ -25124,7 +24730,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-5846384?url=http%3A%2F%2Fwww.waproduction.com"
+    "primaryAffiliateUrl": "http://www.waproduction.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "minitool",
@@ -25149,7 +24755,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-6431077?url=http%3A%2F%2Fwww.minitool.com"
+    "primaryAffiliateUrl": "http://www.minitool.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "megabon-europe",
@@ -25174,7 +24780,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-6952340?url=https%3A%2F%2Fwww.megabon.eu"
+    "primaryAffiliateUrl": "https://www.megabon.eu/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "answear-hr",
@@ -25199,7 +24805,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-6174605?url=https%3A%2F%2Fanswear.hr%2F"
+    "primaryAffiliateUrl": "https://answear.hr/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "jalbum",
@@ -25224,7 +24830,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-3587693?url=http%3A%2F%2Fwww.jalbum.net"
+    "primaryAffiliateUrl": "http://www.jalbum.net/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "lalal-ai",
@@ -25274,7 +24880,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-6209159?url=https%3A%2F%2Fwww.kaspersky.com.au%2F"
+    "primaryAffiliateUrl": "https://www.kaspersky.com.au/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "roxio-digital-media-software-for-both-pc-and-mac",
@@ -25299,7 +24905,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-1440856?url=http%3A%2F%2Fwww.roxio.com"
+    "primaryAffiliateUrl": "http://www.roxio.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "netart-australia",
@@ -25324,7 +24930,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-6819223?url=https%3A%2F%2Fwww.netart.com%2Fau"
+    "primaryAffiliateUrl": "https://www.netart.com/au?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "la-casa-de-las-carcasas-es",
@@ -25349,7 +24955,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-6310116?url=https%3A%2F%2Flacasadelascarcasas.es%2F"
+    "primaryAffiliateUrl": "https://lacasadelascarcasas.es/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "tiktok-shop-us-marketplaces",
@@ -25374,7 +24980,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7563286?url=https%3A%2F%2Fwww.tiktok.com%2Fshop"
+    "primaryAffiliateUrl": "https://www.tiktok.com/shop?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "doba",
@@ -25399,7 +25005,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-7872239?url=https%3A%2F%2Fwww.doba.com"
+    "primaryAffiliateUrl": "https://www.doba.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "netart-europe",
@@ -25424,7 +25030,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-6805276?url=https%3A%2F%2Fwww.netart.com"
+    "primaryAffiliateUrl": "https://www.netart.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "netart-us-ca",
@@ -25449,7 +25055,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
       }
     ],
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-6541146?url=https%3A%2F%2Fwww.netart.com%2Fus"
+    "primaryAffiliateUrl": "https://www.netart.com/us?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "wesmile",
@@ -28213,31 +27819,6 @@ export const STORES_DATA: Store[] = [
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=129011&id=3148787"
   },
   {
-    "slug": "edreams-es-influencer",
-    "name": "eDreams ES (influencer)",
-    "category": "Travel & Tours",
-    "logoText": "EDREAMS ES (IN",
-    "shortDesc": "Official eDreams ES (influencer) verified promotions, seasonal markdowns, and instant discount vouchers across Travel Agencies.",
-    "fullDesc": "eDreams ES (influencer) is a recognized leader in Travel Agencies, delivering dependable quality, responsive customer service, and verified online value for customers in Spain. PromoRadar tracks and validates daily promotional offers for eDreams ES (influencer).",
-    "websiteUrl": "https://www.edreams.es/wmp/creators/",
-    "howToApply": [
-      "Select an active eDreams ES (influencer) deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on eDreams ES (influencer) with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at eDreams ES (influencer)?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are eDreams ES (influencer) discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=129087&id=3148787"
-  },
-  {
     "slug": "nutracheck",
     "name": "NutraCheck",
     "category": "Beauty & Fragrances",
@@ -29736,31 +29317,6 @@ export const STORES_DATA: Store[] = [
       }
     ],
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=1006&id=3148787"
-  },
-  {
-    "slug": "warner-leisure-hotels",
-    "name": "Warner Leisure Hotels",
-    "category": "Travel & Tours",
-    "logoText": "WARNER LEISURE",
-    "shortDesc": "Official Warner Leisure Hotels verified promotions, seasonal markdowns, and instant discount vouchers across Hotels & Accommodation.",
-    "fullDesc": "Warner Leisure Hotels is a recognized leader in Hotels & Accommodation, delivering dependable quality, responsive customer service, and verified online value for customers in United Kingdom. PromoRadar tracks and validates daily promotional offers for Warner Leisure Hotels.",
-    "websiteUrl": "https://www.warnerleisurehotels.co.uk",
-    "howToApply": [
-      "Select an active Warner Leisure Hotels deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on Warner Leisure Hotels with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at Warner Leisure Hotels?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are Warner Leisure Hotels discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=1015&id=3148787"
   },
   {
     "slug": "burton",
@@ -32739,31 +32295,6 @@ export const STORES_DATA: Store[] = [
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=6804&id=3148787"
   },
   {
-    "slug": "alioune-demo",
-    "name": "Alioune - Demo",
-    "category": "E-Commerce & Wholesale",
-    "logoText": "ALIOUNE - DEMO",
-    "shortDesc": "Official Alioune - Demo verified promotions, seasonal markdowns, and instant discount vouchers across Tickets.",
-    "fullDesc": "Alioune - Demo is a recognized leader in Tickets, delivering dependable quality, responsive customer service, and verified online value for customers in France. PromoRadar tracks and validates daily promotional offers for Alioune - Demo.",
-    "websiteUrl": "https://www.spacenk.com/nl/home",
-    "howToApply": [
-      "Select an active Alioune - Demo deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on Alioune - Demo with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at Alioune - Demo?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are Alioune - Demo discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=6881&id=3148787"
-  },
-  {
     "slug": "sephora",
     "name": "Sephora",
     "category": "Beauty & Fragrances",
@@ -32986,7 +32517,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
       }
     ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=7223&id=3148787"
+    "primaryAffiliateUrl": "https://www.ltur.com/fr/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "benefit-cosmetics",
@@ -33487,31 +33018,6 @@ export const STORES_DATA: Store[] = [
       }
     ],
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=7816&id=3148787"
-  },
-  {
-    "slug": "superboleter-a",
-    "name": "SuperBoletería",
-    "category": "E-Commerce & Wholesale",
-    "logoText": "SUPERBOLETERÍA",
-    "shortDesc": "Official SuperBoletería verified promotions, seasonal markdowns, and instant discount vouchers across Tickets.",
-    "fullDesc": "SuperBoletería is a recognized leader in Tickets, delivering dependable quality, responsive customer service, and verified online value for customers in United States of America. PromoRadar tracks and validates daily promotional offers for SuperBoletería.",
-    "websiteUrl": "https://www.superboleteria.com/inicio.aspx",
-    "howToApply": [
-      "Select an active SuperBoletería deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on SuperBoletería with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at SuperBoletería?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are SuperBoletería discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=7823&id=3148787"
   },
   {
     "slug": "the-body-shop",
@@ -41394,31 +40900,6 @@ export const STORES_DATA: Store[] = [
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=16928&id=3148787"
   },
   {
-    "slug": "reolink",
-    "name": "reolink",
-    "category": "Home & Lifestyle",
-    "logoText": "REOLINK",
-    "shortDesc": "Official reolink verified promotions, seasonal markdowns, and instant discount vouchers across Home & Garden.",
-    "fullDesc": "reolink is a recognized leader in Home & Garden, delivering dependable quality, responsive customer service, and verified online value for customers in Germany. PromoRadar tracks and validates daily promotional offers for reolink.",
-    "websiteUrl": "https://reolink.com/de/",
-    "howToApply": [
-      "Select an active reolink deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on reolink with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at reolink?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are reolink discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=16932&id=3148787"
-  },
-  {
     "slug": "my-schoko-world",
     "name": "my-schoko-world",
     "category": "E-Commerce & Wholesale",
@@ -42592,31 +42073,6 @@ export const STORES_DATA: Store[] = [
       }
     ],
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=18582&id=3148787"
-  },
-  {
-    "slug": "dorothy-perkins-uk-lead-generation",
-    "name": "Dorothy Perkins UK (Lead Generation)",
-    "category": "E-Commerce & Wholesale",
-    "logoText": "DOROTHY PERKIN",
-    "shortDesc": "Official Dorothy Perkins UK (Lead Generation) verified promotions, seasonal markdowns, and instant discount vouchers across General.",
-    "fullDesc": "Dorothy Perkins UK (Lead Generation) is a recognized leader in General, delivering dependable quality, responsive customer service, and verified online value for customers in United Kingdom. PromoRadar tracks and validates daily promotional offers for Dorothy Perkins UK (Lead Generation).",
-    "websiteUrl": "https://www.dorothyperkins.com/en/dpuk/category/affiliate-newsletter-sign-up-8867376/home?TS=1559894255879",
-    "howToApply": [
-      "Select an active Dorothy Perkins UK (Lead Generation) deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on Dorothy Perkins UK (Lead Generation) with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at Dorothy Perkins UK (Lead Generation)?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are Dorothy Perkins UK (Lead Generation) discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=18585&id=3148787"
   },
   {
     "slug": "achat-hotels",
@@ -45842,31 +45298,6 @@ export const STORES_DATA: Store[] = [
       }
     ],
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=21427&id=3148787"
-  },
-  {
-    "slug": "beautylove-de-insolvent",
-    "name": "beautylove DE - insolvent",
-    "category": "Beauty & Fragrances",
-    "logoText": "BEAUTYLOVE DE ",
-    "shortDesc": "Official beautylove DE - insolvent verified promotions, seasonal markdowns, and instant discount vouchers across Health & Beauty.",
-    "fullDesc": "beautylove DE - insolvent is a recognized leader in Health & Beauty, delivering dependable quality, responsive customer service, and verified online value for customers in Germany. PromoRadar tracks and validates daily promotional offers for beautylove DE - insolvent.",
-    "websiteUrl": "https://beautylove.de/",
-    "howToApply": [
-      "Select an active beautylove DE - insolvent deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on beautylove DE - insolvent with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at beautylove DE - insolvent?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are beautylove DE - insolvent discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=21443&id=3148787"
   },
   {
     "slug": "backjoy-europe-nl",
@@ -50744,31 +50175,6 @@ export const STORES_DATA: Store[] = [
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=25957&id=3148787"
   },
   {
-    "slug": "russell-hobbs",
-    "name": "Russell Hobbs",
-    "category": "E-Commerce & Wholesale",
-    "logoText": "RUSSELL HOBBS",
-    "shortDesc": "Official Russell Hobbs verified promotions, seasonal markdowns, and instant discount vouchers across White Goods.",
-    "fullDesc": "Russell Hobbs is a recognized leader in White Goods, delivering dependable quality, responsive customer service, and verified online value for customers in United Kingdom. PromoRadar tracks and validates daily promotional offers for Russell Hobbs.",
-    "websiteUrl": "https://mda.russellhobbs.com/",
-    "howToApply": [
-      "Select an active Russell Hobbs deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on Russell Hobbs with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at Russell Hobbs?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are Russell Hobbs discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=26015&id=3148787"
-  },
-  {
     "slug": "fielmann",
     "name": "Fielmann",
     "category": "Beauty & Fragrances",
@@ -50792,31 +50198,6 @@ export const STORES_DATA: Store[] = [
       }
     ],
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=26061&id=3148787"
-  },
-  {
-    "slug": "montale-parfums-us",
-    "name": "Montale Parfums (US)",
-    "category": "Beauty & Fragrances",
-    "logoText": "MONTALE PARFUM",
-    "shortDesc": "Official Montale Parfums (US) verified promotions, seasonal markdowns, and instant discount vouchers across Health & Beauty.",
-    "fullDesc": "Montale Parfums (US) is a recognized leader in Health & Beauty, delivering dependable quality, responsive customer service, and verified online value for customers in United States of America. PromoRadar tracks and validates daily promotional offers for Montale Parfums (US).",
-    "websiteUrl": "https://montaleparfums.com/us/en/",
-    "howToApply": [
-      "Select an active Montale Parfums (US) deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on Montale Parfums (US) with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at Montale Parfums (US)?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are Montale Parfums (US) discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=26065&id=3148787"
   },
   {
     "slug": "cambridge-sleep-sciences-ltd",
@@ -51995,31 +51376,6 @@ export const STORES_DATA: Store[] = [
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=28393&id=3148787"
   },
   {
-    "slug": "supplement-guru",
-    "name": "Supplement Guru",
-    "category": "Beauty & Fragrances",
-    "logoText": "SUPPLEMENT GUR",
-    "shortDesc": "Official Supplement Guru verified promotions, seasonal markdowns, and instant discount vouchers across Health & Beauty.",
-    "fullDesc": "Supplement Guru is a recognized leader in Health & Beauty, delivering dependable quality, responsive customer service, and verified online value for customers in United Kingdom. PromoRadar tracks and validates daily promotional offers for Supplement Guru.",
-    "websiteUrl": "https://www.supplementguru.co.uk/",
-    "howToApply": [
-      "Select an active Supplement Guru deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on Supplement Guru with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at Supplement Guru?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are Supplement Guru discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=28423&id=3148787"
-  },
-  {
     "slug": "zumnorde",
     "name": "Zumnorde",
     "category": "Fashion & Apparel",
@@ -53093,31 +52449,6 @@ export const STORES_DATA: Store[] = [
       }
     ],
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=29871&id=3148787"
-  },
-  {
-    "slug": "ostar-grupo-hotelero-us",
-    "name": "Ostar Grupo Hotelero (US)",
-    "category": "Travel & Tours",
-    "logoText": "OSTAR GRUPO HO",
-    "shortDesc": "Official Ostar Grupo Hotelero (US) verified promotions, seasonal markdowns, and instant discount vouchers across Hotels & Accommodation.",
-    "fullDesc": "Ostar Grupo Hotelero (US) is a recognized leader in Hotels & Accommodation, delivering dependable quality, responsive customer service, and verified online value for customers in United States of America. PromoRadar tracks and validates daily promotional offers for Ostar Grupo Hotelero (US).",
-    "websiteUrl": "https://www.ostar.com.mx/en/",
-    "howToApply": [
-      "Select an active Ostar Grupo Hotelero (US) deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on Ostar Grupo Hotelero (US) with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at Ostar Grupo Hotelero (US)?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are Ostar Grupo Hotelero (US) discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=29881&id=3148787"
   },
   {
     "slug": "lopesan-us",
@@ -58522,31 +57853,6 @@ export const STORES_DATA: Store[] = [
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=39234&id=3148787"
   },
   {
-    "slug": "elements-of-health-care",
-    "name": "Elements of Health Care",
-    "category": "Beauty & Fragrances",
-    "logoText": "ELEMENTS OF HE",
-    "shortDesc": "Official Elements of Health Care verified promotions, seasonal markdowns, and instant discount vouchers across Health & Beauty.",
-    "fullDesc": "Elements of Health Care is a recognized leader in Health & Beauty, delivering dependable quality, responsive customer service, and verified online value for customers in United States of America. PromoRadar tracks and validates daily promotional offers for Elements of Health Care.",
-    "websiteUrl": "https://l-arginine.com/lower-my-blood-pressure",
-    "howToApply": [
-      "Select an active Elements of Health Care deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on Elements of Health Care with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at Elements of Health Care?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are Elements of Health Care discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=39262&id=3148787"
-  },
-  {
     "slug": "organic-series-affiliate-program",
     "name": "Organic Series Affiliate Program",
     "category": "Beauty & Fragrances",
@@ -59945,31 +59251,6 @@ export const STORES_DATA: Store[] = [
       }
     ],
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=41374&id=3148787"
-  },
-  {
-    "slug": "hilma-running-shoes",
-    "name": "Hilma - Running Shoes",
-    "category": "Fashion & Apparel",
-    "logoText": "HILMA - RUNNIN",
-    "shortDesc": "Official Hilma - Running Shoes verified promotions, seasonal markdowns, and instant discount vouchers across Clothing.",
-    "fullDesc": "Hilma - Running Shoes is a recognized leader in Clothing, delivering dependable quality, responsive customer service, and verified online value for customers in United States of America. PromoRadar tracks and validates daily promotional offers for Hilma - Running Shoes.",
-    "websiteUrl": "https://join-hilma.com",
-    "howToApply": [
-      "Select an active Hilma - Running Shoes deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on Hilma - Running Shoes with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at Hilma - Running Shoes?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are Hilma - Running Shoes discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=41380&id=3148787"
   },
   {
     "slug": "madara",
@@ -65174,33 +64455,6 @@ export const STORES_DATA: Store[] = [
     ]
   },
   {
-    "slug": "term",
-    "name": "Term",
-    "category": "E-Commerce & Wholesale",
-    "logoText": "TERM",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Term.",
-    "fullDesc": "Term is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Term online shoppers.",
-    "websiteUrl": "https://term.com",
-    "cleanDomain": "term.com",
-    "primaryAffiliateUrl": "https://www.tkqlhce.com/click-101907236-14017844-1761881443000",
-    "howToApply": [
-      "Select your desired items on Term and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Term coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Term are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "Can I get free shipping with a Term promo code?",
-        "answer": "Term frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ]
-  },
-  {
     "slug": "partner-commission-w-a-production-20",
     "name": "Partner Commission W. A. Production 20%",
     "category": "E-Commerce & Wholesale",
@@ -65359,33 +64613,6 @@ export const STORES_DATA: Store[] = [
       {
         "question": "Can I get free shipping with a Yose Power default commission 5% promo code?",
         "answer": "Yose Power default commission 5% frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ]
-  },
-  {
-    "slug": "public-terms",
-    "name": "Public Terms",
-    "category": "E-Commerce & Wholesale",
-    "logoText": "PUBLICTERMS",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Public Terms.",
-    "fullDesc": "Public Terms is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Public Terms online shoppers.",
-    "websiteUrl": "https://public-terms.com",
-    "cleanDomain": "public-terms.com",
-    "primaryAffiliateUrl": "https://www.dpbolvw.net/click-101907236-17307325-1787613613000",
-    "howToApply": [
-      "Select your desired items on Public Terms and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Public Terms coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Public Terms are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "Can I get free shipping with a Public Terms promo code?",
-        "answer": "Public Terms frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
       }
     ]
   },
@@ -65613,31 +64840,6 @@ export const STORES_DATA: Store[] = [
       }
     ],
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=50421&id=3148787"
-  },
-  {
-    "slug": "chakra-chai-inc",
-    "name": "Chakra Chai Inc.",
-    "category": "Beauty & Fragrances",
-    "logoText": "CHAKRA CHAI IN",
-    "shortDesc": "Official Chakra Chai Inc. verified promotions, seasonal markdowns, and instant discount vouchers across Health & Beauty.",
-    "fullDesc": "Chakra Chai Inc. is a recognized leader in Health & Beauty, delivering dependable quality, responsive customer service, and verified online value for customers in United States of America. PromoRadar tracks and validates daily promotional offers for Chakra Chai Inc..",
-    "websiteUrl": "https://www.chakrachai.co",
-    "howToApply": [
-      "Select an active Chakra Chai Inc. deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on Chakra Chai Inc. with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at Chakra Chai Inc.?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are Chakra Chai Inc. discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=50433&id=3148787"
   },
   {
     "slug": "countrywide-health-mobility",
@@ -68412,7 +67614,7 @@ export const STORES_DATA: Store[] = [
         "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
       }
     ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=54863&id=3148787"
+    "primaryAffiliateUrl": "https://www.coupert.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "zosi-us",
@@ -70213,31 +69415,6 @@ export const STORES_DATA: Store[] = [
       }
     ],
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=57599&id=3148787"
-  },
-  {
-    "slug": "the-sting-nl",
-    "name": "The Sting NL",
-    "category": "Fashion & Apparel",
-    "logoText": "THE STING NL",
-    "shortDesc": "Official The Sting NL verified promotions, seasonal markdowns, and instant discount vouchers across Clothing.",
-    "fullDesc": "The Sting NL is a recognized leader in Clothing, delivering dependable quality, responsive customer service, and verified online value for customers in Netherlands. PromoRadar tracks and validates daily promotional offers for The Sting NL.",
-    "websiteUrl": "https://www.thesting.com/nl-nl",
-    "howToApply": [
-      "Select an active The Sting NL deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on The Sting NL with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at The Sting NL?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are The Sting NL discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=57629&id=3148787"
   },
   {
     "slug": "dna-vibe",
@@ -72265,31 +71442,6 @@ export const STORES_DATA: Store[] = [
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=59683&id=3148787"
   },
   {
-    "slug": "gentle-lullabies",
-    "name": "Gentle Lullabies",
-    "category": "Fashion & Apparel",
-    "logoText": "GENTLE LULLABI",
-    "shortDesc": "Official Gentle Lullabies verified promotions, seasonal markdowns, and instant discount vouchers across Clothing Accessories.",
-    "fullDesc": "Gentle Lullabies is a recognized leader in Clothing Accessories, delivering dependable quality, responsive customer service, and verified online value for customers in United States of America. PromoRadar tracks and validates daily promotional offers for Gentle Lullabies.",
-    "websiteUrl": "https://www.gentlelullabies.com",
-    "howToApply": [
-      "Select an active Gentle Lullabies deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on Gentle Lullabies with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at Gentle Lullabies?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are Gentle Lullabies discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=59731&id=3148787"
-  },
-  {
     "slug": "grist",
     "name": "Grist",
     "category": "E-Commerce & Wholesale",
@@ -73765,31 +72917,6 @@ export const STORES_DATA: Store[] = [
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=61833&id=3148787"
   },
   {
-    "slug": "black-flag",
-    "name": "Black Flag",
-    "category": "Beauty & Fragrances",
-    "logoText": "BLACK FLAG",
-    "shortDesc": "Official Black Flag verified promotions, seasonal markdowns, and instant discount vouchers across Health & Beauty.",
-    "fullDesc": "Black Flag is a recognized leader in Health & Beauty, delivering dependable quality, responsive customer service, and verified online value for customers in United States of America. PromoRadar tracks and validates daily promotional offers for Black Flag.",
-    "websiteUrl": "https://flytheblack.co",
-    "howToApply": [
-      "Select an active Black Flag deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on Black Flag with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at Black Flag?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are Black Flag discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=61865&id=3148787"
-  },
-  {
     "slug": "lily-loaf",
     "name": "Lily & Loaf",
     "category": "Beauty & Fragrances",
@@ -74288,31 +73415,6 @@ export const STORES_DATA: Store[] = [
       }
     ],
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=62561&id=3148787"
-  },
-  {
-    "slug": "resona-health",
-    "name": "Resona Health",
-    "category": "Beauty & Fragrances",
-    "logoText": "RESONA HEALTH",
-    "shortDesc": "Official Resona Health verified promotions, seasonal markdowns, and instant discount vouchers across Health & Beauty.",
-    "fullDesc": "Resona Health is a recognized leader in Health & Beauty, delivering dependable quality, responsive customer service, and verified online value for customers in United States of America. PromoRadar tracks and validates daily promotional offers for Resona Health.",
-    "websiteUrl": "https://Resona.Health.com",
-    "howToApply": [
-      "Select an active Resona Health deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on Resona Health with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at Resona Health?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are Resona Health discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=62573&id=3148787"
   },
   {
     "slug": "trimar-fashion",
@@ -76690,31 +75792,6 @@ export const STORES_DATA: Store[] = [
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=65826&id=3148787"
   },
   {
-    "slug": "rena-international-corp",
-    "name": "Rena International Corp",
-    "category": "Beauty & Fragrances",
-    "logoText": "RENA INTERNATI",
-    "shortDesc": "Official Rena International Corp verified promotions, seasonal markdowns, and instant discount vouchers across Health & Beauty.",
-    "fullDesc": "Rena International Corp is a recognized leader in Health & Beauty, delivering dependable quality, responsive customer service, and verified online value for customers in United States of America. PromoRadar tracks and validates daily promotional offers for Rena International Corp.",
-    "websiteUrl": "https://beautybyrena.com",
-    "howToApply": [
-      "Select an active Rena International Corp deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on Rena International Corp with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at Rena International Corp?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are Rena International Corp discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=65856&id=3148787"
-  },
-  {
     "slug": "western-rise",
     "name": "Western Rise",
     "category": "Fashion & Apparel",
@@ -76813,31 +75890,6 @@ export const STORES_DATA: Store[] = [
       }
     ],
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=65982&id=3148787"
-  },
-  {
-    "slug": "discipline-industries-us",
-    "name": "Discipline Industries (US)",
-    "category": "Beauty & Fragrances",
-    "logoText": "DISCIPLINE IND",
-    "shortDesc": "Official Discipline Industries (US) verified promotions, seasonal markdowns, and instant discount vouchers across Health & Beauty.",
-    "fullDesc": "Discipline Industries (US) is a recognized leader in Health & Beauty, delivering dependable quality, responsive customer service, and verified online value for customers in United States of America. PromoRadar tracks and validates daily promotional offers for Discipline Industries (US).",
-    "websiteUrl": "https://discipline.industries",
-    "howToApply": [
-      "Select an active Discipline Industries (US) deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on Discipline Industries (US) with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at Discipline Industries (US)?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are Discipline Industries (US) discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=65986&id=3148787"
   },
   {
     "slug": "viva-naturals",
@@ -77363,31 +76415,6 @@ export const STORES_DATA: Store[] = [
       }
     ],
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=66936&id=3148787"
-  },
-  {
-    "slug": "sprayfresh",
-    "name": "SprayFresh",
-    "category": "Beauty & Fragrances",
-    "logoText": "SPRAYFRESH",
-    "shortDesc": "Official SprayFresh verified promotions, seasonal markdowns, and instant discount vouchers across Health & Beauty.",
-    "fullDesc": "SprayFresh is a recognized leader in Health & Beauty, delivering dependable quality, responsive customer service, and verified online value for customers in United States of America. PromoRadar tracks and validates daily promotional offers for SprayFresh.",
-    "websiteUrl": "https://Sprayfreshdeo.com",
-    "howToApply": [
-      "Select an active SprayFresh deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on SprayFresh with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at SprayFresh?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are SprayFresh discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=66964&id=3148787"
   },
   {
     "slug": "curl-warehouse",
@@ -79615,31 +78642,6 @@ export const STORES_DATA: Store[] = [
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=70070&id=3148787"
   },
   {
-    "slug": "healthier-life-medicine-technology-inc",
-    "name": "Healthier Life Medicine Technology Inc.",
-    "category": "Beauty & Fragrances",
-    "logoText": "HEALTHIER LIFE",
-    "shortDesc": "Official Healthier Life Medicine Technology Inc. verified promotions, seasonal markdowns, and instant discount vouchers across Health & Beauty.",
-    "fullDesc": "Healthier Life Medicine Technology Inc. is a recognized leader in Health & Beauty, delivering dependable quality, responsive customer service, and verified online value for customers in United States of America. PromoRadar tracks and validates daily promotional offers for Healthier Life Medicine Technology Inc..",
-    "websiteUrl": "https://www.healthier.clinic",
-    "howToApply": [
-      "Select an active Healthier Life Medicine Technology Inc. deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on Healthier Life Medicine Technology Inc. with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at Healthier Life Medicine Technology Inc.?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are Healthier Life Medicine Technology Inc. discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=70076&id=3148787"
-  },
-  {
     "slug": "smile-perfect",
     "name": "Smile Perfect",
     "category": "Beauty & Fragrances",
@@ -81165,31 +80167,6 @@ export const STORES_DATA: Store[] = [
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=72989&id=3148787"
   },
   {
-    "slug": "adrian-roche-co-ltd",
-    "name": "Adrian Roche Co., LTD",
-    "category": "Fashion & Apparel",
-    "logoText": "ADRIAN ROCHE C",
-    "shortDesc": "Official Adrian Roche Co., LTD verified promotions, seasonal markdowns, and instant discount vouchers across Clothing.",
-    "fullDesc": "Adrian Roche Co., LTD is a recognized leader in Clothing, delivering dependable quality, responsive customer service, and verified online value for customers in United States of America. PromoRadar tracks and validates daily promotional offers for Adrian Roche Co., LTD.",
-    "websiteUrl": "https://www.yourmajestycollection.com",
-    "howToApply": [
-      "Select an active Adrian Roche Co., LTD deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on Adrian Roche Co., LTD with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at Adrian Roche Co., LTD?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are Adrian Roche Co., LTD discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=73019&id=3148787"
-  },
-  {
     "slug": "maskc",
     "name": "MASKC",
     "category": "Fashion & Apparel",
@@ -82428,58 +81405,6 @@ export const STORES_DATA: Store[] = [
     "sourceNetwork": "cj"
   },
   {
-    "id": "cj_2190096",
-    "name": "032613",
-    "slug": "032613",
-    "category": "Shopping & Deals",
-    "logoText": "03",
-    "websiteUrl": "https://www.anrdoezrs.net/click-101907236-10535839-1545114786000",
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-10535839-1545114786000",
-    "shortDesc": "Verified 032613 promo codes, partner deals, and direct savings.",
-    "fullDesc": "032613 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_2268827",
-    "name": "CJ Partner 2268827",
-    "slug": "cj-partner-2268827",
-    "category": "Shopping & Deals",
-    "logoText": "CJ",
-    "websiteUrl": "https://www.dpbolvw.net/click-101907236-17219498-1772674117000",
-    "primaryAffiliateUrl": "https://www.dpbolvw.net/click-101907236-17219498-1772674117000",
-    "shortDesc": "Verified CJ Partner 2268827 promo codes, partner deals, and direct savings.",
-    "fullDesc": "CJ Partner 2268827 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_2288710",
-    "name": "12.5% rate w/ bonus tiers - 2023",
-    "slug": "12-5-rate-w-bonus-tiers-2023",
-    "category": "Shopping & Deals",
-    "logoText": "12",
-    "websiteUrl": "https://www.tkqlhce.com/click-101907236-11128474-1683927191000",
-    "primaryAffiliateUrl": "https://www.tkqlhce.com/click-101907236-11128474-1683927191000",
-    "shortDesc": "Verified 12.5% rate w/ bonus tiers - 2023 promo codes, partner deals, and direct savings.",
-    "fullDesc": "12.5% rate w/ bonus tiers - 2023 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_4046728",
-    "name": "CJ Partner 4046728",
-    "slug": "cj-partner-4046728",
-    "category": "Shopping & Deals",
-    "logoText": "CJ",
-    "websiteUrl": "https://www.jdoqocy.com/click-101907236-11412871-1790132871000",
-    "primaryAffiliateUrl": "https://www.jdoqocy.com/click-101907236-11412871-1790132871000",
-    "shortDesc": "Verified CJ Partner 4046728 promo codes, partner deals, and direct savings.",
-    "fullDesc": "CJ Partner 4046728 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
     "id": "cj_4686326",
     "name": "ParagonSoftwareGroup_2024",
     "slug": "paragonsoftwaregroup-2024",
@@ -82489,45 +81414,6 @@ export const STORES_DATA: Store[] = [
     "primaryAffiliateUrl": "https://www.kqzyfj.com/click-101907236-12644853-1665539154000",
     "shortDesc": "Verified ParagonSoftwareGroup_2024 promo codes, partner deals, and direct savings.",
     "fullDesc": "ParagonSoftwareGroup_2024 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_4727234",
-    "name": "$10 Term",
-    "slug": "10-term",
-    "category": "Shopping & Deals",
-    "logoText": "$1",
-    "websiteUrl": "https://www.kqzyfj.com/click-101907236-17170130-1759371591000",
-    "primaryAffiliateUrl": "https://www.kqzyfj.com/click-101907236-17170130-1759371591000",
-    "shortDesc": "Verified $10 Term promo codes, partner deals, and direct savings.",
-    "fullDesc": "$10 Term offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_5132330",
-    "name": "CJ Partner 5132330",
-    "slug": "cj-partner-5132330",
-    "category": "Shopping & Deals",
-    "logoText": "CJ",
-    "websiteUrl": "https://www.kqzyfj.com/click-101907236-13492960-1787061827000",
-    "primaryAffiliateUrl": "https://www.kqzyfj.com/click-101907236-13492960-1787061827000",
-    "shortDesc": "Verified CJ Partner 5132330 promo codes, partner deals, and direct savings.",
-    "fullDesc": "CJ Partner 5132330 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_5175167",
-    "name": "CJ Partner 5175167",
-    "slug": "cj-partner-5175167",
-    "category": "Shopping & Deals",
-    "logoText": "CJ",
-    "websiteUrl": "https://www.anrdoezrs.net/click-101907236-15766774",
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-15766774",
-    "shortDesc": "Verified CJ Partner 5175167 promo codes, partner deals, and direct savings.",
-    "fullDesc": "CJ Partner 5175167 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
     "status": "active",
     "sourceNetwork": "cj"
   },
@@ -82571,32 +81457,6 @@ export const STORES_DATA: Store[] = [
     "sourceNetwork": "cj"
   },
   {
-    "id": "cj_6157834",
-    "name": "CJ Partner 6157834",
-    "slug": "cj-partner-6157834",
-    "category": "Shopping & Deals",
-    "logoText": "CJ",
-    "websiteUrl": "https://www.tkqlhce.com/click-101907236-15567496-1707856025000",
-    "primaryAffiliateUrl": "https://www.tkqlhce.com/click-101907236-15567496-1707856025000",
-    "shortDesc": "Verified CJ Partner 6157834 promo codes, partner deals, and direct savings.",
-    "fullDesc": "CJ Partner 6157834 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_6174605",
-    "name": "CJ Partner 6174605",
-    "slug": "cj-partner-6174605",
-    "category": "Shopping & Deals",
-    "logoText": "CJ",
-    "websiteUrl": "https://www.dpbolvw.net/click-101907236-15337451-1706861871000",
-    "primaryAffiliateUrl": "https://www.dpbolvw.net/click-101907236-15337451-1706861871000",
-    "shortDesc": "Verified CJ Partner 6174605 promo codes, partner deals, and direct savings.",
-    "fullDesc": "CJ Partner 6174605 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
     "id": "cj_6181451",
     "name": "Dormity Standard 6%*",
     "slug": "dormity-standard-6",
@@ -82606,19 +81466,6 @@ export const STORES_DATA: Store[] = [
     "primaryAffiliateUrl": "https://www.kqzyfj.com/click-101907236-15427393-1733869399000",
     "shortDesc": "Verified Dormity Standard 6%* promo codes, partner deals, and direct savings.",
     "fullDesc": "Dormity Standard 6%* offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_6954091",
-    "name": "8% commission with coupon_30 d. referral",
-    "slug": "8-commission-with-coupon-30-d-referral",
-    "category": "Shopping & Deals",
-    "logoText": "8%",
-    "websiteUrl": "https://www.anrdoezrs.net/click-101907236-15915227-1733867923000",
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-15915227-1733867923000",
-    "shortDesc": "Verified 8% commission with coupon_30 d. referral promo codes, partner deals, and direct savings.",
-    "fullDesc": "8% commission with coupon_30 d. referral offers verified partner discounts and promotional campaigns through CJ Affiliate.",
     "status": "active",
     "sourceNetwork": "cj"
   },
@@ -82649,19 +81496,6 @@ export const STORES_DATA: Store[] = [
     "sourceNetwork": "cj"
   },
   {
-    "id": "cj_7211079",
-    "name": "CJ Partner 7211079",
-    "slug": "cj-partner-7211079",
-    "category": "Shopping & Deals",
-    "logoText": "CJ",
-    "websiteUrl": "https://www.anrdoezrs.net/click-101907236-16981737-1786592595000",
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-16981737-1786592595000",
-    "shortDesc": "Verified CJ Partner 7211079 promo codes, partner deals, and direct savings.",
-    "fullDesc": "CJ Partner 7211079 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
     "id": "cj_7221506",
     "name": "StyleKorean - Terms Of Use_202509_Update",
     "slug": "stylekorean-terms-of-use-202509-update",
@@ -82675,19 +81509,6 @@ export const STORES_DATA: Store[] = [
     "sourceNetwork": "cj"
   },
   {
-    "id": "cj_7263737",
-    "name": "4% - CPA terms_item-list10%_updated",
-    "slug": "4-cpa-terms-item-list10-updated",
-    "category": "Shopping & Deals",
-    "logoText": "4%",
-    "websiteUrl": "https://www.anrdoezrs.net/click-101907236-17034898-1744662799000",
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-17034898-1744662799000",
-    "shortDesc": "Verified 4% - CPA terms_item-list10%_updated promo codes, partner deals, and direct savings.",
-    "fullDesc": "4% - CPA terms_item-list10%_updated offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
     "id": "cj_7455697",
     "name": "VY Jewelry 8% | $1000 = 10% | $3000 = 13%",
     "slug": "vy-jewelry-8-1000-10-3000-13",
@@ -82697,19 +81518,6 @@ export const STORES_DATA: Store[] = [
     "primaryAffiliateUrl": "https://www.dpbolvw.net/click-101907236-17056490-1747802991000",
     "shortDesc": "Verified VY Jewelry 8% | $1000 = 10% | $3000 = 13% promo codes, partner deals, and direct savings.",
     "fullDesc": "VY Jewelry 8% | $1000 = 10% | $3000 = 13% offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_7728435",
-    "name": "HopeGoo Default Commission Terms v2",
-    "slug": "hopegoo-default-commission-terms-v2",
-    "category": "Shopping & Deals",
-    "logoText": "HO",
-    "websiteUrl": "https://www.anrdoezrs.net/click-101907236-17311341-1793700611000",
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-17311341-1793700611000",
-    "shortDesc": "Verified HopeGoo Default Commission Terms v2 promo codes, partner deals, and direct savings.",
-    "fullDesc": "HopeGoo Default Commission Terms v2 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
     "status": "active",
     "sourceNetwork": "cj"
   },
@@ -82753,123 +81561,6 @@ export const STORES_DATA: Store[] = [
     "sourceNetwork": "cj"
   },
   {
-    "id": "cj_8071147",
-    "name": "CJ Partner 8071147",
-    "slug": "cj-partner-8071147",
-    "category": "Shopping & Deals",
-    "logoText": "CJ",
-    "websiteUrl": "https://www.dpbolvw.net/click-101907236-17365276-1793193692000",
-    "primaryAffiliateUrl": "https://www.dpbolvw.net/click-101907236-17365276-1793193692000",
-    "shortDesc": "Verified CJ Partner 8071147 promo codes, partner deals, and direct savings.",
-    "fullDesc": "CJ Partner 8071147 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_3519202",
-    "name": "CJ Partner 3519202",
-    "slug": "cj-partner-3519202",
-    "category": "Shopping & Deals",
-    "logoText": "CJ",
-    "websiteUrl": "https://www.jdoqocy.com/click-101907236-11131949-1793828881000",
-    "primaryAffiliateUrl": "https://www.jdoqocy.com/click-101907236-11131949-1793828881000",
-    "shortDesc": "Verified CJ Partner 3519202 promo codes, partner deals, and direct savings.",
-    "fullDesc": "CJ Partner 3519202 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_7072457",
-    "name": "CJ Partner 7072457",
-    "slug": "cj-partner-7072457",
-    "category": "Shopping & Deals",
-    "logoText": "CJ",
-    "websiteUrl": "https://www.anrdoezrs.net/click-101907236-15794743",
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-15794743",
-    "shortDesc": "Verified CJ Partner 7072457 promo codes, partner deals, and direct savings.",
-    "fullDesc": "CJ Partner 7072457 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_1826017",
-    "name": "CJ Partner 1826017",
-    "slug": "cj-partner-1826017",
-    "category": "Shopping & Deals",
-    "logoText": "CJ",
-    "websiteUrl": "https://www.dpbolvw.net/click-101907236-13940242-1578463622000",
-    "primaryAffiliateUrl": "https://www.dpbolvw.net/click-101907236-13940242-1578463622000",
-    "shortDesc": "Verified CJ Partner 1826017 promo codes, partner deals, and direct savings.",
-    "fullDesc": "CJ Partner 1826017 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_1952646",
-    "name": "CJ Partner 1952646",
-    "slug": "cj-partner-1952646",
-    "category": "Shopping & Deals",
-    "logoText": "CJ",
-    "websiteUrl": "https://www.jdoqocy.com/click-101907236-13759142-1759292555000",
-    "primaryAffiliateUrl": "https://www.jdoqocy.com/click-101907236-13759142-1759292555000",
-    "shortDesc": "Verified CJ Partner 1952646 promo codes, partner deals, and direct savings.",
-    "fullDesc": "CJ Partner 1952646 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_2357926",
-    "name": "CJ Partner 2357926",
-    "slug": "cj-partner-2357926",
-    "category": "Shopping & Deals",
-    "logoText": "CJ",
-    "websiteUrl": "https://www.tkqlhce.com/click-101907236-10560869-1689900394000",
-    "primaryAffiliateUrl": "https://www.tkqlhce.com/click-101907236-10560869-1689900394000",
-    "shortDesc": "Verified CJ Partner 2357926 promo codes, partner deals, and direct savings.",
-    "fullDesc": "CJ Partner 2357926 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_2387410",
-    "name": "CJ Partner 2387410",
-    "slug": "cj-partner-2387410",
-    "category": "Shopping & Deals",
-    "logoText": "CJ",
-    "websiteUrl": "https://www.dpbolvw.net/click-101907236-10553833-1783991829000",
-    "primaryAffiliateUrl": "https://www.dpbolvw.net/click-101907236-10553833-1783991829000",
-    "shortDesc": "Verified CJ Partner 2387410 promo codes, partner deals, and direct savings.",
-    "fullDesc": "CJ Partner 2387410 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_3874186",
-    "name": "CJ Partner 3874186",
-    "slug": "cj-partner-3874186",
-    "category": "Shopping & Deals",
-    "logoText": "CJ",
-    "websiteUrl": "https://www.jdoqocy.com/click-101907236-11260332-1795059103000",
-    "primaryAffiliateUrl": "https://www.jdoqocy.com/click-101907236-11260332-1795059103000",
-    "shortDesc": "Verified CJ Partner 3874186 promo codes, partner deals, and direct savings.",
-    "fullDesc": "CJ Partner 3874186 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_3992613",
-    "name": "CJ Partner 3992613",
-    "slug": "cj-partner-3992613",
-    "category": "Shopping & Deals",
-    "logoText": "CJ",
-    "websiteUrl": "https://www.dpbolvw.net/click-101907236-17280133-1776867517000",
-    "primaryAffiliateUrl": "https://www.dpbolvw.net/click-101907236-17280133-1776867517000",
-    "shortDesc": "Verified CJ Partner 3992613 promo codes, partner deals, and direct savings.",
-    "fullDesc": "CJ Partner 3992613 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
     "id": "cj_7624978",
     "name": "OYO Vacation Homes EU Default",
     "slug": "oyo-vacation-homes-eu-default",
@@ -82879,110 +81570,6 @@ export const STORES_DATA: Store[] = [
     "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-17232840-1771289177000",
     "shortDesc": "Verified OYO Vacation Homes EU Default promo codes, partner deals, and direct savings.",
     "fullDesc": "OYO Vacation Homes EU Default offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_8004940",
-    "name": "CJ Partner 8004940",
-    "slug": "cj-partner-8004940",
-    "category": "Shopping & Deals",
-    "logoText": "CJ",
-    "websiteUrl": "https://www.tkqlhce.com/click-101907236-17352730-1789556400000",
-    "primaryAffiliateUrl": "https://www.tkqlhce.com/click-101907236-17352730-1789556400000",
-    "shortDesc": "Verified CJ Partner 8004940 promo codes, partner deals, and direct savings.",
-    "fullDesc": "CJ Partner 8004940 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_8022845",
-    "name": "CJ Partner 8022845",
-    "slug": "cj-partner-8022845",
-    "category": "Shopping & Deals",
-    "logoText": "CJ",
-    "websiteUrl": "https://www.kqzyfj.com/click-101907236-17352180-1789540883000",
-    "primaryAffiliateUrl": "https://www.kqzyfj.com/click-101907236-17352180-1789540883000",
-    "shortDesc": "Verified CJ Partner 8022845 promo codes, partner deals, and direct savings.",
-    "fullDesc": "CJ Partner 8022845 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_8027729",
-    "name": "CJ Partner 8027729",
-    "slug": "cj-partner-8027729",
-    "category": "Shopping & Deals",
-    "logoText": "CJ",
-    "websiteUrl": "https://www.dpbolvw.net/click-101907236-17352717-1795021528000",
-    "primaryAffiliateUrl": "https://www.dpbolvw.net/click-101907236-17352717-1795021528000",
-    "shortDesc": "Verified CJ Partner 8027729 promo codes, partner deals, and direct savings.",
-    "fullDesc": "CJ Partner 8027729 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_4250177",
-    "name": "New Prog1 for New Cx",
-    "slug": "new-prog1-for-new-cx",
-    "category": "Shopping & Deals",
-    "logoText": "NE",
-    "websiteUrl": "https://www.kqzyfj.com/click-101907236-11744784-1760356437000",
-    "primaryAffiliateUrl": "https://www.kqzyfj.com/click-101907236-11744784-1760356437000",
-    "shortDesc": "Verified New Prog1 for New Cx promo codes, partner deals, and direct savings.",
-    "fullDesc": "New Prog1 for New Cx offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_2387081",
-    "name": "CJ Partner 2387081",
-    "slug": "cj-partner-2387081",
-    "category": "Shopping & Deals",
-    "logoText": "CJ",
-    "websiteUrl": "https://www.tkqlhce.com/click-101907236-10570212-1648781334000",
-    "primaryAffiliateUrl": "https://www.tkqlhce.com/click-101907236-10570212-1648781334000",
-    "shortDesc": "Verified CJ Partner 2387081 promo codes, partner deals, and direct savings.",
-    "fullDesc": "CJ Partner 2387081 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_3926812",
-    "name": "CJ Partner 3926812",
-    "slug": "cj-partner-3926812",
-    "category": "Shopping & Deals",
-    "logoText": "CJ",
-    "websiteUrl": "https://www.kqzyfj.com/click-101907236-12610206-1739831139000",
-    "primaryAffiliateUrl": "https://www.kqzyfj.com/click-101907236-12610206-1739831139000",
-    "shortDesc": "Verified CJ Partner 3926812 promo codes, partner deals, and direct savings.",
-    "fullDesc": "CJ Partner 3926812 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_7145521",
-    "name": "CJ Partner 7145521",
-    "slug": "cj-partner-7145521",
-    "category": "Shopping & Deals",
-    "logoText": "CJ",
-    "websiteUrl": "https://www.kqzyfj.com/click-101907236-15868347-1755290587000",
-    "primaryAffiliateUrl": "https://www.kqzyfj.com/click-101907236-15868347-1755290587000",
-    "shortDesc": "Verified CJ Partner 7145521 promo codes, partner deals, and direct savings.",
-    "fullDesc": "CJ Partner 7145521 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_8008834",
-    "name": "CJ Partner 8008834",
-    "slug": "cj-partner-8008834",
-    "category": "Shopping & Deals",
-    "logoText": "CJ",
-    "websiteUrl": "https://www.kqzyfj.com/click-101907236-17339197-1791347504000",
-    "primaryAffiliateUrl": "https://www.kqzyfj.com/click-101907236-17339197-1791347504000",
-    "shortDesc": "Verified CJ Partner 8008834 promo codes, partner deals, and direct savings.",
-    "fullDesc": "CJ Partner 8008834 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
     "status": "active",
     "sourceNetwork": "cj"
   },
@@ -83013,19 +81600,6 @@ export const STORES_DATA: Store[] = [
     "sourceNetwork": "cj"
   },
   {
-    "id": "cj_5966681",
-    "name": "Coupon/Cashback Offer",
-    "slug": "coupon-cashback-offer",
-    "category": "Shopping & Deals",
-    "logoText": "CO",
-    "websiteUrl": "https://www.tkqlhce.com/click-101907236-15080363-1776117546000",
-    "primaryAffiliateUrl": "https://www.tkqlhce.com/click-101907236-15080363-1776117546000",
-    "shortDesc": "Verified Coupon/Cashback Offer promo codes, partner deals, and direct savings.",
-    "fullDesc": "Coupon/Cashback Offer offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
     "id": "cj_6284907",
     "name": "Georgia Boot 8 2025",
     "slug": "georgia-boot-8-2025",
@@ -83052,32 +81626,6 @@ export const STORES_DATA: Store[] = [
     "sourceNetwork": "cj"
   },
   {
-    "id": "cj_2005415",
-    "name": "CJ Partner 2005415",
-    "slug": "cj-partner-2005415",
-    "category": "Shopping & Deals",
-    "logoText": "CJ",
-    "websiteUrl": "https://www.anrdoezrs.net/click-101907236-15311543-1787690837000",
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-15311543-1787690837000",
-    "shortDesc": "Verified CJ Partner 2005415 promo codes, partner deals, and direct savings.",
-    "fullDesc": "CJ Partner 2005415 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_4297609",
-    "name": "CJ Partner 4297609",
-    "slug": "cj-partner-4297609",
-    "category": "Shopping & Deals",
-    "logoText": "CJ",
-    "websiteUrl": "https://www.jdoqocy.com/click-101907236-11792320-1691695777000",
-    "primaryAffiliateUrl": "https://www.jdoqocy.com/click-101907236-11792320-1691695777000",
-    "shortDesc": "Verified CJ Partner 4297609 promo codes, partner deals, and direct savings.",
-    "fullDesc": "CJ Partner 4297609 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
     "id": "cj_4544498",
     "name": "LawDepot 30% | $35 Inc | $6.50 Trial | $5 Notary | 120 Days | No Extensions | One Trial/Customer",
     "slug": "lawdepot-30-35-inc-6-50-trial-5-notary-120-days-no-extensions-one-trial-customer",
@@ -83087,19 +81635,6 @@ export const STORES_DATA: Store[] = [
     "primaryAffiliateUrl": "https://www.jdoqocy.com/click-101907236-16995963-1740709865000",
     "shortDesc": "Verified LawDepot 30% | $35 Inc | $6.50 Trial | $5 Notary | 120 Days | No Extensions | One Trial/Customer promo codes, partner deals, and direct savings.",
     "fullDesc": "LawDepot 30% | $35 Inc | $6.50 Trial | $5 Notary | 120 Days | No Extensions | One Trial/Customer offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_5384937",
-    "name": "CJ Partner 5384937",
-    "slug": "cj-partner-5384937",
-    "category": "Shopping & Deals",
-    "logoText": "CJ",
-    "websiteUrl": "https://www.dpbolvw.net/click-101907236-14080031-1666059304000",
-    "primaryAffiliateUrl": "https://www.dpbolvw.net/click-101907236-14080031-1666059304000",
-    "shortDesc": "Verified CJ Partner 5384937 promo codes, partner deals, and direct savings.",
-    "fullDesc": "CJ Partner 5384937 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
     "status": "active",
     "sourceNetwork": "cj"
   },
@@ -83115,104 +81650,10 @@ export const STORES_DATA: Store[] = [
     "fullDesc": "KXKSHOP + JacketCustom offers verified partner discounts and promotional campaigns through CJ Affiliate.",
     "status": "active",
     "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_7884865",
-    "name": "CJ Partner 7884865",
-    "slug": "cj-partner-7884865",
-    "category": "Shopping & Deals",
-    "logoText": "CJ",
-    "websiteUrl": "https://www.tkqlhce.com/click-101907236-17263802-1785291140000",
-    "primaryAffiliateUrl": "https://www.tkqlhce.com/click-101907236-17263802-1785291140000",
-    "shortDesc": "Verified CJ Partner 7884865 promo codes, partner deals, and direct savings.",
-    "fullDesc": "CJ Partner 7884865 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_7889430",
-    "name": "CJ Partner 7889430",
-    "slug": "cj-partner-7889430",
-    "category": "Shopping & Deals",
-    "logoText": "CJ",
-    "websiteUrl": "https://www.dpbolvw.net/click-101907236-17267161-1778559079000",
-    "primaryAffiliateUrl": "https://www.dpbolvw.net/click-101907236-17267161-1778559079000",
-    "shortDesc": "Verified CJ Partner 7889430 promo codes, partner deals, and direct savings.",
-    "fullDesc": "CJ Partner 7889430 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_7892263",
-    "name": "CJ Partner 7892263",
-    "slug": "cj-partner-7892263",
-    "category": "Shopping & Deals",
-    "logoText": "CJ",
-    "websiteUrl": "https://www.kqzyfj.com/click-101907236-17270858-1782488053000",
-    "primaryAffiliateUrl": "https://www.kqzyfj.com/click-101907236-17270858-1782488053000",
-    "shortDesc": "Verified CJ Partner 7892263 promo codes, partner deals, and direct savings.",
-    "fullDesc": "CJ Partner 7892263 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_7893198",
-    "name": "CJ Partner 7893198",
-    "slug": "cj-partner-7893198",
-    "category": "Shopping & Deals",
-    "logoText": "CJ",
-    "websiteUrl": "https://www.dpbolvw.net/click-101907236-17281643-1777947967000",
-    "primaryAffiliateUrl": "https://www.dpbolvw.net/click-101907236-17281643-1777947967000",
-    "shortDesc": "Verified CJ Partner 7893198 promo codes, partner deals, and direct savings.",
-    "fullDesc": "CJ Partner 7893198 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_7895424",
-    "name": "CJ Partner 7895424",
-    "slug": "cj-partner-7895424",
-    "category": "Shopping & Deals",
-    "logoText": "CJ",
-    "websiteUrl": "https://www.dpbolvw.net/click-101907236-17277507-1779129906000",
-    "primaryAffiliateUrl": "https://www.dpbolvw.net/click-101907236-17277507-1779129906000",
-    "shortDesc": "Verified CJ Partner 7895424 promo codes, partner deals, and direct savings.",
-    "fullDesc": "CJ Partner 7895424 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_7901803",
-    "name": "CJ Partner 7901803",
-    "slug": "cj-partner-7901803",
-    "category": "Shopping & Deals",
-    "logoText": "CJ",
-    "websiteUrl": "https://www.kqzyfj.com/click-101907236-17281088-1795060839000",
-    "primaryAffiliateUrl": "https://www.kqzyfj.com/click-101907236-17281088-1795060839000",
-    "shortDesc": "Verified CJ Partner 7901803 promo codes, partner deals, and direct savings.",
-    "fullDesc": "CJ Partner 7901803 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
   }
 ];
 
 export const COUPONS_DATA: Coupon[] = [
-  {
-    "id": "cj-abelssoft-50off",
-    "storeSlug": "abelssoft",
-    "storeName": "Abelssoft",
-    "storeCategory": "Privacy & Security",
-    "discountBadge": "50% OFF",
-    "title": "50% Off Abelssoft Windows Security Tools",
-    "description": "Protect your PC with award-winning privacy shields and registry cleaners. Get a lifetime license for half price using code ABELSSOFT50 to keep your system fast and secure.",
-    "code": "ABELSSOFT50",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-15402815-1684513856000",
-    "storeLogoText": "ABELSSOFT",
-    "terms": "Enter code ABELSSOFT50 at checkout to apply the 50% discount."
-  },
   {
     "id": "deal_hostinger_cloud_75",
     "storeSlug": "hostinger",
@@ -83453,23 +81894,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.awin1.com/awclick.php?mid=63766&id=3148787",
     "storeLogoText": "WESMILE",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
-    "id": "deal-asseia-promo",
-    "storeSlug": "asseia",
-    "storeName": "asseia",
-    "storeCategory": "Fashion & Apparel",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On asseia Seasonal Apparel & Trending Collections",
-    "description": "Refresh your wardrobe with authentic asseia clothing and accessories. Enjoy verified savings with easy worldwide delivery and hassle-free returns.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=81517&id=3148787",
-    "storeLogoText": "ASSEIA",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
   },
@@ -87163,23 +85587,6 @@ export const COUPONS_DATA: Coupon[] = [
     "type": "deal"
   },
   {
-    "id": "deal-id-swiss-botanicals-usa-promo",
-    "storeSlug": "id-swiss-botanicals-usa",
-    "storeName": "ID Swiss Botanicals USA",
-    "storeCategory": "Beauty & Fragrances",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On ID Swiss Botanicals USA Luxury Fragrances & Salon-Grade Care",
-    "description": "Discover 100% authentic designer scents, skincare, and beauty products. Verified promotion valid on official catalog inventory.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=57589&id=3148787",
-    "storeLogoText": "ID SWISS BOTAN",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
     "id": "deal-farmhouse-fresh-promo",
     "storeSlug": "farmhouse-fresh",
     "storeName": "FarmHouse Fresh",
@@ -90404,7 +88811,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7892263?url=https%3A%2F%2Fkaerworld.com%2F",
+    "affiliateUrl": "https://kaerworld.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "KAERWORLD",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -90421,7 +88828,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7906138?url=https%3A%2F%2Fus.mova.tech",
+    "affiliateUrl": "https://us.mova.tech/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "MOVA",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -90438,7 +88845,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7286313?url=https%3A%2F%2Fwww.x-sense.com",
+    "affiliateUrl": "https://www.x-sense.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "X-SENSE",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -90455,7 +88862,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-4727627?url=https%3A%2F%2Fwww.suntransfers.com%2F",
+    "affiliateUrl": "https://www.suntransfers.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "SUNTRANSFERS.C",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -90472,7 +88879,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7835575?url=https%3A%2F%2Ftwopagescurtains.com%2F",
+    "affiliateUrl": "https://twopagescurtains.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "TWOPAGES",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -90489,7 +88896,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-3131357?url=http%3A%2F%2Fwww.ereleases.com",
+    "affiliateUrl": "http://www.ereleases.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "ERELEASES PRES",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -90506,7 +88913,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-2268827?url=https%3A%2F%2Fwww.peoplefinders.com",
+    "affiliateUrl": "https://www.peoplefinders.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "PEOPLEFINDERS",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -90557,7 +88964,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-2387410?url=http%3A%2F%2Fcarmellimo.com%2FAffApp%2FJob_FromTo.jsp%3FaffLink%3DCJ",
+    "affiliateUrl": "http://carmellimo.com/AffApp/Job_FromTo.jsp?affLink=CJ&utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "CARMELLIMO.COM",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -90574,7 +88981,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7895424?url=https%3A%2F%2Faurzen.com%2F",
+    "affiliateUrl": "https://aurzen.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "AURZEN",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -90608,7 +89015,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7897821?url=https%3A%2F%2Fwww.nilight.com",
+    "affiliateUrl": "https://www.nilight.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "NILIGHT LED LI",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -90625,7 +89032,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-2357926?url=http%3A%2F%2Fwww.diecastmodelswholesale.com",
+    "affiliateUrl": "http://www.diecastmodelswholesale.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "DIECAST",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -90642,7 +89049,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-3926812?url=http%3A%2F%2Fthetightspot.com%2F",
+    "affiliateUrl": "http://thetightspot.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "THE TIGHT SPOT",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -90659,7 +89066,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-6197951?url=https%3A%2F%2Fotos.hr%2F",
+    "affiliateUrl": "https://otos.hr/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "OTOS.HR",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -90693,7 +89100,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-3266946?url=https%3A%2F%2Fwww.kaspersky.ca%2F",
+    "affiliateUrl": "https://www.kaspersky.ca/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "KASPERSKY CANA",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -90744,7 +89151,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7746047?url=https%3A%2F%2Fwww.amazon.com%2Fstores%2FLightupeveryconer%2Fpage%2FC4776285-41B7-4406-A7A4-8968540AE4DE",
+    "affiliateUrl": "https://www.amazon.com/stores/Lightupeveryconer/page/C4776285-41B7-4406-A7A4-8968540AE4DE?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "AOOTEK AMAZON ",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -90778,7 +89185,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-6174607?url=https%3A%2F%2Fanswear.si%2F",
+    "affiliateUrl": "https://answear.si/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "ANSWEAR.SI",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -90795,7 +89202,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7892856?url=https%3A%2F%2Fwww.gabiona.de",
+    "affiliateUrl": "https://www.gabiona.de/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "GABIONA EU",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -90812,7 +89219,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-5272663?url=https%3A%2F%2Fwww.restoro.com%2F",
+    "affiliateUrl": "https://www.restoro.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "RESTORO",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -90846,7 +89253,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7863791?url=http%3A%2F%2Ferommy.com",
+    "affiliateUrl": "http://erommy.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "EROMMY",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -90863,7 +89270,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7466061?url=https%3A%2F%2Frentcarla.com",
+    "affiliateUrl": "https://rentcarla.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "CARLA CAR RENT",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -90897,7 +89304,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-1875857?url=http%3A%2F%2Fwww.trampolinepartsandsupply.com",
+    "affiliateUrl": "http://www.trampolinepartsandsupply.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "TRAMPOLINE PAR",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -90914,7 +89321,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-4297609?url=http%3A%2F%2Fwww.clickandgrow.com%2F",
+    "affiliateUrl": "http://www.clickandgrow.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "CLICK & GROW",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -90948,7 +89355,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7552520?url=https%3A%2F%2Fwww.reallygoodstuff.com%2F",
+    "affiliateUrl": "https://www.reallygoodstuff.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "REALLY GOOD ST",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -90965,7 +89372,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-4544498?url=http%3A%2F%2Fwww.lawdepot.com",
+    "affiliateUrl": "http://www.lawdepot.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "LAWDEPOT",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -90982,7 +89389,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-5398189?url=https%3A%2F%2Fwww.dormeo.ro%2F",
+    "affiliateUrl": "https://www.dormeo.ro/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "DORMEO HOME RO",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -91016,7 +89423,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-904674?url=http%3A%2F%2Fwww.perfumania.com",
+    "affiliateUrl": "http://www.perfumania.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "PERFUMANIA.COM",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -91033,7 +89440,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7226122?url=https%3A%2F%2Farangrant.com%2Fen-us%2F",
+    "affiliateUrl": "https://arangrant.com/en-us/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "ARANGRANT",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -91050,7 +89457,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-6358049?url=https%3A%2F%2Fwww.klimakoncept.hr%2F",
+    "affiliateUrl": "https://www.klimakoncept.hr/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "KLIMAKONCEPT.H",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -91084,7 +89491,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-1826017?url=https%3A%2F%2Fpower.tenergy.com%2F",
+    "affiliateUrl": "https://power.tenergy.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "TENERGY",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -91118,7 +89525,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7287203?url=https%3A%2F%2Fwww.fragranceshop.com%2F",
+    "affiliateUrl": "https://www.fragranceshop.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "FRAGRANCESHOP.",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -91135,7 +89542,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7483525?url=https%3A%2F%2Fwww.zinio.com%2F",
+    "affiliateUrl": "https://www.zinio.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "ZINIO",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -91152,7 +89559,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-5384937?url=https%3A%2F%2Fwww.ecosmetics.com",
+    "affiliateUrl": "https://www.ecosmetics.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "ECOSMETICS.COM",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -91169,7 +89576,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7819130?url=https%3A%2F%2Fwww.stylevana.com",
+    "affiliateUrl": "https://www.stylevana.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "STYLEVANA AFFI",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -91186,7 +89593,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-6031771?url=https%3A%2F%2Fempowerdxlab.com",
+    "affiliateUrl": "https://empowerdxlab.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "PEEKABOO EARLY",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -91203,7 +89610,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-729207?url=http%3A%2F%2Fwww.JustFlowers.com%2Faffiliates",
+    "affiliateUrl": "http://www.justflowers.com/affiliates?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "JUSTFLOWERS.CO",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -91220,7 +89627,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-6009556?url=https%3A%2F%2Fheivy.com",
+    "affiliateUrl": "https://heivy.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "HEIVY",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -91509,7 +89916,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=124866&id=3148787",
+    "affiliateUrl": "https://www.economybookings.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "ECONOMY BOOKIN",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -91526,7 +89933,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=124868&id=3148787",
+    "affiliateUrl": "https://www.economybookings.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "ECONOMY BOOKIN",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -92104,7 +90511,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-4727627?url=https%3A%2F%2Fwww.suntransfers.com%2F",
+    "affiliateUrl": "https://www.suntransfers.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "SUNTRANSFERS",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92120,7 +90527,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-6191107?url=https%3A%2F%2Fwww.bluettipower.com",
+    "affiliateUrl": "https://www.bluettipower.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "BLUETTI",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92136,7 +90543,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-2387410?url=http%3A%2F%2Fcarmellimo.com%2FAffApp%2FJob_FromTo.jsp%3FaffLink%3DCJ",
+    "affiliateUrl": "http://carmellimo.com/AffApp/Job_FromTo.jsp?affLink=CJ&utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "CARMELLIMO",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92168,7 +90575,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-8004940?url=https%3A%2F%2Ffufugaga.com%2F",
+    "affiliateUrl": "https://fufugaga.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "FUFU&GAGA",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92184,7 +90591,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7695687?url=http%3A%2F%2Fwww.oyorooms.com%2Fgb",
+    "affiliateUrl": "http://www.oyorooms.com/gb?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "OYO",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92216,7 +90623,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-4297609?url=http%3A%2F%2Fwww.clickandgrow.com%2F",
+    "affiliateUrl": "http://www.clickandgrow.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "CLICK & GROW",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92232,7 +90639,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-904674?url=http%3A%2F%2Fwww.perfumania.com",
+    "affiliateUrl": "http://www.perfumania.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "PERFUMANIA",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92264,7 +90671,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-5384937?url=https%3A%2F%2Fwww.ecosmetics.com",
+    "affiliateUrl": "https://www.ecosmetics.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "ECOSMETICS",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92280,7 +90687,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-729207?url=http%3A%2F%2Fwww.JustFlowers.com%2Faffiliates",
+    "affiliateUrl": "http://www.justflowers.com/affiliates?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "JUSTFLOWERS",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92296,7 +90703,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-5887918?url=https%3A%2F%2Fhide.mn",
+    "affiliateUrl": "https://hide.mn/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "HIDEMY.NAME",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92312,7 +90719,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-5987355?url=https%3A%2F%2Filks.eu%2F",
+    "affiliateUrl": "https://ilks.eu/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "ILKS.EU",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92328,7 +90735,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7943215?url=https%3A%2F%2Fwww.omneky.com%2F",
+    "affiliateUrl": "https://www.omneky.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "OMNEKY",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92360,7 +90767,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7221134?url=https%3A%2F%2Fwww.netart.com%2F",
+    "affiliateUrl": "https://www.netart.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "NETART APAC",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92376,7 +90783,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-6146589?url=https%3A%2F%2Fbathmatedirect.com%2F",
+    "affiliateUrl": "https://bathmatedirect.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "BATHMATE",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92424,7 +90831,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7438712?url=https%3A%2F%2Finfimobile.com",
+    "affiliateUrl": "https://infimobile.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "INFIMOBILE",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92440,7 +90847,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-4639721?url=https%3A%2F%2Fcontabo.com%2F",
+    "affiliateUrl": "https://contabo.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "CONTABO COM",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92456,7 +90863,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7423961?url=https%3A%2F%2Ffanttik.com%2F",
+    "affiliateUrl": "https://fanttik.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "FANTTIK",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92472,7 +90879,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7624468?url=https%3A%2F%2Fwww.motel6.com%2F",
+    "affiliateUrl": "https://www.motel6.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "MOTEL6",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92488,7 +90895,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7721121?url=http%3A%2F%2Fwww.iseehair.com",
+    "affiliateUrl": "http://www.iseehair.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "RSE- ISEE HAIR",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92504,7 +90911,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7582450?url=https%3A%2F%2Finstantfunding.io%2F",
+    "affiliateUrl": "https://instantfunding.io/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "INSTANT FUNDIN",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92520,7 +90927,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7681501?url=https%3A%2F%2Fgroundluxe.com%2F",
+    "affiliateUrl": "https://groundluxe.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "GROUNDLUXE",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92552,7 +90959,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-6248437?url=https%3A%2F%2Fwww.travelup.com",
+    "affiliateUrl": "https://www.travelup.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "TRAVELUP",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92568,7 +90975,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7582444?url=https%3A%2F%2Fwww.bcbabycare.com%2F",
+    "affiliateUrl": "https://www.bcbabycare.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "BC BABYCARE",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92584,7 +90991,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-3468748?url=http%3A%2F%2Fsilvergoldbull.com",
+    "affiliateUrl": "http://silvergoldbull.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "SILVER GOLD BU",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92600,7 +91007,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-6880275?url=https%3A%2F%2Fovago.com%2F",
+    "affiliateUrl": "https://ovago.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "OVAGO",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92616,7 +91023,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-6246658?url=https%3A%2F%2Ftopizbor.ba%2F",
+    "affiliateUrl": "https://topizbor.ba/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "TOPIZBOR.BA",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92632,7 +91039,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-6860988?url=https%3A%2F%2Fehome.hr%2F",
+    "affiliateUrl": "https://ehome.hr/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "EHOME HR/SI",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92648,7 +91055,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-5320945?url=https%3A%2F%2Fwww.expondo.co.uk%2F",
+    "affiliateUrl": "https://www.expondo.co.uk/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "EXPONDO GMBH",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92664,7 +91071,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-6480914?url=https%3A%2F%2Fhugyourlife.hr%2F",
+    "affiliateUrl": "https://hugyourlife.hr/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "HUGYOURLIFE EU",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92680,7 +91087,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7571703?url=https%3A%2F%2Fgameseal.com",
+    "affiliateUrl": "https://gameseal.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "GAMESEAL",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92696,7 +91103,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-6884817?url=https%3A%2F%2Fwww.accorplus.com%2F",
+    "affiliateUrl": "https://www.accorplus.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "ACCORPLUS",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92712,7 +91119,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-6739875?url=http%3A%2F%2Fwww.wargaming.net",
+    "affiliateUrl": "http://www.wargaming.net/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "WORLD OF TANKS",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92728,7 +91135,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-2750761?url=https%3A%2F%2Fwww.herbspro.com%2F",
+    "affiliateUrl": "https://www.herbspro.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "HERBSPRO",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92744,7 +91151,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-6258731?url=https%3A%2F%2Fdreampairs.com",
+    "affiliateUrl": "https://dreampairs.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "DREAM PAIRS, B",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92760,7 +91167,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-2871603?url=http%3A%2F%2Fwww.TrinityRoad.com",
+    "affiliateUrl": "http://www.trinityroad.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "TRINITY ROAD W",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92776,7 +91183,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-6157834?url=https%3A%2F%2Fwww.mikronis.hr%2F",
+    "affiliateUrl": "https://www.mikronis.hr/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "MIKRONIS.HR",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92792,7 +91199,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-4046728?url=https%3A%2F%2Fgreatergood.com%2Fpages%2Fshop",
+    "affiliateUrl": "https://greatergood.com/pages/shop?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "GREATERGOOD",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92808,7 +91215,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7734375?url=http%3A%2F%2Fuae.sharafdg.com",
+    "affiliateUrl": "http://uae.sharafdg.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "SHARAF DG_MENA",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92824,7 +91231,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-6756445?url=https%3A%2F%2Fshop.myxplora.com%2F",
+    "affiliateUrl": "https://shop.myxplora.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "XPLORA",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92840,7 +91247,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-2709631?url=http%3A%2F%2Fwww.sky-tours.com",
+    "affiliateUrl": "http://www.sky-tours.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "SKYTOURS",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92856,7 +91263,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-8041662?url=https%3A%2F%2Fwww.horow.com",
+    "affiliateUrl": "https://www.horow.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "HOROW NA",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92872,7 +91279,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-3482950?url=http%3A%2F%2Fwww.samsungandroid.com",
+    "affiliateUrl": "http://www.samsungandroid.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "VCM_SAMSUNGGLO",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92888,7 +91295,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-8048365?url=https%3A%2F%2Ftopoakoverland.com%2F",
+    "affiliateUrl": "https://topoakoverland.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "TOPOAK OVERLAN",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92904,7 +91311,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-6536042?url=https%3A%2F%2Fwww.chowsangsang.com%2Fen%2Fhome",
+    "affiliateUrl": "https://www.chowsangsang.com/en/home?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "CHOW SANG SANG",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92936,7 +91343,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-3519202?url=http%3A%2F%2Fwww.intego.com%2F",
+    "affiliateUrl": "http://www.intego.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "INTEGO ANTIVIR",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92952,7 +91359,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-6162463?url=http%3A%2F%2Fwww.kaspersky.com",
+    "affiliateUrl": "http://www.kaspersky.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "KASPERSKY APAC",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92968,7 +91375,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7035805?url=https%3A%2F%2Fwww.treatmyuti.com%2F",
+    "affiliateUrl": "https://www.treatmyuti.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "TREAT MY UTI",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -92984,7 +91391,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-8071147?url=https%3A%2F%2Fwww.lofree.co%2F",
+    "affiliateUrl": "https://www.lofree.co/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "LOFREE",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -93000,7 +91407,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7686542?url=https%3A%2F%2Fwww.kspmotor.com",
+    "affiliateUrl": "https://www.kspmotor.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "KSP PERFORMANC",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -93016,7 +91423,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-6892836?url=https%3A%2F%2Fskinners.cz%2F",
+    "affiliateUrl": "https://skinners.cz/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "SKINNERS EUROP",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -93032,7 +91439,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-4675103?url=https%3A%2F%2Fwww.jeulia.com%2F",
+    "affiliateUrl": "https://www.jeulia.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "JEULIA JEWELRY",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -93048,7 +91455,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7687303?url=https%3A%2F%2Fwww.bannerbuzz.ca%2F",
+    "affiliateUrl": "https://www.bannerbuzz.ca/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "BANNERBUZZ CAN",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -93096,7 +91503,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-6896222?url=https%3A%2F%2Fupdf.com",
+    "affiliateUrl": "https://updf.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "UPDF",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -93112,7 +91519,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7428989?url=https%3A%2F%2Ftelemach.hr%2F",
+    "affiliateUrl": "https://telemach.hr/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "TELEMACH.HR",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -93128,7 +91535,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7455332?url=https%3A%2F%2Fwww.oedro.com%2F",
+    "affiliateUrl": "https://www.oedro.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "OEDRO",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -93192,7 +91599,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7341377?url=https%3A%2F%2Fwww.zepter.cz%2F",
+    "affiliateUrl": "https://www.zepter.cz/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "ZEPTER EUROPE",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -93224,7 +91631,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-6917385?url=https%3A%2F%2Favidlove.com%2F",
+    "affiliateUrl": "https://avidlove.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "AVIDLOVE",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -93240,7 +91647,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-1407656?url=http%3A%2F%2Fflowerdelivery.com%2Faffiliates",
+    "affiliateUrl": "http://flowerdelivery.com/affiliates?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "FLOWERDELIVERY",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -93256,7 +91663,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-5846384?url=http%3A%2F%2Fwww.waproduction.com",
+    "affiliateUrl": "http://www.waproduction.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "WA PRODUCTION ",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -93272,7 +91679,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-6431077?url=http%3A%2F%2Fwww.minitool.com",
+    "affiliateUrl": "http://www.minitool.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "MINITOOL",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -93288,7 +91695,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-6952340?url=https%3A%2F%2Fwww.megabon.eu",
+    "affiliateUrl": "https://www.megabon.eu/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "MEGABON EUROPE",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -93304,7 +91711,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-6174605?url=https%3A%2F%2Fanswear.hr%2F",
+    "affiliateUrl": "https://answear.hr/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "ANSWEAR.HR",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -93320,7 +91727,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-3587693?url=http%3A%2F%2Fwww.jalbum.net",
+    "affiliateUrl": "http://www.jalbum.net/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "JALBUM",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -93352,7 +91759,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-6209159?url=https%3A%2F%2Fwww.kaspersky.com.au%2F",
+    "affiliateUrl": "https://www.kaspersky.com.au/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "KASPERSKY AUST",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -93368,7 +91775,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-1440856?url=http%3A%2F%2Fwww.roxio.com",
+    "affiliateUrl": "http://www.roxio.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "ROXIO: DIGITAL",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -93384,7 +91791,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-6819223?url=https%3A%2F%2Fwww.netart.com%2Fau",
+    "affiliateUrl": "https://www.netart.com/au?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "NETART AUSTRAL",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -93400,7 +91807,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-6310116?url=https%3A%2F%2Flacasadelascarcasas.es%2F",
+    "affiliateUrl": "https://lacasadelascarcasas.es/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "LA CASA DE LAS",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -93416,7 +91823,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7563286?url=https%3A%2F%2Fwww.tiktok.com%2Fshop",
+    "affiliateUrl": "https://www.tiktok.com/shop?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "TIKTOK SHOP US",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -93432,7 +91839,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-7872239?url=https%3A%2F%2Fwww.doba.com",
+    "affiliateUrl": "https://www.doba.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "DOBA",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -93448,7 +91855,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-6805276?url=https%3A%2F%2Fwww.netart.com",
+    "affiliateUrl": "https://www.netart.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "NETART EUROPE",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -93464,7 +91871,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-6541146?url=https%3A%2F%2Fwww.netart.com%2Fus",
+    "affiliateUrl": "https://www.netart.com/us?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "NETART US/CA",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -95305,23 +93712,6 @@ export const COUPONS_DATA: Coupon[] = [
     "type": "deal"
   },
   {
-    "id": "deal-edreams-es-influencer-verified",
-    "storeSlug": "edreams-es-influencer",
-    "storeName": "eDreams ES (influencer)",
-    "storeCategory": "Travel & Tours",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On eDreams ES (influencer) Global Bookings & Travel Experiences",
-    "description": "Save on verified bookings, mobile eSIM data, and tour packages worldwide. Instant digital delivery straight to your email or smartphone.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=129087&id=3148787",
-    "storeLogoText": "EDREAMS ES (IN",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
     "id": "deal-nutracheck-verified",
     "storeSlug": "nutracheck",
     "storeName": "NutraCheck",
@@ -96338,23 +94728,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.awin1.com/awclick.php?mid=1006&id=3148787",
     "storeLogoText": "THE SAFE SHOP",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
-    "id": "deal-warner-leisure-hotels-verified",
-    "storeSlug": "warner-leisure-hotels",
-    "storeName": "Warner Leisure Hotels",
-    "storeCategory": "Travel & Tours",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Warner Leisure Hotels Global Bookings & Travel Experiences",
-    "description": "Save on verified bookings, mobile eSIM data, and tour packages worldwide. Instant digital delivery straight to your email or smartphone.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=1015&id=3148787",
-    "storeLogoText": "WARNER LEISURE",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
   },
@@ -98382,23 +96755,6 @@ export const COUPONS_DATA: Coupon[] = [
     "type": "deal"
   },
   {
-    "id": "deal-alioune-demo-verified",
-    "storeSlug": "alioune-demo",
-    "storeName": "Alioune - Demo",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Alioune - Demo Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=6881&id=3148787",
-    "storeLogoText": "ALIOUNE - DEMO",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
     "id": "deal-sephora-verified",
     "storeSlug": "sephora",
     "storeName": "Sephora",
@@ -98546,7 +96902,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=7223&id=3148787",
+    "affiliateUrl": "https://www.ltur.com/fr/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "L'TUR",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -98888,23 +97244,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.awin1.com/awclick.php?mid=7816&id=3148787",
     "storeLogoText": "SEE TICKETS",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
-    "id": "deal-superboleter-a-verified",
-    "storeSlug": "superboleter-a",
-    "storeName": "SuperBoletería",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On SuperBoletería Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=7823&id=3148787",
-    "storeLogoText": "SUPERBOLETERÍA",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
   },
@@ -104264,23 +102603,6 @@ export const COUPONS_DATA: Coupon[] = [
     "type": "deal"
   },
   {
-    "id": "deal-reolink-verified",
-    "storeSlug": "reolink",
-    "storeName": "reolink",
-    "storeCategory": "Home & Lifestyle",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On reolink Premium Verified Matches & Subscriptions",
-    "description": "Connect with genuine, identity-verified profiles using intelligent matching filters and private messaging. Activate your premium membership perks with instant discount savings.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=16932&id=3148787",
-    "storeLogoText": "REOLINK",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
     "id": "deal-my-schoko-world-verified",
     "storeSlug": "my-schoko-world",
     "storeName": "my-schoko-world",
@@ -105076,23 +103398,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.awin1.com/awclick.php?mid=18582&id=3148787",
     "storeLogoText": "LW THEATRES",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
-    "id": "deal-dorothy-perkins-uk-lead-generation-verified",
-    "storeSlug": "dorothy-perkins-uk-lead-generation",
-    "storeName": "Dorothy Perkins UK (Lead Generation)",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Dorothy Perkins UK (Lead Generation) Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=18585&id=3148787",
-    "storeLogoText": "DOROTHY PERKIN",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
   },
@@ -107286,23 +105591,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.awin1.com/awclick.php?mid=21427&id=3148787",
     "storeLogoText": "GLASSWORKS LON",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
-    "id": "deal-beautylove-de-insolvent-verified",
-    "storeSlug": "beautylove-de-insolvent",
-    "storeName": "beautylove DE - insolvent",
-    "storeCategory": "Beauty & Fragrances",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On beautylove DE - insolvent Luxury Fragrances & Salon-Grade Care",
-    "description": "Discover 100% authentic designer scents, skincare, and beauty products. Verified promotion valid on official catalog inventory.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=21443&id=3148787",
-    "storeLogoText": "BEAUTYLOVE DE ",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
   },
@@ -110622,23 +108910,6 @@ export const COUPONS_DATA: Coupon[] = [
     "type": "deal"
   },
   {
-    "id": "deal-russell-hobbs-verified",
-    "storeSlug": "russell-hobbs",
-    "storeName": "Russell Hobbs",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Russell Hobbs Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=26015&id=3148787",
-    "storeLogoText": "RUSSELL HOBBS",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
     "id": "deal-fielmann-verified",
     "storeSlug": "fielmann",
     "storeName": "Fielmann",
@@ -110652,23 +108923,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.awin1.com/awclick.php?mid=26061&id=3148787",
     "storeLogoText": "FIELMANN",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
-    "id": "deal-montale-parfums-us-verified",
-    "storeSlug": "montale-parfums-us",
-    "storeName": "Montale Parfums (US)",
-    "storeCategory": "Beauty & Fragrances",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Montale Parfums (US) Luxury Fragrances & Salon-Grade Care",
-    "description": "Discover 100% authentic designer scents, skincare, and beauty products. Verified promotion valid on official catalog inventory.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=26065&id=3148787",
-    "storeLogoText": "MONTALE PARFUM",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
   },
@@ -111472,23 +109726,6 @@ export const COUPONS_DATA: Coupon[] = [
     "type": "deal"
   },
   {
-    "id": "deal-supplement-guru-verified",
-    "storeSlug": "supplement-guru",
-    "storeName": "Supplement Guru",
-    "storeCategory": "Beauty & Fragrances",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Supplement Guru Luxury Fragrances & Salon-Grade Care",
-    "description": "Discover 100% authentic designer scents, skincare, and beauty products. Verified promotion valid on official catalog inventory.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=28423&id=3148787",
-    "storeLogoText": "SUPPLEMENT GUR",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
     "id": "deal-zumnorde-verified",
     "storeSlug": "zumnorde",
     "storeName": "Zumnorde",
@@ -112216,23 +110453,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.awin1.com/awclick.php?mid=29871&id=3148787",
     "storeLogoText": "HOTELS VIVA (U",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
-    "id": "deal-ostar-grupo-hotelero-us-verified",
-    "storeSlug": "ostar-grupo-hotelero-us",
-    "storeName": "Ostar Grupo Hotelero (US)",
-    "storeCategory": "Travel & Tours",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Ostar Grupo Hotelero (US) Global Bookings & Travel Experiences",
-    "description": "Save on verified bookings, mobile eSIM data, and tour packages worldwide. Instant digital delivery straight to your email or smartphone.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=29881&id=3148787",
-    "storeLogoText": "OSTAR GRUPO HO",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
   },
@@ -115892,23 +114112,6 @@ export const COUPONS_DATA: Coupon[] = [
     "type": "deal"
   },
   {
-    "id": "deal-elements-of-health-care-verified",
-    "storeSlug": "elements-of-health-care",
-    "storeName": "Elements of Health Care",
-    "storeCategory": "Beauty & Fragrances",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Elements of Health Care Luxury Fragrances & Salon-Grade Care",
-    "description": "Discover 100% authentic designer scents, skincare, and beauty products. Verified promotion valid on official catalog inventory.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=39262&id=3148787",
-    "storeLogoText": "ELEMENTS OF HE",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
     "id": "deal-organic-series-affiliate-program-verified",
     "storeSlug": "organic-series-affiliate-program",
     "storeName": "Organic Series Affiliate Program",
@@ -116857,23 +115060,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.awin1.com/awclick.php?mid=41374&id=3148787",
     "storeLogoText": "YESSHOP",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
-    "id": "deal-hilma-running-shoes-verified",
-    "storeSlug": "hilma-running-shoes",
-    "storeName": "Hilma - Running Shoes",
-    "storeCategory": "Fashion & Apparel",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Hilma - Running Shoes Seasonal Apparel & Trending Collections",
-    "description": "Refresh your wardrobe with authentic Hilma - Running Shoes clothing and accessories. Enjoy verified savings with easy worldwide delivery and hassle-free returns.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=41380&id=3148787",
-    "storeLogoText": "HILMA - RUNNIN",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
   },
@@ -120550,23 +118736,6 @@ export const COUPONS_DATA: Coupon[] = [
     "type": "deal"
   },
   {
-    "id": "deal-chakra-chai-inc-verified",
-    "storeSlug": "chakra-chai-inc",
-    "storeName": "Chakra Chai Inc.",
-    "storeCategory": "Beauty & Fragrances",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Chakra Chai Inc. Luxury Fragrances & Salon-Grade Care",
-    "description": "Discover 100% authentic designer scents, skincare, and beauty products. Verified promotion valid on official catalog inventory.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=50433&id=3148787",
-    "storeLogoText": "CHAKRA CHAI IN",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
     "id": "deal-countrywide-health-mobility-verified",
     "storeSlug": "countrywide-health-mobility",
     "storeName": "CountryWide Health & Mobility",
@@ -122448,7 +120617,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": false,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=54863&id=3148787",
+    "affiliateUrl": "https://www.coupert.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "COUPERT LIMITE",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
@@ -123674,23 +121843,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.awin1.com/awclick.php?mid=57599&id=3148787",
     "storeLogoText": "HEALTHY EXTRAC",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
-    "id": "deal-the-sting-nl-verified",
-    "storeSlug": "the-sting-nl",
-    "storeName": "The Sting NL",
-    "storeCategory": "Fashion & Apparel",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On The Sting NL Seasonal Apparel & Trending Collections",
-    "description": "Refresh your wardrobe with authentic The Sting NL clothing and accessories. Enjoy verified savings with easy worldwide delivery and hassle-free returns.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=57629&id=3148787",
-    "storeLogoText": "THE STING NL",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
   },
@@ -125072,23 +123224,6 @@ export const COUPONS_DATA: Coupon[] = [
     "type": "deal"
   },
   {
-    "id": "deal-gentle-lullabies-verified",
-    "storeSlug": "gentle-lullabies",
-    "storeName": "Gentle Lullabies",
-    "storeCategory": "Fashion & Apparel",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Gentle Lullabies Seasonal Apparel & Trending Collections",
-    "description": "Refresh your wardrobe with authentic Gentle Lullabies clothing and accessories. Enjoy verified savings with easy worldwide delivery and hassle-free returns.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=59731&id=3148787",
-    "storeLogoText": "GENTLE LULLABI",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
     "id": "deal-grist-verified",
     "storeSlug": "grist",
     "storeName": "Grist",
@@ -126092,23 +124227,6 @@ export const COUPONS_DATA: Coupon[] = [
     "type": "deal"
   },
   {
-    "id": "deal-black-flag-verified",
-    "storeSlug": "black-flag",
-    "storeName": "Black Flag",
-    "storeCategory": "Beauty & Fragrances",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Black Flag Luxury Fragrances & Salon-Grade Care",
-    "description": "Discover 100% authentic designer scents, skincare, and beauty products. Verified promotion valid on official catalog inventory.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=61865&id=3148787",
-    "storeLogoText": "BLACK FLAG",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
     "id": "deal-lily-loaf-verified",
     "storeSlug": "lily-loaf",
     "storeName": "Lily & Loaf",
@@ -126445,23 +124563,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.awin1.com/awclick.php?mid=62561&id=3148787",
     "storeLogoText": "CAPSULINE II, ",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
-    "id": "deal-resona-health-verified",
-    "storeSlug": "resona-health",
-    "storeName": "Resona Health",
-    "storeCategory": "Beauty & Fragrances",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Resona Health Luxury Fragrances & Salon-Grade Care",
-    "description": "Discover 100% authentic designer scents, skincare, and beauty products. Verified promotion valid on official catalog inventory.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=62573&id=3148787",
-    "storeLogoText": "RESONA HEALTH",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
   },
@@ -128081,23 +126182,6 @@ export const COUPONS_DATA: Coupon[] = [
     "type": "deal"
   },
   {
-    "id": "deal-rena-international-corp-verified",
-    "storeSlug": "rena-international-corp",
-    "storeName": "Rena International Corp",
-    "storeCategory": "Beauty & Fragrances",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Rena International Corp Luxury Fragrances & Salon-Grade Care",
-    "description": "Discover 100% authentic designer scents, skincare, and beauty products. Verified promotion valid on official catalog inventory.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=65856&id=3148787",
-    "storeLogoText": "RENA INTERNATI",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
     "id": "deal-western-rise-verified",
     "storeSlug": "western-rise",
     "storeName": "Western Rise",
@@ -128162,23 +126246,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.awin1.com/awclick.php?mid=65982&id=3148787",
     "storeLogoText": "FASHIONPASS",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
-    "id": "deal-discipline-industries-us-verified",
-    "storeSlug": "discipline-industries-us",
-    "storeName": "Discipline Industries (US)",
-    "storeCategory": "Beauty & Fragrances",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Discipline Industries (US) Luxury Fragrances & Salon-Grade Care",
-    "description": "Discover 100% authentic designer scents, skincare, and beauty products. Verified promotion valid on official catalog inventory.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=65986&id=3148787",
-    "storeLogoText": "DISCIPLINE IND",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
   },
@@ -128536,23 +126603,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.awin1.com/awclick.php?mid=66936&id=3148787",
     "storeLogoText": "KERWELL",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
-    "id": "deal-sprayfresh-verified",
-    "storeSlug": "sprayfresh",
-    "storeName": "SprayFresh",
-    "storeCategory": "Beauty & Fragrances",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On SprayFresh Luxury Fragrances & Salon-Grade Care",
-    "description": "Discover 100% authentic designer scents, skincare, and beauty products. Verified promotion valid on official catalog inventory.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=66964&id=3148787",
-    "storeLogoText": "SPRAYFRESH",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
   },
@@ -130070,23 +128120,6 @@ export const COUPONS_DATA: Coupon[] = [
     "type": "deal"
   },
   {
-    "id": "deal-healthier-life-medicine-technology-inc-verified",
-    "storeSlug": "healthier-life-medicine-technology-inc",
-    "storeName": "Healthier Life Medicine Technology Inc.",
-    "storeCategory": "Beauty & Fragrances",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Healthier Life Medicine Technology Inc. Luxury Fragrances & Salon-Grade Care",
-    "description": "Discover 100% authentic designer scents, skincare, and beauty products. Verified promotion valid on official catalog inventory.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=70076&id=3148787",
-    "storeLogoText": "HEALTHIER LIFE",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
     "id": "deal-smile-perfect-verified",
     "storeSlug": "smile-perfect",
     "storeName": "Smile Perfect",
@@ -131120,23 +129153,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.awin1.com/awclick.php?mid=72989&id=3148787",
     "storeLogoText": "CBDISTILLERY",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
-    "id": "deal-adrian-roche-co-ltd-verified",
-    "storeSlug": "adrian-roche-co-ltd",
-    "storeName": "Adrian Roche Co., LTD",
-    "storeCategory": "Fashion & Apparel",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Adrian Roche Co., LTD Seasonal Apparel & Trending Collections",
-    "description": "Refresh your wardrobe with authentic Adrian Roche Co., LTD clothing and accessories. Enjoy verified savings with easy worldwide delivery and hassle-free returns.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=73019&id=3148787",
-    "storeLogoText": "ADRIAN ROCHE C",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
   },
@@ -135658,38 +133674,6 @@ export const COUPONS_DATA: Coupon[] = [
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
   {
-    "id": "net_cj_link_15569259",
-    "storeSlug": "latest-standard-5",
-    "storeName": "Latest",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "EXCLUSIVE DEAL OFF",
-    "title": "EXCLUSIVE DEAL OFF On Latest Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-15569259-1692114764000",
-    "storeLogoText": "LATESTSTANDA",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "net_cj_link_15583906",
-    "storeSlug": "latest-standard-5",
-    "storeName": "Latest",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "10% OFF",
-    "title": "10% OFF On Latest Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-15583906-1690237555000",
-    "storeLogoText": "LATESTSTANDA",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
     "id": "net_cj_link_17194466",
     "storeSlug": "dhgate",
     "storeName": "DHgate",
@@ -135783,22 +133767,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.tkqlhce.com/click-101907236-13492960-1787061827000",
     "storeLogoText": "KASPERSKYCEE",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "net_cj_link_14017844",
-    "storeSlug": "term",
-    "storeName": "Term",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "EXCLUSIVE DEAL OFF",
-    "title": "EXCLUSIVE DEAL OFF On Term Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-14017844-1761881443000",
-    "storeLogoText": "TERM",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
   {
@@ -135991,22 +133959,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.dpbolvw.net/click-101907236-15726955-1705938563000",
     "storeLogoText": "WOWANGEL58",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "net_cj_link_15737131",
-    "storeSlug": "3-commision-30d-referral",
-    "storeName": "3 % commision_30d referral",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "EXCLUSIVE DEAL OFF",
-    "title": "EXCLUSIVE DEAL OFF On 3 % commision_30d referral Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-15737131-1711057828000",
-    "storeLogoText": "3COMMISION30",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
   {
@@ -136423,54 +134375,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.tkqlhce.com/click-101907236-17281088-1779310308000",
     "storeLogoText": "YOSEPOWERDEF",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "net_cj_link_17307325",
-    "storeSlug": "public-terms",
-    "storeName": "Public Terms",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "EXCLUSIVE DEAL OFF",
-    "title": "EXCLUSIVE DEAL OFF On Public Terms Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-17307325-1787613613000",
-    "storeLogoText": "PUBLICTERMS",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "net_cj_link_17317136",
-    "storeSlug": "public-terms",
-    "storeName": "Public Terms",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "20% off OFF",
-    "title": "20% off OFF On Public Terms Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-17317136-1787613613000",
-    "storeLogoText": "PUBLICTERMS",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "net_cj_link_17327857",
-    "storeSlug": "public-terms",
-    "storeName": "Public Terms",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "15% OFF",
-    "title": "15% OFF On Public Terms Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-17327857-1787613613000",
-    "storeLogoText": "PUBLICTERMS",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
   {
@@ -136938,22 +134842,6 @@ export const COUPONS_DATA: Coupon[] = [
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
   {
-    "id": "deal_base-4_verified_baseline",
-    "storeSlug": "base-4",
-    "storeName": "Online Store",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL On Online Store Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-17349544-1789540891000",
-    "storeLogoText": "BASE4",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
     "id": "deal_creality_verified_baseline",
     "storeSlug": "creality",
     "storeName": "Creality 3D",
@@ -136999,22 +134887,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.dpbolvw.net/click-101907236-17366696-1792035400000",
     "storeLogoText": "COREARSYNLUS",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_financial-hub_verified_baseline",
-    "storeSlug": "financial-hub",
-    "storeName": "General Retail",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL On General Retail Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-17352225-1790990160000",
-    "storeLogoText": "42027CPA",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
   {
@@ -137690,38 +135562,6 @@ export const COUPONS_DATA: Coupon[] = [
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
   {
-    "id": "deal_22-base-to-25_verified_baseline",
-    "storeSlug": "22-base-to-25",
-    "storeName": "Direct Retail Hub",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL On Direct Retail Hub Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-10365197-1584403632000",
-    "storeLogoText": "22BASETO25",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_get-1-of-order-on-new-customers-0-5-of-order-on-returning-customers-4k-avg-order-size_verified_baseline",
-    "storeSlug": "get-1-of-order-on-new-customers-0-5-of-order-on-returning-customers-4k-avg-order-size",
-    "storeName": "Get of Order on New Customers, 0. of Order on Returning Customers (4k avg order size)",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL On Get of Order on New Customers, 0. of Order on Returning Customers (4k avg order size) Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-11167246-1648691174000",
-    "storeLogoText": "GET1OFORDERO",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
     "id": "deal_pandahall_verified_baseline",
     "storeSlug": "pandahall",
     "storeName": "PandaHall",
@@ -137879,38 +135719,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.tkqlhce.com/click-101907236-2484316-1613519330000",
     "storeLogoText": "EHARMONY",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_pricerunner_verified_baseline",
-    "storeSlug": "pricerunner",
-    "storeName": "PriceRunner",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL On PriceRunner Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-11785328-1444327682000",
-    "storeLogoText": "PRICERUNNER",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_pricerunner-item_verified_baseline",
-    "storeSlug": "pricerunner-item",
-    "storeName": "PriceRunner Item",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL On PriceRunner Item Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-15734489",
-    "storeLogoText": "PRICERUNNERI",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
   {
@@ -138229,7 +136037,7 @@ export const COUPONS_DATA: Coupon[] = [
     "isExclusive": true,
     "isVerified": true,
     "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://rthsu.com/g/0lyhuakd0efa9e3fd8786ac117ee14/",
+    "affiliateUrl": "https://vagamo.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "VAGAMOUS",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
@@ -139114,22 +136922,6 @@ export const COUPONS_DATA: Coupon[] = [
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
   {
-    "id": "deal_naga_verified_baseline",
-    "storeSlug": "naga",
-    "storeName": "Naga",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL On Naga Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://cafxq.com/g/xeokmvvyj1fa9e3fd87895dffe8bc5/",
-    "storeLogoText": "NAGA",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
     "id": "deal_enlisted-cpp_verified_baseline",
     "storeSlug": "enlisted-cpp",
     "storeName": "Enlisted",
@@ -139285,82 +137077,6 @@ export const COUPONS_DATA: Coupon[] = [
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
   {
-    "id": "cj_2190096_10535839",
-    "storeName": "032613",
-    "storeSlug": "032613",
-    "category": "Shopping & Deals",
-    "title": "032613: Download Standards",
-    "discountBadge": "DEAL",
-    "description": "Explore 032613's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-10535839-1545114786000",
-    "storeLogoText": "03",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_2268827_main",
-    "storeName": "CJ Partner 2268827",
-    "storeSlug": "cj-partner-2268827",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 2268827 Verified Partner Offer",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 2268827's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-17219498-1772674117000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_2288710_12360054",
-    "storeName": "12.5% rate w/ bonus tiers - 2023",
-    "storeSlug": "12-5-rate-w-bonus-tiers-2023",
-    "category": "Shopping & Deals",
-    "title": "12.5% rate w/ bonus tiers - 2023: George Strait Tickets",
-    "discountBadge": "DEAL",
-    "description": "Explore 12.5% rate w/ bonus tiers - 2023's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-12360054-1683683366000",
-    "storeLogoText": "12",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_4046728_main",
-    "storeName": "CJ Partner 4046728",
-    "storeSlug": "cj-partner-4046728",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 4046728 Verified Partner Offer",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 4046728's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-11412871-1790132871000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
     "id": "cj_4686326_12644853",
     "storeName": "ParagonSoftwareGroup_2024",
     "storeSlug": "paragonsoftwaregroup-2024",
@@ -139377,63 +137093,6 @@ export const COUPONS_DATA: Coupon[] = [
     "type": "deal",
     "affiliateUrl": "https://www.jdoqocy.com/click-101907236-12644853-1665539154000",
     "storeLogoText": "PA",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_4727234_17170130",
-    "storeName": "$10 Term",
-    "storeSlug": "10-term",
-    "category": "Shopping & Deals",
-    "title": "$10 Term: Artemis II Ready For The Moon - 120x600",
-    "discountBadge": "DEAL",
-    "description": "Explore $10 Term's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-17170130-1759371591000",
-    "storeLogoText": "$1",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_5132330_13492960",
-    "storeName": "CJ Partner 5132330",
-    "storeSlug": "cj-partner-5132330",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 5132330: Kaspersky.RS - Default - Text Link",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 5132330's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-13492960-1787061827000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_5175167_main",
-    "storeName": "CJ Partner 5175167",
-    "storeSlug": "cj-partner-5175167",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 5175167 Verified Partner Offer",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 5175167's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-15766774",
-    "storeLogoText": "CJ",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
   {
@@ -139494,44 +137153,6 @@ export const COUPONS_DATA: Coupon[] = [
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
   {
-    "id": "cj_6157834_main",
-    "storeName": "CJ Partner 6157834",
-    "storeSlug": "cj-partner-6157834",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 6157834 Verified Partner Offer",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 6157834's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-15567496-1707856025000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_6174605_15337451",
-    "storeName": "CJ Partner 6174605",
-    "storeSlug": "cj-partner-6174605",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 6174605: Answear.hr_muskarci_Novosti",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 6174605's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-15337451-1706861871000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
     "id": "cj_6181451_15427393",
     "storeName": "Dormity Standard 6%*",
     "storeSlug": "dormity-standard-6",
@@ -139548,25 +137169,6 @@ export const COUPONS_DATA: Coupon[] = [
     "type": "deal",
     "affiliateUrl": "https://www.dpbolvw.net/click-101907236-15427393-1733869399000",
     "storeLogoText": "DO",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_6954091_15915227",
-    "storeName": "8% commission with coupon_30 d. referral",
-    "storeSlug": "8-commission-with-coupon-30-d-referral",
-    "category": "Shopping & Deals",
-    "title": "8% commission with coupon_30 d. referral: Philips.ua_logo_150x40",
-    "discountBadge": "DEAL",
-    "description": "Explore 8% commission with coupon_30 d. referral's listed DEAL offer. Check the merchant page for eligibility and redemption details before",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-15915227-1733867923000",
-    "storeLogoText": "8%",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
   {
@@ -139608,25 +137210,6 @@ export const COUPONS_DATA: Coupon[] = [
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
   {
-    "id": "cj_7211079_16981737",
-    "storeName": "CJ Partner 7211079",
-    "storeSlug": "cj-partner-7211079",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 7211079: SC - Trial - Design 1",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 7211079's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-16981737-1786592595000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
     "id": "cj_7221506_17097064",
     "storeName": "StyleKorean - Terms Of Use_202509_Update",
     "storeSlug": "stylekorean-terms-of-use-202509-update",
@@ -139646,25 +137229,6 @@ export const COUPONS_DATA: Coupon[] = [
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
   {
-    "id": "cj_7263737_17034898",
-    "storeName": "4% - CPA terms_item-list10%_updated",
-    "storeSlug": "4-cpa-terms-item-list10-updated",
-    "category": "Shopping & Deals",
-    "title": "4% - CPA terms_item-list10%_updated: Gaming Headset (300x250)",
-    "discountBadge": "DEAL",
-    "description": "Explore 4% - CPA terms_item-list10%_updated's listed DEAL offer. Check the merchant page for eligibility and redemption details before check",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-17034898-1744662799000",
-    "storeLogoText": "4%",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
     "id": "cj_7455697_17056490",
     "storeName": "VY Jewelry 8% | $1000 = 10% | $3000 = 13%",
     "storeSlug": "vy-jewelry-8-1000-10-3000-13",
@@ -139681,25 +137245,6 @@ export const COUPONS_DATA: Coupon[] = [
     "type": "deal",
     "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-17056490-1747802991000",
     "storeLogoText": "VY",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_7728435_17311341",
-    "storeName": "HopeGoo Default Commission Terms v2",
-    "storeSlug": "hopegoo-default-commission-terms-v2",
-    "category": "Shopping & Deals",
-    "title": "HopeGoo Default Commission Terms v2: Banner 320*50",
-    "discountBadge": "DEAL",
-    "description": "Explore HopeGoo Default Commission Terms v2's listed DEAL offer. Check the merchant page for eligibility and redemption details before check",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-17311341-1793700611000",
-    "storeLogoText": "HO",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
   {
@@ -139760,215 +137305,6 @@ export const COUPONS_DATA: Coupon[] = [
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
   {
-    "id": "cj_8071147_main",
-    "storeName": "CJ Partner 8071147",
-    "storeSlug": "cj-partner-8071147",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 8071147 Verified Partner Offer",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 8071147's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-17365276-1793193692000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_2190096_11170338",
-    "storeName": "032613",
-    "storeSlug": "032613",
-    "category": "Shopping & Deals",
-    "title": "032613: ISO 15740:2013 Photography Standard",
-    "discountBadge": "DEAL",
-    "description": "Explore 032613's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-11170338-1545099961000",
-    "storeLogoText": "03",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_2268827_17219498",
-    "storeName": "CJ Partner 2268827",
-    "storeSlug": "cj-partner-2268827",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 2268827: Genealogy",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 2268827's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-17219498-1772674117000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_2288710_11128474",
-    "storeName": "12.5% rate w/ bonus tiers - 2023",
-    "storeSlug": "12-5-rate-w-bonus-tiers-2023",
-    "category": "Shopping & Deals",
-    "title": "DEAL at 12.5% rate w/ bonus tiers - 2023",
-    "discountBadge": "DEAL",
-    "description": "Explore 12.5% rate w/ bonus tiers - 2023's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-11128474-1683927191000",
-    "storeLogoText": "12",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_3519202_11131949",
-    "storeName": "CJ Partner 3519202",
-    "storeSlug": "cj-partner-3519202",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 3519202: Protect Your Mac from Harmful Spyware",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 3519202's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-11131949-1793828881000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_4046728_11412871",
-    "storeName": "CJ Partner 4046728",
-    "storeSlug": "cj-partner-4046728",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 4046728: 200 x 200 Store Logo - The Animal Rescue Site",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 4046728's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-11412871-1790132871000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_5175167_15766774",
-    "storeName": "CJ Partner 5175167",
-    "storeSlug": "cj-partner-5175167",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 5175167: Evergreen Link for XPLORA UK",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 5175167's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-15766774",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_6157834_15567496",
-    "storeName": "CJ Partner 6157834",
-    "storeSlug": "cj-partner-6157834",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 6157834: Mikronis.hr_Kućanski aparati",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 6157834's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-15567496-1707856025000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_7072457_15794743",
-    "storeName": "CJ Partner 7072457",
-    "storeSlug": "cj-partner-7072457",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 7072457: Evergreen Link for Megapopust Eastern Europe",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 7072457's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-15794743",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_8071147_17365276",
-    "storeName": "CJ Partner 8071147",
-    "storeSlug": "cj-partner-8071147",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 8071147: Lofree 432Hz Polar Moss Keyboard Banner",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 8071147's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-17365276-1793193692000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_4727234_15323226",
-    "storeName": "$10 Term",
-    "storeSlug": "10-term",
-    "category": "Shopping & Deals",
-    "title": "DEAL at $10 Term",
-    "discountBadge": "DEAL",
-    "description": "Explore $10 Term's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-15323226-1661293114000",
-    "storeLogoText": "$1",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
     "id": "cj_565703_17344179",
     "storeName": "Pinemeadow Golf & Play PGX",
     "storeSlug": "pinemeadow-golf-play-pgx",
@@ -139988,158 +137324,6 @@ export const COUPONS_DATA: Coupon[] = [
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
   {
-    "id": "cj_1826017_13940242",
-    "storeName": "CJ Partner 1826017",
-    "storeSlug": "cj-partner-1826017",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 1826017: General 300x250_B2",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 1826017's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-13940242-1578463622000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_1952646_13759142",
-    "storeName": "CJ Partner 1952646",
-    "storeSlug": "cj-partner-1952646",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 1952646: 25th Anniversary Sale - Microsoft 365",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 1952646's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-13759142-1759292555000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_2190096_10536789",
-    "storeName": "032613",
-    "storeSlug": "032613",
-    "category": "Shopping & Deals",
-    "title": "DEAL at 032613",
-    "discountBadge": "DEAL",
-    "description": "Explore 032613's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-10536789-1545105044000",
-    "storeLogoText": "03",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_2268827_10545138",
-    "storeName": "CJ Partner 2268827",
-    "storeSlug": "cj-partner-2268827",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 2268827: Found Daughter using PeopleFinders.com",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 2268827's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-10545138-1790376239000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_2357926_10560869",
-    "storeName": "CJ Partner 2357926",
-    "storeSlug": "cj-partner-2357926",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 2357926: Diecast 1",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 2357926's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-10560869-1689900394000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_2387410_10553810",
-    "storeName": "CJ Partner 2387410",
-    "storeSlug": "cj-partner-2387410",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 2387410: Why Use A Taxi-HP",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 2387410's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-10553810-1783991829000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_3874186_11260332",
-    "storeName": "CJ Partner 3874186",
-    "storeSlug": "cj-partner-3874186",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 3874186: Pendants",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 3874186's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-11260332-1795059103000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_3992613_17289286",
-    "storeName": "CJ Partner 3992613",
-    "storeSlug": "cj-partner-3992613",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 3992613: DHgate Top Rated Picks FR banner",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 3992613's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-17289286-1778593220000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
     "id": "cj_4686326_15179414",
     "storeName": "ParagonSoftwareGroup_2024",
     "storeSlug": "paragonsoftwaregroup-2024",
@@ -140156,25 +137340,6 @@ export const COUPONS_DATA: Coupon[] = [
     "type": "deal",
     "affiliateUrl": "https://www.tkqlhce.com/click-101907236-15179414-1665539154000",
     "storeLogoText": "PA",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_4727234_17146012",
-    "storeName": "$10 Term",
-    "storeSlug": "10-term",
-    "category": "Shopping & Deals",
-    "title": "$10 Term: Follow Your Cat - 120x600",
-    "discountBadge": "DEAL",
-    "description": "Explore $10 Term's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-17146012-1756177511000",
-    "storeLogoText": "$1",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
   {
@@ -140235,25 +137400,6 @@ export const COUPONS_DATA: Coupon[] = [
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
   {
-    "id": "cj_7263737_17051823",
-    "storeName": "4% - CPA terms_item-list10%_updated",
-    "storeSlug": "4-cpa-terms-item-list10-updated",
-    "category": "Shopping & Deals",
-    "title": "DEAL at 4% - CPA terms_item-list10%_updated",
-    "discountBadge": "DEAL",
-    "description": "Explore 4% - CPA terms_item-list10%_updated's listed DEAL offer. Check the merchant page for eligibility and redemption details before check",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-17051823",
-    "storeLogoText": "4%",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
     "id": "cj_7624978_17232840",
     "storeName": "OYO Vacation Homes EU Default (New)",
     "storeSlug": "oyo-vacation-homes-eu-default-new",
@@ -140273,63 +137419,6 @@ export const COUPONS_DATA: Coupon[] = [
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
   {
-    "id": "cj_7728435_17367828",
-    "storeName": "HopeGoo Default Commission Terms v2",
-    "storeSlug": "hopegoo-default-commission-terms-v2",
-    "category": "Shopping & Deals",
-    "title": "DEAL at HopeGoo Default Commission Terms v2",
-    "discountBadge": "DEAL",
-    "description": "Explore HopeGoo Default Commission Terms v2's listed DEAL offer. Check the merchant page for eligibility and redemption details before check",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-17367828-1792401942000",
-    "storeLogoText": "HO",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_8004940_17352730",
-    "storeName": "CJ Partner 8004940",
-    "storeSlug": "cj-partner-8004940",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 8004940: FUFU&GAGA 88*31 banner",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 8004940's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-17352730-1789556400000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_8022845_17352180",
-    "storeName": "CJ Partner 8022845",
-    "storeSlug": "cj-partner-8022845",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 8022845: Bundle Deals",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 8022845's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-17352180-1789540883000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
     "id": "cj_8023201_17365277",
     "storeName": "Creality-5%-10%",
     "storeSlug": "creality-5-10",
@@ -140346,177 +137435,6 @@ export const COUPONS_DATA: Coupon[] = [
     "type": "deal",
     "affiliateUrl": "https://www.tkqlhce.com/click-101907236-17365277-1791910635000",
     "storeLogoText": "CR",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_8027729_17352717",
-    "storeName": "CJ Partner 8027729",
-    "storeSlug": "cj-partner-8027729",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 8027729: Homsee 250*250 banner",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 8027729's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-17352717-1795021528000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_4250177_11744784",
-    "storeName": "New Prog1 for New Cx",
-    "storeSlug": "new-prog1-for-new-cx",
-    "category": "Shopping & Deals",
-    "title": "New Prog1 for New Cx: Cheapest Dog Supplies Online",
-    "discountBadge": "DEAL",
-    "description": "Explore New Prog1 for New Cx's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-11744784-1760356437000",
-    "storeLogoText": "NE",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_2387081_10570212",
-    "storeName": "CJ Partner 2387081",
-    "storeSlug": "cj-partner-2387081",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 2387081: Wine Gifts Under $50",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 2387081's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-10570212-1648781334000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_3926812_12610206",
-    "storeName": "CJ Partner 3926812",
-    "storeSlug": "cj-partner-3926812",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 3926812: Take 10% Off Coupon",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 3926812's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-12610206-1739831139000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_3992613_17399782",
-    "storeName": "CJ Partner 3992613",
-    "storeSlug": "cj-partner-3992613",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 3992613: FR December Payday",
-    "discountBadge": "CODE",
-    "description": "Use code DH2026DECSAVE35 at CJ Partner 3992613 checkout for the listed CODE offer. Check the merchant page for eligibility and redemption de",
-    "code": "DH2026DECSAVE35",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "coupon",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-17399782-1796083204000",
-    "storeLogoText": "CJ",
-    "terms": "Enter DH2026DECSAVE35 at checkout and review the merchant page for offer eligibility."
-  },
-  {
-    "id": "cj_7145521_15868347",
-    "storeName": "CJ Partner 7145521",
-    "storeSlug": "cj-partner-7145521",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 7145521: Bestsellers",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 7145521's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-15868347-1755290587000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_8008834_17339197",
-    "storeName": "CJ Partner 8008834",
-    "storeSlug": "cj-partner-8008834",
-    "category": "Shopping & Deals",
-    "title": "DEAL at CJ Partner 8008834",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 8008834's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-17339197-1791347504000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_8022845_17349544",
-    "storeName": "CJ Partner 8022845",
-    "storeSlug": "cj-partner-8022845",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 8022845: BOGO 30%",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 8022845's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-17349544-1789540891000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_8027729_17352714",
-    "storeName": "CJ Partner 8027729",
-    "storeSlug": "cj-partner-8027729",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 8027729: Homsee 125*125 banner",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 8027729's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-17352714-1793227989000",
-    "storeLogoText": "CJ",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
   {
@@ -140576,25 +137494,6 @@ export const COUPONS_DATA: Coupon[] = [
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
   {
-    "id": "cj_5966681_15080363",
-    "storeName": "Coupon/Cashback Offer",
-    "storeSlug": "coupon-cashback-offer",
-    "category": "Shopping & Deals",
-    "title": "DEAL at Coupon/Cashback Offer",
-    "discountBadge": "DEAL",
-    "description": "Explore Coupon/Cashback Offer's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-15080363-1776117546000",
-    "storeLogoText": "CO",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
     "id": "cj_6284907_15736465",
     "storeName": "Georgia Boot 8 2025",
     "storeSlug": "georgia-boot-8-2025",
@@ -140633,44 +137532,6 @@ export const COUPONS_DATA: Coupon[] = [
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
   {
-    "id": "cj_2005415_15311543",
-    "storeName": "CJ Partner 2005415",
-    "storeSlug": "cj-partner-2005415",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 2005415: Parallels Desktop 27 for Mac - Buy Page",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 2005415's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-15311543-1787690837000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_4297609_11792320",
-    "storeName": "CJ Partner 4297609",
-    "storeSlug": "cj-partner-4297609",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 4297609: Text Link to Click & Grow homepage",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 4297609's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-11792320-1691695777000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
     "id": "cj_4544498_16995963",
     "storeName": "LawDepot 30% | $35 Inc | $6.50 Trial | $5 Notary | 120 Days | No Extensions | One Trial/Customer",
     "storeSlug": "lawdepot-30-35-inc-6-50-trial-5-notary-120-days-no-extensions-one-trial-customer",
@@ -140690,25 +137551,6 @@ export const COUPONS_DATA: Coupon[] = [
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
   {
-    "id": "cj_5384937_14329532",
-    "storeName": "CJ Partner 5384937",
-    "storeSlug": "cj-partner-5384937",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 5384937: First Day of Fall (9/23)_3",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 5384937's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-14329532-1666059304000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
     "id": "cj_7437843_17065599",
     "storeName": "KXKSHOP + JacketCustom",
     "storeSlug": "kxkshop-jacketcustom",
@@ -140725,139 +137567,6 @@ export const COUPONS_DATA: Coupon[] = [
     "type": "deal",
     "affiliateUrl": "https://www.jdoqocy.com/click-101907236-17065599-1773267924000",
     "storeLogoText": "KX",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_7884865_17263802",
-    "storeName": "CJ Partner 7884865",
-    "storeSlug": "cj-partner-7884865",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 7884865: Women's Watches",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 7884865's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-17263802-1785291140000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_7889430_17267161",
-    "storeName": "CJ Partner 7889430",
-    "storeSlug": "cj-partner-7889430",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 7889430: Pranks",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 7889430's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-17267161-1778559079000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_7892263_17270858",
-    "storeName": "CJ Partner 7892263",
-    "storeSlug": "cj-partner-7892263",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 7892263: Pre-assembled 2-4 Rifle Safe - KAER 1320",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 7892263's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-17270858-1782488053000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_7893198_17281643",
-    "storeName": "CJ Partner 7893198",
-    "storeSlug": "cj-partner-7893198",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 7893198: Free Shipping Sitewide",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 7893198's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-17281643-1777947967000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_7895424_17277507",
-    "storeName": "CJ Partner 7895424",
-    "storeSlug": "cj-partner-7895424",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 7895424: Aurzen EAZZE D1R Cube Roku TV Smart Projector",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 7895424's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-17277507-1779129906000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_7901803_17281088",
-    "storeName": "CJ Partner 7901803",
-    "storeSlug": "cj-partner-7901803",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 7901803: YOSE POWER 36V Electric Bike Batteries",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 7901803's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-17281088-1795060839000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_5384937_14080031",
-    "storeName": "CJ Partner 5384937",
-    "storeSlug": "cj-partner-5384937",
-    "category": "Shopping & Deals",
-    "title": "DEAL at CJ Partner 5384937",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 5384937's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-14080031-1666059304000",
-    "storeLogoText": "CJ",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
   {

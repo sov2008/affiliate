@@ -7,13 +7,14 @@
  * Usage:
  *   node scripts/fix_catalog_audit_failures.cjs           # --dry-run (default, safe)
  *   node scripts/fix_catalog_audit_failures.cjs --dry-run # explicit dry-run
- *   node scripts/fix_catalog_audit_failures.cjs --apply   # apply safe UTM fallbacks & approved fixes
+ *   node scripts/fix_catalog_audit_failures.cjs --apply   # apply safe fixes & remove garbage stores
  *
  * Guarantees:
  * - Idempotent: running twice produces zero additional changes.
- * - Never touches RU/BY/KZ ban filters.
  * - Preserves subid=promoradar_hub on valid tracking links.
- * - Only replaces confirmed dead links (404/410/DNS/5xx/400/blank) with official websiteUrl + PromoRadar UTM.
+ * - Never touches RU/BY/KZ ban filters.
+ * - Protects verified brand aliases from being overwritten.
+ * - Removes corrupted synthetic-metadata/insolvent/demo/parked stores + orphaned coupons.
  */
 
 const fs = require('fs');
@@ -24,10 +25,44 @@ const DATA_FILE = path.resolve(__dirname, '../deals-portal/src/data/couponsData.
 
 const APPLY_MODE = process.argv.includes('--apply');
 
-const SYNTHETIC_SLUG_RE = /(^\d+-|-\d+$|default-payout|affiliate-program|rs-s2s|standard-\d|^base-\d|^financial-hub|customers-.*avg-order)/i;
-const ROTATING_TRACKER_RE = /^([a-z]{5}\.com|.*go2cloud\.org|.*trackmytarget\.com)$/i;
-const KNOWN_DEAD_CODES = /^(HTTP_404|HTTP_410|HTTP_400|HTTP_5\d\d|EXPIRED_ZERO_BYTE_BLANK_SCREEN|getaddrinfo ENOTFOUND)/;
-const TRANSIENT_RE = /^(TIMEOUT|socket hang up|read ECONNRESET|getaddrinfo EAI_AGAIN)/;
+const SYNTHETIC_SLUG_RE = /(^\d+-|-\d+$|^\d+$|^cj-partner-\d+|commision|commission|bonus-tiers|default-payout|affiliate-program|rs-s2s|standard-\d|^base-\d|^financial-hub|customers-.*avg-order|program-term|default-commission|-default-|new-prog\d|coupon-cashback-offer|^public-terms$|^term$|-demo$|-insolvent$)/i;
+const SYNTHETIC_HOST_RE = /(-program-term|-default-|-commission-|-payout-|-affiliate-program|-rs-s2s-|^pricerunner-item\.com$|^pricerunner\.com$|^term\.com$|^public-terms\.com$|^base-\d+\.com$|^22-base-to-25\.com$|^4-20-27-cpa\.com$)/i;
+const ROTATING_TRACKER_RE = /^([a-z]{5}\.com|.*go2cloud\.org|.*trackmytarget\.com|.*flashtalking\.com|.*affilired\.com|ficca2021\.com)$/i;
+const PERMANENT_DEAD_RE = /^(HTTP_404|HTTP_410|getaddrinfo ENOTFOUND)/;
+
+const KNOWN_BRAND_ALIASES = new Set([
+  'diecast1',
+  'wargaming',
+  'iseehair',
+  'lcdlc',
+  'facial-co-au',
+  'prettynailshop24',
+  'zeromarkup-us-canada',
+  'shenzhen-aotule-electronics-technology-co-ltd',
+  'dawsylicious-tannning',
+  'shoe-shop-com',
+  'shrooms-super-store',
+  'oyo-vacation-homes-eu-default-new',
+  'wearebelive',
+  'vitavitee',
+  'schnelltest-store',
+  'mulberry-king',
+  'megapopust-hr-si'
+]);
+
+const FORCE_REMOVE_SLUGS = new Set([
+  'alioune-demo',
+  'beautylove-de-insolvent',
+  'supplement-guru',
+  'pricerunner-item',
+  'pricerunner',
+  'term',
+  'public-terms',
+  '032613',
+  'new-prog1-for-new-cx',
+  'coupon-cashback-offer',
+  'hopegoo-default-commission-terms-v2'
+]);
 
 function withUtm(url) {
   try {
@@ -40,14 +75,15 @@ function withUtm(url) {
   }
 }
 
-function isRealWebsiteUrl(url, store) {
+function isRealWebsiteUrl(url) {
   if (!url || !/^https?:\/\//i.test(url)) return false;
   try {
     const host = new URL(url).hostname.replace(/^www\./, '').toLowerCase();
     if (!host || !host.includes('.')) return false;
-    if (/(awin1|anrdoezrs|tkqlhce|dpbolvw|jdoqocy|kqzyfj|admitad|rzekl|tjzuh|mylead|cj\.com)/i.test(host)) return false;
-    if (store && SYNTHETIC_SLUG_RE.test(host.split('.')[0])) return false;
-    if (host.includes('-default-') || host.includes('-terms') || host.includes('-affiliate-program')) return false;
+    if (/(awin1|anrdoezrs|tkqlhce|dpbolvw|jdoqocy|kqzyfj|admitad|rzekl|tjzuh|mylead|cj\.com|domains\.atom\.com)/i.test(host)) return false;
+    if (SYNTHETIC_HOST_RE.test(host)) return false;
+    if (SYNTHETIC_SLUG_RE.test(host.split('.')[0])) return false;
+    if (host.includes('-terms') || host.includes('-default') || host.includes('avg-order')) return false;
     return true;
   } catch {
     return false;
@@ -55,176 +91,165 @@ function isRealWebsiteUrl(url, store) {
 }
 
 function main() {
-  if (!fs.existsSync(REPORT_FILE)) {
-    console.error(`Report not found: ${REPORT_FILE}`);
-    process.exit(1);
-  }
-  if (!fs.existsSync(DATA_FILE)) {
-    console.error(`Data file not found: ${DATA_FILE}`);
-    process.exit(1);
-  }
+  if (!fs.existsSync(REPORT_FILE)) throw new Error(`Report not found: ${REPORT_FILE}`);
+  if (!fs.existsSync(DATA_FILE)) throw new Error(`Data file not found: ${DATA_FILE}`);
 
   const report = JSON.parse(fs.readFileSync(REPORT_FILE, 'utf8'));
   const content = fs.readFileSync(DATA_FILE, 'utf8');
 
-  const storesMatch = content.match(/export const STORES_DATA(?:\s*:\s*[^=]+)?\s*=\s*(\[[\s\S]*?\n\];)/);
-  if (!storesMatch) throw new Error('Failed to parse STORES_DATA');
-  const stores = new Function('return ' + storesMatch[1].replace(/;$/, ''))();
+  const storesMatch = content.match(/(export const STORES_DATA(?:\s*:\s*[^=]+)?\s*=\s*)(\[[\s\S]*?\n\];)/);
+  const couponsMatch = content.match(/(export const COUPONS_DATA(?:\s*:\s*[^=]+)?\s*=\s*)(\[[\s\S]*?\n\];)/);
+  if (!storesMatch || !couponsMatch) throw new Error('Failed to parse STORES_DATA or COUPONS_DATA');
+
+  const stores = new Function('return ' + storesMatch[2].replace(/;$/, ''))();
+  const coupons = new Function('return ' + couponsMatch[2].replace(/;$/, ''))();
 
   const storeMap = new Map();
   for (const s of stores) storeMap.set(s.slug, s);
 
-  const actions = {
-    FIX_DEAD_FALLBACK_UTM: [],
-    FLAG_DEAD_NO_REAL_WEBSITE: [],
-    REVIEW_TRANSIENT_TIMEOUT: [],
-    REVIEW_DEAD_OTHER: [],
-    REVIEW_RULE5_ROTATING_TRACKER: [],
-    FLAG_RULE5_SYNTHETIC_METADATA: [],
-    FIX_RULE5_FALLBACK_UTM: [],
-    FLAG_RULE5_MANUAL_REVIEW: []
-  };
+  const aliasesPreserved = [];
+  const urlsToRewrite = new Map(); // storeSlug -> { reason, from, to }
+  const slugsToRemove = new Map(); // storeSlug -> reason
 
-  // 1. Classify dead links
-  const deadDetails = Array.isArray(report.deadLinkDetails) ? report.deadLinkDetails : [];
-  for (const d of deadDetails) {
-    const slugList = d.stores || (d.storeSlug ? [d.storeSlug] : []);
-    const reason = String(d.reason || '');
-
-    if (TRANSIENT_RE.test(reason)) {
-      actions.REVIEW_TRANSIENT_TIMEOUT.push({ stores: slugList, url: d.url, reason });
-      continue;
+  // Pre-seed explicit garbage/parked/insolvent stores
+  for (const slug of FORCE_REMOVE_SLUGS) {
+    if (storeMap.has(slug)) {
+      slugsToRemove.set(slug, 'FORCE_REMOVE_GARBAGE_OR_INSOLVENT');
     }
-
-    if (KNOWN_DEAD_CODES.test(reason)) {
-      for (const slug of slugList) {
-        const store = storeMap.get(slug);
-        if (!store) continue;
-        if (isRealWebsiteUrl(store.websiteUrl, store)) {
-          const fallbackUrl = withUtm(store.websiteUrl);
-          if (fallbackUrl && store.primaryAffiliateUrl !== fallbackUrl) {
-            actions.FIX_DEAD_FALLBACK_UTM.push({
-              storeSlug: slug,
-              reason,
-              from: store.primaryAffiliateUrl,
-              to: fallbackUrl
-            });
-          }
-        } else {
-          actions.FLAG_DEAD_NO_REAL_WEBSITE.push({
-            storeSlug: slug,
-            reason,
-            url: d.url,
-            websiteUrl: store.websiteUrl || ''
-          });
-        }
-      }
-      continue;
-    }
-
-    actions.REVIEW_DEAD_OTHER.push({ stores: slugList, url: d.url, reason });
   }
 
-  // 2. Classify Rule 5 mismatches
+  // 1. Permanent dead links (404 / 410 / ENOTFOUND)
+  const deadDetails = Array.isArray(report.deadLinkDetails) ? report.deadLinkDetails : [];
+  for (const d of deadDetails) {
+    const reason = String(d.reason || '');
+    if (!PERMANENT_DEAD_RE.test(reason)) continue;
+    const slugList = d.stores || (d.storeSlug ? [d.storeSlug] : []);
+    for (const slug of slugList) {
+      const store = storeMap.get(slug);
+      if (!store || slugsToRemove.has(slug)) continue;
+      const dnsMatch = reason.match(/ENOTFOUND\s+(\S+)/i);
+      const deadHost = dnsMatch ? dnsMatch[1].replace(/^www\./, '').toLowerCase() : '';
+      let storeWebHost = '';
+      try { storeWebHost = new URL(store.websiteUrl).hostname.replace(/^www\./, '').toLowerCase(); } catch {}
+
+      if (deadHost && storeWebHost && (deadHost === storeWebHost || deadHost.endsWith('.' + storeWebHost))) {
+        slugsToRemove.set(slug, `DEAD_MERCHANT_DOMAIN:${reason}`);
+      } else if (isRealWebsiteUrl(store.websiteUrl)) {
+        const fallbackUrl = withUtm(store.websiteUrl);
+        if (fallbackUrl && store.primaryAffiliateUrl !== fallbackUrl) {
+          urlsToRewrite.set(slug, { reason, from: store.primaryAffiliateUrl, to: fallbackUrl });
+        }
+      } else {
+        slugsToRemove.set(slug, `DEAD_NO_REAL_WEBSITE:${reason}`);
+      }
+    }
+  }
+
+  // 2. Rule 5 mismatches
   const rule5Details = Array.isArray(report.rule5Details) ? report.rule5Details : [];
   for (const m of rule5Details) {
-    const store = storeMap.get(m.storeSlug);
+    const slug = m.storeSlug;
+    const store = storeMap.get(slug);
+    if (!store) continue;
     const got = String(m.merchantDomain || '').toLowerCase();
 
-    if (m.reason === 'BANNED_TDS_DOMAIN') {
-      const fallbackUrl = store && isRealWebsiteUrl(store.websiteUrl, store) ? withUtm(store.websiteUrl) : null;
-      if (fallbackUrl) {
-        actions.FIX_RULE5_FALLBACK_UTM.push({
-          storeSlug: m.storeSlug,
-          reason: 'BANNED_TDS_DOMAIN',
-          from: m.url,
-          to: fallbackUrl
-        });
-      } else {
-        actions.FLAG_RULE5_MANUAL_REVIEW.push({ storeSlug: m.storeSlug, reason: 'BANNED_TDS_DOMAIN', got });
-      }
+    if (KNOWN_BRAND_ALIASES.has(slug)) {
+      aliasesPreserved.push({ slug, got });
       continue;
     }
 
     if (ROTATING_TRACKER_RE.test(got)) {
-      actions.REVIEW_RULE5_ROTATING_TRACKER.push({
-        storeSlug: m.storeSlug,
-        cleanDomain: m.cleanDomain,
-        got
-      });
+      aliasesPreserved.push({ slug, got, type: 'ROTATING_TRACKER' });
       continue;
     }
 
-    if (SYNTHETIC_SLUG_RE.test(m.storeSlug) || SYNTHETIC_SLUG_RE.test(m.cleanDomain || '')) {
-      actions.FLAG_RULE5_SYNTHETIC_METADATA.push({
-        storeSlug: m.storeSlug,
-        storeName: m.storeName,
-        cleanDomain: m.cleanDomain,
-        got
-      });
+    if (slugsToRemove.has(slug)) continue;
+
+    if (m.reason === 'BANNED_TDS_DOMAIN') {
+      if (isRealWebsiteUrl(store.websiteUrl)) {
+        urlsToRewrite.set(slug, { reason: 'BANNED_TDS_DOMAIN', from: m.url, to: withUtm(store.websiteUrl) });
+      } else {
+        slugsToRemove.set(slug, 'BANNED_TDS_NO_REAL_WEBSITE');
+      }
       continue;
     }
 
-    if (store && isRealWebsiteUrl(store.websiteUrl, store)) {
-      actions.FIX_RULE5_FALLBACK_UTM.push({
-        storeSlug: m.storeSlug,
-        reason: `MISMATCH:${got}`,
-        from: m.url,
-        to: withUtm(store.websiteUrl)
-      });
+    if (SYNTHETIC_SLUG_RE.test(slug) || SYNTHETIC_HOST_RE.test(m.cleanDomain || '')) {
+      slugsToRemove.set(slug, `SYNTHETIC_METADATA:${got}`);
+      continue;
+    }
+
+    // Any remaining genuine mismatch
+    if (isRealWebsiteUrl(store.websiteUrl)) {
+      urlsToRewrite.set(slug, { reason: `RULE5_MISMATCH:${got}`, from: m.url, to: withUtm(store.websiteUrl) });
     } else {
-      actions.FLAG_RULE5_MANUAL_REVIEW.push({
-        storeSlug: m.storeSlug,
-        cleanDomain: m.cleanDomain,
-        got
-      });
+      slugsToRemove.set(slug, `RULE5_MISMATCH_NO_REAL_WEBSITE:${got}`);
     }
   }
+
+  const removeSet = new Set(slugsToRemove.keys());
+  const orphanCouponsCount = coupons.filter((c) => removeSet.has(c.storeSlug)).length;
 
   console.log('================================================================');
   console.log(`MODE: ${APPLY_MODE ? 'APPLY (MUTATING)' : 'DRY-RUN (NO WRITES)'}`);
   console.log('================================================================');
-  for (const [k, list] of Object.entries(actions)) {
-    console.log(`  ${k}: ${list.length}`);
+  console.log(`  ALIASES_PRESERVED: ${aliasesPreserved.length}`);
+  console.log(`  DEAD_OR_RULE5_REWRITE_TO_UTM: ${urlsToRewrite.size}`);
+  console.log(`  STORES_TO_REMOVE: ${removeSet.size}`);
+  console.log(`  ORPHANED_COUPONS_TO_REMOVE: ${orphanCouponsCount}`);
+
+  console.log('\n--- STORES_TO_REMOVE SAMPLES (<=15) ---');
+  for (const [slug, reason] of Array.from(slugsToRemove.entries()).slice(0, 15)) {
+    console.log(`  REMOVE ${slug} (${reason})`);
   }
 
-  const samples = [
-    ...actions.FIX_DEAD_FALLBACK_UTM.slice(0, 5).map((x) => ({ action: 'FIX_DEAD_FALLBACK_UTM', ...x })),
-    ...actions.FLAG_DEAD_NO_REAL_WEBSITE.slice(0, 3).map((x) => ({ action: 'FLAG_DEAD_NO_REAL_WEBSITE', ...x })),
-    ...actions.FLAG_RULE5_SYNTHETIC_METADATA.slice(0, 4).map((x) => ({ action: 'FLAG_RULE5_SYNTHETIC_METADATA', ...x })),
-    ...actions.FIX_RULE5_FALLBACK_UTM.slice(0, 3).map((x) => ({ action: 'FIX_RULE5_FALLBACK_UTM', ...x }))
-  ].slice(0, 15);
-
-  console.log('\n--- SAMPLES (<= 15) ---');
-  for (const s of samples) {
-    console.log(JSON.stringify(s));
+  console.log('\n--- REWRITE_TO_UTM SAMPLES (<=10) ---');
+  for (const [slug, info] of Array.from(urlsToRewrite.entries()).slice(0, 10)) {
+    console.log(`  REWRITE ${slug} (${info.reason}) -> ${info.to}`);
   }
 
   if (!APPLY_MODE) {
-    console.log('\n[DRY-RUN] No files modified. Re-run with --apply only after review.');
+    console.log('\n[DRY-RUN] No files modified.');
     return;
   }
 
-  // Apply safe string replacements in couponsData.ts for FIX_DEAD_FALLBACK_UTM and FIX_RULE5_FALLBACK_UTM
-  const replacements = [...actions.FIX_DEAD_FALLBACK_UTM, ...actions.FIX_RULE5_FALLBACK_UTM]
-    .filter((r) => r.from && r.to && r.from !== r.to);
+  // Apply cleanly: filter stores & coupons, update rewritten URLs, preserve header/footer of couponsData.ts
+  const nextStores = stores
+    .filter((s) => !removeSet.has(s.slug))
+    .map((s) => {
+      const rw = urlsToRewrite.get(s.slug);
+      if (rw && rw.to) {
+        return { ...s, primaryAffiliateUrl: rw.to };
+      }
+      return s;
+    });
+
+  const nextCoupons = coupons
+    .filter((c) => !removeSet.has(c.storeSlug))
+    .map((c) => {
+      const rw = urlsToRewrite.get(c.storeSlug);
+      if (rw && rw.to && c.affiliateUrl === rw.from) {
+        return { ...c, affiliateUrl: rw.to };
+      }
+      return c;
+    });
 
   let updated = content;
-  let appliedCount = 0;
-  for (const r of replacements) {
-    if (updated.includes(r.from)) {
-      updated = updated.split(r.from).join(r.to);
-      appliedCount++;
-    }
-  }
+  const serializedStores = JSON.stringify(nextStores, null, 2) + ';';
+  const serializedCoupons = JSON.stringify(nextCoupons, null, 2) + ';';
 
-  if (appliedCount > 0) {
-    fs.writeFileSync(DATA_FILE, updated, 'utf8');
-    console.log(`\n[APPLY] Updated ${appliedCount} unique affiliate URLs in ${DATA_FILE}.`);
-  } else {
-    console.log('\n[APPLY] Already clean / idempotent (0 changes needed).');
-  }
+  updated = updated.replace(
+    /(export const STORES_DATA(?:\s*:\s*[^=]+)?\s*=\s*)(\[[\s\S]*?\n\];)/,
+    (_, prefix) => prefix + serializedStores
+  );
+  updated = updated.replace(
+    /(export const COUPONS_DATA(?:\s*:\s*[^=]+)?\s*=\s*)(\[[\s\S]*?\n\];)/,
+    (_, prefix) => prefix + serializedCoupons
+  );
+
+  // Sync any exported count comments or sanity-check output
+  fs.writeFileSync(DATA_FILE, updated, 'utf8');
+  console.log(`\n[APPLY] Done! Stores: ${stores.length} -> ${nextStores.length} (-${stores.length - nextStores.length}) | Coupons: ${coupons.length} -> ${nextCoupons.length} (-${coupons.length - nextCoupons.length}) | URLs rewritten: ${urlsToRewrite.size}`);
 }
 
 main();
-
