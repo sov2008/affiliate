@@ -184,6 +184,14 @@ if [[ -f "${SRC_NGINX}" ]]; then
     fi
     if ! cmp -s "${SRC_NGINX}" "${ACTIVE_NGINX}"; then
       BACKUP_NGINX="/tmp/nginx-promoradar.conf.bak.$(date -u +%Y%m%d%H%M%S)"
+      CACHE_CONFD="/etc/nginx/conf.d/promoradar_cache.conf"
+      BACKUP_CACHE_CONFD="/tmp/promoradar_cache.conf.bak.$(date -u +%Y%m%d%H%M%S)"
+      MOVED_CACHE_CONFD=0
+      if ${NGINX_SUDO} test -f "${CACHE_CONFD}" 2>/dev/null; then
+        if ${NGINX_SUDO} mv "${CACHE_CONFD}" "${BACKUP_CACHE_CONFD}" 2>/dev/null; then
+          MOVED_CACHE_CONFD=1
+        fi
+      fi
       if ${NGINX_SUDO} cp "${ACTIVE_NGINX}" "${BACKUP_NGINX}" 2>/dev/null && \
          ${NGINX_SUDO} cp "${SRC_NGINX}" "${ACTIVE_NGINX}" 2>/dev/null; then
         NGINX_TEST_OUT=""
@@ -192,10 +200,16 @@ if [[ -f "${SRC_NGINX}" ]]; then
           echo "  -> Nginx config synced and reloaded: ${ACTIVE_NGINX}"
         else
           ${NGINX_SUDO} cp "${BACKUP_NGINX}" "${ACTIVE_NGINX}" 2>/dev/null || true
+          if [[ "${MOVED_CACHE_CONFD}" -eq 1 ]]; then
+            ${NGINX_SUDO} mv "${BACKUP_CACHE_CONFD}" "${CACHE_CONFD}" 2>/dev/null || true
+          fi
           echo "  -> WARNING: nginx -t failed; restored backup ${BACKUP_NGINX}"
           echo "  -> nginx -t output: ${NGINX_TEST_OUT}"
         fi
       else
+        if [[ "${MOVED_CACHE_CONFD}" -eq 1 ]]; then
+          ${NGINX_SUDO} mv "${BACKUP_CACHE_CONFD}" "${CACHE_CONFD}" 2>/dev/null || true
+        fi
         echo "  -> WARNING: insufficient privileges to update ${ACTIVE_NGINX}; skipping Nginx sync"
       fi
     else
