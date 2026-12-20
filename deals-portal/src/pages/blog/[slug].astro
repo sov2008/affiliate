@@ -2,239 +2,466 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import { BLOG_ARTICLES, type BlogArticle } from '../../data/blogArticles';
-import { Calendar, Clock, ArrowLeft, Tag, ShieldCheck, ChevronRight, HelpCircle } from 'lucide-astro';
+import BlogCard, { type BlogCardArticle } from '../../components/blog/BlogCard.astro';
+import { getPostBySlug, listPublishedPosts } from '../../lib/blogDb';
+import {
+  getLiveStoreSummary,
+  resolveVerifiedPerks,
+  ensureSubid,
+} from '../../lib/blogCatalogAdapter';
+import { renderBlogContent } from '../../lib/blogRenderer';
+import {
+  Calendar,
+  Clock,
+  ArrowLeft,
+  ShieldCheck,
+  ChevronRight,
+  HelpCircle,
+  ExternalLink,
+  List,
+  Award,
+  Info,
+} from 'lucide-astro';
 
-export const prerender = true;
+export const prerender = false;
 
-export function getStaticPaths() {
-  return BLOG_ARTICLES.map(article => ({
-    params: { slug: article.slug },
-    props: { article }
-  }));
+const slug = Astro.params.slug || '';
+const post = getPostBySlug(slug);
+
+if (!post || post.status !== 'published') {
+  return new Response('Article not found', { status: 404 });
 }
 
-interface Props {
-  article: BlogArticle;
-}
-
-const { article } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-// Article + FAQPage Schema
+const CATEGORY_LABELS: Record<string, string> = {
+  'black-friday-and-holidays': 'Black Friday & Holidays',
+  'vpn-and-security': 'VPN & Security',
+  'travel-and-esim': 'Travel & eSIM',
+  'shopping-hacks': 'Shopping Hacks',
+  'hosting-and-tech': 'Hosting & Tech',
+  'fashion-and-apparel': 'Fashion & Apparel',
+  'beauty-and-health': 'Beauty & Health',
+  'home-and-garden': 'Home & Garden',
+  'gaming-and-software': 'Gaming & Software',
+};
+
+const TYPE_LABELS: Record<string, string> = {
+  daily: 'Daily Radar',
+  weekly: 'Weekly Digest',
+  monthly: 'Monthly Index',
+  guide: 'Buying Guide',
+  comparison: 'Comparison',
+};
+
+function formatCategoryLabel(catSlug: string): string {
+  if (CATEGORY_LABELS[catSlug]) return CATEGORY_LABELS[catSlug];
+  return catSlug
+    .split('-')
+    .filter(Boolean)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ');
+}
+
+const categoryLabel = formatCategoryLabel(post.categorySlug);
+const typeLabel = TYPE_LABELS[post.postType] || 'Guide';
+const publishedDate = (post.publishedAt || post.updatedAt || '').slice(0, 10);
+const updatedDate = (post.updatedAt || post.publishedAt || '').slice(0, 10);
+const verifiedDate = (post.verifiedAt || updatedDate).slice(0, 10);
+
+const verifiedPerks = resolveVerifiedPerks(post.storeSlugs);
+const liveSummaries = verifiedPerks
+  .map((p) => getLiveStoreSummary(p.slug, 1))
+  .filter((s): s is NonNullable<typeof s> => Boolean(s && s.activeDealsCount > 0));
+
+const bestDealStore = liveSummaries[0] || null;
+const bestDealCtaUrl = bestDealStore
+  ? ensureSubid(bestDealStore.topDeals[0]?.affiliateUrl || `${base}/stores/${bestDealStore.slug}/`)
+  : null;
+
+const rendered = renderBlogContent(post.contentMd, {
+  storeSlugs: post.storeSlugs,
+  base,
+  verifiedDate,
+});
+
+// Related posts: same category first, then newest
+const relatedRaw = listPublishedPosts({ limit: 12 }).filter((p) => p.slug !== post.slug);
+const sameCat = relatedRaw.filter((p) => p.categorySlug === post.categorySlug);
+const otherCat = relatedRaw.filter((p) => p.categorySlug !== post.categorySlug);
+const relatedPosts: BlogCardArticle[] = [...sameCat, ...otherCat].slice(0, 3).map((p) => ({
+  slug: p.slug,
+  postType: p.postType,
+  categorySlug: p.categorySlug,
+  category: formatCategoryLabel(p.categorySlug),
+  title: p.title,
+  excerpt: p.excerpt,
+  ogImagePath: p.ogImagePath,
+  readingTime: `${p.readTimeMin} min read`,
+  publishedDate: (p.publishedAt || p.updatedAt || '').slice(0, 10),
+  verifiedDate: (p.verifiedAt || '').slice(0, 10),
+  relatedStores: resolveVerifiedPerks(p.storeSlugs),
+}));
+
+const isDigest = post.postType === 'daily' || post.postType === 'weekly' || post.postType === 'monthly';
+const absImageUrl = post.ogImagePath.startsWith('http')
+  ? post.ogImagePath
+  : `https://promoradar.store${post.ogImagePath.startsWith('/') ? '' : '/'}${post.ogImagePath}`;
+
+const schemaGraph: Record<string, unknown>[] = [
+  {
+    '@type': isDigest ? 'NewsArticle' : 'Article',
+    headline: post.title,
+    description: post.metaDescription || post.excerpt,
+    image: absImageUrl,
+    datePublished: `${publishedDate}T08:00:00+00:00`,
+    dateModified: `${updatedDate}T08:00:00+00:00`,
+    author: {
+      '@type': 'Organization',
+      name: 'PromoRadar Data Desk',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'PromoRadar',
+      url: 'https://promoradar.store',
+      logo: 'https://promoradar.store/icons/icon-512x512.png',
+    },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': `https://promoradar.store/blog/${post.slug}/`,
+    },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://promoradar.store/' },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://promoradar.store/blog/' },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: post.title,
+        item: `https://promoradar.store/blog/${post.slug}/`,
+      },
+    ],
+  },
+];
+
+if (post.faqs.length > 0) {
+  schemaGraph.push({
+    '@type': 'FAQPage',
+    mainEntity: post.faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+    })),
+  });
+}
+
+if (verifiedPerks.length > 0) {
+  schemaGraph.push({
+    '@type': 'ItemList',
+    name: `Verified Stores Featured in ${post.title}`,
+    itemListElement: verifiedPerks.map((perk, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: `${perk.name} (${perk.discountBadge})`,
+      url: `https://promoradar.store/stores/${perk.slug}/`,
+    })),
+  });
+}
+
 const articleSchema = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Article",
-      "headline": article.title,
-      "description": article.description,
-      "image": `https://promoradar.store${article.featuredImage}`,
-      "datePublished": `${article.publishedAt}T08:00:00+00:00`,
-      "dateModified": `${article.updatedAt}T08:00:00+00:00`,
-      "author": {
-        "@type": "Organization",
-        "name": article.author.name
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "PromoRadar",
-        "url": "https://promoradar.store",
-        "logo": "https://promoradar.store/icons/icon-512x512.png"
-      },
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": `https://promoradar.store/blog/${article.slug}/`
-      }
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": article.faqs.map(faq => ({
-        "@type": "Question",
-        "name": faq.question,
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": faq.answer
-        }
-      }))
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://promoradar.store/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Blog",
-          "item": "https://promoradar.store/blog/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": article.title,
-          "item": `https://promoradar.store/blog/${article.slug}/`
-        }
-      ]
-    }
-  ]
+  '@context': 'https://schema.org',
+  '@graph': schemaGraph,
 };
 ---
 
 <BaseLayout
-  title={article.seoTitle || `${article.title} | PromoRadar`}
-  description={article.description}
+  title={post.seoTitle || `${post.title} | PromoRadar`}
+  description={post.metaDescription || post.excerpt}
   activePath="/blog"
+  ogImage={post.ogImagePath}
+  ogType="article"
+  robots={post.robotsMeta}
+  schemas={[articleSchema]}
 >
   <Header activePath="/blog" />
 
   <main class="flex-1 bg-slate-50 dark:bg-slate-950 transition-colors duration-200">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
-      
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+
       <!-- Breadcrumb Navigation -->
       <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
         <a href={`${base}/`} class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Home</a>
-        <ChevronRight class="w-3.5 h-3.5" />
+        <ChevronRight class="w-3.5 h-3.5 shrink-0" />
         <a href={`${base}/blog/`} class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Blog</a>
-        <ChevronRight class="w-3.5 h-3.5" />
-        <span class="text-slate-900 dark:text-slate-200 font-semibold truncate max-w-[240px] sm:max-w-none">
-          {article.title}
+        <ChevronRight class="w-3.5 h-3.5 shrink-0" />
+        <span class="text-slate-900 dark:text-slate-200 font-semibold truncate max-w-[260px] sm:max-w-md">
+          {post.title}
         </span>
       </nav>
 
-      <!-- Article Header -->
-      <header class="space-y-4">
-        <div class="flex flex-wrap items-center gap-2.5">
-          <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
-            {article.category}
+      <!-- Above-the-fold Editorial Header -->
+      <header class="max-w-4xl space-y-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800">
+            {typeLabel}
           </span>
-          <div class="flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
-            <span class="flex items-center gap-1.5">
-              <Calendar class="w-3.5 h-3.5" />
-              {article.publishedAt}
-            </span>
-            <span class="flex items-center gap-1.5">
-              <Clock class="w-3.5 h-3.5" />
-              {article.readingTime}
-            </span>
-          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">
+            {categoryLabel}
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800 px-2.5 py-1 rounded-md">
+            <ShieldCheck class="w-3.5 h-3.5" />
+            <span>Verified against live feeds: {verifiedDate}</span>
+          </span>
         </div>
 
-        <h1 class="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">
-          {article.title}
+        <h1 class="text-3xl sm:text-4xl lg:text-[2.65rem] font-black text-slate-900 dark:text-white tracking-tight leading-tight">
+          {post.title}
         </h1>
 
-        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
-          {article.description}
+        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+          {post.excerpt}
         </p>
 
-        <!-- Author / Editorial Trust Badge -->
-        <div class="flex items-center justify-between pt-4 border-t border-slate-200/80 dark:border-slate-800 text-xs">
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-xs">
-              PR
-            </div>
-            <div>
-              <div class="font-bold text-slate-900 dark:text-white">{article.author.name}</div>
-              <div class="text-[11px] text-slate-500 dark:text-slate-400">{article.author.role}</div>
-            </div>
-          </div>
-          <div class="hidden sm:flex items-center gap-1.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1 rounded-md border border-emerald-200 dark:border-emerald-800">
-            <ShieldCheck class="w-3.5 h-3.5" />
-            <span>100% Fact-Checked Pricing</span>
-          </div>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-500 dark:text-slate-400 pt-1">
+          <span class="font-bold text-slate-800 dark:text-slate-200">By PromoRadar Data Desk</span>
+          <span class="inline-flex items-center gap-1.5">
+            <Calendar class="w-3.5 h-3.5" />
+            <span>Published {publishedDate}</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <Clock class="w-3.5 h-3.5" />
+            <span>{post.readTimeMin} min read</span>
+          </span>
         </div>
+
+        <!-- Compact FTC Affiliate Disclosure BEFORE first outbound link -->
+        <p class="flex items-start gap-2 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 px-3.5 py-2.5 text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+          <Info class="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 shrink-0 mt-0.5" />
+          <span>
+            <strong class="text-slate-800 dark:text-slate-200">Affiliate Disclosure:</strong> PromoRadar may earn a commission when you claim offers through verified partner links on this page, at no extra cost to you.
+          </span>
+        </p>
       </header>
 
-      <!-- Linked Merchant Highlights Card -->
-      {article.relatedStores && article.relatedStores.length > 0 && (
-        <section class="bg-gradient-to-r from-indigo-50/80 to-slate-50 dark:from-indigo-950/30 dark:to-slate-900/40 rounded-2xl p-5 border border-indigo-100 dark:border-indigo-900/60 shadow-xs space-y-3">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2 text-xs font-bold text-indigo-950 dark:text-indigo-200 uppercase tracking-wide">
-              <Tag class="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-              <span>Verified Retailers &amp; Deals Mentioned in this Guide</span>
-            </div>
+      <!-- Hero 16:9 WebP Preview -->
+      <figure class="max-w-4xl aspect-video rounded-2xl overflow-hidden border border-slate-200/90 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 shadow-xs">
+        <img
+          src={post.ogImagePath}
+          alt={post.title}
+          width="1200"
+          height="675"
+          loading="eager"
+          fetchpriority="high"
+          class="w-full h-full object-cover"
+        />
+      </figure>
+
+      <!-- Top TL;DR Live Comparison Table (when >= 2 active stores exist) -->
+      {liveSummaries.length >= 2 && (
+        <section aria-label="TL;DR live offer comparison" class="max-w-4xl rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-xs">
+          <div class="px-5 py-3.5 bg-slate-50/90 dark:bg-slate-900/90 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2">
+            <h2 class="text-xs sm:text-sm font-black uppercase tracking-wider text-slate-900 dark:text-white">
+              TL;DR — Live Offer Comparison
+            </h2>
+            <span class="text-[11px] text-slate-500 dark:text-slate-400">Updated from live catalog</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {article.relatedStores.map(store => (
-              <a
-                href={`${base}/stores/${store.slug}/`}
-                class="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 transition shadow-xs group"
-              >
-                <div>
-                  <div class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">
-                    {store.name}
-                  </div>
-                  {store.note && (
-                    <div class="text-[11px] text-slate-500 dark:text-slate-400">
-                      {store.note}
-                    </div>
-                  )}
-                </div>
-                {store.discountBadge && (
-                  <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-1 rounded-md border border-emerald-100 dark:border-emerald-800 shrink-0 ml-2">
-                    {store.discountBadge}
-                  </span>
-                )}
-              </a>
-            ))}
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+              <thead class="bg-slate-50/60 dark:bg-slate-800/40 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <tr>
+                  <th class="py-2.5 px-5 font-bold">Store</th>
+                  <th class="py-2.5 px-3 font-bold">Best Live Offer</th>
+                  <th class="py-2.5 px-3 font-bold">Active Deals</th>
+                  <th class="py-2.5 px-5 font-bold text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                {liveSummaries.map((s) => {
+                  const cta = ensureSubid(s.topDeals[0]?.affiliateUrl || `${base}/stores/${s.slug}/`);
+                  return (
+                    <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+                      <td class="py-3 px-5">
+                        <a href={`${base}/stores/${s.slug}/`} class="flex items-center gap-2.5 font-bold text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition">
+                          {s.logo ? (
+                            <img src={s.logo} alt={s.name} width="28" height="28" loading="lazy" class="w-7 h-7 rounded-lg object-contain bg-white border border-slate-200 dark:border-slate-700 p-0.5 shrink-0" />
+                          ) : (
+                            <span class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 text-[10px] font-bold flex items-center justify-center shrink-0">{s.name.slice(0, 2).toUpperCase()}</span>
+                          )}
+                          <span>{s.name}</span>
+                        </a>
+                      </td>
+                      <td class="py-3 px-3 whitespace-nowrap">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold uppercase">
+                          {s.bestDiscountBadge}
+                        </span>
+                      </td>
+                      <td class="py-3 px-3 text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                        {s.activeDealsCount} active
+                      </td>
+                      <td class="py-3 px-5 text-right whitespace-nowrap">
+                        <a
+                          href={cta}
+                          target="_blank"
+                          rel="nofollow sponsored noopener"
+                          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition"
+                        >
+                          <span>Claim</span>
+                          <ExternalLink class="w-3 h-3" />
+                        </a>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
         </section>
       )}
 
-      <!-- Article Body Markdown / Rendered HTML Content -->
-      <article class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-10 border border-slate-200/90 dark:border-slate-800 shadow-sm prose prose-slate dark:prose-invert max-w-none text-slate-800 dark:text-slate-200 leading-relaxed text-sm sm:text-base">
-        <div class="space-y-6" set:html={article.content.replace(/\n\n/g, '<br/><br/>').replace(/### (.*?)\n/g, '<h3 class="text-xl font-bold text-slate-900 dark:text-white mt-6 mb-3">$1</h3>').replace(/#### (.*?)\n/g, '<h4 class="text-lg font-bold text-slate-800 dark:text-slate-200 mt-4 mb-2">$1</h4>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')} />
-      </article>
+      <!-- Two-Column Desktop Layout: Article Body + Sticky Sidebar -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <article class="lg:col-span-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 sm:p-9 shadow-xs">
+          <div
+            class="prose prose-slate dark:prose-invert max-w-none prose-headings:font-black prose-headings:tracking-tight prose-a:text-indigo-600 dark:prose-a:text-indigo-400 prose-a:font-semibold prose-img:rounded-xl"
+            set:html={rendered.html}
+          />
+        </article>
 
-      <!-- FAQ Section -->
-      {article.faqs && article.faqs.length > 0 && (
-        <section class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-5">
-          <div class="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white">
-            <HelpCircle class="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
-            <span>Frequently Asked Questions</span>
-          </div>
-          <div class="divide-y divide-slate-100 dark:divide-slate-800 space-y-4 pt-1">
-            {article.faqs.map(faq => (
-              <div class="pt-4 space-y-1.5">
-                <h4 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
-                  {faq.question}
-                </h4>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  {faq.answer}
-                </p>
+        <!-- Sticky Sidebar -->
+        <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-20">
+          {rendered.toc.length > 0 && (
+            <nav aria-label="Table of contents" class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs space-y-3">
+              <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white">
+                <List class="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                <span>In This Report</span>
               </div>
-            ))}
-          </div>
-        </section>
-      )}
+              <ul class="space-y-2 text-xs sm:text-sm">
+                {rendered.toc.map((item) => (
+                  <li class={item.level === 3 ? 'pl-3 border-l border-slate-200 dark:border-slate-700' : ''}>
+                    <a
+                      href={`#${item.id}`}
+                      class="block text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition leading-snug"
+                    >
+                      {item.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
 
-      <!-- Back to Blog Navigation -->
-      <div class="pt-4 flex items-center justify-between">
-        <a
-          href={`${base}/blog/`}
-          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition shadow-xs"
-        >
-          <ArrowLeft class="w-4 h-4" />
-          <span>Back to All Articles</span>
-        </a>
-        <a
-          href={`${base}/stores/`}
-          class="text-xs sm:text-sm font-bold text-indigo-600 dark:text-indigo-400 hover:underline"
-        >
-          Browse All Stores ↗
-        </a>
+          {bestDealStore && bestDealCtaUrl && (
+            <div class="rounded-2xl border border-indigo-200/90 dark:border-indigo-900/70 bg-indigo-50/60 dark:bg-indigo-950/30 p-5 shadow-xs space-y-4">
+              <div class="flex items-center gap-2 text-[11px] font-black uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+                <Award class="w-4 h-4" />
+                <span>Best Deal in This Guide</span>
+              </div>
+
+              <div class="flex items-center gap-3">
+                {bestDealStore.logo ? (
+                  <img
+                    src={bestDealStore.logo}
+                    alt={bestDealStore.name}
+                    width="44"
+                    height="44"
+                    loading="lazy"
+                    class="w-11 h-11 rounded-xl object-contain bg-white border border-slate-200 dark:border-slate-700 p-1 shrink-0"
+                  />
+                ) : (
+                  <div class="w-11 h-11 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-sm font-black text-indigo-700 dark:text-indigo-300 shrink-0">
+                    {bestDealStore.name.slice(0, 2).toUpperCase()}
+                  </div>
+                )}
+                <div class="min-w-0">
+                  <p class="text-sm font-black text-slate-900 dark:text-white truncate">{bestDealStore.name}</p>
+                  <span class="inline-flex items-center px-2 py-0.5 mt-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-[11px] font-extrabold uppercase">
+                    {bestDealStore.bestDiscountBadge}
+                  </span>
+                </div>
+              </div>
+
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                {bestDealStore.activeDealsCount === 1
+                  ? '1 verified active offer currently tracked.'
+                  : `${bestDealStore.activeDealsCount} verified active offers currently tracked.`}
+              </p>
+
+              <div class="flex flex-col gap-2">
+                <a
+                  href={bestDealCtaUrl}
+                  target="_blank"
+                  rel="nofollow sponsored noopener"
+                  class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition"
+                >
+                  <span>Claim Best Offer</span>
+                  <ExternalLink class="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href={`${base}/stores/${bestDealStore.slug}/`}
+                  class="w-full inline-flex items-center justify-center px-4 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition"
+                >
+                  View all {bestDealStore.name} deals
+                </a>
+              </div>
+            </div>
+          )}
+        </aside>
       </div>
 
+      <!-- Structured FAQ Accordion -->
+      {post.faqs.length > 0 && (
+        <section aria-label="Frequently asked questions" class="max-w-4xl space-y-4">
+          <div class="flex items-center gap-2">
+            <HelpCircle class="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+            <h2 class="text-xl font-black text-slate-900 dark:text-white tracking-tight">
+              Frequently Asked Questions
+            </h2>
+          </div>
+          <div class="space-y-2.5">
+            {post.faqs.map((faq, idx) => (
+              <details
+                open={idx === 0}
+                class="group rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-xs"
+              >
+                <summary class="cursor-pointer list-none px-5 py-4 flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+                  <span>{faq.question}</span>
+                  <ChevronRight class="w-4 h-4 text-slate-400 shrink-0 transition-transform group-open:rotate-90" />
+                </summary>
+                <div class="px-5 pb-4 pt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800">
+                  {faq.answer}
+                </div>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <!-- Related Posts -->
+      {relatedPosts.length > 0 && (
+        <section aria-label="Related guides and digests" class="space-y-5 pt-4 border-t border-slate-200/80 dark:border-slate-800">
+          <div class="flex items-center justify-between gap-4">
+            <h2 class="text-xl font-black text-slate-900 dark:text-white tracking-tight">
+              Related Guides &amp; Digests
+            </h2>
+            <a
+              href={`${base}/blog/`}
+              class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline"
+            >
+              <ArrowLeft class="w-3.5 h-3.5" />
+              <span>All Articles</span>
+            </a>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {relatedPosts.map((rel) => (
+              <BlogCard article={rel} base={base} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   </main>
 
   <Footer />
-
-  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
 </BaseLayout>
-

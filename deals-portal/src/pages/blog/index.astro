@@ -2,157 +2,289 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import { BLOG_ARTICLES } from '../../data/blogArticles';
-import { BookOpen, Calendar, Clock, ArrowRight, ShieldCheck, Tag, Sparkles } from 'lucide-astro';
+import BlogBentoHero from '../../components/blog/BlogBentoHero.astro';
+import BlogFilterBar, { type CategoryOption } from '../../components/blog/BlogFilterBar.astro';
+import BlogCard, { type BlogCardArticle } from '../../components/blog/BlogCard.astro';
+import { listPublishedPosts, type BlogPostType } from '../../lib/blogDb';
+import {
+  getLiveStoreCount,
+  getTopLiveDrops,
+  resolveVerifiedPerks,
+} from '../../lib/blogCatalogAdapter';
+import { Sparkles, Rss, Store, ArrowRight } from 'lucide-astro';
 
-export const prerender = true;
+export const prerender = false;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const liveStoreCount = getLiveStoreCount();
+
+const CATEGORY_LABELS: Record<string, string> = {
+  'black-friday-and-holidays': 'Black Friday & Holidays',
+  'vpn-and-security': 'VPN & Security',
+  'travel-and-esim': 'Travel & eSIM',
+  'shopping-hacks': 'Shopping Hacks',
+  'hosting-and-tech': 'Hosting & Tech',
+  'fashion-and-apparel': 'Fashion & Apparel',
+  'beauty-and-health': 'Beauty & Health',
+  'home-and-garden': 'Home & Garden',
+  'gaming-and-software': 'Gaming & Software',
+};
+
+function formatCategoryLabel(slug: string): string {
+  if (CATEGORY_LABELS[slug]) return CATEGORY_LABELS[slug];
+  return slug
+    .split('-')
+    .filter(Boolean)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ');
+}
+
+const allPosts: BlogCardArticle[] = listPublishedPosts().map((post) => ({
+  slug: post.slug,
+  postType: post.postType,
+  categorySlug: post.categorySlug,
+  category: formatCategoryLabel(post.categorySlug),
+  title: post.title,
+  excerpt: post.excerpt,
+  ogImagePath: post.ogImagePath,
+  readingTime: `${post.readTimeMin} min read`,
+  publishedDate: (post.publishedAt || post.updatedAt || '').slice(0, 10),
+  verifiedDate: (post.verifiedAt || '').slice(0, 10),
+  relatedStores: resolveVerifiedPerks(post.storeSlugs),
+}));
+
+// Build category counts from live published posts
+const categoryMap = new Map<string, number>();
+for (const p of allPosts) {
+  categoryMap.set(p.categorySlug, (categoryMap.get(p.categorySlug) || 0) + 1);
+}
+const categories: CategoryOption[] = [...categoryMap.entries()]
+  .map(([slug, count]) => ({ slug, label: formatCategoryLabel(slug), count }))
+  .sort((a, b) => b.count - a.count);
+
+// Query params for server-side filtering
+const VALID_TYPES = new Set<string>(['all', 'daily', 'weekly', 'monthly', 'guide', 'comparison']);
+const rawType = (Astro.url.searchParams.get('type') || 'all').toLowerCase();
+const activeType = VALID_TYPES.has(rawType) ? rawType : 'all';
+const activeCategory = (Astro.url.searchParams.get('category') || 'all').toLowerCase();
+const searchQuery = (Astro.url.searchParams.get('q') || '').trim();
+const searchLower = searchQuery.toLowerCase();
+
+const filteredPosts = allPosts.filter((post) => {
+  if (activeType !== 'all' && post.postType !== activeType) return false;
+  if (activeCategory !== 'all' && post.categorySlug !== activeCategory) return false;
+  if (searchLower) {
+    const hay = `${post.title} ${post.excerpt} ${post.category} ${post.relatedStores.map((s) => s.name).join(' ')}`.toLowerCase();
+    if (!hay.includes(searchLower)) return false;
+  }
+  return true;
+});
+
+const isUnfilteredView = activeType === 'all' && activeCategory === 'all' && !searchQuery;
+
+// Featured flagship: prefer latest Weekly/Monthly, else newest Guide/Comparison, else newest post
+const flagshipTypes: BlogPostType[] = ['weekly', 'monthly', 'guide', 'comparison'];
+const featured = isUnfilteredView
+  ? (allPosts.find((p) => p.postType === 'weekly' || p.postType === 'monthly') ||
+      allPosts.find((p) => flagshipTypes.includes(p.postType as BlogPostType)) ||
+      allPosts[0] ||
+      null)
+  : null;
+
+const dailyPosts = allPosts.filter((p) => p.postType === 'daily').slice(0, 5);
+const fallbackDrops = dailyPosts.length === 0 ? getTopLiveDrops(4) : [];
+
+// Show remaining posts in the main 3-column grid (when unfiltered, don't duplicate featured card)
+const gridPosts = isUnfilteredView
+  ? filteredPosts.filter((p) => !featured || p.slug !== featured.slug)
+  : filteredPosts;
+
+const firstRowPosts = gridPosts.slice(0, 3);
+const restRowPosts = gridPosts.slice(3);
 
 // CollectionPage Schema
 const collectionSchema = {
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "name": "PromoRadar Shopping Intelligence & Savings Blog",
-  "description": "Expert shopping guides, verified discount analysis, Black Friday timing tactics, and consumer savings strategies.",
-  "url": "https://promoradar.store/blog/",
-  "publisher": {
-    "@type": "Organization",
-    "name": "PromoRadar",
-    "url": "https://promoradar.store",
-    "logo": "https://promoradar.store/icons/icon-512x512.png"
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'PromoRadar Verified Shopping Intelligence & Live Price Benchmarks',
+  description: `Empirical discount analysis, daily deal radar digests, and verified buying guides across ${liveStoreCount} live partner stores.`,
+  url: 'https://promoradar.store/blog/',
+  publisher: {
+    '@type': 'Organization',
+    name: 'PromoRadar',
+    url: 'https://promoradar.store',
+    logo: 'https://promoradar.store/icons/icon-512x512.png',
   },
-  "mainEntity": {
-    "@type": "ItemList",
-    "itemListElement": BLOG_ARTICLES.map((article, index) => ({
-      "@type": "ListItem",
-      "position": index + 1,
-      "url": `https://promoradar.store/blog/${article.slug}/`,
-      "name": article.title
-    }))
-  }
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: allPosts.slice(0, 25).map((article, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      url: `https://promoradar.store/blog/${article.slug}/`,
+      name: article.title,
+    })),
+  },
 };
 ---
 
 <BaseLayout
-  title="PromoRadar Blog | Shopping Intelligence, Deal Breakdowns & Savings Guides"
-  description="Master smart online shopping with empirical discount analysis, holiday sale schedules, verified promo code roundups, and tech comparisons."
+  title="PromoRadar Blog | Verified Shopping Intelligence & Live Price Benchmarks"
+  description={`Verified shopping guides, daily deal radar digests, and live price benchmarks across ${liveStoreCount} active partner stores.`}
   activePath="/blog"
+  schemas={[collectionSchema]}
 >
   <Header activePath="/blog" />
 
   <main class="flex-1 bg-slate-50 dark:bg-slate-950 transition-colors duration-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-12">
-      
-      <!-- Hero Banner -->
-      <section class="text-center max-w-3xl mx-auto space-y-4">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs font-bold tracking-wide uppercase shadow-xs">
-          <Sparkles class="w-3.5 h-3.5 text-indigo-500 animate-pulse" />
-          <span>Shopping Intelligence &amp; Verified Trends</span>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8 sm:space-y-10">
+
+      <!-- Editorial Hero Header -->
+      <section class="max-w-3xl space-y-3">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold tracking-wide uppercase">
+          <Sparkles class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+          <span>PromoRadar Data Desk · {liveStoreCount} Live Stores</span>
         </div>
-        <h1 class="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white tracking-tight">
-          Smarter Buying. Zero AI Fluff.
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">
+          Verified Shopping Intelligence &amp; Live Price Benchmarks
         </h1>
-        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl mx-auto">
-          In-depth retail investigations, verified promotional schedules, and empirical tests to help you capture genuine savings across global brands.
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
+          Daily deal radar logs, category price audits, and buying guides backed directly by active partner offers and live verification timestamps.
         </p>
       </section>
 
-      <!-- Featured Grid -->
-      <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-        {BLOG_ARTICLES.map((article, idx) => (
-          <article class="flex flex-col bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md transition duration-200 overflow-hidden group">
-            
-            <!-- Category & Badge Header -->
-            <div class="p-6 pb-4 flex-1 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-800">
-                    {article.category}
-                  </span>
-                  <div class="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
-                    <Clock class="w-3 h-3" />
-                    <span>{article.readingTime}</span>
-                  </div>
-                </div>
+      <!-- Sticky Filter Bar -->
+      <BlogFilterBar
+        activeType={activeType}
+        activeCategory={activeCategory}
+        searchQuery={searchQuery}
+        categories={categories}
+        base={base}
+      />
 
-                <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition leading-snug mb-2.5">
-                  <a href={`${base}/blog/${article.slug}/`}>
-                    {article.title}
-                  </a>
-                </h2>
+      <!-- Above-the-fold Bento Grid (unfiltered view) -->
+      {isUnfilteredView && (
+        <BlogBentoHero
+          featured={featured}
+          dailyPosts={dailyPosts}
+          fallbackDrops={fallbackDrops}
+          base={base}
+        />
+      )}
 
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-3 mb-4">
-                  {article.description}
-                </p>
-              </div>
-
-              <!-- Store Cross-Linking Chips -->
-              {article.relatedStores && article.relatedStores.length > 0 && (
-                <div class="pt-3 border-t border-slate-100 dark:border-slate-800 mb-4">
-                  <div class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-2 flex items-center gap-1">
-                    <Tag class="w-3 h-3" />
-                    <span>Verified Brand Perks</span>
-                  </div>
-                  <div class="flex flex-wrap gap-1.5">
-                    {article.relatedStores.slice(0, 3).map(store => (
-                      <a
-                        href={`${base}/stores/${store.slug}/`}
-                        class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition border border-slate-200/60 dark:border-slate-700"
-                        title={`Browse verified coupons for ${store.name}`}
-                      >
-                        {store.name}
-                        {store.discountBadge && <span class="text-emerald-600 dark:text-emerald-400 ml-1 font-bold">({store.discountBadge})</span>}
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <!-- Footer Card Action -->
-            <div class="px-6 py-3.5 bg-slate-50/80 dark:bg-slate-900/60 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
-              <span class="text-slate-500 dark:text-slate-400 flex items-center gap-1.5 text-[11px]">
-                <Calendar class="w-3 h-3" />
-                <span>{article.publishedAt}</span>
-              </span>
-              <a
-                href={`${base}/blog/${article.slug}/`}
-                class="inline-flex items-center gap-1 font-bold text-indigo-600 dark:text-indigo-400 hover:gap-1.5 transition-all text-xs"
-              >
-                <span>Read Full Guide</span>
-                <ArrowRight class="w-3.5 h-3.5" />
-              </a>
-            </div>
-          </article>
-        ))}
-      </section>
-
-      <!-- Trust Bar / Quality Guarantee -->
-      <section class="bg-indigo-900 text-white rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-md">
-        <div class="space-y-1.5 text-center sm:text-left">
-          <div class="inline-flex items-center gap-1.5 text-indigo-200 text-xs font-extrabold uppercase tracking-wide">
-            <ShieldCheck class="w-4 h-4 text-emerald-400" />
-            <span>Zero Affiliate Hype Standard</span>
-          </div>
-          <h3 class="text-xl sm:text-2xl font-bold">Real Benchmarks, Direct Feeds</h3>
-          <p class="text-xs sm:text-sm text-indigo-200/90 max-w-xl">
-            Every price point, coupon validity timeframe, and voucher code referenced in our guides is checked against live merchant affiliate APIs.
-          </p>
+      <!-- Main 3-Column Grid -->
+      <section aria-label="Published guides and digests" class="space-y-6">
+        <div class="flex items-center justify-between gap-4">
+          <h2 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white tracking-tight">
+            {isUnfilteredView ? 'Latest Guides & Benchmarks' : `Filtered Reports`}
+            <span id="blogResultsCount" class="ml-2 text-xs font-bold px-2 py-0.5 rounded-full bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+              {gridPosts.length}
+            </span>
+          </h2>
+          {!isUnfilteredView && (
+            <a
+              href={`${base}/blog/`}
+              class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline"
+            >
+              Reset filters
+            </a>
+          )}
         </div>
-        <a
-          href={`${base}/stores/`}
-          class="shrink-0 px-5 py-2.5 rounded-xl bg-white text-indigo-950 font-bold text-xs sm:text-sm hover:bg-indigo-50 transition shadow-sm"
-        >
-          Explore All 800+ Stores ↗
-        </a>
-      </section>
 
+        <div id="blogGridFirstRow" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {firstRowPosts.map((article) => (
+            <BlogCard article={article} base={base} />
+          ))}
+        </div>
+
+        <!-- Inline RSS & Browse Stores Utility Bar -->
+        <div class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200/80 dark:border-amber-800 flex items-center justify-center shrink-0">
+              <Rss class="w-5 h-5 text-amber-600 dark:text-amber-400" />
+            </div>
+            <div class="min-w-0">
+              <p class="text-sm font-extrabold text-slate-900 dark:text-white">Track price benchmarks automatically</p>
+              <p class="text-xs text-slate-600 dark:text-slate-400">
+                Subscribe to our live RSS feed or explore verified offers across {liveStoreCount} active stores.
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <a
+              href={`${base}/blog/rss.xml`}
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-50 dark:bg-amber-950/60 hover:bg-amber-100 dark:hover:bg-amber-900/60 text-amber-800 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800 transition"
+            >
+              <Rss class="w-3.5 h-3.5" />
+              <span>RSS Feed</span>
+            </a>
+            <a
+              href={`${base}/stores/`}
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition"
+            >
+              <Store class="w-3.5 h-3.5" />
+              <span>Browse All Stores</span>
+              <ArrowRight class="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </div>
+
+        {restRowPosts.length > 0 && (
+          <div id="blogGridRestRow" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {restRowPosts.map((article) => (
+              <BlogCard article={article} base={base} />
+            ))}
+          </div>
+        )}
+
+        <div
+          id="blogEmptyState"
+          class={`rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-10 text-center space-y-3 ${gridPosts.length === 0 ? '' : 'hidden'}`}
+        >
+          <p class="text-sm font-bold text-slate-900 dark:text-white">No articles match your current filter.</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Try clearing the search query or selecting another format tab.</p>
+          <a
+            href={`${base}/blog/`}
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition"
+          >
+            View all reports
+          </a>
+        </div>
+      </section>
     </div>
   </main>
 
   <Footer />
 
-  <script type="application/ld+json" set:html={JSON.stringify(collectionSchema)} />
-</BaseLayout>
+  <script is:inline>
+    (function () {
+      const searchInput = document.getElementById('blogSearchInput');
+      const clearBtn = document.getElementById('blogSearchClear');
+      const countEl = document.getElementById('blogResultsCount');
+      const emptyEl = document.getElementById('blogEmptyState');
+      const cards = Array.from(document.querySelectorAll('.blog-grid-card'));
 
+      if (!searchInput || cards.length === 0) return;
+
+      function applySearchFilter() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        if (clearBtn) clearBtn.classList.toggle('hidden', q.length === 0);
+        let visible = 0;
+        for (const card of cards) {
+          const hay = card.getAttribute('data-search') || '';
+          const match = !q || hay.includes(q);
+          card.classList.toggle('hidden', !match);
+          if (match) visible++;
+        }
+        if (countEl) countEl.textContent = String(visible);
+        if (emptyEl) emptyEl.classList.toggle('hidden', visible > 0);
+      }
+
+      searchInput.addEventListener('input', applySearchFilter);
+      clearBtn?.addEventListener('click', () => {
+        searchInput.value = '';
+        applySearchFilter();
+        searchInput.focus();
+      });
+    })();
+  </script>
+</BaseLayout>

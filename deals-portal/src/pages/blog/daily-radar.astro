@@ -1,0 +1,210 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { getLatestDailyDigests } from '../../lib/blogDb';
+import { getTopLiveDrops, resolveVerifiedPerks } from '../../lib/blogCatalogAdapter';
+import { renderBlogContent } from '../../lib/blogRenderer';
+import { Radio, Calendar, ShieldCheck, ArrowRight, ExternalLink, Archive } from 'lucide-astro';
+
+export const prerender = false;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const dailyDigests = getLatestDailyDigests(10);
+const latest = dailyDigests[0] || null;
+const archived = dailyDigests.slice(1);
+const fallbackDrops = latest ? [] : getTopLiveDrops(8);
+const nowIsoDate = new Date().toISOString().slice(0, 10);
+
+const renderedLatest = latest
+  ? renderBlogContent(latest.contentMd, {
+      storeSlugs: latest.storeSlugs,
+      base,
+      verifiedDate: (latest.verifiedAt || latest.updatedAt || nowIsoDate).slice(0, 10),
+    })
+  : null;
+
+const latestPerks = latest ? resolveVerifiedPerks(latest.storeSlugs) : [];
+const dateModified = latest ? latest.updatedAt : new Date().toISOString();
+
+const pageTitle = latest
+  ? `Daily Deal Radar: ${latest.title} | PromoRadar`
+  : 'Daily Deal Radar — Live Verified Price Drops | PromoRadar';
+const pageDesc = latest
+  ? latest.metaDescription || latest.excerpt
+  : 'Rolling daily radar of the highest verified discounts and active partner offers across the PromoRadar catalog.';
+
+const radarSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  headline: latest ? latest.title : 'PromoRadar Daily Deal Radar',
+  description: pageDesc,
+  datePublished: latest?.publishedAt || dateModified,
+  dateModified,
+  author: { '@type': 'Organization', name: 'PromoRadar Data Desk' },
+  publisher: {
+    '@type': 'Organization',
+    name: 'PromoRadar',
+    url: 'https://promoradar.store',
+    logo: 'https://promoradar.store/icons/icon-512x512.png',
+  },
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': 'https://promoradar.store/blog/daily-radar/',
+  },
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDesc}
+  activePath="/blog"
+  ogImage={latest?.ogImagePath}
+  ogType="article"
+  schemas={[radarSchema]}
+>
+  <Header activePath="/blog" />
+
+  <main class="flex-1 bg-slate-50 dark:bg-slate-950 transition-colors duration-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
+      <header class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-[11px] font-extrabold uppercase tracking-wider">
+            <Radio class="w-3.5 h-3.5" />
+            <span>Rolling Daily Edition</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+            <ShieldCheck class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+            <span>Updated {dateModified.slice(0, 10)}</span>
+          </span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
+          {latest ? latest.title : 'Daily Deal Radar — Live Price Drops'}
+        </h1>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
+          {latest
+            ? latest.excerpt
+            : 'Our daily editorial digest publishes right here at this permanent URL. In the meantime, browse the top live verified discounts tracked right now.'}
+        </p>
+      </header>
+
+      {latest && renderedLatest ? (
+        <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-xs space-y-6">
+          <figure class="aspect-video rounded-xl overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-slate-100 dark:bg-slate-800">
+            <img
+              src={latest.ogImagePath}
+              alt={latest.title}
+              width="960"
+              height="540"
+              loading="eager"
+              class="w-full h-full object-cover"
+            />
+          </figure>
+
+          <div
+            class="prose prose-slate dark:prose-invert max-w-none prose-headings:font-black prose-a:text-indigo-600 dark:prose-a:text-indigo-400"
+            set:html={renderedLatest.html}
+          />
+
+          {latestPerks.length > 0 && (
+            <div class="pt-5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2">
+              {latestPerks.map((perk) => (
+                <a
+                  href={`${base}/stores/${perk.slug}/`}
+                  class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 transition"
+                >
+                  {perk.name}
+                  <span class="ml-1 font-extrabold text-emerald-700 dark:text-emerald-400">{perk.discountBadge}</span>
+                </a>
+              ))}
+            </div>
+          )}
+
+          <div class="pt-2">
+            <a
+              href={`${base}/blog/${latest.slug}/`}
+              class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline"
+            >
+              <span>Open permanent archive URL</span>
+              <ArrowRight class="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </article>
+      ) : (
+        <section aria-label="Live high-discount drops" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {fallbackDrops.map((drop) => (
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-4 flex items-start gap-3.5 shadow-xs">
+              {drop.logo ? (
+                <img
+                  src={drop.logo}
+                  alt={drop.storeName}
+                  width="40"
+                  height="40"
+                  loading="lazy"
+                  class="w-10 h-10 rounded-xl object-contain bg-white border border-slate-200 dark:border-slate-700 p-1 shrink-0"
+                />
+              ) : (
+                <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-xs font-bold shrink-0">
+                  {drop.storeName.slice(0, 2).toUpperCase()}
+                </div>
+              )}
+              <div class="min-w-0 flex-1 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <a
+                    href={`${base}/stores/${drop.storeSlug}/`}
+                    class="text-sm font-extrabold text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 truncate"
+                  >
+                    {drop.storeName}
+                  </a>
+                  <span class="text-[11px] font-extrabold uppercase px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 shrink-0">
+                    {drop.discountBadge}
+                  </span>
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2">{drop.title}</p>
+                <a
+                  href={drop.affiliateUrl}
+                  target="_blank"
+                  rel="nofollow sponsored noopener"
+                  class="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline"
+                >
+                  <span>Claim live drop</span>
+                  <ExternalLink class="w-3 h-3" />
+                </a>
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
+
+      <!-- Archived Daily Editions -->
+      {archived.length > 0 && (
+        <section aria-label="Archived daily editions" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 shadow-xs space-y-4">
+          <div class="flex items-center gap-2">
+            <Archive class="w-4 h-4 text-slate-500 dark:text-slate-400" />
+            <h2 class="text-base font-black text-slate-900 dark:text-white tracking-tight">Recent Daily Editions</h2>
+          </div>
+          <ul class="divide-y divide-slate-100 dark:divide-slate-800">
+            {archived.map((item) => (
+              <li class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <a
+                  href={`${base}/blog/${item.slug}/`}
+                  class="text-sm font-bold text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition"
+                >
+                  {item.title}
+                </a>
+                <span class="inline-flex items-center gap-1.5 text-xs font-mono text-slate-500 dark:text-slate-400 shrink-0">
+                  <Calendar class="w-3.5 h-3.5" />
+                  {(item.publishedAt || item.updatedAt || '').slice(0, 10)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>
+

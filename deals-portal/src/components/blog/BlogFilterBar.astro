@@ -1,0 +1,126 @@
+---
+import { Search, X } from 'lucide-astro';
+
+export interface CategoryOption {
+  slug: string;
+  label: string;
+  count: number;
+}
+
+interface Props {
+  activeType: string;
+  activeCategory: string;
+  searchQuery: string;
+  categories: CategoryOption[];
+  base: string;
+}
+
+const { activeType, activeCategory, searchQuery, categories, base } = Astro.props;
+
+const FORMAT_TABS = [
+  { key: 'all', label: 'All' },
+  { key: 'daily', label: 'Daily Radar' },
+  { key: 'weekly', label: 'Weekly Digest' },
+  { key: 'monthly', label: 'Monthly Index' },
+  { key: 'guide', label: 'Buying Guides' },
+  { key: 'comparison', label: 'Comparisons' },
+];
+
+function buildFilterUrl(nextType: string, nextCategory: string): string {
+  const params = new URLSearchParams();
+  if (nextType && nextType !== 'all') params.set('type', nextType);
+  if (nextCategory && nextCategory !== 'all') params.set('category', nextCategory);
+  if (searchQuery) params.set('q', searchQuery);
+  const qs = params.toString();
+  return qs ? `${base}/blog/?${qs}` : `${base}/blog/`;
+}
+---
+
+<section
+  id="blogFilterBar"
+  aria-label="Filter articles"
+  class="sticky top-16 z-30 bg-slate-50/95 dark:bg-slate-950/95 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 rounded-2xl p-3 sm:p-4 shadow-xs space-y-3"
+>
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+    <!-- Format Tabs -->
+    <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" role="tablist" aria-label="Article formats">
+      {FORMAT_TABS.map((tab) => {
+        const isActive = activeType === tab.key;
+        return (
+          <a
+            href={buildFilterUrl(tab.key, activeCategory)}
+            data-filter-type={tab.key}
+            role="tab"
+            aria-selected={isActive ? 'true' : 'false'}
+            class={`blog-type-tab px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition border ${
+              isActive
+                ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
+                : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-700 hover:text-indigo-700 dark:hover:text-indigo-300'
+            }`}
+          >
+            {tab.label}
+          </a>
+        );
+      })}
+    </div>
+
+    <!-- Search Box -->
+    <form action={`${base}/blog/`} method="get" class="relative w-full lg:w-72 shrink-0" id="blogSearchForm">
+      {activeType !== 'all' && <input type="hidden" name="type" value={activeType} />}
+      {activeCategory !== 'all' && <input type="hidden" name="category" value={activeCategory} />}
+      <Search class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+      <input
+        id="blogSearchInput"
+        type="search"
+        name="q"
+        value={searchQuery}
+        placeholder="Search guides, stores, deals..."
+        aria-label="Search blog articles"
+        class="w-full pl-9 pr-8 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500"
+      />
+      <button
+        type="button"
+        id="blogSearchClear"
+        aria-label="Clear search"
+        class={`absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 ${searchQuery ? '' : 'hidden'}`}
+      >
+        <X class="w-3.5 h-3.5" />
+      </button>
+    </form>
+  </div>
+
+  <!-- Category Pills -->
+  {categories.length > 0 && (
+    <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+      <a
+        href={buildFilterUrl(activeType, 'all')}
+        data-filter-category="all"
+        class={`blog-cat-pill px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition border ${
+          activeCategory === 'all'
+            ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white'
+            : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-500'
+        }`}
+      >
+        All Topics
+      </a>
+      {categories.map((cat) => {
+        const isActive = activeCategory === cat.slug;
+        return (
+          <a
+            href={buildFilterUrl(activeType, cat.slug)}
+            data-filter-category={cat.slug}
+            class={`blog-cat-pill px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition border ${
+              isActive
+                ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 border-slate-900 dark:border-white'
+                : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-500'
+            }`}
+          >
+            {cat.label}
+            <span class={`ml-1 ${isActive ? 'opacity-75' : 'text-slate-400 dark:text-slate-500'}`}>{cat.count}</span>
+          </a>
+        );
+      })}
+    </div>
+  )}
+</section>
+
