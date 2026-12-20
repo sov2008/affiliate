@@ -234,7 +234,11 @@ module.exports = {
       error_file: path.join(logsDir, "pm2-blog-daily-error.log"),
       merge_logs: true,
       time: true,
-      env: { ...sharedEnv }
+      env: {
+        ...sharedEnv,
+        PROMORADAR_NODE_MODULES: "/var/www/promoradar.store/ssr/node_modules",
+        NODE_PATH: "/var/www/promoradar.store/ssr/node_modules"
+      }
     },
     {
       name: "promoradar-blog-weekly",
@@ -249,7 +253,11 @@ module.exports = {
       error_file: path.join(logsDir, "pm2-blog-weekly-error.log"),
       merge_logs: true,
       time: true,
-      env: { ...sharedEnv }
+      env: {
+        ...sharedEnv,
+        PROMORADAR_NODE_MODULES: "/var/www/promoradar.store/ssr/node_modules",
+        NODE_PATH: "/var/www/promoradar.store/ssr/node_modules"
+      }
     },
     {
       name: "promoradar-blog-monthly",
@@ -264,7 +272,11 @@ module.exports = {
       error_file: path.join(logsDir, "pm2-blog-monthly-error.log"),
       merge_logs: true,
       time: true,
-      env: { ...sharedEnv }
+      env: {
+        ...sharedEnv,
+        PROMORADAR_NODE_MODULES: "/var/www/promoradar.store/ssr/node_modules",
+        NODE_PATH: "/var/www/promoradar.store/ssr/node_modules"
+      }
     },
     {
       name: "promoradar-blog-guide",
@@ -279,7 +291,11 @@ module.exports = {
       error_file: path.join(logsDir, "pm2-blog-guide-error.log"),
       merge_logs: true,
       time: true,
-      env: { ...sharedEnv }
+      env: {
+        ...sharedEnv,
+        PROMORADAR_NODE_MODULES: "/var/www/promoradar.store/ssr/node_modules",
+        NODE_PATH: "/var/www/promoradar.store/ssr/node_modules"
+      }
     }
   ]
 };

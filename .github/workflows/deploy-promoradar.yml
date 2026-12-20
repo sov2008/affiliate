@@ -7,6 +7,10 @@ on:
     paths:
       - 'deals-portal/**'
       - 'scripts/deploy_atomic.sh'
+      - 'scripts/blog/**'
+      - 'scripts/migrate_blog_to_sqlite.cjs'
+      - 'ecosystem.config.cjs'
+      - 'ops/nginx-promoradar.conf'
   workflow_dispatch:
 
 jobs:
@@ -43,6 +47,13 @@ jobs:
           mkdir -p /tmp/promoradar-pkg/scripts /tmp/promoradar-pkg/ops-lib
           cp scripts/ops_collect.mjs scripts/deploy_atomic.sh /tmp/promoradar-pkg/scripts/
           cp -r deals-portal/src/lib/ops/* /tmp/promoradar-pkg/ops-lib/
+          mkdir -p /tmp/promoradar-pkg/bundle/scripts /tmp/promoradar-pkg/bundle/ops /tmp/promoradar-pkg/bundle/deals-portal/src/lib /tmp/promoradar-pkg/bundle/deals-portal/src/data
+          cp -r scripts/blog /tmp/promoradar-pkg/bundle/scripts/blog
+          cp scripts/migrate_blog_to_sqlite.cjs /tmp/promoradar-pkg/bundle/scripts/migrate_blog_to_sqlite.cjs
+          cp ecosystem.config.cjs /tmp/promoradar-pkg/bundle/ecosystem.config.cjs
+          cp ops/nginx-promoradar.conf /tmp/promoradar-pkg/bundle/ops/nginx-promoradar.conf
+          cp deals-portal/src/lib/blogOgRenderer.ts /tmp/promoradar-pkg/bundle/deals-portal/src/lib/blogOgRenderer.ts
+          cp deals-portal/src/data/blogArticles.ts /tmp/promoradar-pkg/bundle/deals-portal/src/data/blogArticles.ts
           tar -czf dist-release.tar.gz -C /tmp/promoradar-pkg .
 
       - name: Upload artifact to Contabo

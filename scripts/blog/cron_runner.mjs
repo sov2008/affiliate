@@ -17,7 +17,20 @@ if (PROMORADAR_ROOT !== '/var/www/affiliate') {
   loadDotEnv('/var/www/affiliate/.env');
 }
 
-const Database = require(path.join(ROOT, 'deals-portal/node_modules/better-sqlite3'));
+function requireProdPkg(pkg) {
+  const candidates = [
+    process.env.PROMORADAR_NODE_MODULES ? path.join(process.env.PROMORADAR_NODE_MODULES, pkg) : '',
+    path.join('/var/www/promoradar.store/ssr/node_modules', pkg),
+    path.join(ROOT, 'deals-portal/node_modules', pkg),
+    pkg,
+  ].filter(Boolean);
+  for (const c of candidates) {
+    try { return require(c); } catch {}
+  }
+  return require(pkg);
+}
+
+const Database = requireProdPkg('better-sqlite3');
 
 const BLOG_DB_PATH = process.env.BLOG_DB_PATH
   ? path.resolve(process.env.BLOG_DB_PATH)

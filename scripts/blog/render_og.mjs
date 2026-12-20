@@ -1,13 +1,28 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '../..');
 const DEALS_PORTAL = path.join(ROOT, 'deals-portal');
-const TSX_BIN = path.join(DEALS_PORTAL, 'node_modules', 'tsx', 'dist', 'cli.mjs');
+
+function resolveNodeModulesDirs() {
+  return [
+    process.env.PROMORADAR_NODE_MODULES,
+    '/var/www/promoradar.store/ssr/node_modules',
+    path.join(DEALS_PORTAL, 'node_modules'),
+  ].filter(Boolean);
+}
+
+function resolveTsxBin() {
+  for (const dir of resolveNodeModulesDirs()) {
+    const candidate = path.join(dir, 'tsx', 'dist', 'cli.mjs');
+    if (fs.existsSync(candidate)) return candidate;
+  }
+  return path.join(DEALS_PORTAL, 'node_modules', 'tsx', 'dist', 'cli.mjs');
+}
 
 /**
  * Renders one or more blog WebP previews via deals-portal/src/lib/blogOgRenderer.ts.
@@ -17,8 +32,9 @@ const TSX_BIN = path.join(DEALS_PORTAL, 'node_modules', 'tsx', 'dist', 'cli.mjs'
 export function renderBlogPreviewsBatch(items) {
   if (!Array.isArray(items) || items.length === 0) return [];
 
+  const rendererUrl = pathToFileURL(path.join(DEALS_PORTAL, 'src', 'lib', 'blogOgRenderer.ts')).href;
   const runnerScript = `
-import { renderBlogPreview } from './src/lib/blogOgRenderer.ts';
+import { renderBlogPreview } from ${JSON.stringify(rendererUrl)};
 const raw = await new Promise((resolve, reject) => {
   let buf = '';
   process.stdin.setEncoding('utf8');
@@ -36,18 +52,19 @@ process.stdout.write(JSON.stringify(results));
 
   const tmpRunner = path.join(ROOT, 'core/data/.tmp_og_runner.mts');
   fs.mkdirSync(path.dirname(tmpRunner), { recursive: true });
-  const adjustedRunner = runnerScript.replace(
-    './src/lib/blogOgRenderer.ts',
-    '../../deals-portal/src/lib/blogOgRenderer.ts'
-  );
-  fs.writeFileSync(tmpRunner, adjustedRunner, 'utf8');
+  fs.writeFileSync(tmpRunner, runnerScript, 'utf8');
+
+  const nodePath = resolveNodeModulesDirs()
+    .concat(process.env.NODE_PATH ? [process.env.NODE_PATH] : [])
+    .join(path.delimiter);
+  const tsxBin = resolveTsxBin();
 
   try {
-    const out = execFileSync(process.execPath, [TSX_BIN, tmpRunner], {
+    const out = execFileSync(process.execPath, [tsxBin, tmpRunner], {
       cwd: DEALS_PORTAL,
       input: JSON.stringify(items),
       encoding: 'utf8',
-      env: process.env,
+      env: { ...process.env, NODE_PATH: nodePath },
       maxBuffer: 10 * 1024 * 1024,
     });
     return JSON.parse(out.trim());

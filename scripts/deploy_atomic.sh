@@ -132,8 +132,36 @@ if [[ "${HEALTH_OK}" -ne 1 ]]; then
   exit 1
 fi
 
-echo "==> Provisioning blog storage, Nginx config, SQLite migration, WebP previews, and PM2 blog crons..."
+echo "==> Provisioning blog storage, bundled artifacts, Nginx config, SQLite migration, WebP previews, and PM2 blog crons..."
 mkdir -p "${APP_ROOT}/core/data/blog-og"
+
+# Sync bundled blog scripts & configs into APP_ROOT (never overwriting couponsData.ts)
+BUNDLE_DIR="${RELEASE_DIR}/bundle"
+if [[ -d "${BUNDLE_DIR}" ]]; then
+  echo "  -> Copying bundled blog artifacts into ${APP_ROOT}..."
+  if [[ -d "${BUNDLE_DIR}/scripts/blog" ]]; then
+    mkdir -p "${APP_ROOT}/scripts/blog"
+    cp -r "${BUNDLE_DIR}/scripts/blog/"* "${APP_ROOT}/scripts/blog/"
+  fi
+  if [[ -f "${BUNDLE_DIR}/scripts/migrate_blog_to_sqlite.cjs" ]]; then
+    cp "${BUNDLE_DIR}/scripts/migrate_blog_to_sqlite.cjs" "${APP_ROOT}/scripts/migrate_blog_to_sqlite.cjs"
+  fi
+  if [[ -f "${BUNDLE_DIR}/ecosystem.config.cjs" ]]; then
+    cp "${BUNDLE_DIR}/ecosystem.config.cjs" "${APP_ROOT}/ecosystem.config.cjs"
+  fi
+  if [[ -f "${BUNDLE_DIR}/ops/nginx-promoradar.conf" ]]; then
+    mkdir -p "${APP_ROOT}/ops"
+    cp "${BUNDLE_DIR}/ops/nginx-promoradar.conf" "${APP_ROOT}/ops/nginx-promoradar.conf"
+  fi
+  if [[ -f "${BUNDLE_DIR}/deals-portal/src/lib/blogOgRenderer.ts" ]]; then
+    mkdir -p "${APP_ROOT}/deals-portal/src/lib"
+    cp "${BUNDLE_DIR}/deals-portal/src/lib/blogOgRenderer.ts" "${APP_ROOT}/deals-portal/src/lib/blogOgRenderer.ts"
+  fi
+  if [[ -f "${BUNDLE_DIR}/deals-portal/src/data/blogArticles.ts" ]]; then
+    mkdir -p "${APP_ROOT}/deals-portal/src/data"
+    cp "${BUNDLE_DIR}/deals-portal/src/data/blogArticles.ts" "${APP_ROOT}/deals-portal/src/data/blogArticles.ts"
+  fi
+fi
 
 # Safe Nginx sync (non-destructive)
 SRC_NGINX="${APP_ROOT}/ops/nginx-promoradar.conf"
@@ -158,12 +186,14 @@ if [[ -f "${SRC_NGINX}" ]]; then
       BACKUP_NGINX="/tmp/nginx-promoradar.conf.bak.$(date -u +%Y%m%d%H%M%S)"
       if ${NGINX_SUDO} cp "${ACTIVE_NGINX}" "${BACKUP_NGINX}" 2>/dev/null && \
          ${NGINX_SUDO} cp "${SRC_NGINX}" "${ACTIVE_NGINX}" 2>/dev/null; then
-        if ${NGINX_SUDO} nginx -t >/dev/null 2>&1; then
+        NGINX_TEST_OUT=""
+        if NGINX_TEST_OUT="$(${NGINX_SUDO} nginx -t 2>&1)"; then
           ${NGINX_SUDO} systemctl reload nginx >/dev/null 2>&1 || ${NGINX_SUDO} nginx -s reload >/dev/null 2>&1 || true
           echo "  -> Nginx config synced and reloaded: ${ACTIVE_NGINX}"
         else
           ${NGINX_SUDO} cp "${BACKUP_NGINX}" "${ACTIVE_NGINX}" 2>/dev/null || true
           echo "  -> WARNING: nginx -t failed; restored backup ${BACKUP_NGINX}"
+          echo "  -> nginx -t output: ${NGINX_TEST_OUT}"
         fi
       else
         echo "  -> WARNING: insufficient privileges to update ${ACTIVE_NGINX}; skipping Nginx sync"
@@ -175,6 +205,10 @@ if [[ -f "${SRC_NGINX}" ]]; then
     echo "  -> WARNING: active promoradar Nginx config not found; skipping Nginx sync"
   fi
 fi
+
+# Resolve prod node_modules for migration, backfill, and cron scripts
+export PROMORADAR_NODE_MODULES="${SSR_LINK}/node_modules"
+export NODE_PATH="${SSR_LINK}/node_modules:${NODE_PATH:-}"
 
 # Idempotent blog SQLite migration
 if [[ -f "${APP_ROOT}/scripts/migrate_blog_to_sqlite.cjs" ]]; then
@@ -198,7 +232,7 @@ fi
 if [[ -f "${APP_ROOT}/core/data/blog.sqlite" && -f "${APP_ROOT}/scripts/blog/cron_runner.mjs" ]]; then
   DAILY_CNT="$(node -e "
     try {
-      const DB = require('${APP_ROOT}/deals-portal/node_modules/better-sqlite3');
+      const DB = require('better-sqlite3');
       const db = new DB('${APP_ROOT}/core/data/blog.sqlite', { readonly: true });
       const row = db.prepare(\"SELECT COUNT(*) AS cnt FROM blog_posts WHERE post_type = 'daily' AND status = 'published'\").get();
       db.close();
