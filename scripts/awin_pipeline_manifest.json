@@ -1,4 +1,40 @@
 {
-  "updatedAt": "2026-12-17T03:35:54.434Z",
-  "offers": []
+  "updatedAt": "2026-12-20T21:36:02.299Z",
+  "publisherId": "3148787",
+  "totalJoined": 3,
+  "offers": [
+    {
+      "id": "awin-50771",
+      "advertiserId": 50771,
+      "storeName": "Napkins.com",
+      "slug": "napkins-com",
+      "websiteUrl": "https://www.napkins.com",
+      "trackingUrl": "https://www.awin1.com/awclick.php?mid=50771&id=3148787",
+      "region": "US",
+      "currency": "USD",
+      "source": "awin"
+    },
+    {
+      "id": "awin-78182",
+      "advertiserId": 78182,
+      "storeName": "TideWe",
+      "slug": "tidewe",
+      "websiteUrl": "https://www.tidewe.com",
+      "trackingUrl": "https://www.awin1.com/awclick.php?mid=78182&id=3148787",
+      "region": "US",
+      "currency": "USD",
+      "source": "awin"
+    },
+    {
+      "id": "awin-132215",
+      "advertiserId": 132215,
+      "storeName": "Canopy Astro",
+      "slug": "canopy-astro",
+      "websiteUrl": "https://canopyastro.com/",
+      "trackingUrl": "https://www.awin1.com/awclick.php?mid=132215&id=3148787",
+      "region": "US",
+      "currency": "USD",
+      "source": "awin"
+    }
+  ]
 }
