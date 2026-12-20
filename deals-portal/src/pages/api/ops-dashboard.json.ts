@@ -20,6 +20,60 @@ function getDbPath() {
   );
 }
 
+function resolveRepoRoot(): string {
+  const candidates = [
+    process.env.PROMORADAR_ROOT,
+    process.cwd(),
+    path.resolve(process.cwd(), '..'),
+    path.resolve(process.cwd(), '../..'),
+    '/var/www/affiliate'
+  ].filter(Boolean) as string[];
+
+  for (const dir of candidates) {
+    if (fs.existsSync(path.join(dir, 'scripts/audit_affiliate_links.cjs')) || fs.existsSync(path.join(dir, 'core/data'))) {
+      return dir;
+    }
+  }
+  return path.resolve(process.cwd(), '..');
+}
+
+function readAffiliateAuditStatus() {
+  const LOCK_TTL_MS = 15 * 60 * 1000;
+  try {
+    const repoRoot = resolveRepoRoot();
+    const dataDir = path.join(repoRoot, 'core/data');
+    const statusFile = path.join(dataDir, 'affiliate_audit_status.json');
+    const lockFile = path.join(dataDir, 'affiliate_audit.lock');
+
+    let running = false;
+    try {
+      if (fs.existsSync(lockFile)) {
+        const stat = fs.statSync(lockFile);
+        running = Date.now() - stat.mtimeMs < LOCK_TTL_MS;
+      }
+    } catch {
+      running = false;
+    }
+
+    if (!fs.existsSync(statusFile)) {
+      return { available: false, running };
+    }
+
+    const parsed = JSON.parse(fs.readFileSync(statusFile, 'utf8'));
+    if (!parsed || typeof parsed !== 'object') {
+      return { available: false, running };
+    }
+
+    return {
+      available: true,
+      running,
+      ...parsed
+    };
+  } catch {
+    return { available: false, running: false };
+  }
+}
+
 function getRangeCutoffIso(range: string): string {
   const now = new Date();
   if (range === '7d') return new Date(now.getTime() - 7 * 86400_000).toISOString();
@@ -285,6 +339,7 @@ export const GET: APIRoute = async ({ request, url }) => {
         memUsedPct: infraSnapshot?.mem_used_pct ?? 0,
         sqliteWalBytes: infraSnapshot?.sqlite_wal_bytes ?? 0
       },
+      affiliateAudit: readAffiliateAuditStatus(),
       pm2: pm2Res.data,
       recentTransactions: (() => {
         try {
@@ -327,6 +382,7 @@ export const GET: APIRoute = async ({ request, url }) => {
       status: 200,
       headers: {
         ...getOpsSecurityHeaders('json'),
+        'Cache-Control': 'private, no-store',
         'Content-Type': 'application/json; charset=utf-8'
       }
     }

@@ -260,6 +260,45 @@ for (const [k, v] of Object.entries(getOpsSecurityHeaders('html'))) {
       </div>
     </section>
 
+    <!-- Link Audit (Rule 12) -->
+    <section class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">Link Audit (Rule 12)</h2>
+          <span id="auditStatusBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-white/10">PENDING</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="auditLastRun" class="text-[11px] text-slate-400">Not run yet</span>
+          <span id="auditRunFeedback" class="text-[11px] text-slate-400"></span>
+          <button id="runAuditBtn" type="button" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-200 text-xs font-semibold transition cursor-pointer">
+            Run Audit
+          </button>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="rounded-xl bg-slate-900/70 border border-white/10 p-4">
+          <div id="auditPass" class="text-2xl font-bold text-emerald-400">—</div>
+          <div class="text-xs text-slate-400 mt-1">PASS</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/70 border border-white/10 p-4">
+          <div id="auditWarn" class="text-2xl font-bold text-amber-400">—</div>
+          <div id="auditWarnDetail" class="text-xs text-slate-400 mt-1">WARN (429 / 403)</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/70 border border-white/10 p-4">
+          <div id="auditFailDead" class="text-2xl font-bold text-rose-400">—</div>
+          <div class="text-xs text-slate-400 mt-1">FAIL DEAD</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/70 border border-white/10 p-4">
+          <div id="auditFailRule5" class="text-2xl font-bold text-rose-400">—</div>
+          <div class="text-xs text-slate-400 mt-1">FAIL RULE 5</div>
+        </div>
+      </div>
+      <details id="auditFailuresDetails" class="hidden rounded-xl bg-slate-900/70 border border-rose-500/30 p-3 text-xs">
+        <summary class="cursor-pointer font-semibold text-rose-300">Top Failures (<span id="auditFailuresCount">0</span>)</summary>
+        <div id="auditFailuresList" class="mt-2 space-y-1.5 text-slate-300 font-mono text-[11px] break-all"></div>
+      </details>
+    </section>
+
     <!-- Core Automation (from affiliate-dashboard) -->
     <section class="space-y-3">
       <div class="flex items-center justify-between">
@@ -395,6 +434,66 @@ for (const [k, v] of Object.entries(getOpsSecurityHeaders('html'))) {
           alertBanner.classList.add('hidden');
         }
 
+        const audit = data.affiliateAudit || {};
+        const auditBadge = document.getElementById('auditStatusBadge');
+        const auditBtn = document.getElementById('runAuditBtn');
+        const auditLastRun = document.getElementById('auditLastRun');
+        if (audit.running) {
+          auditBadge.textContent = 'RUNNING';
+          auditBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30';
+          auditBtn.disabled = true;
+          auditBtn.classList.add('opacity-60');
+        } else if (!audit.available) {
+          auditBadge.textContent = 'PENDING';
+          auditBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-white/10';
+          auditBtn.disabled = false;
+          auditBtn.classList.remove('opacity-60');
+        } else if (Number(audit.failDead || 0) === 0 && Number(audit.failRule5 || 0) === 0) {
+          auditBadge.textContent = 'HEALTHY';
+          auditBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+          auditBtn.disabled = false;
+          auditBtn.classList.remove('opacity-60');
+        } else {
+          auditBadge.textContent = 'FAILING';
+          auditBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30';
+          auditBtn.disabled = false;
+          auditBtn.classList.remove('opacity-60');
+        }
+
+        if (audit.available && audit.ranAt) {
+          const durSec = audit.durationMs ? ` (${(audit.durationMs / 1000).toFixed(1)}s)` : '';
+          auditLastRun.textContent = 'Last run: ' + new Date(audit.ranAt).toLocaleString() + durSec;
+          document.getElementById('auditPass').textContent = fmt(audit.pass);
+          document.getElementById('auditWarn').textContent = fmt(audit.warn);
+          document.getElementById('auditWarnDetail').textContent = `WARN (429: ${audit.warn429 ?? 0} / 403: ${audit.warn403 ?? 0})`;
+          document.getElementById('auditFailDead').textContent = fmt(audit.failDead);
+          document.getElementById('auditFailRule5').textContent = fmt(audit.failRule5);
+        } else {
+          auditLastRun.textContent = 'Not run yet';
+          document.getElementById('auditPass').textContent = '—';
+          document.getElementById('auditWarn').textContent = '—';
+          document.getElementById('auditWarnDetail').textContent = 'WARN (429 / 403)';
+          document.getElementById('auditFailDead').textContent = '—';
+          document.getElementById('auditFailRule5').textContent = '—';
+        }
+
+        const failDetails = document.getElementById('auditFailuresDetails');
+        const failList = document.getElementById('auditFailuresList');
+        const topFailures = Array.isArray(audit.topFailures) ? audit.topFailures : [];
+        if (topFailures.length > 0) {
+          failDetails.classList.remove('hidden');
+          document.getElementById('auditFailuresCount').textContent = String(topFailures.length);
+          failList.innerHTML = '';
+          for (const f of topFailures) {
+            const row = document.createElement('div');
+            row.className = 'border-t border-white/5 pt-1';
+            row.textContent = `[${f.type || 'ERR'}] ${f.storeSlug || '-'} — ${f.reason || ''} (${f.url || ''})`;
+            failList.appendChild(row);
+          }
+        } else {
+          failDetails.classList.add('hidden');
+        }
+
         const coreBadge = document.getElementById('coreOnlineBadge');
         if (data.coreStatus?.online) {
           coreBadge.textContent = 'Core Online (:3000)';
@@ -444,6 +543,32 @@ for (const [k, v] of Object.entries(getOpsSecurityHeaders('html'))) {
     }
     ['filterRange', 'filterTz', 'filterTraffic', 'filterNetwork'].forEach(id => {
       document.getElementById(id).addEventListener('change', loadOps);
+    });
+    document.getElementById('runAuditBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('runAuditBtn');
+      const fb = document.getElementById('auditRunFeedback');
+      btn.disabled = true;
+      fb.textContent = 'Starting...';
+      try {
+        const res = await fetch('/api/ops/audit-run', { method: 'POST' });
+        if (res.status === 202) {
+          fb.textContent = 'Started (running in background)';
+          fb.className = 'text-[11px] text-amber-300';
+          setTimeout(loadOps, 1000);
+        } else if (res.status === 409) {
+          fb.textContent = 'Already running';
+          fb.className = 'text-[11px] text-amber-300';
+        } else {
+          const err = await res.json().catch(() => ({}));
+          fb.textContent = err.error || `Error (${res.status})`;
+          fb.className = 'text-[11px] text-rose-300';
+          btn.disabled = false;
+        }
+      } catch {
+        fb.textContent = 'Request failed';
+        fb.className = 'text-[11px] text-rose-300';
+        btn.disabled = false;
+      }
     });
     document.getElementById('refreshBtn').addEventListener('click', loadOps);
     loadOps();

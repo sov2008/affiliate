@@ -1,8 +1,18 @@
 const fs = require('fs');
 const path = require('path');
 
-const newStores = JSON.parse(fs.readFileSync('artifacts_awin/generated_awin_stores.json', 'utf8'));
-const newDeals = JSON.parse(fs.readFileSync('artifacts_awin/generated_awin_deals.json', 'utf8'));
+const { filterValidCatalogEntries } = require('./lib/catalogHygiene.cjs');
+
+const rawNewStores = JSON.parse(fs.readFileSync('artifacts_awin/generated_awin_stores.json', 'utf8'));
+const rawNewDeals = JSON.parse(fs.readFileSync('artifacts_awin/generated_awin_deals.json', 'utf8'));
+const hygiene = filterValidCatalogEntries(rawNewStores, rawNewDeals);
+console.log(`[hygiene] droppedStores=${hygiene.droppedStores} droppedCoupons=${hygiene.droppedCoupons}`);
+const newStores = hygiene.stores;
+const newDeals = hygiene.coupons;
+if (newStores.length === 0 && newDeals.length === 0) {
+  console.log('No valid Awin entries remained after catalog hygiene filter.');
+  process.exit(0);
+}
 
 const targetFile = path.join(__dirname, '..', 'deals-portal', 'src', 'data', 'couponsData.ts');
 let content = fs.readFileSync(targetFile, 'utf8');

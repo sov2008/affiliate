@@ -26,6 +26,46 @@ const path = require('path');
 const DATA_FILE = path.resolve(__dirname, '../deals-portal/src/data/couponsData.ts');
 const REPORT_FILE = path.resolve(__dirname, '../artifacts_admitad/affiliate_links_audit_report.json');
 
+function resolveRepoRoot() {
+  const candidates = [
+    process.env.PROMORADAR_ROOT,
+    path.resolve(__dirname, '..'),
+    '/var/www/affiliate'
+  ].filter(Boolean);
+  for (const dir of candidates) {
+    if (fs.existsSync(path.join(dir, 'deals-portal/src/data/couponsData.ts'))) {
+      return dir;
+    }
+  }
+  return path.resolve(__dirname, '..');
+}
+
+function getAuditStatusPaths() {
+  const repoRoot = resolveRepoRoot();
+  const dataDir = path.join(repoRoot, 'core/data');
+  return {
+    dataDir,
+    statusFile: path.join(dataDir, 'affiliate_audit_status.json'),
+    lockFile: path.join(dataDir, 'affiliate_audit.lock')
+  };
+}
+
+function writeAtomicJson(targetPath, payload) {
+  fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+  const tmpPath = `${targetPath}.${process.pid}.${Date.now()}.tmp`;
+  fs.writeFileSync(tmpPath, JSON.stringify(payload, null, 2), 'utf8');
+  fs.renameSync(tmpPath, targetPath);
+}
+
+function cleanupLockFile() {
+  const { lockFile } = getAuditStatusPaths();
+  try {
+    if (fs.existsSync(lockFile)) {
+      fs.unlinkSync(lockFile);
+    }
+  } catch {}
+}
+
 const BROWSER_HEADERS = {
   'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
   'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
@@ -571,6 +611,7 @@ function isBrandMatch(store, targetDomain) {
 }
 
 async function auditAllLinks() {
+  const startTimeMs = Date.now();
   log('================================================================');
   log('🛡️ STARTING PROMORADAR AFFILIATE LINK AUDITOR & VALIDATOR');
   log('================================================================');
@@ -763,7 +804,52 @@ async function auditAllLinks() {
   }, null, 2));
   log(`Audit report written to: ${REPORT_FILE}`);
 
-  if (deadLinks > 0 || brandMismatches > 0 || errors.length > 0) {
+  const isHealthy = deadLinks === 0 && brandMismatches === 0 && errors.length === 0;
+  const exitCode = isHealthy ? 0 : 1;
+  const topFailures = [];
+  for (const d of deadLinkDetails) {
+    if (topFailures.length >= 15) break;
+    topFailures.push({
+      type: 'DEAD',
+      storeSlug: d.storeSlug || (Array.isArray(d.stores) ? d.stores[0] : '') || '',
+      url: d.url || '',
+      reason: d.reason || (d.status ? `HTTP_${d.status}` : 'DEAD')
+    });
+  }
+  for (const m of rule5Details) {
+    if (topFailures.length >= 15) break;
+    topFailures.push({
+      type: 'RULE5',
+      storeSlug: m.storeSlug || '',
+      url: m.url || '',
+      reason: m.reason || (m.merchantDomain ? `MISMATCH:${m.merchantDomain}` : 'RULE5_MISMATCH')
+    });
+  }
+
+  const { statusFile } = getAuditStatusPaths();
+  try {
+    writeAtomicJson(statusFile, {
+      ranAt: new Date().toISOString(),
+      durationMs: Date.now() - startTimeMs,
+      exitCode,
+      status: isHealthy ? 'healthy' : 'failing',
+      stores: stores.length,
+      coupons: coupons.length,
+      uniqueLinks: totalUrls,
+      pass: passCount,
+      warn: warnCount,
+      warn429,
+      warn403,
+      failDead: deadLinks,
+      failRule5: brandMismatches,
+      topFailures
+    });
+    log(`Compact status summary written to: ${statusFile}`);
+  } catch (statusErr) {
+    log(`WARN: Failed to write compact status summary: ${statusErr.message}`);
+  }
+
+  if (!isHealthy) {
     log(`❌ AUDIT FAILED: ${deadLinks} dead links, ${brandMismatches} Rule 5 mismatches, ${errors.length} total hard errors.`);
     return false;
   }
@@ -773,12 +859,17 @@ async function auditAllLinks() {
 }
 
 if (require.main === module) {
-  auditAllLinks().then((success) => {
-    process.exit(success ? 0 : 1);
-  }).catch((err) => {
-    console.error('Fatal link auditor error:', err);
-    process.exit(1);
-  });
+  auditAllLinks()
+    .then((success) => {
+      process.exitCode = success ? 0 : 1;
+    })
+    .catch((err) => {
+      console.error('Fatal link auditor error:', err);
+      process.exitCode = 1;
+    })
+    .finally(() => {
+      cleanupLockFile();
+    });
 }
 
 module.exports = { auditAllLinks, resolveFinalDestination, isBrandMatch, getEffectiveMerchantDomain, extractEmbeddedTargetUrl };

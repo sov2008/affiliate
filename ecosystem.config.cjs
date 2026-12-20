@@ -296,6 +296,25 @@ module.exports = {
         PROMORADAR_NODE_MODULES: "/var/www/promoradar.store/ssr/node_modules",
         NODE_PATH: "/var/www/promoradar.store/ssr/node_modules"
       }
+    },
+    {
+      name: "promoradar-link-audit",
+      script: "../scripts/audit_affiliate_links.cjs",
+      cwd: coreDir,
+      instances: 1,
+      cron_restart: "30 4 * * *",
+      autorestart: false,
+      watch: false,
+      out_file: path.join(logsDir, "pm2-link-audit-out.log"),
+      error_file: path.join(logsDir, "pm2-link-audit-error.log"),
+      merge_logs: true,
+      time: true,
+      env: {
+        ...sharedEnv,
+        PROMORADAR_ROOT: path.resolve(__dirname),
+        PROMORADAR_NODE_MODULES: "/var/www/promoradar.store/ssr/node_modules",
+        NODE_PATH: "/var/www/promoradar.store/ssr/node_modules"
+      }
     }
   ]
 };

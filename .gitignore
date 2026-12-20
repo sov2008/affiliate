@@ -94,3 +94,5 @@ artifacts_admitad/cj_applied_history.json
 artifacts_admitad/promoradar_sync_state.json
 artifacts_awin/awin_sync_state.json
 deals-portal/src/data/logoManifest.json
+core/data/affiliate_audit_status.json
+core/data/affiliate_audit.lock

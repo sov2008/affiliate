@@ -96,11 +96,20 @@ async function run() {
   console.log(`✅ Saved ${onboarded.length} AI-prepared store/offer packages -> ${OUTPUT_FILE}`);
 
   if (onboarded.length > 0 && process.argv.includes('--inject')) {
+    const { isSyntheticOrCorruptedStore } = require('./lib/catalogHygiene.cjs');
+    const cleanOnboarded = onboarded.filter((p) => {
+      let domain = '';
+      try { domain = new URL(p.websiteUrl).hostname.replace(/^www\./, ''); } catch {}
+      return !isSyntheticOrCorruptedStore({ slug: p.slug, name: p.name, websiteUrl: p.websiteUrl, cleanDomain: domain });
+    });
+    console.log(`[hygiene] droppedStores=${onboarded.length - cleanOnboarded.length} droppedCoupons=${onboarded.length - cleanOnboarded.length}`);
+    if (cleanOnboarded.length === 0) return;
+
     let ts = fs.readFileSync(COUPONS_TS_PATH, 'utf8');
     const storesAnchor = '\n];\n\nexport const COUPONS_DATA';
     const couponsAnchor = '\n];\n';
 
-    const storeEntries = onboarded.map(p => {
+    const storeEntries = cleanOnboarded.map(p => {
       let domain = '';
       try { domain = new URL(p.websiteUrl).hostname.replace(/^www\./, ''); } catch {}
       return JSON.stringify({
@@ -125,7 +134,7 @@ async function run() {
       }, null, 2);
     }).join(',\n');
 
-    const couponEntries = onboarded.map(p => JSON.stringify({
+    const couponEntries = cleanOnboarded.map(p => JSON.stringify({
       id: `ai-${p.network}-${p.id}`,
       storeSlug: p.slug,
       storeName: p.name,
@@ -149,7 +158,7 @@ async function run() {
       ts = ts.slice(0, lastIdx) + `,\n${couponEntries}` + ts.slice(lastIdx);
     }
     fs.writeFileSync(COUPONS_TS_PATH, ts, 'utf8');
-    console.log(`🚀 Injected ${onboarded.length} new stores and ${onboarded.length} offers into couponsData.ts!`);
+    console.log(`🚀 Injected ${cleanOnboarded.length} new stores and ${cleanOnboarded.length} offers into couponsData.ts!`);
   }
 }
 

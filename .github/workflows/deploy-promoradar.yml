@@ -7,6 +7,8 @@ on:
     paths:
       - 'deals-portal/**'
       - 'scripts/deploy_atomic.sh'
+      - 'scripts/audit_affiliate_links.cjs'
+      - 'scripts/lib/catalogHygiene.cjs'
       - 'scripts/blog/**'
       - 'scripts/migrate_blog_to_sqlite.cjs'
       - 'ecosystem.config.cjs'
@@ -47,8 +49,10 @@ jobs:
           mkdir -p /tmp/promoradar-pkg/scripts /tmp/promoradar-pkg/ops-lib
           cp scripts/ops_collect.mjs scripts/deploy_atomic.sh /tmp/promoradar-pkg/scripts/
           cp -r deals-portal/src/lib/ops/* /tmp/promoradar-pkg/ops-lib/
-          mkdir -p /tmp/promoradar-pkg/bundle/scripts /tmp/promoradar-pkg/bundle/ops /tmp/promoradar-pkg/bundle/deals-portal/src/lib /tmp/promoradar-pkg/bundle/deals-portal/src/data
+          mkdir -p /tmp/promoradar-pkg/bundle/scripts/lib /tmp/promoradar-pkg/bundle/ops /tmp/promoradar-pkg/bundle/deals-portal/src/lib /tmp/promoradar-pkg/bundle/deals-portal/src/data
           cp -r scripts/blog /tmp/promoradar-pkg/bundle/scripts/blog
+          cp scripts/audit_affiliate_links.cjs /tmp/promoradar-pkg/bundle/scripts/audit_affiliate_links.cjs
+          cp scripts/lib/catalogHygiene.cjs /tmp/promoradar-pkg/bundle/scripts/lib/catalogHygiene.cjs
           cp scripts/migrate_blog_to_sqlite.cjs /tmp/promoradar-pkg/bundle/scripts/migrate_blog_to_sqlite.cjs
           cp ecosystem.config.cjs /tmp/promoradar-pkg/bundle/ecosystem.config.cjs
           cp ops/nginx-promoradar.conf /tmp/promoradar-pkg/bundle/ops/nginx-promoradar.conf

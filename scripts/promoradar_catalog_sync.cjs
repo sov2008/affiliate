@@ -39,6 +39,7 @@ const {
   getExpiryTimestamp,
   isCatalogOfferActive
 } = require('./catalog_validator.cjs');
+const { filterValidCatalogEntries } = require('./lib/catalogHygiene.cjs');
 
 dotenv.config({ path: path.resolve(__dirname, '../.env') });
 dotenv.config({ path: path.resolve(__dirname, '../core/.env') });
@@ -697,6 +698,16 @@ async function syncAndBuild() {
   }
 
   printValidationSummary(validationResult.stats, log);
+
+  // 4.8. Shared Catalog Hygiene Gate (rejects synthetic/corrupted stores & orphaned coupons)
+  const hygieneResult = filterValidCatalogEntries(finalStoresData, finalCouponsData);
+  finalStoresData = hygieneResult.stores;
+  finalCouponsData = hygieneResult.coupons;
+  log(`[hygiene] droppedStores=${hygieneResult.droppedStores} droppedCoupons=${hygieneResult.droppedCoupons}`);
+  if (hygieneResult.sampleReasons.length > 0) {
+    log(`[hygiene] samples: ${hygieneResult.sampleReasons.slice(0, 5).join(', ')}`);
+  }
+
   if (finalCouponsData.length === 0) {
     throw new Error('Catalog validation rejected every active coupon; refusing to replace the current catalog.');
   }

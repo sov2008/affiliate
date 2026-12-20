@@ -143,6 +143,14 @@ if [[ -d "${BUNDLE_DIR}" ]]; then
     mkdir -p "${APP_ROOT}/scripts/blog"
     cp -r "${BUNDLE_DIR}/scripts/blog/"* "${APP_ROOT}/scripts/blog/"
   fi
+  if [[ -f "${BUNDLE_DIR}/scripts/audit_affiliate_links.cjs" ]]; then
+    mkdir -p "${APP_ROOT}/scripts"
+    cp "${BUNDLE_DIR}/scripts/audit_affiliate_links.cjs" "${APP_ROOT}/scripts/audit_affiliate_links.cjs"
+  fi
+  if [[ -f "${BUNDLE_DIR}/scripts/lib/catalogHygiene.cjs" ]]; then
+    mkdir -p "${APP_ROOT}/scripts/lib"
+    cp "${BUNDLE_DIR}/scripts/lib/catalogHygiene.cjs" "${APP_ROOT}/scripts/lib/catalogHygiene.cjs"
+  fi
   if [[ -f "${BUNDLE_DIR}/scripts/migrate_blog_to_sqlite.cjs" ]]; then
     cp "${BUNDLE_DIR}/scripts/migrate_blog_to_sqlite.cjs" "${APP_ROOT}/scripts/migrate_blog_to_sqlite.cjs"
   fi
@@ -234,12 +242,20 @@ if [[ -f "${APP_ROOT}/scripts/blog/pipeline.mjs" ]]; then
   node "${APP_ROOT}/scripts/blog/pipeline.mjs" --backfill-og || echo "  -> WARNING: --backfill-og exited non-zero"
 fi
 
-# Register / reload blog cron workers only (without restarting unrelated PM2 workers)
+# Register / reload blog cron workers and Rule 12 link audit cron (without restarting unrelated PM2 workers)
 if [[ -f "${APP_ROOT}/ecosystem.config.cjs" ]]; then
-  BLOG_APPS="promoradar-blog-daily,promoradar-blog-weekly,promoradar-blog-monthly,promoradar-blog-guide"
+  BLOG_APPS="promoradar-blog-daily,promoradar-blog-weekly,promoradar-blog-monthly,promoradar-blog-guide,promoradar-link-audit"
   pm2 startOrReload "${APP_ROOT}/ecosystem.config.cjs" --only "${BLOG_APPS}" --update-env || \
-    echo "  -> WARNING: pm2 startOrReload for blog crons exited non-zero"
+    echo "  -> WARNING: pm2 startOrReload for blog/audit crons exited non-zero"
   pm2 save || true
+fi
+
+# First-boot auto-seed (non-blocking) for Rule 12 affiliate link audit status
+if [[ ! -f "${APP_ROOT}/core/data/affiliate_audit_status.json" && -f "${APP_ROOT}/scripts/audit_affiliate_links.cjs" ]]; then
+  echo "  -> First-boot auto-seed: spawning detached Rule 12 affiliate link audit..."
+  nohup env PROMORADAR_ROOT="${APP_ROOT}" node "${APP_ROOT}/scripts/audit_affiliate_links.cjs" >/dev/null 2>&1 &
+else
+  echo "  -> affiliate_audit_status.json already present; skipping first-boot link audit seed."
 fi
 
 # First-boot auto-seed (non-blocking) if 0 published daily posts exist

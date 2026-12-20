@@ -19,76 +19,22 @@
 
 const fs = require('fs');
 const path = require('path');
+const {
+  SYNTHETIC_SLUG_RE,
+  SYNTHETIC_HOST_RE,
+  ROTATING_TRACKER_RE,
+  PERMANENT_DEAD_RE,
+  KNOWN_BRAND_ALIASES,
+  FORCE_REMOVE_SLUGS,
+  withUtm,
+  isRealWebsiteUrl,
+  filterValidCatalogEntries
+} = require('./lib/catalogHygiene.cjs');
 
 const REPORT_FILE = path.resolve(__dirname, '../artifacts_admitad/affiliate_links_audit_report.json');
 const DATA_FILE = path.resolve(__dirname, '../deals-portal/src/data/couponsData.ts');
 
 const APPLY_MODE = process.argv.includes('--apply');
-
-const SYNTHETIC_SLUG_RE = /(^\d+-|-\d+$|^\d+$|^cj-partner-\d+|commision|commission|bonus-tiers|default-payout|affiliate-program|rs-s2s|standard-\d|^base-\d|^financial-hub|customers-.*avg-order|program-term|default-commission|-default-|new-prog\d|coupon-cashback-offer|^public-terms$|^term$|-demo$|-insolvent$)/i;
-const SYNTHETIC_HOST_RE = /(-program-term|-default-|-commission-|-payout-|-affiliate-program|-rs-s2s-|^pricerunner-item\.com$|^pricerunner\.com$|^term\.com$|^public-terms\.com$|^base-\d+\.com$|^22-base-to-25\.com$|^4-20-27-cpa\.com$)/i;
-const ROTATING_TRACKER_RE = /^([a-z]{5}\.com|.*go2cloud\.org|.*trackmytarget\.com|.*flashtalking\.com|.*affilired\.com|ficca2021\.com)$/i;
-const PERMANENT_DEAD_RE = /^(HTTP_404|HTTP_410|getaddrinfo ENOTFOUND)/;
-
-const KNOWN_BRAND_ALIASES = new Set([
-  'diecast1',
-  'wargaming',
-  'iseehair',
-  'lcdlc',
-  'facial-co-au',
-  'prettynailshop24',
-  'zeromarkup-us-canada',
-  'shenzhen-aotule-electronics-technology-co-ltd',
-  'dawsylicious-tannning',
-  'shoe-shop-com',
-  'shrooms-super-store',
-  'oyo-vacation-homes-eu-default-new',
-  'wearebelive',
-  'vitavitee',
-  'schnelltest-store',
-  'mulberry-king',
-  'megapopust-hr-si'
-]);
-
-const FORCE_REMOVE_SLUGS = new Set([
-  'alioune-demo',
-  'beautylove-de-insolvent',
-  'supplement-guru',
-  'pricerunner-item',
-  'pricerunner',
-  'term',
-  'public-terms',
-  '032613',
-  'new-prog1-for-new-cx',
-  'coupon-cashback-offer',
-  'hopegoo-default-commission-terms-v2'
-]);
-
-function withUtm(url) {
-  try {
-    const u = new URL(url.startsWith('http') ? url : `https://${url}`);
-    if (!u.searchParams.has('utm_source')) u.searchParams.set('utm_source', 'promoradar');
-    if (!u.searchParams.has('utm_medium')) u.searchParams.set('utm_medium', 'affiliate');
-    return u.toString();
-  } catch {
-    return null;
-  }
-}
-
-function isRealWebsiteUrl(url) {
-  if (!url || !/^https?:\/\//i.test(url)) return false;
-  try {
-    const host = new URL(url).hostname.replace(/^www\./, '').toLowerCase();
-    if (!host || !host.includes('.')) return false;
-    if (/(awin1|anrdoezrs|tkqlhce|dpbolvw|jdoqocy|kqzyfj|admitad|rzekl|tjzuh|mylead|cj\.com|domains\.atom\.com)/i.test(host)) return false;
-    if (SYNTHETIC_HOST_RE.test(host)) return false;
-    if (SYNTHETIC_SLUG_RE.test(host.split('.')[0])) return false;
-    if (host.includes('-terms') || host.includes('-default') || host.includes('avg-order')) return false;
-    return true;
-  } catch {
-    return false;
-  }
-}
 
 function main() {
   if (!fs.existsSync(REPORT_FILE)) throw new Error(`Report not found: ${REPORT_FILE}`);
@@ -213,8 +159,8 @@ function main() {
     return;
   }
 
-  // Apply cleanly: filter stores & coupons, update rewritten URLs, preserve header/footer of couponsData.ts
-  const nextStores = stores
+  // Apply cleanly: filter stores & coupons, update rewritten URLs, run shared hygiene gate
+  const preFilteredStores = stores
     .filter((s) => !removeSet.has(s.slug))
     .map((s) => {
       const rw = urlsToRewrite.get(s.slug);
@@ -224,7 +170,7 @@ function main() {
       return s;
     });
 
-  const nextCoupons = coupons
+  const preFilteredCoupons = coupons
     .filter((c) => !removeSet.has(c.storeSlug))
     .map((c) => {
       const rw = urlsToRewrite.get(c.storeSlug);
@@ -233,6 +179,11 @@ function main() {
       }
       return c;
     });
+
+  const hygiene = filterValidCatalogEntries(preFilteredStores, preFilteredCoupons);
+  const nextStores = hygiene.stores;
+  const nextCoupons = hygiene.coupons;
+  console.log(`[hygiene] droppedStores=${hygiene.droppedStores} droppedCoupons=${hygiene.droppedCoupons}`);
 
   let updated = content;
   const serializedStores = JSON.stringify(nextStores, null, 2) + ';';
