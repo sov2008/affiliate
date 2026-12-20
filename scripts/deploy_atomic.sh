@@ -135,10 +135,10 @@ fi
 echo "==> Provisioning blog storage, bundled artifacts, Nginx config, SQLite migration, WebP previews, and PM2 blog crons..."
 mkdir -p "${APP_ROOT}/core/data/blog-og"
 
-# Sync bundled blog scripts & configs into APP_ROOT (never overwriting couponsData.ts)
+# Sync bundled blog scripts, configs & couponsData.ts into APP_ROOT
 BUNDLE_DIR="${RELEASE_DIR}/bundle"
 if [[ -d "${BUNDLE_DIR}" ]]; then
-  echo "  -> Copying bundled blog artifacts into ${APP_ROOT}..."
+  echo "  -> Copying bundled artifacts into ${APP_ROOT}..."
   if [[ -d "${BUNDLE_DIR}/scripts/blog" ]]; then
     mkdir -p "${APP_ROOT}/scripts/blog"
     cp -r "${BUNDLE_DIR}/scripts/blog/"* "${APP_ROOT}/scripts/blog/"
@@ -168,6 +168,14 @@ if [[ -d "${BUNDLE_DIR}" ]]; then
   if [[ -f "${BUNDLE_DIR}/deals-portal/src/data/blogArticles.ts" ]]; then
     mkdir -p "${APP_ROOT}/deals-portal/src/data"
     cp "${BUNDLE_DIR}/deals-portal/src/data/blogArticles.ts" "${APP_ROOT}/deals-portal/src/data/blogArticles.ts"
+  fi
+  if [[ -f "${BUNDLE_DIR}/deals-portal/src/data/couponsData.ts" ]]; then
+    mkdir -p "${APP_ROOT}/deals-portal/src/data"
+    COUPONS_TARGET="${APP_ROOT}/deals-portal/src/data/couponsData.ts"
+    COUPONS_TMP="${COUPONS_TARGET}.tmp"
+    cp "${BUNDLE_DIR}/deals-portal/src/data/couponsData.ts" "${COUPONS_TMP}"
+    mv -f "${COUPONS_TMP}" "${COUPONS_TARGET}"
+    echo "  -> Atomically synced couponsData.ts into ${COUPONS_TARGET} ($(wc -c < "${COUPONS_TARGET}") bytes)"
   fi
 fi
 
@@ -250,12 +258,28 @@ if [[ -f "${APP_ROOT}/ecosystem.config.cjs" ]]; then
   pm2 save || true
 fi
 
-# First-boot auto-seed (non-blocking) for Rule 12 affiliate link audit status
-if [[ ! -f "${APP_ROOT}/core/data/affiliate_audit_status.json" && -f "${APP_ROOT}/scripts/audit_affiliate_links.cjs" ]]; then
-  echo "  -> First-boot auto-seed: spawning detached Rule 12 affiliate link audit..."
-  nohup env PROMORADAR_ROOT="${APP_ROOT}" node "${APP_ROOT}/scripts/audit_affiliate_links.cjs" >/dev/null 2>&1 &
-else
-  echo "  -> affiliate_audit_status.json already present; skipping first-boot link audit seed."
+# Auto-trigger Rule 12 affiliate link audit (non-blocking) when status is missing or failing and no fresh (<15m) lockfile exists
+AUDIT_STATUS_FILE="${APP_ROOT}/core/data/affiliate_audit_status.json"
+AUDIT_LOCK_FILE="${APP_ROOT}/core/data/affiliate_audit.lock"
+if [[ -f "${APP_ROOT}/scripts/audit_affiliate_links.cjs" ]]; then
+  AUDIT_LOCK_FRESH=0
+  if [[ -f "${AUDIT_LOCK_FILE}" ]] && [[ -n "$(find "${AUDIT_LOCK_FILE}" -mmin -15 2>/dev/null || true)" ]]; then
+    AUDIT_LOCK_FRESH=1
+  fi
+  AUDIT_NEEDS_RUN=0
+  if [[ ! -f "${AUDIT_STATUS_FILE}" ]]; then
+    AUDIT_NEEDS_RUN=1
+  elif grep -q '"status"[[:space:]]*:[[:space:]]*"failing"' "${AUDIT_STATUS_FILE}" 2>/dev/null; then
+    AUDIT_NEEDS_RUN=1
+  fi
+  if [[ "${AUDIT_NEEDS_RUN}" -eq 1 && "${AUDIT_LOCK_FRESH}" -eq 0 ]]; then
+    echo "  -> Rule 12 re-audit triggered: spawning detached affiliate link audit..."
+    nohup env PROMORADAR_ROOT="${APP_ROOT}" node "${APP_ROOT}/scripts/audit_affiliate_links.cjs" >/dev/null 2>&1 &
+  elif [[ "${AUDIT_LOCK_FRESH}" -eq 1 ]]; then
+    echo "  -> Fresh (<15m) affiliate_audit.lock present; skipping detached re-audit."
+  else
+    echo "  -> affiliate_audit_status.json healthy; skipping detached re-audit."
+  fi
 fi
 
 # First-boot auto-seed (non-blocking) if 0 published daily posts exist

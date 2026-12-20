@@ -58,6 +58,7 @@ jobs:
           cp ops/nginx-promoradar.conf /tmp/promoradar-pkg/bundle/ops/nginx-promoradar.conf
           cp deals-portal/src/lib/blogOgRenderer.ts /tmp/promoradar-pkg/bundle/deals-portal/src/lib/blogOgRenderer.ts
           cp deals-portal/src/data/blogArticles.ts /tmp/promoradar-pkg/bundle/deals-portal/src/data/blogArticles.ts
+          cp deals-portal/src/data/couponsData.ts /tmp/promoradar-pkg/bundle/deals-portal/src/data/couponsData.ts
           tar -czf dist-release.tar.gz -C /tmp/promoradar-pkg .
 
       - name: Upload artifact to Contabo

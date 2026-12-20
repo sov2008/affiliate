@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
 const HOUR_MS = 3600_000;
 const CRON_WORKERS = new Set([
   'admitad-auto-applier',
@@ -307,7 +310,73 @@ function evaluateCollectorFails(db, only) {
   return results;
 }
 
-export function evaluateAlerts(db, { only = 'all', now = new Date() } = {}) {
+function evaluateAffiliateLinkAudit(auditStatusPath) {
+  const candidates = [];
+  if (auditStatusPath) {
+    candidates.push(auditStatusPath);
+  } else {
+    if (process.env.PROMORADAR_ROOT) {
+      candidates.push(path.join(process.env.PROMORADAR_ROOT, 'core/data/affiliate_audit_status.json'));
+    }
+    candidates.push(
+      path.resolve(process.cwd(), 'core/data/affiliate_audit_status.json'),
+      '/var/www/affiliate/core/data/affiliate_audit_status.json'
+    );
+  }
+
+  const statusFile = candidates.find((p) => {
+    try {
+      return p && fs.existsSync(p);
+    } catch {
+      return false;
+    }
+  });
+  if (!statusFile) return null;
+
+  let payload;
+  try {
+    payload = JSON.parse(fs.readFileSync(statusFile, 'utf8'));
+  } catch {
+    return null;
+  }
+  if (!payload || typeof payload !== 'object') return null;
+
+  const failDead = Number(payload.failDead || 0);
+  const failRule5 = Number(payload.failRule5 || 0);
+  const pass = Number(payload.pass || 0);
+  const warn = Number(payload.warn || 0);
+
+  if (failDead > 0 || failRule5 > 0) {
+    const topSlugs = [];
+    const seen = new Set();
+    const failures = Array.isArray(payload.topFailures) ? payload.topFailures : [];
+    for (const f of failures) {
+      const slug = String(f?.storeSlug || '').trim();
+      if (!slug || seen.has(slug)) continue;
+      seen.add(slug);
+      topSlugs.push(slug);
+      if (topSlugs.length >= 3) break;
+    }
+    const slugPart = topSlugs.length ? ` | top failing stores: ${topSlugs.join(', ')}` : '';
+    return {
+      ruleKey: 'affiliate_link_audit',
+      status: 'firing',
+      severity: 'critical',
+      cooldownMs: 6 * HOUR_MS,
+      summary: `Rule 12 link audit failing: failDead=${failDead}, failRule5=${failRule5}, pass=${pass}, warn=${warn}${slugPart}`,
+    };
+  }
+
+  return {
+    ruleKey: 'affiliate_link_audit',
+    status: 'ok',
+    severity: 'critical',
+    cooldownMs: 6 * HOUR_MS,
+    summary: `Rule 12 link audit healthy: failDead=0, failRule5=0, pass=${pass}, warn=${warn}`,
+  };
+}
+
+export function evaluateAlerts(db, { only = 'all', now = new Date(), auditStatusPath = undefined } = {}) {
   const nowIso = now.toISOString();
   const nowMs = now.getTime();
   const candidates = [];
@@ -322,6 +391,10 @@ export function evaluateAlerts(db, { only = 'all', now = new Date() } = {}) {
   }
   if (shouldRunDomain(only, 'infra')) {
     candidates.push(...evaluateInfraRules(db));
+  }
+  if (shouldRunDomain(only, 'catalog') || shouldRunDomain(only, 'infra')) {
+    const audit = evaluateAffiliateLinkAudit(auditStatusPath);
+    if (audit) candidates.push(audit);
   }
   candidates.push(...evaluateCollectorFails(db, only));
 

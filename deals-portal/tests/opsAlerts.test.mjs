@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
@@ -114,5 +115,68 @@ test('cj_session_expired, mute/dry-run, and HTML escaping', async () => {
 
   assert.equal(escapeHtml('<script>&'), '&lt;script&gt;&amp;');
   db.close();
+});
+
+test('affiliate_link_audit: skips missing file, fires on dead/Rule5 with top 3 slugs, suppresses duplicate, resolves on clean', () => {
+  const db = createMemDb();
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pr-audit-alert-'));
+  const statusPath = path.join(tmpDir, 'affiliate_audit_status.json');
+  const t0 = new Date('2026-12-20T10:00:00Z');
+
+  try {
+    // Missing file -> skipped gracefully
+    assert.equal(evaluateAlerts(db, { only: 'catalog', now: t0, auditStatusPath: statusPath }).length, 0);
+
+    // Failing audit -> fires critical alert with counts and top 3 unique store slugs
+    fs.writeFileSync(statusPath, JSON.stringify({
+      status: 'failing',
+      pass: 412,
+      warn: 18,
+      failDead: 3,
+      failRule5: 2,
+      topFailures: [
+        { type: 'DEAD', storeSlug: 'store-alpha' },
+        { type: 'DEAD', storeSlug: 'store-alpha' },
+        { type: 'RULE5', storeSlug: 'store-beta' },
+        { type: 'DEAD', storeSlug: 'store-gamma' },
+        { type: 'RULE5', storeSlug: 'store-delta' },
+      ],
+    }));
+
+    const ev1 = evaluateAlerts(db, { only: 'catalog', now: t0, auditStatusPath: statusPath });
+    assert.equal(ev1.length, 1);
+    assert.equal(ev1[0].ruleKey, 'affiliate_link_audit');
+    assert.equal(ev1[0].eventType, 'firing');
+    assert.equal(ev1[0].severity, 'critical');
+    assert.match(ev1[0].summary, /failDead=3/);
+    assert.match(ev1[0].summary, /failRule5=2/);
+    assert.match(ev1[0].summary, /pass=412/);
+    assert.match(ev1[0].summary, /warn=18/);
+    assert.match(ev1[0].summary, /store-alpha, store-beta, store-gamma/);
+    assert.doesNotMatch(ev1[0].summary, /store-delta/);
+
+    // Same failing state within cooldown -> suppressed
+    const t1 = new Date(t0.getTime() + 5 * 60_000);
+    assert.equal(evaluateAlerts(db, { only: 'catalog', now: t1, auditStatusPath: statusPath }).length, 0);
+
+    // Clean audit -> recovery message
+    fs.writeFileSync(statusPath, JSON.stringify({
+      status: 'healthy',
+      pass: 417,
+      warn: 18,
+      failDead: 0,
+      failRule5: 0,
+      topFailures: [],
+    }));
+    const t2 = new Date(t0.getTime() + 30 * 60_000);
+    const ev2 = evaluateAlerts(db, { only: 'catalog', now: t2, auditStatusPath: statusPath });
+    assert.equal(ev2.length, 1);
+    assert.equal(ev2[0].ruleKey, 'affiliate_link_audit');
+    assert.equal(ev2[0].eventType, 'resolved');
+    assert.match(ev2[0].summary, /failDead=0, failRule5=0, pass=417, warn=18/);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+    db.close();
+  }
 });
 

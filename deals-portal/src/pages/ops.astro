@@ -82,6 +82,33 @@ for (const [k, v] of Object.entries(getOpsSecurityHeaders('html'))) {
     .text-center { text-align: center; }
     table { border-collapse: collapse; }
     select, button { font: inherit; color: inherit; cursor: pointer; }
+    #runAuditBtn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 0.375rem 0.75rem;
+      border-radius: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 1.25;
+      transition: background-color 150ms ease, border-color 150ms ease, opacity 150ms ease;
+    }
+    #runAuditBtn:hover:not(:disabled) {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #ffffff;
+    }
+    #runAuditBtn:focus-visible {
+      outline: 2px solid #3b82f6;
+      outline-offset: 2px;
+    }
+    #runAuditBtn:disabled {
+      background: #0f172a;
+      color: #94a3b8;
+      border-color: rgba(255, 255, 255, 0.08);
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
   </style>
 </head>
 <body class="bg-[#0a0b0f] text-slate-200 min-h-screen font-sans antialiased">
