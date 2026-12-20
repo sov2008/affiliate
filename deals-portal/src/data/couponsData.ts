@@ -1,5 +1,5 @@
 // Auto-generated unified catalog for PromoRadar
-// Generated on: 2026-12-20T17:09:36.417Z
+// Generated on: 2026-12-20T21:24:39.007Z
 
 export interface Store {
   slug: string;
@@ -1479,330 +1479,6 @@ export const STORES_DATA: Store[] = [
     ]
   },
   {
-    "slug": "123-reg-10-rs-s2s-12-23",
-    "name": "123 Reg",
-    "category": "Web Hosting & Domains",
-    "logoText": "123REG10RSS2",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for 123 Reg.",
-    "fullDesc": "123 Reg is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for 123 Reg online shoppers. 123 Reg is known for verified service reliability, transparent customer support, and direct manufacturer pricing. Our deal verification desk tests checkout coupons and direct seasonal markdown offers across partner channels to ensure shoppers save effortlessly without encountering expired codes.",
-    "websiteUrl": "https://123-reg-10-rs-s2s-12-23.com",
-    "cleanDomain": "123-reg-10-rs-s2s-12-23.com",
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-10466342-1777601109000",
-    "howToApply": [
-      "Select your desired items on 123 Reg and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are 123 Reg coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for 123 Reg are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does 123 Reg release new discounts?",
-        "answer": "123 Reg frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a 123 Reg promo code?",
-        "answer": "123 Reg frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on 123 Reg and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified 123 Reg promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "booking-com",
-    "name": "Booking",
-    "category": "Travel & Tours",
-    "logoText": "BOOKING",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Booking.",
-    "fullDesc": "Booking is a premier online merchant in the Education & Learning sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Booking online shoppers. Booking is known for interactive curriculum development, industry-vetted mentors, practical project assignments, and flexible self-paced study. Our deal verification desk tests checkout coupons and direct seasonal markdown offers across partner channels to ensure shoppers save effortlessly without encountering expired codes.",
-    "websiteUrl": "https://booking-com-benelux-connected-trip-default-rate-july-2026.com",
-    "cleanDomain": "booking-com-benelux-connected-trip-default-rate-july-2026.com",
-    "primaryAffiliateUrl": "https://www.kqzyfj.com/click-101907236-17122698-1779906481000",
-    "howToApply": [
-      "Select your desired items on Booking and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Booking coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Booking are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does Booking release new discounts?",
-        "answer": "Booking frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a Booking promo code?",
-        "answer": "Booking frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on Booking and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified Booking promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "accor-plus",
-    "name": "Accor Plus",
-    "category": "Travel & Vacations",
-    "logoText": "ACCORPLUSDEF",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Accor Plus Default.",
-    "fullDesc": "Accor Plus Default is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Accor Plus Default online shoppers. Accor Plus Default is known for verified service reliability, transparent customer support, and direct manufacturer pricing. Our deal verification desk tests checkout coupons and direct seasonal markdown offers across partner channels to ensure shoppers save effortlessly without encountering expired codes.",
-    "websiteUrl": "https://www.accorplus.com",
-    "cleanDomain": "accor-plus-default-8.com",
-    "primaryAffiliateUrl": "https://www.dpbolvw.net/click-101907236-16987842-1759854109000",
-    "howToApply": [
-      "Select your desired items on Accor Plus and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Accor Plus coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Accor Plus are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does Accor Plus release new discounts?",
-        "answer": "Accor Plus frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a Accor Plus promo code?",
-        "answer": "Accor Plus frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on Accor Plus and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified Accor Plus promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "oyo-rooms",
-    "name": "OYO",
-    "category": "E-Commerce & Wholesale",
-    "logoText": "OYO3TERM",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for OYO.",
-    "fullDesc": "OYO is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for OYO online shoppers. OYO is known for verified service reliability, transparent customer support, and direct manufacturer pricing. Our deal verification desk tests checkout coupons and direct seasonal markdown offers across partner channels to ensure shoppers save effortlessly without encountering expired codes.",
-    "websiteUrl": "https://oyo-affiliate-program-3-term.com",
-    "cleanDomain": "oyo-affiliate-program-3-term.com",
-    "primaryAffiliateUrl": "https://www.jdoqocy.com/click-101907236-17340558-1787690607000",
-    "howToApply": [
-      "Select your desired items on OYO and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are OYO coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for OYO are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does OYO release new discounts?",
-        "answer": "OYO frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a OYO promo code?",
-        "answer": "OYO frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on OYO and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified OYO promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "sports-events-365",
-    "name": "Sports Events 365",
-    "category": "Travel & Tours",
-    "logoText": "SPORTSEVENTS",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Sports Events 365 - Standard Terms.",
-    "fullDesc": "Sports Events 365 - Standard Terms is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Sports Events 365 - Standard Terms online shoppers. Sports Events 365 is known for verified service reliability, transparent customer support, and direct manufacturer pricing. Our deal verification desk tests checkout coupons and direct seasonal markdown offers across partner channels to ensure shoppers save effortlessly without encountering expired codes.",
-    "websiteUrl": "https://sports-events-365-standard-terms.com",
-    "cleanDomain": "sports-events-365-standard-terms.com",
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-17211515-1793048815000",
-    "howToApply": [
-      "Select your desired items on Sports Events 365 and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Sports Events 365 coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Sports Events 365 are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does Sports Events 365 release new discounts?",
-        "answer": "Sports Events 365 frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a Sports Events 365 promo code?",
-        "answer": "Sports Events 365 frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on Sports Events 365 and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified Sports Events 365 promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "biba-fashion-10",
-    "name": "BIBA Fashion",
-    "category": "Fashion & Apparel",
-    "logoText": "BIBAFASHION1",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for BIBA Fashion (10%).",
-    "fullDesc": "BIBA Fashion (10%) is a premier online merchant in the Fashion & Apparel sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for BIBA Fashion (10%) online shoppers. BIBA Fashion (10%) is known for contemporary design trends, durable textile craftsmanship, inclusive size ranges, and versatile wardrobe styling. Our deal verification desk tests checkout coupons and direct seasonal markdown offers across partner channels to ensure shoppers save effortlessly without encountering expired codes.",
-    "websiteUrl": "https://biba-fashion-10.com",
-    "cleanDomain": "biba-fashion-10.com",
-    "primaryAffiliateUrl": "https://www.kqzyfj.com/click-101907236-17243221-1788891721000",
-    "howToApply": [
-      "Select your desired items on BIBA Fashion and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are BIBA Fashion coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for BIBA Fashion are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does BIBA Fashion release new discounts?",
-        "answer": "BIBA Fashion frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a BIBA Fashion promo code?",
-        "answer": "BIBA Fashion frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on BIBA Fashion and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified BIBA Fashion promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "kijou-steam-box",
-    "name": "Kijou STEAM Box",
-    "category": "Food, Beverage & Nutrition",
-    "logoText": "KIJOUSTEAMBO",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Kijou STEAM Box.",
-    "fullDesc": "Kijou STEAM Box is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Kijou STEAM Box online shoppers. Kijou STEAM Box is known for verified service reliability, transparent customer support, and direct manufacturer pricing. Our deal verification desk tests checkout coupons and direct seasonal markdown offers across partner channels to ensure shoppers save effortlessly without encountering expired codes.",
-    "websiteUrl": "https://kijou-steam-box-affiliate-program.com",
-    "cleanDomain": "kijou-steam-box-affiliate-program.com",
-    "primaryAffiliateUrl": "https://www.kqzyfj.com/click-101907236-17299413-1784913080000",
-    "howToApply": [
-      "Select your desired items on Kijou STEAM Box and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Kijou STEAM Box coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Kijou STEAM Box are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does Kijou STEAM Box release new discounts?",
-        "answer": "Kijou STEAM Box frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a Kijou STEAM Box promo code?",
-        "answer": "Kijou STEAM Box frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on Kijou STEAM Box and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified Kijou STEAM Box promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "cheapvuelos",
-    "name": "Cheapvuelos",
-    "category": "E-Commerce & Wholesale",
-    "logoText": "CHEAPVUELOSP",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Cheapvuelos.",
-    "fullDesc": "Cheapvuelos is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Cheapvuelos online shoppers. Cheapvuelos is known for verified service reliability, transparent customer support, and direct manufacturer pricing. Our deal verification desk tests checkout coupons and direct seasonal markdown offers across partner channels to ensure shoppers save effortlessly without encountering expired codes.",
-    "websiteUrl": "https://cheapvuelos-program-term-with-performance-incentives-us.com",
-    "cleanDomain": "cheapvuelos-program-term-with-performance-incentives-us.com",
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-17366674-1792034090000",
-    "howToApply": [
-      "Select your desired items on Cheapvuelos and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Cheapvuelos coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Cheapvuelos are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does Cheapvuelos release new discounts?",
-        "answer": "Cheapvuelos frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a Cheapvuelos promo code?",
-        "answer": "Cheapvuelos frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on Cheapvuelos and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified Cheapvuelos promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "winpig",
-    "name": "Winpig",
-    "category": "E-Commerce & Wholesale",
-    "logoText": "WINPIGDEFAUL",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Winpig.",
-    "fullDesc": "Winpig is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Winpig online shoppers. Winpig is known for verified service reliability, transparent customer support, and direct manufacturer pricing. Our deal verification desk tests checkout coupons and direct seasonal markdown offers across partner channels to ensure shoppers save effortlessly without encountering expired codes.",
-    "websiteUrl": "https://winpig-default-payout-50.com",
-    "cleanDomain": "winpig-default-payout-50.com",
-    "primaryAffiliateUrl": "https://www.jdoqocy.com/click-101907236-17338592-1789614387000",
-    "howToApply": [
-      "Select your desired items on Winpig and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Winpig coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Winpig are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does Winpig release new discounts?",
-        "answer": "Winpig frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a Winpig promo code?",
-        "answer": "Winpig frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on Winpig and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified Winpig promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
     "slug": "whokeys",
     "name": "Whokeys",
     "category": "Electronics & Gadgets",
@@ -1872,294 +1548,6 @@ export const STORES_DATA: Store[] = [
       "Select your desired items on Kincmo and proceed to checkout.",
       "Review your cart summary and locate the promo code or discount voucher box.",
       "Enter the verified Kincmo promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "pure-genius-protein",
-    "name": "Pure Genius Protein",
-    "category": "Food, Beverage & Nutrition",
-    "logoText": "PUREGENIUSPR",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Pure Genius Protein.",
-    "fullDesc": "Pure Genius Protein is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Pure Genius Protein online shoppers. Pure Genius Protein is known for verified service reliability, transparent customer support, and direct manufacturer pricing. Our deal verification desk tests checkout coupons and direct seasonal markdown offers across partner channels to ensure shoppers save effortlessly without encountering expired codes.",
-    "websiteUrl": "https://pure-genius-protein-6.com",
-    "cleanDomain": "pure-genius-protein-6.com",
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-17336641-1786148967000",
-    "howToApply": [
-      "Select your desired items on Pure Genius Protein and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Pure Genius Protein coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Pure Genius Protein are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does Pure Genius Protein release new discounts?",
-        "answer": "Pure Genius Protein frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a Pure Genius Protein promo code?",
-        "answer": "Pure Genius Protein frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on Pure Genius Protein and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified Pure Genius Protein promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "carpuride",
-    "name": "Carpuride",
-    "category": "Automotive & Moto",
-    "logoText": "CARPURIDETER",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Carpuride Terms.",
-    "fullDesc": "Carpuride Terms is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Carpuride Terms online shoppers. Carpuride is known for verified service reliability, transparent customer support, and direct manufacturer pricing. Our deal verification desk tests checkout coupons and direct seasonal markdown offers across partner channels to ensure shoppers save effortlessly without encountering expired codes.",
-    "websiteUrl": "https://carpuride.com",
-    "cleanDomain": "carpuride-affiliate-program-terms.com",
-    "primaryAffiliateUrl": "https://www.dpbolvw.net/click-101907236-17349415",
-    "howToApply": [
-      "Select your desired items on Carpuride and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Carpuride coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Carpuride are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does Carpuride release new discounts?",
-        "answer": "Carpuride frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a Carpuride promo code?",
-        "answer": "Carpuride frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on Carpuride and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified Carpuride promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "fufugaga",
-    "name": "FUFUGAGA",
-    "category": "Home & Garden",
-    "logoText": "FUFUGAGATERM",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for FUFUGAGA Terms.",
-    "fullDesc": "FUFUGAGA Terms is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for FUFUGAGA Terms online shoppers. FUFUGAGA is known for verified service reliability, transparent customer support, and direct manufacturer pricing. Our deal verification desk tests checkout coupons and direct seasonal markdown offers across partner channels to ensure shoppers save effortlessly without encountering expired codes.",
-    "websiteUrl": "https://fufugaga.com",
-    "cleanDomain": "fufugaga-affiliate-program-terms.com",
-    "primaryAffiliateUrl": "https://www.dpbolvw.net/click-101907236-17342272-1789478950000",
-    "howToApply": [
-      "Select your desired items on FUFUGAGA and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are FUFUGAGA coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for FUFUGAGA are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does FUFUGAGA release new discounts?",
-        "answer": "FUFUGAGA frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a FUFUGAGA promo code?",
-        "answer": "FUFUGAGA frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on FUFUGAGA and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified FUFUGAGA promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "upscale-coffee-7",
-    "name": "Upscale Coffee",
-    "category": "Food, Beverage & Nutrition",
-    "logoText": "UPSCALECOFFE",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Upscale Coffee – 7%.",
-    "fullDesc": "Upscale Coffee – 7% is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Upscale Coffee – 7% online shoppers. Upscale Coffee – 7% is known for verified service reliability, transparent customer support, and direct manufacturer pricing. Our deal verification desk tests checkout coupons and direct seasonal markdown offers across partner channels to ensure shoppers save effortlessly without encountering expired codes.",
-    "websiteUrl": "https://upscale-coffee-7.com",
-    "cleanDomain": "upscale-coffee-7.com",
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-17339197-1791347504000",
-    "howToApply": [
-      "Select your desired items on Upscale Coffee and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Upscale Coffee coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Upscale Coffee are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does Upscale Coffee release new discounts?",
-        "answer": "Upscale Coffee frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a Upscale Coffee promo code?",
-        "answer": "Upscale Coffee frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on Upscale Coffee and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified Upscale Coffee promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "kaiya-baby",
-    "name": "Kaiya Baby",
-    "category": "Kids & Toys",
-    "logoText": "KAIYABABYDEF",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Kaiya Baby Kaiya Baby.",
-    "fullDesc": "Kaiya Baby Kaiya Baby is a premier online merchant in the Kids & Toys sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Kaiya Baby Kaiya Baby online shoppers. Kaiya Baby is known for verified service reliability, transparent customer support, and direct manufacturer pricing. Our deal verification desk tests checkout coupons and direct seasonal markdown offers across partner channels to ensure shoppers save effortlessly without encountering expired codes.",
-    "websiteUrl": "https://kaiya-baby-default-program-terms-12.com",
-    "cleanDomain": "kaiya-baby-default-program-terms-12.com",
-    "primaryAffiliateUrl": "https://www.jdoqocy.com/click-101907236-17347378-1788439414000",
-    "howToApply": [
-      "Select your desired items on Kaiya Baby and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Kaiya Baby coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Kaiya Baby are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does Kaiya Baby release new discounts?",
-        "answer": "Kaiya Baby frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a Kaiya Baby promo code?",
-        "answer": "Kaiya Baby frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on Kaiya Baby and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified Kaiya Baby promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "creality",
-    "name": "Creality 3D",
-    "category": "Electronics & Gadgets",
-    "logoText": "CREALITYDEFA",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Creality Creality 3D.",
-    "fullDesc": "Creality Creality 3D is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Creality Creality 3D online shoppers. Creality 3D is known for verified service reliability, transparent customer support, and direct manufacturer pricing. Our deal verification desk tests checkout coupons and direct seasonal markdown offers across partner channels to ensure shoppers save effortlessly without encountering expired codes.",
-    "websiteUrl": "https://store.creality.com",
-    "cleanDomain": "creality-default-terms.com",
-    "primaryAffiliateUrl": "https://www.jdoqocy.com/click-101907236-17337054-1789564863000",
-    "howToApply": [
-      "Select your desired items on Creality 3D and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Creality 3D coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Creality 3D are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does Creality 3D release new discounts?",
-        "answer": "Creality 3D frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a Creality 3D promo code?",
-        "answer": "Creality 3D frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on Creality 3D and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified Creality 3D promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "homsee",
-    "name": "Homsee",
-    "category": "Home & Garden",
-    "logoText": "HOMSEETERMS",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Homsee Terms.",
-    "fullDesc": "Homsee Terms is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Homsee Terms online shoppers. Homsee is known for verified service reliability, transparent customer support, and direct manufacturer pricing. Our deal verification desk tests checkout coupons and direct seasonal markdown offers across partner channels to ensure shoppers save effortlessly without encountering expired codes.",
-    "websiteUrl": "https://homsee.com",
-    "cleanDomain": "homsee-affiliate-program-terms.com",
-    "primaryAffiliateUrl": "https://www.tkqlhce.com/click-101907236-17352717-1793227988000",
-    "howToApply": [
-      "Select your desired items on Homsee and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Homsee coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Homsee are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does Homsee release new discounts?",
-        "answer": "Homsee frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a Homsee promo code?",
-        "answer": "Homsee frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on Homsee and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified Homsee promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "core-arsynl",
-    "name": "Core Arsynl",
-    "category": "E-Commerce & Wholesale",
-    "logoText": "COREARSYNLUS",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Core Arsynl USA Core Arsynl 26-27.",
-    "fullDesc": "Core Arsynl USA Core Arsynl 26-27 is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Core Arsynl USA Core Arsynl 26-27 online shoppers. Core Arsynl is known for verified service reliability, transparent customer support, and direct manufacturer pricing. Our deal verification desk tests checkout coupons and direct seasonal markdown offers across partner channels to ensure shoppers save effortlessly without encountering expired codes.",
-    "websiteUrl": "https://core-arsynl-usa-program-terms-26-27.com",
-    "cleanDomain": "core-arsynl-usa-program-terms-26-27.com",
-    "primaryAffiliateUrl": "https://www.dpbolvw.net/click-101907236-17366696-1792035400000",
-    "howToApply": [
-      "Select your desired items on Core Arsynl and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Core Arsynl coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Core Arsynl are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does Core Arsynl release new discounts?",
-        "answer": "Core Arsynl frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a Core Arsynl promo code?",
-        "answer": "Core Arsynl frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on Core Arsynl and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified Core Arsynl promo code from PromoRadar and click apply to see your final savings."
     ]
   },
   {
@@ -2739,186 +2127,6 @@ export const STORES_DATA: Store[] = [
     ]
   },
   {
-    "slug": "sportsevents365",
-    "name": "Sports Events 365",
-    "category": "Travel & Vacations",
-    "logoText": "SPORTSEVENTS",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Sports Events 365 - Standard Terms.",
-    "fullDesc": "Sports Events 365 - Standard Terms is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Sports Events 365 - Standard Terms online shoppers.",
-    "websiteUrl": "https://www.sportsevents365.com",
-    "cleanDomain": "sports-events-365-standard-terms.com",
-    "primaryAffiliateUrl": "https://www.jdoqocy.com/click-101907236-17211515-1793048815000",
-    "howToApply": [
-      "Select your desired items on Sports Events 365 and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Sports Events 365 coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Sports Events 365 are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does Sports Events 365 release new discounts?",
-        "answer": "Sports Events 365 frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a Sports Events 365 promo code?",
-        "answer": "Sports Events 365 frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on Sports Events 365 and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified Sports Events 365 promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "kijou-steam-box-affiliate-program",
-    "name": "Kijou STEAM Box",
-    "category": "Food, Beverage & Nutrition",
-    "logoText": "KIJOUSTEAMBO",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Kijou STEAM Box.",
-    "fullDesc": "Kijou STEAM Box is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Kijou STEAM Box online shoppers.",
-    "websiteUrl": "https://kijou-steam-box-affiliate-program.com",
-    "cleanDomain": "kijou-steam-box-affiliate-program.com",
-    "primaryAffiliateUrl": "https://www.dpbolvw.net/click-101907236-17299413-1784913080000",
-    "howToApply": [
-      "Select your desired items on Kijou STEAM Box and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Kijou STEAM Box coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Kijou STEAM Box are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does Kijou STEAM Box release new discounts?",
-        "answer": "Kijou STEAM Box frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a Kijou STEAM Box promo code?",
-        "answer": "Kijou STEAM Box frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on Kijou STEAM Box and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified Kijou STEAM Box promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "pure-genius-protein-6",
-    "name": "Pure Genius Protein",
-    "category": "Food, Beverage & Nutrition",
-    "logoText": "PUREGENIUSPR",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Pure Genius Protein.",
-    "fullDesc": "Pure Genius Protein is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Pure Genius Protein online shoppers.",
-    "websiteUrl": "https://pure-genius-protein-6.com",
-    "cleanDomain": "pure-genius-protein-6.com",
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-17336641-1786148967000",
-    "howToApply": [
-      "Select your desired items on Pure Genius Protein and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Pure Genius Protein coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Pure Genius Protein are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does Pure Genius Protein release new discounts?",
-        "answer": "Pure Genius Protein frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a Pure Genius Protein promo code?",
-        "answer": "Pure Genius Protein frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on Pure Genius Protein and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified Pure Genius Protein promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "kaiyababy",
-    "name": "Kaiya Baby",
-    "category": "Kids & Toys",
-    "logoText": "KAIYABABYDEF",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Kaiya Baby Kaiya Baby.",
-    "fullDesc": "Kaiya Baby Kaiya Baby is a premier online merchant in the Kids & Toys sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Kaiya Baby Kaiya Baby online shoppers.",
-    "websiteUrl": "https://kaiyababy.com",
-    "cleanDomain": "kaiya-baby-default-program-terms-12.com",
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-17347378-1788439414000",
-    "howToApply": [
-      "Select your desired items on Kaiya Baby and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Kaiya Baby coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Kaiya Baby are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does Kaiya Baby release new discounts?",
-        "answer": "Kaiya Baby frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a Kaiya Baby promo code?",
-        "answer": "Kaiya Baby frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on Kaiya Baby and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified Kaiya Baby promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "arsynl-rx",
-    "name": "Arsynl Rx",
-    "category": "Health & Pharmacy",
-    "logoText": "COREARSYNLUS",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Core Arsynl USA Arsynl Rx 26-27.",
-    "fullDesc": "Core Arsynl USA Arsynl Rx 26-27 is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Core Arsynl USA Arsynl Rx 26-27 online shoppers.",
-    "websiteUrl": "https://arsynl.com",
-    "cleanDomain": "core-arsynl-usa-program-terms-26-27.com",
-    "primaryAffiliateUrl": "https://www.kqzyfj.com/click-101907236-17366696-1792035400000",
-    "howToApply": [
-      "Select your desired items on Arsynl Rx and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Arsynl Rx coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Arsynl Rx are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does Arsynl Rx release new discounts?",
-        "answer": "Arsynl Rx frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a Arsynl Rx promo code?",
-        "answer": "Arsynl Rx frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on Arsynl Rx and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified Arsynl Rx promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
     "slug": "nveda-in",
     "name": "Nveda IN",
     "category": "E-Commerce & Wholesale",
@@ -2988,78 +2196,6 @@ export const STORES_DATA: Store[] = [
       "Select your desired items on CoolCredit cz and proceed to checkout.",
       "Review your cart summary and locate the promo code or discount voucher box.",
       "Enter the verified CoolCredit cz promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "silverrushstyle",
-    "name": "SilverRushStyle",
-    "category": "Jewelry & Watches",
-    "logoText": "SILVERRUSHST",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for SilverRushStyle.",
-    "fullDesc": "SilverRushStyle is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for SilverRushStyle online shoppers.",
-    "websiteUrl": "https://www.silverrushstyle.com",
-    "cleanDomain": "silverrushstyle-com-commission-structure.com",
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-11260332-1783371517000",
-    "howToApply": [
-      "Select your desired items on SilverRushStyle and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are SilverRushStyle coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for SilverRushStyle are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does SilverRushStyle release new discounts?",
-        "answer": "SilverRushStyle frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a SilverRushStyle promo code?",
-        "answer": "SilverRushStyle frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on SilverRushStyle and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified SilverRushStyle promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "wristbandexpress",
-    "name": "WristbandExpress",
-    "category": "Business & Office",
-    "logoText": "WRISTBANDEXP",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for WristbandExpress.",
-    "fullDesc": "WristbandExpress is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for WristbandExpress online shoppers.",
-    "websiteUrl": "https://www.wristbandexpress.com",
-    "cleanDomain": "wristbandexpress-com-default-terms-10-commission-updated-2026.com",
-    "primaryAffiliateUrl": "https://www.kqzyfj.com/click-101907236-10703611-1763521908000",
-    "howToApply": [
-      "Select your desired items on WristbandExpress and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are WristbandExpress coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for WristbandExpress are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does WristbandExpress release new discounts?",
-        "answer": "WristbandExpress frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a WristbandExpress promo code?",
-        "answer": "WristbandExpress frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on WristbandExpress and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified WristbandExpress promo code from PromoRadar and click apply to see your final savings."
     ]
   },
   {
@@ -3495,42 +2631,6 @@ export const STORES_DATA: Store[] = [
     ]
   },
   {
-    "slug": "paternitylab",
-    "name": "PaternityLab",
-    "category": "Health & Pharmacy",
-    "logoText": "PATERNITYLAB",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for PaternityLab.",
-    "fullDesc": "PaternityLab is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for PaternityLab online shoppers.",
-    "websiteUrl": "https://paternitylab.com",
-    "cleanDomain": "paternitylab-com-program-terms.com",
-    "primaryAffiliateUrl": "https://www.jdoqocy.com/click-101907236-15214441-1651111940000",
-    "howToApply": [
-      "Select your desired items on PaternityLab and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are PaternityLab coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for PaternityLab are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does PaternityLab release new discounts?",
-        "answer": "PaternityLab frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a PaternityLab promo code?",
-        "answer": "PaternityLab frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on PaternityLab and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified PaternityLab promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
     "slug": "eyewa-kw-qt-om",
     "name": "Eyewa KW QT OM",
     "category": "Education & Learning",
@@ -3567,42 +2667,6 @@ export const STORES_DATA: Store[] = [
     ]
   },
   {
-    "slug": "xplora-uk-affiliate-programme",
-    "name": "Xplora UK Affiliate",
-    "category": "Kids & Toys",
-    "logoText": "XPLORAUKAFFI",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Xplora UK Affiliate Programme.",
-    "fullDesc": "Xplora UK Affiliate Programme is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Xplora UK Affiliate Programme online shoppers.",
-    "websiteUrl": "https://xplora-uk-affiliate-programme.com",
-    "cleanDomain": "xplora-uk-affiliate-programme.com",
-    "primaryAffiliateUrl": "https://www.jdoqocy.com/click-101907236-15766774",
-    "howToApply": [
-      "Select your desired items on Xplora UK Affiliate and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Xplora UK Affiliate coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Xplora UK Affiliate are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does Xplora UK Affiliate release new discounts?",
-        "answer": "Xplora UK Affiliate frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a Xplora UK Affiliate promo code?",
-        "answer": "Xplora UK Affiliate frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on Xplora UK Affiliate and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified Xplora UK Affiliate promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
     "slug": "victoria-s-secret",
     "name": "Victoria's Secret",
     "category": "E-Commerce & Wholesale",
@@ -3636,42 +2700,6 @@ export const STORES_DATA: Store[] = [
       "Select your desired items on Victoria's Secret and proceed to checkout.",
       "Review your cart summary and locate the promo code or discount voucher box.",
       "Enter the verified Victoria's Secret promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "click-grow-10",
-    "name": "Click & Grow",
-    "category": "Home & Living",
-    "logoText": "CLICKGROW10",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Click & Grow 10%.",
-    "fullDesc": "Click & Grow 10% is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Click & Grow 10% online shoppers.",
-    "websiteUrl": "https://click-grow-10.com",
-    "cleanDomain": "click-grow-10.com",
-    "primaryAffiliateUrl": "https://www.tkqlhce.com/click-101907236-12620205-1691695777000",
-    "howToApply": [
-      "Select your desired items on Click & Grow and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Click & Grow coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Click & Grow are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does Click & Grow release new discounts?",
-        "answer": "Click & Grow frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a Click & Grow promo code?",
-        "answer": "Click & Grow frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on Click & Grow and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified Click & Grow promo code from PromoRadar and click apply to see your final savings."
     ]
   },
   {
@@ -3747,78 +2775,6 @@ export const STORES_DATA: Store[] = [
     ]
   },
   {
-    "slug": "surfshark",
-    "name": "Surfshark VPN",
-    "category": "VPN & Security",
-    "logoText": "SURFSHARKSTA",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Surfshark Standard Surfshark VPN (T&C).",
-    "fullDesc": "Surfshark Standard Surfshark VPN (T&C) is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Surfshark Standard Surfshark VPN (T&C) online shoppers.",
-    "websiteUrl": "https://surfshark.com",
-    "cleanDomain": "surfshark-standard-program-terms-t-c.com",
-    "primaryAffiliateUrl": "https://www.tkqlhce.com/click-101907236-15554494-1759355883000",
-    "howToApply": [
-      "Select your desired items on Surfshark VPN and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Surfshark VPN coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Surfshark VPN are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does Surfshark VPN release new discounts?",
-        "answer": "Surfshark VPN frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a Surfshark VPN promo code?",
-        "answer": "Surfshark VPN frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on Surfshark VPN and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified Surfshark VPN promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "fragranceshop-com-payout-5",
-    "name": "FragranceShop",
-    "category": "Beauty & Fragrances",
-    "logoText": "FRAGRANCESHO",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for FragranceShop.",
-    "fullDesc": "FragranceShop is a premier online merchant in the Beauty & Fragrances sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for FragranceShop online shoppers.",
-    "websiteUrl": "https://fragranceshop-com-payout-5.com",
-    "cleanDomain": "fragranceshop-com-payout-5.com",
-    "primaryAffiliateUrl": "https://www.jdoqocy.com/click-101907236-16942202-1729654635000",
-    "howToApply": [
-      "Select your desired items on FragranceShop and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are FragranceShop coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for FragranceShop are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does FragranceShop release new discounts?",
-        "answer": "FragranceShop frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a FragranceShop promo code?",
-        "answer": "FragranceShop frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on FragranceShop and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified FragranceShop promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
     "slug": "fragranceshop",
     "name": "FragranceShop",
     "category": "Beauty & Fragrances",
@@ -3852,78 +2808,6 @@ export const STORES_DATA: Store[] = [
       "Select your desired items on FragranceShop and proceed to checkout.",
       "Review your cart summary and locate the promo code or discount voucher box.",
       "Enter the verified FragranceShop promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "treatmyuti",
-    "name": "TreatMyUTI",
-    "category": "Health & Pharmacy",
-    "logoText": "TREATMYUTITE",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for TreatMyUTI Terms V2.",
-    "fullDesc": "TreatMyUTI Terms V2 is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for TreatMyUTI Terms V2 online shoppers.",
-    "websiteUrl": "https://treatmyuti.com",
-    "cleanDomain": "treatmyuti-affiliate-program-terms-v2.com",
-    "primaryAffiliateUrl": "https://www.dpbolvw.net/click-101907236-15813416-1717484434000",
-    "howToApply": [
-      "Select your desired items on TreatMyUTI and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are TreatMyUTI coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for TreatMyUTI are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does TreatMyUTI release new discounts?",
-        "answer": "TreatMyUTI frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a TreatMyUTI promo code?",
-        "answer": "TreatMyUTI frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on TreatMyUTI and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified TreatMyUTI promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "dhgate",
-    "name": "DHgate",
-    "category": "E-Commerce & Wholesale",
-    "logoText": "DHGATE2",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for DHgate | 2%.",
-    "fullDesc": "DHgate | 2% is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for DHgate | 2% online shoppers.",
-    "websiteUrl": "https://www.dhgate.com",
-    "cleanDomain": "dhgate-2-50-cpa-product-commissioning-default-july-2026.com",
-    "primaryAffiliateUrl": "https://www.tkqlhce.com/click-101907236-17194466-1762885994000",
-    "howToApply": [
-      "Select your desired items on DHgate and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are DHgate coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for DHgate are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does DHgate release new discounts?",
-        "answer": "DHgate frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a DHgate promo code?",
-        "answer": "DHgate frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on DHgate and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified DHgate promo code from PromoRadar and click apply to see your final savings."
     ]
   },
   {
@@ -3963,42 +2847,6 @@ export const STORES_DATA: Store[] = [
     ]
   },
   {
-    "slug": "tenergy-power",
-    "name": "Tenergy Power",
-    "category": "Electronics & Gadgets",
-    "logoText": "TENERGYPOWER",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Tenergy Power/LIFE Updated Tenergy Power.",
-    "fullDesc": "Tenergy Power/LIFE Updated Tenergy Power is a premier online merchant in the Electronics & Gadgets sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Tenergy Power/LIFE Updated Tenergy Power online shoppers.",
-    "websiteUrl": "https://power.tenergy.com",
-    "cleanDomain": "tenergy-power-life-updated-program-terms.com",
-    "primaryAffiliateUrl": "https://www.dpbolvw.net/click-101907236-13940239-1578380214000",
-    "howToApply": [
-      "Select your desired items on Tenergy Power and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Tenergy Power coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Tenergy Power are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does Tenergy Power release new discounts?",
-        "answer": "Tenergy Power frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a Tenergy Power promo code?",
-        "answer": "Tenergy Power frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on Tenergy Power and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified Tenergy Power promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
     "slug": "biba-fashion",
     "name": "BIBA Fashion",
     "category": "Fashion & Apparel",
@@ -4035,114 +2883,6 @@ export const STORES_DATA: Store[] = [
     ]
   },
   {
-    "slug": "corel",
-    "name": "Corel",
-    "category": "Software & Tools",
-    "logoText": "COREL",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for 10% Corel Commission Structure.",
-    "fullDesc": "10% Corel Commission Structure is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for 10% Corel Commission Structure online shoppers.",
-    "websiteUrl": "https://www.corel.com",
-    "cleanDomain": "10-corel-commission-structure.com",
-    "primaryAffiliateUrl": "https://www.kqzyfj.com/click-101907236-10504045-1745447364000",
-    "howToApply": [
-      "Select your desired items on Corel and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Corel coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Corel are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does Corel release new discounts?",
-        "answer": "Corel frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a Corel promo code?",
-        "answer": "Corel frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on Corel and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified Corel promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "oojo",
-    "name": "Oojo Travel",
-    "category": "Travel & Vacations",
-    "logoText": "OOJODEFAULTP",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Oojo Oojo Travel.",
-    "fullDesc": "Oojo Oojo Travel is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Oojo Oojo Travel online shoppers.",
-    "websiteUrl": "https://www.oojo.com",
-    "cleanDomain": "oojo-default-program-terms.com",
-    "primaryAffiliateUrl": "https://www.kqzyfj.com/click-101907236-15789169-1737077193000",
-    "howToApply": [
-      "Select your desired items on Oojo Travel and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Oojo Travel coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Oojo Travel are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does Oojo Travel release new discounts?",
-        "answer": "Oojo Travel frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a Oojo Travel promo code?",
-        "answer": "Oojo Travel frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on Oojo Travel and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified Oojo Travel promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "pandahall",
-    "name": "PandaHall",
-    "category": "Fashion & Apparel",
-    "logoText": "2024PANDAHAL",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for 2024 PandaHall 2% Commission.",
-    "fullDesc": "2024 PandaHall 2% Commission is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for 2024 PandaHall 2% Commission online shoppers.",
-    "websiteUrl": "https://www.pandahall.com",
-    "cleanDomain": "2024-pandahall-2-commission-7-sites.com",
-    "primaryAffiliateUrl": "https://www.kqzyfj.com/click-101907236-11896573-1718815191000",
-    "howToApply": [
-      "Select your desired items on PandaHall and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are PandaHall coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for PandaHall are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does PandaHall release new discounts?",
-        "answer": "PandaHall frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a PandaHall promo code?",
-        "answer": "PandaHall frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on PandaHall and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified PandaHall promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
     "slug": "bath-body-works",
     "name": "Bath & Body Works",
     "category": "E-Commerce & Wholesale",
@@ -4176,78 +2916,6 @@ export const STORES_DATA: Store[] = [
       "Select your desired items on Bath & Body Works and proceed to checkout.",
       "Review your cart summary and locate the promo code or discount voucher box.",
       "Enter the verified Bath & Body Works promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "123-reg",
-    "name": "123 Reg",
-    "category": "Web Hosting & Domains",
-    "logoText": "123REG",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for 123 Reg.",
-    "fullDesc": "123 Reg is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for 123 Reg online shoppers.",
-    "websiteUrl": "https://123-reg.com",
-    "cleanDomain": "123-reg.com",
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-10466342-1777601109000",
-    "howToApply": [
-      "Select your desired items on 123 Reg and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are 123 Reg coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for 123 Reg are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does 123 Reg release new discounts?",
-        "answer": "123 Reg frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a 123 Reg promo code?",
-        "answer": "123 Reg frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on 123 Reg and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified 123 Reg promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "unice",
-    "name": "UNice Hair",
-    "category": "Beauty & Cosmetics",
-    "logoText": "UNICEDEFAULT",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for UNice UNice Hair.",
-    "fullDesc": "UNice UNice Hair is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for UNice UNice Hair online shoppers.",
-    "websiteUrl": "https://www.unice.com",
-    "cleanDomain": "unice-default-terms.com",
-    "primaryAffiliateUrl": "https://www.kqzyfj.com/click-101907236-15509155-1789036178000",
-    "howToApply": [
-      "Select your desired items on UNice Hair and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are UNice Hair coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for UNice Hair are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does UNice Hair release new discounts?",
-        "answer": "UNice Hair frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a UNice Hair promo code?",
-        "answer": "UNice Hair frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on UNice Hair and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified UNice Hair promo code from PromoRadar and click apply to see your final savings."
     ]
   },
   {
@@ -4899,42 +3567,6 @@ export const STORES_DATA: Store[] = [
     ]
   },
   {
-    "slug": "admitad-onboarding-affiliate-offer",
-    "name": "Admitad Onboarding Affiliate Offer",
-    "category": "E-Commerce & Wholesale",
-    "logoText": "ADMITADONBOA",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Admitad Onboarding Affiliate Offer.",
-    "fullDesc": "Admitad Onboarding Affiliate Offer is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Admitad Onboarding Affiliate Offer online shoppers.",
-    "websiteUrl": "https://onboarding.admitad.com/",
-    "cleanDomain": "onboarding.admitad.com",
-    "primaryAffiliateUrl": "https://ytebb.com/g/h0cdgv41zqfa9e3fd87862c6909e0c/",
-    "howToApply": [
-      "Select your desired items on Admitad Onboarding Affiliate Offer and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Admitad Onboarding Affiliate Offer coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Admitad Onboarding Affiliate Offer are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does Admitad Onboarding Affiliate Offer release new discounts?",
-        "answer": "Admitad Onboarding Affiliate Offer frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a Admitad Onboarding Affiliate Offer promo code?",
-        "answer": "Admitad Onboarding Affiliate Offer frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on Admitad Onboarding Affiliate Offer and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified Admitad Onboarding Affiliate Offer promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
     "slug": "dermazone-promo",
     "name": "DermaZone & promo",
     "category": "Education & Learning",
@@ -5545,7 +4177,7 @@ export const STORES_DATA: Store[] = [
     "fullDesc": "Vagamo US is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Vagamo US online shoppers.",
     "websiteUrl": "https://vagamo.com",
     "cleanDomain": "vagamo.com",
-    "primaryAffiliateUrl": "https://vagamo.com/?utm_source=promoradar&utm_medium=affiliate",
+    "primaryAffiliateUrl": "https://rthsu.com/g/0lyhuakd0efa9e3fd8786ac117ee14/",
     "howToApply": [
       "Select your desired items on Vagamo US and proceed to checkout.",
       "Locate the promotional voucher or coupon code field on the payment screen.",
@@ -5606,78 +4238,6 @@ export const STORES_DATA: Store[] = [
       "Select your desired items on Punisher Shop and proceed to checkout.",
       "Review your cart summary and locate the promo code or discount voucher box.",
       "Enter the verified Punisher Shop promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "bruno-marc-10-nortiv-8-10-dream-pairs-8-allswifit-10",
-    "name": "Dream Pairs & Bruno Marc",
-    "category": "Fashion & Apparel",
-    "logoText": "BRUNOMARC10N",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Bruno Marc (10%) /Nortiv 8 (10% )/ Dream Pairs (8%)/ ALLSWIFIT (10%).",
-    "fullDesc": "Bruno Marc (10%) /Nortiv 8 (10% )/ Dream Pairs (8%)/ ALLSWIFIT (10%) is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Bruno Marc (10%) /Nortiv 8 (10% )/ Dream Pairs (8%)/ ALLSWIFIT (10%) online shoppers.",
-    "websiteUrl": "https://bruno-marc-10-nortiv-8-10-dream-pairs-8-allswifit-10.com",
-    "cleanDomain": "bruno-marc-10-nortiv-8-10-dream-pairs-8-allswifit-10.com",
-    "primaryAffiliateUrl": "https://www.kqzyfj.com/click-101907236-15369315-1778636363000",
-    "howToApply": [
-      "Select your desired items on Dream Pairs & Bruno Marc and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Dream Pairs & Bruno Marc coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Dream Pairs & Bruno Marc are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does Dream Pairs & Bruno Marc release new discounts?",
-        "answer": "Dream Pairs & Bruno Marc frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a Dream Pairs & Bruno Marc promo code?",
-        "answer": "Dream Pairs & Bruno Marc frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on Dream Pairs & Bruno Marc and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified Dream Pairs & Bruno Marc promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
-    "slug": "nilight",
-    "name": "Nilight Automotive",
-    "category": "Automotive & Moto",
-    "logoText": "NILIGHTSTAND",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Nilight Standard Nilight Automotive.",
-    "fullDesc": "Nilight Standard Nilight Automotive is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Nilight Standard Nilight Automotive online shoppers.",
-    "websiteUrl": "https://www.nilight.com",
-    "cleanDomain": "nilight-standard-program-terms-12.com",
-    "primaryAffiliateUrl": "https://www.dpbolvw.net/click-101907236-17267426-1776901534000",
-    "howToApply": [
-      "Select your desired items on Nilight Automotive and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Nilight Automotive coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Nilight Automotive are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does Nilight Automotive release new discounts?",
-        "answer": "Nilight Automotive frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a Nilight Automotive promo code?",
-        "answer": "Nilight Automotive frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on Nilight Automotive and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified Nilight Automotive promo code from PromoRadar and click apply to see your final savings."
     ]
   },
   {
@@ -6219,7 +4779,7 @@ export const STORES_DATA: Store[] = [
     "fullDesc": "MyHeritage DNA is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for MyHeritage DNA online shoppers.",
     "websiteUrl": "https://www.myheritage.com/",
     "cleanDomain": "myheritage.com",
-    "primaryAffiliateUrl": "https://www.myheritage.com/?utm_source=promoradar&utm_medium=affiliate",
+    "primaryAffiliateUrl": "https://naiawork.com/g/kmz7w822ucfa9e3fd878e403a0fd30/",
     "howToApply": [
       "Select your desired items on MyHeritage DNA and proceed to checkout.",
       "Locate the promotional voucher or coupon code field on the payment screen.",
@@ -8263,42 +6823,6 @@ export const STORES_DATA: Store[] = [
     ]
   },
   {
-    "slug": "15-updf-ai-pdf-editor",
-    "name": "15% - UPDF: AI PDF Editor",
-    "category": "E-Commerce & Wholesale",
-    "logoText": "15UPDFAIPDFE",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for 15% - UPDF: AI PDF Editor.",
-    "fullDesc": "15% - UPDF: AI PDF Editor is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for 15% - UPDF: AI PDF Editor online shoppers.",
-    "websiteUrl": "https://15-updf-ai-pdf-editor.com",
-    "cleanDomain": "15-updf-ai-pdf-editor.com",
-    "primaryAffiliateUrl": "https://www.tkqlhce.com/click-101907236-15717946-1787015046000",
-    "howToApply": [
-      "Select your desired items on 15% - UPDF: AI PDF Editor and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are 15% - UPDF: AI PDF Editor coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for 15% - UPDF: AI PDF Editor are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "How often does 15% - UPDF: AI PDF Editor release new discounts?",
-        "answer": "15% - UPDF: AI PDF Editor frequently updates special seasonal sales, holiday promo codes, and category markdowns throughout the year."
-      },
-      {
-        "question": "Can I get free shipping with a 15% - UPDF: AI PDF Editor promo code?",
-        "answer": "15% - UPDF: AI PDF Editor frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ],
-    "howToSaveSteps": [
-      "Select your desired items on 15% - UPDF: AI PDF Editor and proceed to checkout.",
-      "Review your cart summary and locate the promo code or discount voucher box.",
-      "Enter the verified 15% - UPDF: AI PDF Editor promo code from PromoRadar and click apply to see your final savings."
-    ]
-  },
-  {
     "slug": "raw-paws-pet-food",
     "name": "Raw Paws Pet Food",
     "category": "Home & Lifestyle",
@@ -9082,33 +7606,6 @@ export const STORES_DATA: Store[] = [
     ]
   },
   {
-    "slug": "roxio-tiers-may-2024",
-    "name": "Roxio Tiers May 2024",
-    "category": "E-Commerce & Wholesale",
-    "logoText": "ROXIOTIERSMA",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Roxio Tiers May 2024.",
-    "fullDesc": "Roxio Tiers May 2024 is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Roxio Tiers May 2024 online shoppers.",
-    "websiteUrl": "https://roxio-tiers-may-2024.com",
-    "cleanDomain": "roxio-tiers-may-2024.com",
-    "primaryAffiliateUrl": "https://www.dpbolvw.net/click-101907236-10419149-1745447530000",
-    "howToApply": [
-      "Select your desired items on Roxio Tiers May 2024 and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Roxio Tiers May 2024 coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Roxio Tiers May 2024 are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "Can I get free shipping with a Roxio Tiers May 2024 promo code?",
-        "answer": "Roxio Tiers May 2024 frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ]
-  },
-  {
     "slug": "winebasket-babybasket-capalbosonline",
     "name": "Winebasket/Babybasket/Capalbosonline",
     "category": "Kids & Toys",
@@ -9163,33 +7660,6 @@ export const STORES_DATA: Store[] = [
     ]
   },
   {
-    "slug": "40-stdcheck",
-    "name": "40% STDcheck",
-    "category": "E-Commerce & Wholesale",
-    "logoText": "40STDCHECK",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for 40% STDcheck.",
-    "fullDesc": "40% STDcheck is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for 40% STDcheck online shoppers.",
-    "websiteUrl": "https://40-stdcheck.com",
-    "cleanDomain": "40-stdcheck.com",
-    "primaryAffiliateUrl": "https://www.dpbolvw.net/click-101907236-11648824-1784758494000",
-    "howToApply": [
-      "Select your desired items on 40% STDcheck and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are 40% STDcheck coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for 40% STDcheck are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "Can I get free shipping with a 40% STDcheck promo code?",
-        "answer": "40% STDcheck frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ]
-  },
-  {
     "slug": "kaspersky-cee",
     "name": "*Kaspersky CEE",
     "category": "E-Commerce & Wholesale",
@@ -9213,33 +7683,6 @@ export const STORES_DATA: Store[] = [
       {
         "question": "Can I get free shipping with a *Kaspersky CEE promo code?",
         "answer": "*Kaspersky CEE frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ]
-  },
-  {
-    "slug": "novakid-sale-14-07-2025",
-    "name": "Novakid_Sale_14.07.2025",
-    "category": "Kids & Toys",
-    "logoText": "NOVAKIDSALE1",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Novakid_Sale_14.07.2025.",
-    "fullDesc": "Novakid_Sale_14.07.2025 is a premier online merchant in the Kids & Toys sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Novakid_Sale_14.07.2025 online shoppers.",
-    "websiteUrl": "https://novakid-sale-14-07-2025.com",
-    "cleanDomain": "novakid-sale-14-07-2025.com",
-    "primaryAffiliateUrl": "https://www.jdoqocy.com/click-101907236-14469440-1756488772000",
-    "howToApply": [
-      "Select your desired items on Novakid_Sale_14.07.2025 and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Novakid_Sale_14.07.2025 coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Novakid_Sale_14.07.2025 are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "Can I get free shipping with a Novakid_Sale_14.07.2025 promo code?",
-        "answer": "Novakid_Sale_14.07.2025 frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
       }
     ]
   },
@@ -9298,33 +7741,6 @@ export const STORES_DATA: Store[] = [
     ]
   },
   {
-    "slug": "wowangel-5-8",
-    "name": "Wowangel | 5-8%",
-    "category": "E-Commerce & Wholesale",
-    "logoText": "WOWANGEL58",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Wowangel | 5-8%.",
-    "fullDesc": "Wowangel | 5-8% is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Wowangel | 5-8% online shoppers.",
-    "websiteUrl": "https://wowangel-5-8.com",
-    "cleanDomain": "wowangel-5-8.com",
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-15717765-1704795687000",
-    "howToApply": [
-      "Select your desired items on Wowangel | 5-8% and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Wowangel | 5-8% coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Wowangel | 5-8% are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "Can I get free shipping with a Wowangel | 5-8% promo code?",
-        "answer": "Wowangel | 5-8% frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ]
-  },
-  {
     "slug": "yuplay",
     "name": "YUPLAY",
     "category": "E-Commerce & Wholesale",
@@ -9348,60 +7764,6 @@ export const STORES_DATA: Store[] = [
       {
         "question": "Can I get free shipping with a YUPLAY promo code?",
         "answer": "YUPLAY frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ]
-  },
-  {
-    "slug": "mure-and-grand-10",
-    "name": "Mure and Grand | 10%",
-    "category": "E-Commerce & Wholesale",
-    "logoText": "MUREANDGRAND",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Mure and Grand | 10%.",
-    "fullDesc": "Mure and Grand | 10% is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Mure and Grand | 10% online shoppers.",
-    "websiteUrl": "https://mure-and-grand-10.com",
-    "cleanDomain": "mure-and-grand-10.com",
-    "primaryAffiliateUrl": "https://www.kqzyfj.com/click-101907236-17052874-1743485815000",
-    "howToApply": [
-      "Select your desired items on Mure and Grand | 10% and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Mure and Grand | 10% coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Mure and Grand | 10% are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "Can I get free shipping with a Mure and Grand | 10% promo code?",
-        "answer": "Mure and Grand | 10% frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ]
-  },
-  {
-    "slug": "rse-iseehair-5-bgmgirl-6-wigfever-6",
-    "name": "RSE （ISEEHAIR 5% | BGMgirl 6% | Wigfever 6%）",
-    "category": "E-Commerce & Wholesale",
-    "logoText": "RSEISEEHAIR5",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for RSE （ISEEHAIR 5% | BGMgirl 6% | Wigfever 6%）.",
-    "fullDesc": "RSE （ISEEHAIR 5% | BGMgirl 6% | Wigfever 6%） is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for RSE （ISEEHAIR 5% | BGMgirl 6% | Wigfever 6%） online shoppers.",
-    "websiteUrl": "https://rse-iseehair-5-bgmgirl-6-wigfever-6.com",
-    "cleanDomain": "rse-iseehair-5-bgmgirl-6-wigfever-6.com",
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-17191490",
-    "howToApply": [
-      "Select your desired items on RSE （ISEEHAIR 5% | BGMgirl 6% | Wigfever 6%） and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are RSE （ISEEHAIR 5% | BGMgirl 6% | Wigfever 6%） coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for RSE （ISEEHAIR 5% | BGMgirl 6% | Wigfever 6%） are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "Can I get free shipping with a RSE （ISEEHAIR 5% | BGMgirl 6% | Wigfever 6%） promo code?",
-        "answer": "RSE （ISEEHAIR 5% | BGMgirl 6% | Wigfever 6%） frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
       }
     ]
   },
@@ -12655,32 +11017,6 @@ export const STORES_DATA: Store[] = [
     "cleanDomain": "hotel.info"
   },
   {
-    "slug": "nutricost-affiliate-program-us",
-    "name": "Nutricost Affiliate Program (US)",
-    "category": "Beauty & Fragrances",
-    "logoText": "NUTRICOST AFFI",
-    "shortDesc": "Official Nutricost Affiliate Program (US) verified promotions, seasonal discounts, and instant online savings across Health & Beauty.",
-    "fullDesc": "Nutricost Affiliate Program (US) is a recognized provider in Health & Beauty, delivering premium quality products and dedicated customer support across United States of America. Customers benefit from dependable delivery, transparent pricing, and exclusive seasonal voucher discounts.",
-    "websiteUrl": "https://www.nutricost.com/",
-    "howToApply": [
-      "Select the active Nutricost Affiliate Program (US) promotional deal or discount voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate the verified partner promotion.",
-      "Paste the discount code at checkout on Nutricost Affiliate Program (US) to secure your savings instantly."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem my Nutricost Affiliate Program (US) discount voucher?",
-        "answer": "Click through our verified link to unlock the promotional offer automatically, then enter any provided code during checkout."
-      },
-      {
-        "question": "Are these Nutricost Affiliate Program (US) deals verified?",
-        "answer": "Yes, all coupon codes and promotional sales are validated daily directly through the official partner network."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=16896&id=3148787",
-    "cleanDomain": "nutricost.com"
-  },
-  {
     "slug": "alibaba-us",
     "name": "Alibaba",
     "category": "Fashion & Apparel",
@@ -14995,32 +13331,6 @@ export const STORES_DATA: Store[] = [
     "cleanDomain": "neretravel.co.uk"
   },
   {
-    "slug": "ourbus-us-55393",
-    "name": "Ourbus (US) (55393)",
-    "category": "Travel & Tours",
-    "logoText": "OURBUS (US) (5",
-    "shortDesc": "Official Ourbus (US) (55393) verified promotions, seasonal discounts, and instant online savings across Travel Agencies.",
-    "fullDesc": "Ourbus (US) (55393) is a recognized provider in Travel Agencies, delivering premium quality products and dedicated customer support across United States of America. Customers benefit from dependable delivery, transparent pricing, and exclusive seasonal voucher discounts.",
-    "websiteUrl": "https://www.ourbus.com/",
-    "howToApply": [
-      "Select the active Ourbus (US) (55393) promotional deal or discount voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate the verified partner promotion.",
-      "Paste the discount code at checkout on Ourbus (US) (55393) to secure your savings instantly."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem my Ourbus (US) (55393) discount voucher?",
-        "answer": "Click through our verified link to unlock the promotional offer automatically, then enter any provided code during checkout."
-      },
-      {
-        "question": "Are these Ourbus (US) (55393) deals verified?",
-        "answer": "Yes, all coupon codes and promotional sales are validated daily directly through the official partner network."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=55393&id=3148787",
-    "cleanDomain": "ourbus.com"
-  },
-  {
     "slug": "hamilton-park-electronics",
     "name": "Hamilton Park Electronics",
     "category": "Beauty & Fragrances",
@@ -16564,31 +14874,6 @@ export const STORES_DATA: Store[] = [
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=86437&id=3148787"
   },
   {
-    "slug": "let-s-swim-affiliate-programme",
-    "name": "Let's Swim Affiliate Programme",
-    "category": "Fashion & Apparel",
-    "logoText": "LET'S SWIM AFF",
-    "shortDesc": "Official Let's Swim Affiliate Programme verified promotions, seasonal discounts, and instant online savings across Sportswear.",
-    "fullDesc": "Let's Swim Affiliate Programme is a recognized provider in Sportswear, delivering premium quality products and dedicated customer support across United Kingdom. Customers benefit from dependable delivery, transparent pricing, and exclusive seasonal voucher discounts.",
-    "websiteUrl": "https://letsswim.co/",
-    "howToApply": [
-      "Select the active Let's Swim Affiliate Programme promotional deal or discount voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate the verified partner promotion.",
-      "Paste the discount code at checkout on Let's Swim Affiliate Programme to secure your savings instantly."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem my Let's Swim Affiliate Programme discount voucher?",
-        "answer": "Click through our verified link to unlock the promotional offer automatically, then enter any provided code during checkout."
-      },
-      {
-        "question": "Are these Let's Swim Affiliate Programme deals verified?",
-        "answer": "Yes, all coupon codes and promotional sales are validated daily directly through the official partner network."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=86553&id=3148787"
-  },
-  {
     "slug": "lola-rose",
     "name": "Lola Rose",
     "category": "Fashion & Apparel",
@@ -17062,31 +15347,6 @@ export const STORES_DATA: Store[] = [
       }
     ],
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=92547&id=3148787"
-  },
-  {
-    "slug": "perimeter-81",
-    "name": "Perimeter 81",
-    "category": "Electronics & Gadgets",
-    "logoText": "PERIMETER 81",
-    "shortDesc": "Official Perimeter 81 verified promotions, seasonal discounts, and instant online savings across Computers.",
-    "fullDesc": "Perimeter 81 is a recognized provider in Computers, delivering premium quality products and dedicated customer support across United States of America. Customers benefit from dependable delivery, transparent pricing, and exclusive seasonal voucher discounts.",
-    "websiteUrl": "https://www.perimeter81.com",
-    "howToApply": [
-      "Select the active Perimeter 81 promotional deal or discount voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate the verified partner promotion.",
-      "Paste the discount code at checkout on Perimeter 81 to secure your savings instantly."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem my Perimeter 81 discount voucher?",
-        "answer": "Click through our verified link to unlock the promotional offer automatically, then enter any provided code during checkout."
-      },
-      {
-        "question": "Are these Perimeter 81 deals verified?",
-        "answer": "Yes, all coupon codes and promotional sales are validated daily directly through the official partner network."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=92567&id=3148787"
   },
   {
     "slug": "beauty-forever-hair",
@@ -18814,31 +17074,6 @@ export const STORES_DATA: Store[] = [
       }
     ],
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=115136&id=3148787"
-  },
-  {
-    "slug": "strong-esim-affiliate-program",
-    "name": "Strong eSIM Affiliate Program",
-    "category": "E-Commerce & Wholesale",
-    "logoText": "STRONG ESIM AF",
-    "shortDesc": "Official Strong eSIM Affiliate Program verified promotions, seasonal discounts, and instant online savings across B2B Telecommunications Services.",
-    "fullDesc": "Strong eSIM Affiliate Program is a recognized provider in B2B Telecommunications Services, delivering premium quality products and dedicated customer support across United States of America. Customers benefit from dependable delivery, transparent pricing, and exclusive seasonal voucher discounts.",
-    "websiteUrl": "https://strongesim.com/",
-    "howToApply": [
-      "Select the active Strong eSIM Affiliate Program promotional deal or discount voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate the verified partner promotion.",
-      "Paste the discount code at checkout on Strong eSIM Affiliate Program to secure your savings instantly."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem my Strong eSIM Affiliate Program discount voucher?",
-        "answer": "Click through our verified link to unlock the promotional offer automatically, then enter any provided code during checkout."
-      },
-      {
-        "question": "Are these Strong eSIM Affiliate Program deals verified?",
-        "answer": "Yes, all coupon codes and promotional sales are validated daily directly through the official partner network."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=115198&id=3148787"
   },
   {
     "slug": "zen-hotels-us",
@@ -20944,31 +19179,6 @@ export const STORES_DATA: Store[] = [
       }
     ],
     "primaryAffiliateUrl": "https://www.ecosmetics.com/?utm_source=promoradar&utm_medium=affiliate"
-  },
-  {
-    "slug": "stylevana-affiliate-program",
-    "name": "Stylevana Affiliate Program",
-    "category": "Beauty & Fragrances",
-    "logoText": "STYLEVANA AFFI",
-    "shortDesc": "Verified Stylevana Affiliate Program discount codes, seasonal promotions, and partner savings on official orders.",
-    "fullDesc": "Stylevana Affiliate Program is a premier brand in Beauty & Fragrances, offering premium products, dedicated customer service, and reliable fulfillment. PromoRadar shoppers get access to verified promotions and seasonal vouchers with confirmed activation.",
-    "websiteUrl": "https://www.stylevana.com",
-    "howToApply": [
-      "Select the active Stylevana Affiliate Program promotional deal or coupon on PromoRadar.",
-      "Click \"Claim Deal\" to activate the verified partner discount.",
-      "Enter any provided coupon code at checkout on Stylevana Affiliate Program to secure instant savings."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem my Stylevana Affiliate Program voucher code?",
-        "answer": "Click through our verified partner link to activate the offer, then apply any promo code directly at the Stylevana Affiliate Program shopping cart."
-      },
-      {
-        "question": "Are Stylevana Affiliate Program promotional discounts verified?",
-        "answer": "Yes, all coupon codes and promotional sales are updated and verified continuously through our CJ Affiliate partnership."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.stylevana.com/?utm_source=promoradar&utm_medium=affiliate"
   },
   {
     "slug": "peekaboo-early-gender-dna-test-empowerdx-spermcheck-test",
@@ -27869,31 +26079,6 @@ export const STORES_DATA: Store[] = [
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=129301&id=3148787"
   },
   {
-    "slug": "simmy-esim-affiliate-program",
-    "name": "Simmy eSIM Affiliate Program",
-    "category": "Electronics & Gadgets",
-    "logoText": "SIMMY ESIM AFF",
-    "shortDesc": "Official Simmy eSIM Affiliate Program verified promotions, seasonal markdowns, and instant discount vouchers across Mobile Broadband.",
-    "fullDesc": "Simmy eSIM Affiliate Program is a recognized leader in Mobile Broadband, delivering dependable quality, responsive customer service, and verified online value for customers in United States of America. PromoRadar tracks and validates daily promotional offers for Simmy eSIM Affiliate Program.",
-    "websiteUrl": "https://www.sim-my.com/",
-    "howToApply": [
-      "Select an active Simmy eSIM Affiliate Program deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on Simmy eSIM Affiliate Program with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at Simmy eSIM Affiliate Program?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are Simmy eSIM Affiliate Program discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=129431&id=3148787"
-  },
-  {
     "slug": "vacanza",
     "name": "Vacanza",
     "category": "Beauty & Fragrances",
@@ -28094,31 +26279,6 @@ export const STORES_DATA: Store[] = [
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=130171&id=3148787"
   },
   {
-    "slug": "wild-wipe-affiliate-programme-uk",
-    "name": "Wild Wipe Affiliate Programme (UK)",
-    "category": "Beauty & Fragrances",
-    "logoText": "WILD WIPE AFFI",
-    "shortDesc": "Official Wild Wipe Affiliate Programme (UK) verified promotions, seasonal markdowns, and instant discount vouchers across Health & Beauty.",
-    "fullDesc": "Wild Wipe Affiliate Programme (UK) is a recognized leader in Health & Beauty, delivering dependable quality, responsive customer service, and verified online value for customers in United Kingdom. PromoRadar tracks and validates daily promotional offers for Wild Wipe Affiliate Programme (UK).",
-    "websiteUrl": "https://wildwipe.com/",
-    "howToApply": [
-      "Select an active Wild Wipe Affiliate Programme (UK) deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on Wild Wipe Affiliate Programme (UK) with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at Wild Wipe Affiliate Programme (UK)?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are Wild Wipe Affiliate Programme (UK) discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=130249&id=3148787"
-  },
-  {
     "slug": "couplesbrain-com",
     "name": "CouplesBrain.com",
     "category": "Beauty & Fragrances",
@@ -28217,31 +26377,6 @@ export const STORES_DATA: Store[] = [
       }
     ],
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=130531&id=3148787"
-  },
-  {
-    "slug": "evasim-affiliate-program",
-    "name": "EVASIM Affiliate Program",
-    "category": "Electronics & Gadgets",
-    "logoText": "EVASIM AFFILIA",
-    "shortDesc": "Official EVASIM Affiliate Program verified promotions, seasonal markdowns, and instant discount vouchers across Mobile Pay As You Go.",
-    "fullDesc": "EVASIM Affiliate Program is a recognized leader in Mobile Pay As You Go, delivering dependable quality, responsive customer service, and verified online value for customers in Spain. PromoRadar tracks and validates daily promotional offers for EVASIM Affiliate Program.",
-    "websiteUrl": "https://hb5wvz-zu.myshopify.com",
-    "howToApply": [
-      "Select an active EVASIM Affiliate Program deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on EVASIM Affiliate Program with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at EVASIM Affiliate Program?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are EVASIM Affiliate Program discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=130691&id=3148787"
   },
   {
     "slug": "wellness-pro-shop-us",
@@ -34121,31 +32256,6 @@ export const STORES_DATA: Store[] = [
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=9142&id=3148787"
   },
   {
-    "slug": "12-travel",
-    "name": "12-Travel",
-    "category": "Travel & Tours",
-    "logoText": "12-TRAVEL",
-    "shortDesc": "Official 12-Travel verified promotions, seasonal markdowns, and instant discount vouchers across Travel Agencies.",
-    "fullDesc": "12-Travel is a recognized leader in Travel Agencies, delivering dependable quality, responsive customer service, and verified online value for customers in Germany. PromoRadar tracks and validates daily promotional offers for 12-Travel.",
-    "websiteUrl": "https://www.12-travel.de",
-    "howToApply": [
-      "Select an active 12-Travel deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on 12-Travel with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at 12-Travel?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are 12-Travel discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=9146&id=3148787"
-  },
-  {
     "slug": "travel-overland",
     "name": "Travel-Overland",
     "category": "Travel & Tours",
@@ -36071,31 +34181,6 @@ export const STORES_DATA: Store[] = [
       }
     ],
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=12224&id=3148787"
-  },
-  {
-    "slug": "bottega-verde-2018",
-    "name": "Bottega Verde 2018",
-    "category": "Beauty & Fragrances",
-    "logoText": "BOTTEGA VERDE ",
-    "shortDesc": "Official Bottega Verde 2018 verified promotions, seasonal markdowns, and instant discount vouchers across Health & Beauty.",
-    "fullDesc": "Bottega Verde 2018 is a recognized leader in Health & Beauty, delivering dependable quality, responsive customer service, and verified online value for customers in Italy. PromoRadar tracks and validates daily promotional offers for Bottega Verde 2018.",
-    "websiteUrl": "https://www.bottegaverde.it",
-    "howToApply": [
-      "Select an active Bottega Verde 2018 deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on Bottega Verde 2018 with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at Bottega Verde 2018?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are Bottega Verde 2018 discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=12250&id=3148787"
   },
   {
     "slug": "guess-nl",
@@ -40850,31 +38935,6 @@ export const STORES_DATA: Store[] = [
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=16862&id=3148787"
   },
   {
-    "slug": "e3-foods-affiliate-program-us",
-    "name": "E3 Foods Affiliate Program (US)",
-    "category": "Beauty & Fragrances",
-    "logoText": "E3 FOODS AFFIL",
-    "shortDesc": "Official E3 Foods Affiliate Program (US) verified promotions, seasonal markdowns, and instant discount vouchers across Health & Beauty.",
-    "fullDesc": "E3 Foods Affiliate Program (US) is a recognized leader in Health & Beauty, delivering dependable quality, responsive customer service, and verified online value for customers in United States of America. PromoRadar tracks and validates daily promotional offers for E3 Foods Affiliate Program (US).",
-    "websiteUrl": "https://goenergyfoods.myshopify.com/",
-    "howToApply": [
-      "Select an active E3 Foods Affiliate Program (US) deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on E3 Foods Affiliate Program (US) with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at E3 Foods Affiliate Program (US)?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are E3 Foods Affiliate Program (US) discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=16899&id=3148787"
-  },
-  {
     "slug": "smartments",
     "name": "smartments",
     "category": "Travel & Tours",
@@ -43023,31 +41083,6 @@ export const STORES_DATA: Store[] = [
       }
     ],
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=19369&id=3148787"
-  },
-  {
-    "slug": "nn-hotels-affiliate-program-us",
-    "name": "NN Hotels Affiliate Program (US)",
-    "category": "Travel & Tours",
-    "logoText": "NN HOTELS AFFI",
-    "shortDesc": "Official NN Hotels Affiliate Program (US) verified promotions, seasonal markdowns, and instant discount vouchers across Hotels & Accommodation.",
-    "fullDesc": "NN Hotels Affiliate Program (US) is a recognized leader in Hotels & Accommodation, delivering dependable quality, responsive customer service, and verified online value for customers in United States of America. PromoRadar tracks and validates daily promotional offers for NN Hotels Affiliate Program (US).",
-    "websiteUrl": "https://www.nnhotels.com/en",
-    "howToApply": [
-      "Select an active NN Hotels Affiliate Program (US) deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on NN Hotels Affiliate Program (US) with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at NN Hotels Affiliate Program (US)?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are NN Hotels Affiliate Program (US) discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=19428&id=3148787"
   },
   {
     "slug": "chi-us",
@@ -46698,31 +44733,6 @@ export const STORES_DATA: Store[] = [
       }
     ],
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=22465&id=3148787"
-  },
-  {
-    "slug": "wildsmith-skin-affiliate-programme",
-    "name": "Wildsmith Skin Affiliate Programme",
-    "category": "Beauty & Fragrances",
-    "logoText": "WILDSMITH SKIN",
-    "shortDesc": "Official Wildsmith Skin Affiliate Programme verified promotions, seasonal markdowns, and instant discount vouchers across Health & Beauty.",
-    "fullDesc": "Wildsmith Skin Affiliate Programme is a recognized leader in Health & Beauty, delivering dependable quality, responsive customer service, and verified online value for customers in United Kingdom. PromoRadar tracks and validates daily promotional offers for Wildsmith Skin Affiliate Programme.",
-    "websiteUrl": "https://wildsmithskin.com/",
-    "howToApply": [
-      "Select an active Wildsmith Skin Affiliate Programme deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on Wildsmith Skin Affiliate Programme with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at Wildsmith Skin Affiliate Programme?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are Wildsmith Skin Affiliate Programme discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=22485&id=3148787"
   },
   {
     "slug": "olymp-nl",
@@ -52001,31 +50011,6 @@ export const STORES_DATA: Store[] = [
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=29299&id=3148787"
   },
   {
-    "slug": "pitod-s-affiliate-program",
-    "name": "Pitod's Affiliate Program",
-    "category": "Fashion & Apparel",
-    "logoText": "PITOD'S AFFILI",
-    "shortDesc": "Official Pitod's Affiliate Program verified promotions, seasonal markdowns, and instant discount vouchers across Clothing.",
-    "fullDesc": "Pitod's Affiliate Program is a recognized leader in Clothing, delivering dependable quality, responsive customer service, and verified online value for customers in United Kingdom. PromoRadar tracks and validates daily promotional offers for Pitod's Affiliate Program.",
-    "websiteUrl": "https://pitod.com/",
-    "howToApply": [
-      "Select an active Pitod's Affiliate Program deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on Pitod's Affiliate Program with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at Pitod's Affiliate Program?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are Pitod's Affiliate Program discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=29337&id=3148787"
-  },
-  {
     "slug": "temppro-us",
     "name": "TempPro (US)",
     "category": "Electronics & Gadgets",
@@ -53824,31 +51809,6 @@ export const STORES_DATA: Store[] = [
       }
     ],
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=31639&id=3148787"
-  },
-  {
-    "slug": "mission-c-affiliate-programs",
-    "name": "Mission C - Affiliate Programs",
-    "category": "Beauty & Fragrances",
-    "logoText": "MISSION C - AF",
-    "shortDesc": "Official Mission C - Affiliate Programs verified promotions, seasonal markdowns, and instant discount vouchers across Health & Beauty.",
-    "fullDesc": "Mission C - Affiliate Programs is a recognized leader in Health & Beauty, delivering dependable quality, responsive customer service, and verified online value for customers in United Kingdom. PromoRadar tracks and validates daily promotional offers for Mission C - Affiliate Programs.",
-    "websiteUrl": "https://www.missionc.com/",
-    "howToApply": [
-      "Select an active Mission C - Affiliate Programs deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on Mission C - Affiliate Programs with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at Mission C - Affiliate Programs?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are Mission C - Affiliate Programs discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=31738&id=3148787"
   },
   {
     "slug": "white-stuff",
@@ -57853,31 +55813,6 @@ export const STORES_DATA: Store[] = [
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=39234&id=3148787"
   },
   {
-    "slug": "organic-series-affiliate-program",
-    "name": "Organic Series Affiliate Program",
-    "category": "Beauty & Fragrances",
-    "logoText": "ORGANIC SERIES",
-    "shortDesc": "Official Organic Series Affiliate Program verified promotions, seasonal markdowns, and instant discount vouchers across Health & Beauty.",
-    "fullDesc": "Organic Series Affiliate Program is a recognized leader in Health & Beauty, delivering dependable quality, responsive customer service, and verified online value for customers in United Kingdom. PromoRadar tracks and validates daily promotional offers for Organic Series Affiliate Program.",
-    "websiteUrl": "https://organicseries.co.uk",
-    "howToApply": [
-      "Select an active Organic Series Affiliate Program deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on Organic Series Affiliate Program with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at Organic Series Affiliate Program?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are Organic Series Affiliate Program discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=39294&id=3148787"
-  },
-  {
     "slug": "asan",
     "name": "Asan",
     "category": "Beauty & Fragrances",
@@ -59628,31 +57563,6 @@ export const STORES_DATA: Store[] = [
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=42198&id=3148787"
   },
   {
-    "slug": "5-sens",
-    "name": "5 SENS",
-    "category": "Beauty & Fragrances",
-    "logoText": "5 SENS",
-    "shortDesc": "Official 5 SENS verified promotions, seasonal markdowns, and instant discount vouchers across Health & Beauty.",
-    "fullDesc": "5 SENS is a recognized leader in Health & Beauty, delivering dependable quality, responsive customer service, and verified online value for customers in United States of America. PromoRadar tracks and validates daily promotional offers for 5 SENS.",
-    "websiteUrl": "https://www.5sens.co",
-    "howToApply": [
-      "Select an active 5 SENS deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on 5 SENS with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at 5 SENS?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are 5 SENS discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=42236&id=3148787"
-  },
-  {
     "slug": "detector-warehouse",
     "name": "Detector Warehouse",
     "category": "Beauty & Fragrances",
@@ -61151,31 +59061,6 @@ export const STORES_DATA: Store[] = [
       }
     ],
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=44901&id=3148787"
-  },
-  {
-    "slug": "skin-design-london-affiliate-programme",
-    "name": "Skin Design London Affiliate Programme",
-    "category": "Beauty & Fragrances",
-    "logoText": "SKIN DESIGN LO",
-    "shortDesc": "Official Skin Design London Affiliate Programme verified promotions, seasonal markdowns, and instant discount vouchers across Health & Beauty.",
-    "fullDesc": "Skin Design London Affiliate Programme is a recognized leader in Health & Beauty, delivering dependable quality, responsive customer service, and verified online value for customers in United Kingdom. PromoRadar tracks and validates daily promotional offers for Skin Design London Affiliate Programme.",
-    "websiteUrl": "https://skindesignlondon.com/",
-    "howToApply": [
-      "Select an active Skin Design London Affiliate Programme deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on Skin Design London Affiliate Programme with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at Skin Design London Affiliate Programme?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are Skin Design London Affiliate Programme discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=44989&id=3148787"
   },
   {
     "slug": "grouport",
@@ -62928,31 +60813,6 @@ export const STORES_DATA: Store[] = [
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=47781&id=3148787"
   },
   {
-    "slug": "bond-no-9",
-    "name": "Bond No. 9",
-    "category": "Beauty & Fragrances",
-    "logoText": "BOND NO. 9",
-    "shortDesc": "Official Bond No. 9 verified promotions, seasonal markdowns, and instant discount vouchers across Health & Beauty.",
-    "fullDesc": "Bond No. 9 is a recognized leader in Health & Beauty, delivering dependable quality, responsive customer service, and verified online value for customers in United States of America. PromoRadar tracks and validates daily promotional offers for Bond No. 9.",
-    "websiteUrl": "https://www.bondno9.com",
-    "howToApply": [
-      "Select an active Bond No. 9 deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on Bond No. 9 with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at Bond No. 9?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are Bond No. 9 discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=47803&id=3148787"
-  },
-  {
     "slug": "mocalmo",
     "name": "Mocalmo",
     "category": "Fashion & Apparel",
@@ -64455,114 +62315,6 @@ export const STORES_DATA: Store[] = [
     ]
   },
   {
-    "slug": "partner-commission-w-a-production-20",
-    "name": "Partner Commission W. A. Production 20%",
-    "category": "E-Commerce & Wholesale",
-    "logoText": "PARTNERCOMMI",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Partner Commission W. A. Production 20%.",
-    "fullDesc": "Partner Commission W. A. Production 20% is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Partner Commission W. A. Production 20% online shoppers.",
-    "websiteUrl": "https://partner-commission-w-a-production-20.com",
-    "cleanDomain": "partner-commission-w-a-production-20.com",
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-14579768-1634653371000",
-    "howToApply": [
-      "Select your desired items on Partner Commission W. A. Production 20% and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Partner Commission W. A. Production 20% coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Partner Commission W. A. Production 20% are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "Can I get free shipping with a Partner Commission W. A. Production 20% promo code?",
-        "answer": "Partner Commission W. A. Production 20% frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ]
-  },
-  {
-    "slug": "instant-funding-public-terms",
-    "name": "Instant Funding Public Terms",
-    "category": "E-Commerce & Wholesale",
-    "logoText": "INSTANTFUNDI",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Instant Funding Public Terms.",
-    "fullDesc": "Instant Funding Public Terms is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Instant Funding Public Terms online shoppers.",
-    "websiteUrl": "https://instant-funding-public-terms.com",
-    "cleanDomain": "instant-funding-public-terms.com",
-    "primaryAffiliateUrl": "https://www.tkqlhce.com/click-101907236-17144700-1783508122000",
-    "howToApply": [
-      "Select your desired items on Instant Funding Public Terms and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Instant Funding Public Terms coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Instant Funding Public Terms are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "Can I get free shipping with a Instant Funding Public Terms promo code?",
-        "answer": "Instant Funding Public Terms frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ]
-  },
-  {
-    "slug": "overgear-up-to-35-commission-on-first-purchase",
-    "name": "Overgear – up to 35% Commission on First Purchase",
-    "category": "E-Commerce & Wholesale",
-    "logoText": "OVERGEARUPTO",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Overgear – up to 35% Commission on First Purchase.",
-    "fullDesc": "Overgear – up to 35% Commission on First Purchase is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Overgear – up to 35% Commission on First Purchase online shoppers.",
-    "websiteUrl": "https://overgear-up-to-35-commission-on-first-purchase.com",
-    "cleanDomain": "overgear-up-to-35-commission-on-first-purchase.com",
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-17245076-1773791613000",
-    "howToApply": [
-      "Select your desired items on Overgear – up to 35% Commission on First Purchase and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Overgear – up to 35% Commission on First Purchase coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Overgear – up to 35% Commission on First Purchase are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "Can I get free shipping with a Overgear – up to 35% Commission on First Purchase promo code?",
-        "answer": "Overgear – up to 35% Commission on First Purchase frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ]
-  },
-  {
-    "slug": "kaer-official-standard-terms",
-    "name": "KAER Official Standard Terms",
-    "category": "E-Commerce & Wholesale",
-    "logoText": "KAEROFFICIAL",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for KAER Official Standard Terms.",
-    "fullDesc": "KAER Official Standard Terms is a premier online merchant in the E-Commerce & Wholesale sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for KAER Official Standard Terms online shoppers.",
-    "websiteUrl": "https://kaer-official-standard-terms.com",
-    "cleanDomain": "kaer-official-standard-terms.com",
-    "primaryAffiliateUrl": "https://www.tkqlhce.com/click-101907236-17270858-1782488053000",
-    "howToApply": [
-      "Select your desired items on KAER Official Standard Terms and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are KAER Official Standard Terms coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for KAER Official Standard Terms are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "Can I get free shipping with a KAER Official Standard Terms promo code?",
-        "answer": "KAER Official Standard Terms frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ]
-  },
-  {
     "slug": "gabiona-eu-10-term",
     "name": "Gabiona EU 10% Term",
     "category": "E-Commerce & Wholesale",
@@ -64586,33 +62338,6 @@ export const STORES_DATA: Store[] = [
       {
         "question": "Can I get free shipping with a Gabiona EU 10% Term promo code?",
         "answer": "Gabiona EU 10% Term frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
-      }
-    ]
-  },
-  {
-    "slug": "yose-power-default-commission-5",
-    "name": "Yose Power default commission 5%",
-    "category": "Electronics & Gadgets",
-    "logoText": "YOSEPOWERDEF",
-    "shortDesc": "Verified coupons, seasonal vouchers, and exclusive promotional markdowns for Yose Power default commission 5%.",
-    "fullDesc": "Yose Power default commission 5% is a premier online merchant in the Electronics & Gadgets sector, offering quality products with direct manufacturer warranties. PromoRadar continuously validates and publishes active discount codes and promotional vouchers for Yose Power default commission 5% online shoppers.",
-    "websiteUrl": "https://yose-power-default-commission-5.com",
-    "cleanDomain": "yose-power-default-commission-5.com",
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-17281088-1779310308000",
-    "howToApply": [
-      "Select your desired items on Yose Power default commission 5% and proceed to checkout.",
-      "Locate the promotional voucher or coupon code field on the payment screen.",
-      "Enter the verified promo code from PromoRadar or click through for automatic discount activation.",
-      "Confirm the price reduction and complete your secure order."
-    ],
-    "faqs": [
-      {
-        "question": "Are Yose Power default commission 5% coupons verified on PromoRadar?",
-        "answer": "Yes, all coupon codes and promotional links for Yose Power default commission 5% are verified directly against partner networks and updated automatically."
-      },
-      {
-        "question": "Can I get free shipping with a Yose Power default commission 5% promo code?",
-        "answer": "Yose Power default commission 5% frequently offers free shipping thresholds or promotional codes that waive standard delivery charges at checkout."
       }
     ]
   },
@@ -67892,31 +65617,6 @@ export const STORES_DATA: Store[] = [
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=55251&id=3148787"
   },
   {
-    "slug": "33-nutrition",
-    "name": "33 Nutrition",
-    "category": "Beauty & Fragrances",
-    "logoText": "33 NUTRITION",
-    "shortDesc": "Official 33 Nutrition verified promotions, seasonal markdowns, and instant discount vouchers across Health & Beauty.",
-    "fullDesc": "33 Nutrition is a recognized leader in Health & Beauty, delivering dependable quality, responsive customer service, and verified online value for customers in United States of America. PromoRadar tracks and validates daily promotional offers for 33 Nutrition.",
-    "websiteUrl": "https://33nutrition.com",
-    "howToApply": [
-      "Select an active 33 Nutrition deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on 33 Nutrition with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at 33 Nutrition?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are 33 Nutrition discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=55291&id=3148787"
-  },
-  {
     "slug": "reliefband",
     "name": "Reliefband",
     "category": "Beauty & Fragrances",
@@ -69440,31 +67140,6 @@ export const STORES_DATA: Store[] = [
       }
     ],
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=57729&id=3148787"
-  },
-  {
-    "slug": "760-skin",
-    "name": "760 Skin",
-    "category": "Beauty & Fragrances",
-    "logoText": "760 SKIN",
-    "shortDesc": "Official 760 Skin verified promotions, seasonal markdowns, and instant discount vouchers across Health & Beauty.",
-    "fullDesc": "760 Skin is a recognized leader in Health & Beauty, delivering dependable quality, responsive customer service, and verified online value for customers in United States of America. PromoRadar tracks and validates daily promotional offers for 760 Skin.",
-    "websiteUrl": "https://www.760skin.com",
-    "howToApply": [
-      "Select an active 760 Skin deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on 760 Skin with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at 760 Skin?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are 760 Skin discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=57735&id=3148787"
   },
   {
     "slug": "microbiome-plus",
@@ -71642,31 +69317,6 @@ export const STORES_DATA: Store[] = [
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=59993&id=3148787"
   },
   {
-    "slug": "vivo-life-uk-60035",
-    "name": "Vivo Life (UK) (60035)",
-    "category": "Beauty & Fragrances",
-    "logoText": "VIVO LIFE (UK)",
-    "shortDesc": "Official Vivo Life (UK) (60035) verified promotions, seasonal markdowns, and instant discount vouchers across Health & Beauty.",
-    "fullDesc": "Vivo Life (UK) (60035) is a recognized leader in Health & Beauty, delivering dependable quality, responsive customer service, and verified online value for customers in United Kingdom. PromoRadar tracks and validates daily promotional offers for Vivo Life (UK) (60035).",
-    "websiteUrl": "https://www.vivolife.co.uk/",
-    "howToApply": [
-      "Select an active Vivo Life (UK) (60035) deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on Vivo Life (UK) (60035) with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at Vivo Life (UK) (60035)?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are Vivo Life (UK) (60035) discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=60035&id=3148787"
-  },
-  {
     "slug": "tracie-martyn-international",
     "name": "Tracie Martyn International,",
     "category": "Beauty & Fragrances",
@@ -73515,31 +71165,6 @@ export const STORES_DATA: Store[] = [
       }
     ],
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=62695&id=3148787"
-  },
-  {
-    "slug": "50-ml",
-    "name": "50 ml",
-    "category": "Beauty & Fragrances",
-    "logoText": "50 ML",
-    "shortDesc": "Official 50 ml verified promotions, seasonal markdowns, and instant discount vouchers across Health & Beauty.",
-    "fullDesc": "50 ml is a recognized leader in Health & Beauty, delivering dependable quality, responsive customer service, and verified online value for customers in Italy. PromoRadar tracks and validates daily promotional offers for 50 ml.",
-    "websiteUrl": "https://50-ml.it/",
-    "howToApply": [
-      "Select an active 50 ml deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on 50 ml with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at 50 ml?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are 50 ml discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=62723&id=3148787"
   },
   {
     "slug": "horde-studio",
@@ -78767,31 +76392,6 @@ export const STORES_DATA: Store[] = [
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=70302&id=3148787"
   },
   {
-    "slug": "medix-5-5",
-    "name": "Medix 5.5",
-    "category": "Beauty & Fragrances",
-    "logoText": "MEDIX 5.5",
-    "shortDesc": "Official Medix 5.5 verified promotions, seasonal markdowns, and instant discount vouchers across Health & Beauty.",
-    "fullDesc": "Medix 5.5 is a recognized leader in Health & Beauty, delivering dependable quality, responsive customer service, and verified online value for customers in United States of America. PromoRadar tracks and validates daily promotional offers for Medix 5.5.",
-    "websiteUrl": "https://www.medix55.com",
-    "howToApply": [
-      "Select an active Medix 5.5 deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on Medix 5.5 with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at Medix 5.5?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are Medix 5.5 discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=70310&id=3148787"
-  },
-  {
     "slug": "loake-shoemakers",
     "name": "Loake Shoemakers",
     "category": "Fashion & Apparel",
@@ -79517,31 +77117,6 @@ export const STORES_DATA: Store[] = [
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=71579&id=3148787"
   },
   {
-    "slug": "buy-cbd-hub-delta-8-delta-10",
-    "name": "Buy CBD Hub | Delta 8 | Delta 10",
-    "category": "Beauty & Fragrances",
-    "logoText": "BUY CBD HUB | ",
-    "shortDesc": "Official Buy CBD Hub | Delta 8 | Delta 10 verified promotions, seasonal markdowns, and instant discount vouchers across Health & Beauty.",
-    "fullDesc": "Buy CBD Hub | Delta 8 | Delta 10 is a recognized leader in Health & Beauty, delivering dependable quality, responsive customer service, and verified online value for customers in United States of America. PromoRadar tracks and validates daily promotional offers for Buy CBD Hub | Delta 8 | Delta 10.",
-    "websiteUrl": "https://buycbdhub.com",
-    "howToApply": [
-      "Select an active Buy CBD Hub | Delta 8 | Delta 10 deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on Buy CBD Hub | Delta 8 | Delta 10 with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at Buy CBD Hub | Delta 8 | Delta 10?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are Buy CBD Hub | Delta 8 | Delta 10 discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=71587&id=3148787"
-  },
-  {
     "slug": "natracure",
     "name": "NatraCure",
     "category": "Beauty & Fragrances",
@@ -79690,31 +77265,6 @@ export const STORES_DATA: Store[] = [
       }
     ],
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=71931&id=3148787"
-  },
-  {
-    "slug": "natural-living-affiliate-programme",
-    "name": "Natural Living Affiliate Programme",
-    "category": "Beauty & Fragrances",
-    "logoText": "NATURAL LIVING",
-    "shortDesc": "Official Natural Living Affiliate Programme verified promotions, seasonal markdowns, and instant discount vouchers across Health & Beauty.",
-    "fullDesc": "Natural Living Affiliate Programme is a recognized leader in Health & Beauty, delivering dependable quality, responsive customer service, and verified online value for customers in United Kingdom. PromoRadar tracks and validates daily promotional offers for Natural Living Affiliate Programme.",
-    "websiteUrl": "https://naturalliving.co.uk/",
-    "howToApply": [
-      "Select an active Natural Living Affiliate Programme deal or promotional voucher on PromoRadar.",
-      "Click \"Claim Deal\" or \"Use Coupon\" to activate verified partner discounts.",
-      "Complete your purchase on Natural Living Affiliate Programme with instant savings applied automatically."
-    ],
-    "faqs": [
-      {
-        "question": "How do I redeem verified discounts at Natural Living Affiliate Programme?",
-        "answer": "Click through our verified partner link to activate seasonal promotions, or copy the voucher code into the checkout promotion box."
-      },
-      {
-        "question": "Are Natural Living Affiliate Programme discount offers verified?",
-        "answer": "Yes, all deals and promotional campaigns are verified daily through official affiliate network integrations."
-      }
-    ],
-    "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=72061&id=3148787"
   },
   {
     "slug": "masami",
@@ -81390,266 +78940,6 @@ export const STORES_DATA: Store[] = [
       }
     ],
     "primaryAffiliateUrl": "https://www.awin1.com/awclick.php?mid=74386&id=3148787"
-  },
-  {
-    "id": "cj_565703",
-    "name": "Pinemeadow Golf & Play PGX",
-    "slug": "pinemeadow-golf-play-pgx",
-    "category": "Shopping & Deals",
-    "logoText": "PI",
-    "websiteUrl": "https://www.jdoqocy.com/click-101907236-1142580-1730335978000",
-    "primaryAffiliateUrl": "https://www.jdoqocy.com/click-101907236-1142580-1730335978000",
-    "shortDesc": "Verified Pinemeadow Golf & Play PGX promo codes, partner deals, and direct savings.",
-    "fullDesc": "Pinemeadow Golf & Play PGX offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_4686326",
-    "name": "ParagonSoftwareGroup_2024",
-    "slug": "paragonsoftwaregroup-2024",
-    "category": "Shopping & Deals",
-    "logoText": "PA",
-    "websiteUrl": "https://www.kqzyfj.com/click-101907236-12644853-1665539154000",
-    "primaryAffiliateUrl": "https://www.kqzyfj.com/click-101907236-12644853-1665539154000",
-    "shortDesc": "Verified ParagonSoftwareGroup_2024 promo codes, partner deals, and direct savings.",
-    "fullDesc": "ParagonSoftwareGroup_2024 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_5305397",
-    "name": "Magzter Affiliate Network",
-    "slug": "magzter-affiliate-network",
-    "category": "Shopping & Deals",
-    "logoText": "MA",
-    "websiteUrl": "https://www.tkqlhce.com/click-101907236-13992576-1586466993000",
-    "primaryAffiliateUrl": "https://www.tkqlhce.com/click-101907236-13992576-1586466993000",
-    "shortDesc": "Verified Magzter Affiliate Network promo codes, partner deals, and direct savings.",
-    "fullDesc": "Magzter Affiliate Network offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_5360120",
-    "name": "US Public Terms",
-    "slug": "us-public-terms",
-    "category": "Shopping & Deals",
-    "logoText": "US",
-    "websiteUrl": "https://www.tkqlhce.com/click-101907236-14004288-1732669857000",
-    "primaryAffiliateUrl": "https://www.tkqlhce.com/click-101907236-14004288-1732669857000",
-    "shortDesc": "Verified US Public Terms promo codes, partner deals, and direct savings.",
-    "fullDesc": "US Public Terms offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_5683766",
-    "name": "Free Country 10%",
-    "slug": "free-country-10",
-    "category": "Shopping & Deals",
-    "logoText": "FR",
-    "websiteUrl": "https://www.dpbolvw.net/click-101907236-14453469-1709761386000",
-    "primaryAffiliateUrl": "https://www.dpbolvw.net/click-101907236-14453469-1709761386000",
-    "shortDesc": "Verified Free Country 10% promo codes, partner deals, and direct savings.",
-    "fullDesc": "Free Country 10% offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_6181451",
-    "name": "Dormity Standard 6%*",
-    "slug": "dormity-standard-6",
-    "category": "Shopping & Deals",
-    "logoText": "DO",
-    "websiteUrl": "https://www.kqzyfj.com/click-101907236-15427393-1733869399000",
-    "primaryAffiliateUrl": "https://www.kqzyfj.com/click-101907236-15427393-1733869399000",
-    "shortDesc": "Verified Dormity Standard 6%* promo codes, partner deals, and direct savings.",
-    "fullDesc": "Dormity Standard 6%* offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_7016567",
-    "name": "5% + PFAS 8% | 14 Day Attribution | Kings Camo Affiliate Program",
-    "slug": "5-pfas-8-14-day-attribution-kings-camo-affiliate-program",
-    "category": "Shopping & Deals",
-    "logoText": "5%",
-    "websiteUrl": "https://www.jdoqocy.com/click-101907236-17075849-1768626000000",
-    "primaryAffiliateUrl": "https://www.jdoqocy.com/click-101907236-17075849-1768626000000",
-    "shortDesc": "Verified 5% + PFAS 8% | 14 Day Attribution | Kings Camo Affiliate Program promo codes, partner deals, and direct savings.",
-    "fullDesc": "5% + PFAS 8% | 14 Day Attribution | Kings Camo Affiliate Program offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_7022813",
-    "name": "Urbanstar_4%",
-    "slug": "urbanstar-4",
-    "category": "Shopping & Deals",
-    "logoText": "UR",
-    "websiteUrl": "https://www.kqzyfj.com/click-101907236-15778664-1713209839000",
-    "primaryAffiliateUrl": "https://www.kqzyfj.com/click-101907236-15778664-1713209839000",
-    "shortDesc": "Verified Urbanstar_4% promo codes, partner deals, and direct savings.",
-    "fullDesc": "Urbanstar_4% offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_7221506",
-    "name": "StyleKorean - Terms Of Use_202509_Update",
-    "slug": "stylekorean-terms-of-use-202509-update",
-    "category": "Shopping & Deals",
-    "logoText": "ST",
-    "websiteUrl": "https://www.kqzyfj.com/click-101907236-17097064-1753233385000",
-    "primaryAffiliateUrl": "https://www.kqzyfj.com/click-101907236-17097064-1753233385000",
-    "shortDesc": "Verified StyleKorean - Terms Of Use_202509_Update promo codes, partner deals, and direct savings.",
-    "fullDesc": "StyleKorean - Terms Of Use_202509_Update offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_7455697",
-    "name": "VY Jewelry 8% | $1000 = 10% | $3000 = 13%",
-    "slug": "vy-jewelry-8-1000-10-3000-13",
-    "category": "Shopping & Deals",
-    "logoText": "VY",
-    "websiteUrl": "https://www.dpbolvw.net/click-101907236-17056490-1747802991000",
-    "primaryAffiliateUrl": "https://www.dpbolvw.net/click-101907236-17056490-1747802991000",
-    "shortDesc": "Verified VY Jewelry 8% | $1000 = 10% | $3000 = 13% promo codes, partner deals, and direct savings.",
-    "fullDesc": "VY Jewelry 8% | $1000 = 10% | $3000 = 13% offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_8023201",
-    "name": "Creality-5%-10%",
-    "slug": "creality-5-10",
-    "category": "Shopping & Deals",
-    "logoText": "CR",
-    "websiteUrl": "https://www.jdoqocy.com/click-101907236-17337054-1789564863000",
-    "primaryAffiliateUrl": "https://www.jdoqocy.com/click-101907236-17337054-1789564863000",
-    "shortDesc": "Verified Creality-5%-10% promo codes, partner deals, and direct savings.",
-    "fullDesc": "Creality-5%-10% offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_8031096",
-    "name": "easyShop Fixed Terms (F1)",
-    "slug": "easyshop-fixed-terms-f1",
-    "category": "Shopping & Deals",
-    "logoText": "EA",
-    "websiteUrl": "https://www.dpbolvw.net/click-101907236-17367099-1795222202000",
-    "primaryAffiliateUrl": "https://www.dpbolvw.net/click-101907236-17367099-1795222202000",
-    "shortDesc": "Verified easyShop Fixed Terms (F1) promo codes, partner deals, and direct savings.",
-    "fullDesc": "easyShop Fixed Terms (F1) offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_8042071",
-    "name": "CJ Partner 8042071",
-    "slug": "cj-partner-8042071",
-    "category": "Shopping & Deals",
-    "logoText": "CJ",
-    "websiteUrl": "https://www.tkqlhce.com/click-101907236-17366591-1792034948000",
-    "primaryAffiliateUrl": "https://www.tkqlhce.com/click-101907236-17366591-1792034948000",
-    "shortDesc": "Verified CJ Partner 8042071 promo codes, partner deals, and direct savings.",
-    "fullDesc": "CJ Partner 8042071 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_7624978",
-    "name": "OYO Vacation Homes EU Default",
-    "slug": "oyo-vacation-homes-eu-default",
-    "category": "Shopping & Deals",
-    "logoText": "OY",
-    "websiteUrl": "https://www.anrdoezrs.net/click-101907236-17232840-1771289177000",
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-17232840-1771289177000",
-    "shortDesc": "Verified OYO Vacation Homes EU Default promo codes, partner deals, and direct savings.",
-    "fullDesc": "OYO Vacation Homes EU Default offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_8060577",
-    "name": "DUOTTS | Default CPS Commission | 6%",
-    "slug": "duotts-default-cps-commission-6",
-    "category": "Shopping & Deals",
-    "logoText": "DU",
-    "websiteUrl": "https://www.anrdoezrs.net/click-101907236-17374393-1794574013000",
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-17374393-1794574013000",
-    "shortDesc": "Verified DUOTTS | Default CPS Commission | 6% promo codes, partner deals, and direct savings.",
-    "fullDesc": "DUOTTS | Default CPS Commission | 6% offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_5233286",
-    "name": "Padel Nuestro - 6% / When Coupon is used 3% - New",
-    "slug": "padel-nuestro-6-when-coupon-is-used-3-new",
-    "category": "Shopping & Deals",
-    "logoText": "PA",
-    "websiteUrl": "https://www.anrdoezrs.net/click-101907236-13712692-1709170047000",
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-13712692-1709170047000",
-    "shortDesc": "Verified Padel Nuestro - 6% / When Coupon is used 3% - New promo codes, partner deals, and direct savings.",
-    "fullDesc": "Padel Nuestro - 6% / When Coupon is used 3% - New offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_6284907",
-    "name": "Georgia Boot 8 2025",
-    "slug": "georgia-boot-8-2025",
-    "category": "Shopping & Deals",
-    "logoText": "GE",
-    "websiteUrl": "https://www.anrdoezrs.net/click-101907236-15736465",
-    "primaryAffiliateUrl": "https://www.anrdoezrs.net/click-101907236-15736465",
-    "shortDesc": "Verified Georgia Boot 8 2025 promo codes, partner deals, and direct savings.",
-    "fullDesc": "Georgia Boot 8 2025 offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_7624978",
-    "name": "OYO Vacation Homes EU Default (New)",
-    "slug": "oyo-vacation-homes-eu-default-new",
-    "category": "Shopping & Deals",
-    "logoText": "OY",
-    "websiteUrl": "https://www.tkqlhce.com/click-101907236-17232840-1771289177000",
-    "primaryAffiliateUrl": "https://www.tkqlhce.com/click-101907236-17232840-1771289177000",
-    "shortDesc": "Verified OYO Vacation Homes EU Default (New) promo codes, partner deals, and direct savings.",
-    "fullDesc": "OYO Vacation Homes EU Default (New) offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_4544498",
-    "name": "LawDepot 30% | $35 Inc | $6.50 Trial | $5 Notary | 120 Days | No Extensions | One Trial/Customer",
-    "slug": "lawdepot-30-35-inc-6-50-trial-5-notary-120-days-no-extensions-one-trial-customer",
-    "category": "Shopping & Deals",
-    "logoText": "LA",
-    "websiteUrl": "https://www.jdoqocy.com/click-101907236-16995963-1740709865000",
-    "primaryAffiliateUrl": "https://www.jdoqocy.com/click-101907236-16995963-1740709865000",
-    "shortDesc": "Verified LawDepot 30% | $35 Inc | $6.50 Trial | $5 Notary | 120 Days | No Extensions | One Trial/Customer promo codes, partner deals, and direct savings.",
-    "fullDesc": "LawDepot 30% | $35 Inc | $6.50 Trial | $5 Notary | 120 Days | No Extensions | One Trial/Customer offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
-  },
-  {
-    "id": "cj_7437843",
-    "name": "KXKSHOP + JacketCustom",
-    "slug": "kxkshop-jacketcustom",
-    "category": "Shopping & Deals",
-    "logoText": "KX",
-    "websiteUrl": "https://www.kqzyfj.com/click-101907236-17065599-1773267924000",
-    "primaryAffiliateUrl": "https://www.kqzyfj.com/click-101907236-17065599-1773267924000",
-    "shortDesc": "Verified KXKSHOP + JacketCustom promo codes, partner deals, and direct savings.",
-    "fullDesc": "KXKSHOP + JacketCustom offers verified partner discounts and promotional campaigns through CJ Affiliate.",
-    "status": "active",
-    "sourceNetwork": "cj"
   }
 ];
 
@@ -83989,23 +81279,6 @@ export const COUPONS_DATA: Coupon[] = [
     "type": "deal"
   },
   {
-    "id": "deal-nutricost-affiliate-program-us-promo",
-    "storeSlug": "nutricost-affiliate-program-us",
-    "storeName": "Nutricost Affiliate Program (US)",
-    "storeCategory": "Beauty & Fragrances",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Nutricost Affiliate Program (US) Luxury Fragrances & Salon-Grade Care",
-    "description": "Discover 100% authentic designer scents, skincare, and beauty products. Verified promotion valid on official catalog inventory.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=16896&id=3148787",
-    "storeLogoText": "NUTRICOST AFFI",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
     "id": "deal-alibaba-us-promo",
     "storeSlug": "alibaba-us",
     "storeName": "Alibaba",
@@ -85519,23 +82792,6 @@ export const COUPONS_DATA: Coupon[] = [
     "type": "deal"
   },
   {
-    "id": "deal-ourbus-us-55393-promo",
-    "storeSlug": "ourbus-us-55393",
-    "storeName": "Ourbus (US) (55393)",
-    "storeCategory": "Travel & Tours",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Ourbus (US) (55393) Global Bookings & Travel Experiences",
-    "description": "Save on verified bookings, mobile eSIM data, and tour packages worldwide. Instant digital delivery straight to your email or smartphone.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=55393&id=3148787",
-    "storeLogoText": "OURBUS (US) (5",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
     "id": "deal-hamilton-park-electronics-promo",
     "storeSlug": "hamilton-park-electronics",
     "storeName": "Hamilton Park Electronics",
@@ -86556,23 +83812,6 @@ export const COUPONS_DATA: Coupon[] = [
     "type": "deal"
   },
   {
-    "id": "deal-let-s-swim-affiliate-programme-promo",
-    "storeSlug": "let-s-swim-affiliate-programme",
-    "storeName": "Let's Swim Affiliate Programme",
-    "storeCategory": "Fashion & Apparel",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Let's Swim Affiliate Programme Seasonal Apparel & Trending Collections",
-    "description": "Refresh your wardrobe with authentic Let's Swim Affiliate Programme clothing and accessories. Enjoy verified savings with easy worldwide delivery and hassle-free returns.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=86553&id=3148787",
-    "storeLogoText": "LET'S SWIM AFF",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
     "id": "deal-lola-rose-promo",
     "storeSlug": "lola-rose",
     "storeName": "Lola Rose",
@@ -86892,23 +84131,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.awin1.com/awclick.php?mid=92547&id=3148787",
     "storeLogoText": "ORADINA",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
-    "id": "deal-perimeter-81-promo",
-    "storeSlug": "perimeter-81",
-    "storeName": "Perimeter 81",
-    "storeCategory": "Electronics & Gadgets",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Perimeter 81 Certified Tech & Power Systems",
-    "description": "Get guaranteed manufacturer-backed hardware and smart accessories with direct warranty support. Apply this verified offer before checkout to save.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=92567&id=3148787",
-    "storeLogoText": "PERIMETER 81",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
   },
@@ -88082,23 +85304,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.awin1.com/awclick.php?mid=115136&id=3148787",
     "storeLogoText": "MAFALDA",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
-    "id": "deal-strong-esim-affiliate-program-promo",
-    "storeSlug": "strong-esim-affiliate-program",
-    "storeName": "Strong eSIM Affiliate Program",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Strong eSIM Affiliate Program Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=115198&id=3148787",
-    "storeLogoText": "STRONG ESIM AF",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
   },
@@ -89561,23 +86766,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.ecosmetics.com/?utm_source=promoradar&utm_medium=affiliate",
     "storeLogoText": "ECOSMETICS.COM",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
-    "id": "deal-cj-stylevana-affiliate-program-verified",
-    "storeSlug": "stylevana-affiliate-program",
-    "storeName": "Stylevana Affiliate Program",
-    "storeCategory": "Beauty & Fragrances",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Stylevana Affiliate Program Luxury Fragrances & Salon-Grade Care",
-    "description": "Discover 100% authentic designer scents, skincare, and beauty products. Verified promotion valid on official catalog inventory.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.stylevana.com/?utm_source=promoradar&utm_medium=affiliate",
-    "storeLogoText": "STYLEVANA AFFI",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
   },
@@ -93746,23 +90934,6 @@ export const COUPONS_DATA: Coupon[] = [
     "type": "deal"
   },
   {
-    "id": "deal-simmy-esim-affiliate-program-verified",
-    "storeSlug": "simmy-esim-affiliate-program",
-    "storeName": "Simmy eSIM Affiliate Program",
-    "storeCategory": "Electronics & Gadgets",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Simmy eSIM Affiliate Program Certified Tech & Power Systems",
-    "description": "Get guaranteed manufacturer-backed hardware and smart accessories with direct warranty support. Apply this verified offer before checkout to save.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=129431&id=3148787",
-    "storeLogoText": "SIMMY ESIM AFF",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
     "id": "deal-vacanza-verified",
     "storeSlug": "vacanza",
     "storeName": "Vacanza",
@@ -93899,23 +91070,6 @@ export const COUPONS_DATA: Coupon[] = [
     "type": "deal"
   },
   {
-    "id": "deal-wild-wipe-affiliate-programme-uk-verified",
-    "storeSlug": "wild-wipe-affiliate-programme-uk",
-    "storeName": "Wild Wipe Affiliate Programme (UK)",
-    "storeCategory": "Beauty & Fragrances",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Wild Wipe Affiliate Programme (UK) Luxury Fragrances & Salon-Grade Care",
-    "description": "Discover 100% authentic designer scents, skincare, and beauty products. Verified promotion valid on official catalog inventory.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=130249&id=3148787",
-    "storeLogoText": "WILD WIPE AFFI",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
     "id": "deal-couplesbrain-com-verified",
     "storeSlug": "couplesbrain-com",
     "storeName": "CouplesBrain.com",
@@ -93980,23 +91134,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.awin1.com/awclick.php?mid=130531&id=3148787",
     "storeLogoText": "GET JAPAN ESIM",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
-    "id": "deal-evasim-affiliate-program-verified",
-    "storeSlug": "evasim-affiliate-program",
-    "storeName": "EVASIM Affiliate Program",
-    "storeCategory": "Electronics & Gadgets",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On EVASIM Affiliate Program Certified Tech & Power Systems",
-    "description": "Get guaranteed manufacturer-backed hardware and smart accessories with direct warranty support. Apply this verified offer before checkout to save.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=130691&id=3148787",
-    "storeLogoText": "EVASIM AFFILIA",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
   },
@@ -97996,23 +95133,6 @@ export const COUPONS_DATA: Coupon[] = [
     "type": "deal"
   },
   {
-    "id": "deal-12-travel-verified",
-    "storeSlug": "12-travel",
-    "storeName": "12-Travel",
-    "storeCategory": "Travel & Tours",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On 12-Travel Global Bookings & Travel Experiences",
-    "description": "Save on verified bookings, mobile eSIM data, and tour packages worldwide. Instant digital delivery straight to your email or smartphone.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=9146&id=3148787",
-    "storeLogoText": "12-TRAVEL",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
     "id": "deal-travel-overland-verified",
     "storeSlug": "travel-overland",
     "storeName": "Travel-Overland",
@@ -99318,23 +96438,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.awin1.com/awclick.php?mid=12224&id=3148787",
     "storeLogoText": "WEG.DE",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
-    "id": "deal-bottega-verde-2018-verified",
-    "storeSlug": "bottega-verde-2018",
-    "storeName": "Bottega Verde 2018",
-    "storeCategory": "Beauty & Fragrances",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Bottega Verde 2018 Luxury Fragrances & Salon-Grade Care",
-    "description": "Discover 100% authentic designer scents, skincare, and beauty products. Verified promotion valid on official catalog inventory.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=12250&id=3148787",
-    "storeLogoText": "BOTTEGA VERDE ",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
   },
@@ -102569,23 +99672,6 @@ export const COUPONS_DATA: Coupon[] = [
     "type": "deal"
   },
   {
-    "id": "deal-e3-foods-affiliate-program-us-verified",
-    "storeSlug": "e3-foods-affiliate-program-us",
-    "storeName": "E3 Foods Affiliate Program (US)",
-    "storeCategory": "Beauty & Fragrances",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On E3 Foods Affiliate Program (US) Luxury Fragrances & Salon-Grade Care",
-    "description": "Discover 100% authentic designer scents, skincare, and beauty products. Verified promotion valid on official catalog inventory.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=16899&id=3148787",
-    "storeLogoText": "E3 FOODS AFFIL",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
     "id": "deal-smartments-verified",
     "storeSlug": "smartments",
     "storeName": "smartments",
@@ -104044,23 +101130,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.awin1.com/awclick.php?mid=19369&id=3148787",
     "storeLogoText": "BEVERLY HILLS ",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
-    "id": "deal-nn-hotels-affiliate-program-us-verified",
-    "storeSlug": "nn-hotels-affiliate-program-us",
-    "storeName": "NN Hotels Affiliate Program (US)",
-    "storeCategory": "Travel & Tours",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On NN Hotels Affiliate Program (US) Global Bookings & Travel Experiences",
-    "description": "Save on verified bookings, mobile eSIM data, and tour packages worldwide. Instant digital delivery straight to your email or smartphone.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=19428&id=3148787",
-    "storeLogoText": "NN HOTELS AFFI",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
   },
@@ -106543,23 +103612,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.awin1.com/awclick.php?mid=22465&id=3148787",
     "storeLogoText": "BUTYJANA",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
-    "id": "deal-wildsmith-skin-affiliate-programme-verified",
-    "storeSlug": "wildsmith-skin-affiliate-programme",
-    "storeName": "Wildsmith Skin Affiliate Programme",
-    "storeCategory": "Beauty & Fragrances",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Wildsmith Skin Affiliate Programme Luxury Fragrances & Salon-Grade Care",
-    "description": "Discover 100% authentic designer scents, skincare, and beauty products. Verified promotion valid on official catalog inventory.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=22485&id=3148787",
-    "storeLogoText": "WILDSMITH SKIN",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
   },
@@ -110151,23 +107203,6 @@ export const COUPONS_DATA: Coupon[] = [
     "type": "deal"
   },
   {
-    "id": "deal-pitod-s-affiliate-program-verified",
-    "storeSlug": "pitod-s-affiliate-program",
-    "storeName": "Pitod's Affiliate Program",
-    "storeCategory": "Fashion & Apparel",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Pitod's Affiliate Program Seasonal Apparel & Trending Collections",
-    "description": "Refresh your wardrobe with authentic Pitod's Affiliate Program clothing and accessories. Enjoy verified savings with easy worldwide delivery and hassle-free returns.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=29337&id=3148787",
-    "storeLogoText": "PITOD'S AFFILI",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
     "id": "deal-temppro-us-verified",
     "storeSlug": "temppro-us",
     "storeName": "TempPro (US)",
@@ -111388,23 +108423,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.awin1.com/awclick.php?mid=31639&id=3148787",
     "storeLogoText": "WORTH A MILLIO",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
-    "id": "deal-mission-c-affiliate-programs-verified",
-    "storeSlug": "mission-c-affiliate-programs",
-    "storeName": "Mission C - Affiliate Programs",
-    "storeCategory": "Beauty & Fragrances",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Mission C - Affiliate Programs Luxury Fragrances & Salon-Grade Care",
-    "description": "Discover 100% authentic designer scents, skincare, and beauty products. Verified promotion valid on official catalog inventory.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=31738&id=3148787",
-    "storeLogoText": "MISSION C - AF",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
   },
@@ -114112,23 +111130,6 @@ export const COUPONS_DATA: Coupon[] = [
     "type": "deal"
   },
   {
-    "id": "deal-organic-series-affiliate-program-verified",
-    "storeSlug": "organic-series-affiliate-program",
-    "storeName": "Organic Series Affiliate Program",
-    "storeCategory": "Beauty & Fragrances",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Organic Series Affiliate Program Luxury Fragrances & Salon-Grade Care",
-    "description": "Discover 100% authentic designer scents, skincare, and beauty products. Verified promotion valid on official catalog inventory.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=39294&id=3148787",
-    "storeLogoText": "ORGANIC SERIES",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
     "id": "deal-asan-verified",
     "storeSlug": "asan",
     "storeName": "Asan",
@@ -115319,23 +112320,6 @@ export const COUPONS_DATA: Coupon[] = [
     "type": "deal"
   },
   {
-    "id": "deal-5-sens-verified",
-    "storeSlug": "5-sens",
-    "storeName": "5 SENS",
-    "storeCategory": "Beauty & Fragrances",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On 5 SENS Luxury Fragrances & Salon-Grade Care",
-    "description": "Discover 100% authentic designer scents, skincare, and beauty products. Verified promotion valid on official catalog inventory.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=42236&id=3148787",
-    "storeLogoText": "5 SENS",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
     "id": "deal-detector-warehouse-verified",
     "storeSlug": "detector-warehouse",
     "storeName": "Detector Warehouse",
@@ -116352,23 +113336,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.awin1.com/awclick.php?mid=44901&id=3148787",
     "storeLogoText": "IRONVEST (US)",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
-    "id": "deal-skin-design-london-affiliate-programme-verified",
-    "storeSlug": "skin-design-london-affiliate-programme",
-    "storeName": "Skin Design London Affiliate Programme",
-    "storeCategory": "Beauty & Fragrances",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Skin Design London Affiliate Programme Luxury Fragrances & Salon-Grade Care",
-    "description": "Discover 100% authentic designer scents, skincare, and beauty products. Verified promotion valid on official catalog inventory.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=44989&id=3148787",
-    "storeLogoText": "SKIN DESIGN LO",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
   },
@@ -117559,23 +114526,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.awin1.com/awclick.php?mid=47781&id=3148787",
     "storeLogoText": "MII COSMETICS",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
-    "id": "deal-bond-no-9-verified",
-    "storeSlug": "bond-no-9",
-    "storeName": "Bond No. 9",
-    "storeCategory": "Beauty & Fragrances",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Bond No. 9 Luxury Fragrances & Salon-Grade Care",
-    "description": "Discover 100% authentic designer scents, skincare, and beauty products. Verified promotion valid on official catalog inventory.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=47803&id=3148787",
-    "storeLogoText": "BOND NO. 9",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
   },
@@ -120810,23 +117760,6 @@ export const COUPONS_DATA: Coupon[] = [
     "type": "deal"
   },
   {
-    "id": "deal-33-nutrition-verified",
-    "storeSlug": "33-nutrition",
-    "storeName": "33 Nutrition",
-    "storeCategory": "Beauty & Fragrances",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On 33 Nutrition Luxury Fragrances & Salon-Grade Care",
-    "description": "Discover 100% authentic designer scents, skincare, and beauty products. Verified promotion valid on official catalog inventory.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=55291&id=3148787",
-    "storeLogoText": "33 NUTRITION",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
     "id": "deal-reliefband-verified",
     "storeSlug": "reliefband",
     "storeName": "Reliefband",
@@ -121860,23 +118793,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.awin1.com/awclick.php?mid=57729&id=3148787",
     "storeLogoText": "DNA VIBE,",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
-    "id": "deal-760-skin-verified",
-    "storeSlug": "760-skin",
-    "storeName": "760 Skin",
-    "storeCategory": "Beauty & Fragrances",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On 760 Skin Luxury Fragrances & Salon-Grade Care",
-    "description": "Discover 100% authentic designer scents, skincare, and beauty products. Verified promotion valid on official catalog inventory.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=57735&id=3148787",
-    "storeLogoText": "760 SKIN",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
   },
@@ -123360,23 +120276,6 @@ export const COUPONS_DATA: Coupon[] = [
     "type": "deal"
   },
   {
-    "id": "deal-vivo-life-uk-60035-verified",
-    "storeSlug": "vivo-life-uk-60035",
-    "storeName": "Vivo Life (UK) (60035)",
-    "storeCategory": "Beauty & Fragrances",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Vivo Life (UK) (60035) Luxury Fragrances & Salon-Grade Care",
-    "description": "Discover 100% authentic designer scents, skincare, and beauty products. Verified promotion valid on official catalog inventory.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=60035&id=3148787",
-    "storeLogoText": "VIVO LIFE (UK)",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
     "id": "deal-tracie-martyn-international-verified",
     "storeSlug": "tracie-martyn-international",
     "storeName": "Tracie Martyn International,",
@@ -124631,23 +121530,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.awin1.com/awclick.php?mid=62695&id=3148787",
     "storeLogoText": "SOTHIS PURE",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
-    "id": "deal-50-ml-verified",
-    "storeSlug": "50-ml",
-    "storeName": "50 ml",
-    "storeCategory": "Beauty & Fragrances",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On 50 ml Luxury Fragrances & Salon-Grade Care",
-    "description": "Discover 100% authentic designer scents, skincare, and beauty products. Verified promotion valid on official catalog inventory.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=62723&id=3148787",
-    "storeLogoText": "50 ML",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
   },
@@ -128205,23 +125087,6 @@ export const COUPONS_DATA: Coupon[] = [
     "type": "deal"
   },
   {
-    "id": "deal-medix-5-5-verified",
-    "storeSlug": "medix-5-5",
-    "storeName": "Medix 5.5",
-    "storeCategory": "Beauty & Fragrances",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Medix 5.5 Luxury Fragrances & Salon-Grade Care",
-    "description": "Discover 100% authentic designer scents, skincare, and beauty products. Verified promotion valid on official catalog inventory.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=70310&id=3148787",
-    "storeLogoText": "MEDIX 5.5",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
     "id": "deal-loake-shoemakers-verified",
     "storeSlug": "loake-shoemakers",
     "storeName": "Loake Shoemakers",
@@ -128715,23 +125580,6 @@ export const COUPONS_DATA: Coupon[] = [
     "type": "deal"
   },
   {
-    "id": "deal-buy-cbd-hub-delta-8-delta-10-verified",
-    "storeSlug": "buy-cbd-hub-delta-8-delta-10",
-    "storeName": "Buy CBD Hub | Delta 8 | Delta 10",
-    "storeCategory": "Beauty & Fragrances",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Buy CBD Hub | Delta 8 | Delta 10 Luxury Fragrances & Salon-Grade Care",
-    "description": "Discover 100% authentic designer scents, skincare, and beauty products. Verified promotion valid on official catalog inventory.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=71587&id=3148787",
-    "storeLogoText": "BUY CBD HUB | ",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
     "id": "deal-natracure-verified",
     "storeSlug": "natracure",
     "storeName": "NatraCure",
@@ -128830,23 +125678,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.awin1.com/awclick.php?mid=71931&id=3148787",
     "storeLogoText": "GOOD ORGANICS,",
-    "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
-    "type": "deal"
-  },
-  {
-    "id": "deal-natural-living-affiliate-programme-verified",
-    "storeSlug": "natural-living-affiliate-programme",
-    "storeName": "Natural Living Affiliate Programme",
-    "storeCategory": "Beauty & Fragrances",
-    "discountBadge": "Verified Deal",
-    "title": "Verified Deal On Natural Living Affiliate Programme Luxury Fragrances & Salon-Grade Care",
-    "description": "Discover 100% authentic designer scents, skincare, and beauty products. Verified promotion valid on official catalog inventory.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.awin1.com/awclick.php?mid=72061&id=3148787",
-    "storeLogoText": "NATURAL LIVING",
     "terms": "Apply promo code ACTIVATE DEAL at cart checkout to claim discount.",
     "type": "deal"
   },
@@ -133626,22 +130457,6 @@ export const COUPONS_DATA: Coupon[] = [
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
   {
-    "id": "net_cj_link_10419149",
-    "storeSlug": "roxio-tiers-may-2024",
-    "storeName": "Roxio Tiers May 2024",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "EXCLUSIVE DEAL OFF",
-    "title": "EXCLUSIVE DEAL OFF On Roxio Tiers May 2024 Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-10419149-1745447530000",
-    "storeLogoText": "ROXIOTIERSMA",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
     "id": "net_cj_link_10570212",
     "storeSlug": "winebasket-babybasket-capalbosonline",
     "storeName": "Winebasket/Babybasket/Capalbosonline",
@@ -133674,70 +130489,6 @@ export const COUPONS_DATA: Coupon[] = [
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
   {
-    "id": "net_cj_link_17194466",
-    "storeSlug": "dhgate",
-    "storeName": "DHgate",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "50%off OFF",
-    "title": "50%off OFF On DHgate Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-17194466-1762885994000",
-    "storeLogoText": "DHGATE2",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "net_cj_link_17221219",
-    "storeSlug": "dhgate",
-    "storeName": "DHgate",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "EXCLUSIVE DEAL OFF",
-    "title": "EXCLUSIVE DEAL OFF On DHgate Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-17221219-1766167354000",
-    "storeLogoText": "DHGATE2",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "net_cj_link_17280133",
-    "storeSlug": "dhgate",
-    "storeName": "DHgate",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "70% off OFF",
-    "title": "70% off OFF On DHgate Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-17280133-1776867517000",
-    "storeLogoText": "DHGATE2",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "net_cj_link_11648824",
-    "storeSlug": "40-stdcheck",
-    "storeName": "40% STDcheck",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "EXCLUSIVE DEAL OFF",
-    "title": "EXCLUSIVE DEAL OFF On 40% STDcheck Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-11648824-1784758494000",
-    "storeLogoText": "40STDCHECK",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
     "id": "net_cj_link_12398826",
     "storeSlug": "rainbow-shops",
     "storeName": "Rainbow Shops",
@@ -133767,38 +130518,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.tkqlhce.com/click-101907236-13492960-1787061827000",
     "storeLogoText": "KASPERSKYCEE",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "net_cj_link_14469440",
-    "storeSlug": "novakid-sale-14-07-2025",
-    "storeName": "Novakid_Sale_14.07.2025",
-    "storeCategory": "Kids & Toys",
-    "discountBadge": "EXCLUSIVE DEAL OFF",
-    "title": "EXCLUSIVE DEAL OFF On Novakid_Sale_14.07.2025 Educational Toys & Premium Kids Gear",
-    "description": "Shop tested, child-safe toys and learning essentials with fast doorstep delivery. Verified discount applied upon checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-14469440-1756488772000",
-    "storeLogoText": "NOVAKIDSALE1",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "net_cj_link_14579768",
-    "storeSlug": "partner-commission-w-a-production-20",
-    "storeName": "Partner Commission W. A. Production 20%",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "EXCLUSIVE DEAL OFF",
-    "title": "EXCLUSIVE DEAL OFF On Partner Commission W. A. Production 20% Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-14579768-1634653371000",
-    "storeLogoText": "PARTNERCOMMI",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
   {
@@ -133898,86 +130617,6 @@ export const COUPONS_DATA: Coupon[] = [
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
   {
-    "id": "net_cj_link_15717765",
-    "storeSlug": "wowangel-5-8",
-    "storeName": "Wowangel | 5-8%",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "EXCLUSIVE DEAL OFF",
-    "title": "EXCLUSIVE DEAL OFF On Wowangel | 5-8% Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "ST80",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-15717765-1704795687000",
-    "storeLogoText": "WOWANGEL58",
-    "terms": "Apply promo code ST80 at cart checkout to claim discount."
-  },
-  {
-    "id": "net_cj_link_15717743",
-    "storeSlug": "wowangel-5-8",
-    "storeName": "Wowangel | 5-8%",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "33% OFF",
-    "title": "33% OFF On Wowangel | 5-8% Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "ST80",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-15717743-1704801519000",
-    "storeLogoText": "WOWANGEL58",
-    "terms": "Apply promo code ST80 at cart checkout to claim discount."
-  },
-  {
-    "id": "net_cj_link_15726957",
-    "storeSlug": "wowangel-5-8",
-    "storeName": "Wowangel | 5-8%",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "20% OFF",
-    "title": "20% OFF On Wowangel | 5-8% Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "WG20",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-15726957-1705938608000",
-    "storeLogoText": "WOWANGEL58",
-    "terms": "Apply promo code WG20 at cart checkout to claim discount."
-  },
-  {
-    "id": "net_cj_link_15726955",
-    "storeSlug": "wowangel-5-8",
-    "storeName": "Wowangel | 5-8%",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "20% OFF",
-    "title": "20% OFF On Wowangel | 5-8% Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-15726955-1705938563000",
-    "storeLogoText": "WOWANGEL58",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "net_cj_link_15717946",
-    "storeSlug": "15-updf-ai-pdf-editor",
-    "storeName": "15% - UPDF: AI PDF Editor",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "EXCLUSIVE DEAL OFF",
-    "title": "EXCLUSIVE DEAL OFF On 15% - UPDF: AI PDF Editor Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-15717946-1787015046000",
-    "storeLogoText": "15UPDFAIPDFE",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
     "id": "net_cj_link_17234724",
     "storeSlug": "raw-paws-pet-food",
     "storeName": "Raw Paws Pet Food",
@@ -134007,38 +130646,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.dpbolvw.net/click-101907236-15868347-1755290587000",
     "storeLogoText": "YUPLAY",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "net_cj_link_17052874",
-    "storeSlug": "mure-and-grand-10",
-    "storeName": "Mure and Grand | 10%",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "EXCLUSIVE DEAL OFF",
-    "title": "EXCLUSIVE DEAL OFF On Mure and Grand | 10% Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-17052874-1743485815000",
-    "storeLogoText": "MUREANDGRAND",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "net_cj_link_17144700",
-    "storeSlug": "instant-funding-public-terms",
-    "storeName": "Instant Funding Public Terms",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "EXCLUSIVE DEAL OFF",
-    "title": "EXCLUSIVE DEAL OFF On Instant Funding Public Terms Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-17144700-1783508122000",
-    "storeLogoText": "INSTANTFUNDI",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
   {
@@ -134088,86 +130695,6 @@ export const COUPONS_DATA: Coupon[] = [
     "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-17176218-1761766991000",
     "storeLogoText": "PANDAOFFICEL",
     "terms": "Apply promo code DRMON10OFF at cart checkout to claim discount."
-  },
-  {
-    "id": "net_cj_link_17293802",
-    "storeSlug": "rse-iseehair-5-bgmgirl-6-wigfever-6",
-    "storeName": "RSE （ISEEHAIR 5% | BGMgirl 6% | Wigfever 6%）",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "70% OFF",
-    "title": "70% OFF On RSE （ISEEHAIR 5% | BGMgirl 6% | Wigfever 6%） Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-17293802-1788562586000",
-    "storeLogoText": "RSEISEEHAIR5",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "net_cj_link_17191490",
-    "storeSlug": "rse-iseehair-5-bgmgirl-6-wigfever-6",
-    "storeName": "RSE （ISEEHAIR 5% | BGMgirl 6% | Wigfever 6%）",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "EXCLUSIVE DEAL OFF",
-    "title": "EXCLUSIVE DEAL OFF On RSE （ISEEHAIR 5% | BGMgirl 6% | Wigfever 6%） Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-17191490",
-    "storeLogoText": "RSEISEEHAIR5",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "net_cj_link_17210236",
-    "storeSlug": "rse-iseehair-5-bgmgirl-6-wigfever-6",
-    "storeName": "RSE （ISEEHAIR 5% | BGMgirl 6% | Wigfever 6%）",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "44% OFF",
-    "title": "44% OFF On RSE （ISEEHAIR 5% | BGMgirl 6% | Wigfever 6%） Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-17210236-1794049959000",
-    "storeLogoText": "RSEISEEHAIR5",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "net_cj_link_17183951",
-    "storeSlug": "rse-iseehair-5-bgmgirl-6-wigfever-6",
-    "storeName": "RSE （ISEEHAIR 5% | BGMgirl 6% | Wigfever 6%）",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "50% OFF",
-    "title": "50% OFF On RSE （ISEEHAIR 5% | BGMgirl 6% | Wigfever 6%） Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-17183951-1791448383000",
-    "storeLogoText": "RSEISEEHAIR5",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "net_cj_link_17245076",
-    "storeSlug": "overgear-up-to-35-commission-on-first-purchase",
-    "storeName": "Overgear – up to 35% Commission on First Purchase",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "EXCLUSIVE DEAL OFF",
-    "title": "EXCLUSIVE DEAL OFF On Overgear – up to 35% Commission on First Purchase Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-17245076-1773791613000",
-    "storeLogoText": "OVERGEARUPTO",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
   {
     "id": "net_cj_link_17222100",
@@ -134282,22 +130809,6 @@ export const COUPONS_DATA: Coupon[] = [
     "terms": "Apply promo code AFFBOJ21 at cart checkout to claim discount."
   },
   {
-    "id": "net_cj_link_17270858",
-    "storeSlug": "kaer-official-standard-terms",
-    "storeName": "KAER Official Standard Terms",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "EXCLUSIVE DEAL OFF",
-    "title": "EXCLUSIVE DEAL OFF On KAER Official Standard Terms Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-17270858-1782488053000",
-    "storeLogoText": "KAEROFFICIAL",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
     "id": "net_cj_link_17268887",
     "storeSlug": "gabiona-eu-10-term",
     "storeName": "Gabiona EU 10% Term",
@@ -134360,22 +130871,6 @@ export const COUPONS_DATA: Coupon[] = [
     "affiliateUrl": "https://www.jdoqocy.com/click-101907236-17300051-1780509600000",
     "storeLogoText": "GABIONAEU10T",
     "terms": "Apply promo code GABIONA10 at cart checkout to claim discount."
-  },
-  {
-    "id": "net_cj_link_17281088",
-    "storeSlug": "yose-power-default-commission-5",
-    "storeName": "Yose Power default commission 5%",
-    "storeCategory": "Electronics & Gadgets",
-    "discountBadge": "EXCLUSIVE DEAL OFF",
-    "title": "EXCLUSIVE DEAL OFF On Yose Power default commission 5% Certified Tech & Power Systems",
-    "description": "Get guaranteed manufacturer-backed hardware and smart accessories with direct warranty support. Apply this verified offer before checkout to save.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-17281088-1779310308000",
-    "storeLogoText": "YOSEPOWERDEF",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
   {
     "id": "net_cj_link_17308132",
@@ -134618,278 +131113,6 @@ export const COUPONS_DATA: Coupon[] = [
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
   {
-    "id": "deal_123-reg-10-rs-s2s-12-23_verified_baseline",
-    "storeSlug": "123-reg-10-rs-s2s-12-23",
-    "storeName": "123 Reg",
-    "storeCategory": "Web Hosting & Domains",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL On 123 Reg High-Performance Cloud & WordPress Hosting",
-    "description": "Deploy high-speed websites with free SSL, automated backups, and 99.9% uptime reliability. Verified checkout markdown applies instantly to eligible hosting terms.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-10466342-1777601109000",
-    "storeLogoText": "123REG10RSS2",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_booking-com_verified_baseline",
-    "storeSlug": "booking-com",
-    "storeName": "Booking",
-    "storeCategory": "Travel & Tours",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL On Booking Global Bookings & Travel Experiences",
-    "description": "Save on verified bookings, mobile eSIM data, and tour packages worldwide. Instant digital delivery straight to your email or smartphone.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-17122698-1779906481000",
-    "storeLogoText": "BOOKING",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_accor-plus_verified_baseline",
-    "storeSlug": "accor-plus",
-    "storeName": "Accor Plus",
-    "storeCategory": "Travel & Vacations",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL On Accor Plus Global Bookings & Travel Experiences",
-    "description": "Save on verified bookings, mobile eSIM data, and tour packages worldwide. Instant digital delivery straight to your email or smartphone.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-16987842-1759854109000",
-    "storeLogoText": "ACCORPLUSDEF",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_oyo-rooms_verified_baseline",
-    "storeSlug": "oyo-rooms",
-    "storeName": "OYO",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL On OYO Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-17340558-1787690607000",
-    "storeLogoText": "OYO3TERM",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_sports-events-365_verified_baseline",
-    "storeSlug": "sports-events-365",
-    "storeName": "Sports Events 365",
-    "storeCategory": "Travel & Tours",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL On Sports Events 365 Global Bookings & Travel Experiences",
-    "description": "Save on verified bookings, mobile eSIM data, and tour packages worldwide. Instant digital delivery straight to your email or smartphone.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-17211515-1793048815000",
-    "storeLogoText": "SPORTSEVENTS",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_biba-fashion-10_verified_baseline",
-    "storeSlug": "biba-fashion-10",
-    "storeName": "BIBA Fashion",
-    "storeCategory": "Fashion & Apparel",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL On BIBA Fashion Seasonal Apparel & Trending Collections",
-    "description": "Refresh your wardrobe with authentic BIBA Fashion clothing and accessories. Enjoy verified savings with easy worldwide delivery and hassle-free returns.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-17243221-1788891721000",
-    "storeLogoText": "BIBAFASHION1",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_kijou-steam-box_verified_baseline",
-    "storeSlug": "kijou-steam-box",
-    "storeName": "Kijou STEAM Box",
-    "storeCategory": "Food, Beverage & Nutrition",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL: Verified Kijou STEAM Box Online Savings",
-    "description": "Claim verified exclusive deal on your next Kijou STEAM Box order. Redeem guaranteed savings on eligible plans and products with instant checkout confirmation.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-17299413-1784913080000",
-    "storeLogoText": "KIJOUSTEAMBO",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_cheapvuelos_verified_baseline",
-    "storeSlug": "cheapvuelos",
-    "storeName": "Cheapvuelos",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL On Cheapvuelos Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-17366674-1792034090000",
-    "storeLogoText": "CHEAPVUELOSP",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_winpig_verified_baseline",
-    "storeSlug": "winpig",
-    "storeName": "Winpig",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL On Winpig Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-17338592-1789614387000",
-    "storeLogoText": "WINPIGDEFAUL",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_pure-genius-protein_verified_baseline",
-    "storeSlug": "pure-genius-protein",
-    "storeName": "Pure Genius Protein",
-    "storeCategory": "Food, Beverage & Nutrition",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL: Verified Pure Genius Protein Online Savings",
-    "description": "Claim verified exclusive deal on your next Pure Genius Protein order. Redeem guaranteed savings on eligible plans and products with instant checkout confirmation.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-17336641-1786148967000",
-    "storeLogoText": "PUREGENIUSPR",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_carpuride_verified_baseline",
-    "storeSlug": "carpuride",
-    "storeName": "Carpuride",
-    "storeCategory": "Automotive & Moto",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL: Verified Carpuride Online Savings",
-    "description": "Claim verified exclusive deal on your next Carpuride order. Redeem guaranteed savings on eligible plans and products with instant checkout confirmation.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-17349415",
-    "storeLogoText": "CARPURIDETER",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_fufugaga_verified_baseline",
-    "storeSlug": "fufugaga",
-    "storeName": "FUFUGAGA",
-    "storeCategory": "Home & Garden",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL On FUFUGAGA Modern Home Accents & Smart Living Essentials",
-    "description": "Upgrade your living space with functional home gadgets, cookware, and designer furnishings. Enjoy guaranteed partner markdowns with secure checkout and hassle-free returns.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-17342272-1789478950000",
-    "storeLogoText": "FUFUGAGATERM",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_upscale-coffee-7_verified_baseline",
-    "storeSlug": "upscale-coffee-7",
-    "storeName": "Upscale Coffee",
-    "storeCategory": "Food, Beverage & Nutrition",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL: Verified Upscale Coffee Online Savings",
-    "description": "Claim verified exclusive deal on your next Upscale Coffee order. Redeem guaranteed savings on eligible plans and products with instant checkout confirmation.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-17339197-1791347504000",
-    "storeLogoText": "UPSCALECOFFE",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_kaiya-baby_verified_baseline",
-    "storeSlug": "kaiya-baby",
-    "storeName": "Kaiya Baby",
-    "storeCategory": "Kids & Toys",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL On Kaiya Baby Educational Toys & Premium Kids Gear",
-    "description": "Shop tested, child-safe toys and learning essentials with fast doorstep delivery. Verified discount applied upon checkout.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-17347378-1788439414000",
-    "storeLogoText": "KAIYABABYDEF",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_creality_verified_baseline",
-    "storeSlug": "creality",
-    "storeName": "Creality 3D",
-    "storeCategory": "Electronics & Gadgets",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL On Creality 3D Certified Tech & Power Systems",
-    "description": "Get guaranteed manufacturer-backed hardware and smart accessories with direct warranty support. Apply this verified offer before checkout to save.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-17337054-1789564863000",
-    "storeLogoText": "CREALITYDEFA",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_homsee_verified_baseline",
-    "storeSlug": "homsee",
-    "storeName": "Homsee",
-    "storeCategory": "Home & Garden",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL On Homsee Modern Home Accents & Smart Living Essentials",
-    "description": "Upgrade your living space with functional home gadgets, cookware, and designer furnishings. Enjoy guaranteed partner markdowns with secure checkout and hassle-free returns.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-17352717-1793227988000",
-    "storeLogoText": "HOMSEETERMS",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_core-arsynl_verified_baseline",
-    "storeSlug": "core-arsynl",
-    "storeName": "Core Arsynl",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL On Core Arsynl Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-17366696-1792035400000",
-    "storeLogoText": "COREARSYNLUS",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
     "id": "deal_booking_verified_baseline",
     "storeSlug": "booking",
     "storeName": "Booking.com",
@@ -135050,86 +131273,6 @@ export const COUPONS_DATA: Coupon[] = [
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
   {
-    "id": "deal_sportsevents365_verified_baseline",
-    "storeSlug": "sportsevents365",
-    "storeName": "Sports Events 365",
-    "storeCategory": "Travel & Vacations",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL On Sports Events 365 Global Bookings & Travel Experiences",
-    "description": "Save on verified bookings, mobile eSIM data, and tour packages worldwide. Instant digital delivery straight to your email or smartphone.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-17211515-1793048815000",
-    "storeLogoText": "SPORTSEVENTS",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_kijou-steam-box-affiliate-program_verified_baseline",
-    "storeSlug": "kijou-steam-box-affiliate-program",
-    "storeName": "Kijou STEAM Box",
-    "storeCategory": "Food, Beverage & Nutrition",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL: Verified Kijou STEAM Box Online Savings",
-    "description": "Claim verified exclusive deal on your next Kijou STEAM Box order. Redeem guaranteed savings on eligible plans and products with instant checkout confirmation.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-17299413-1784913080000",
-    "storeLogoText": "KIJOUSTEAMBO",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_pure-genius-protein-6_verified_baseline",
-    "storeSlug": "pure-genius-protein-6",
-    "storeName": "Pure Genius Protein",
-    "storeCategory": "Food, Beverage & Nutrition",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL: Verified Pure Genius Protein Online Savings",
-    "description": "Claim verified exclusive deal on your next Pure Genius Protein order. Redeem guaranteed savings on eligible plans and products with instant checkout confirmation.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-17336641-1786148967000",
-    "storeLogoText": "PUREGENIUSPR",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_kaiyababy_verified_baseline",
-    "storeSlug": "kaiyababy",
-    "storeName": "Kaiya Baby",
-    "storeCategory": "Kids & Toys",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL On Kaiya Baby Educational Toys & Premium Kids Gear",
-    "description": "Shop tested, child-safe toys and learning essentials with fast doorstep delivery. Verified discount applied upon checkout.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-17347378-1788439414000",
-    "storeLogoText": "KAIYABABYDEF",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_arsynl-rx_verified_baseline",
-    "storeSlug": "arsynl-rx",
-    "storeName": "Arsynl Rx",
-    "storeCategory": "Health & Pharmacy",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL: Verified Arsynl Rx Online Savings",
-    "description": "Claim verified exclusive deal on your next Arsynl Rx order. Redeem guaranteed savings on eligible plans and products with instant checkout confirmation.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-17366696-1792035400000",
-    "storeLogoText": "COREARSYNLUS",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
     "id": "deal_nveda-in_verified_baseline",
     "storeSlug": "nveda-in",
     "storeName": "Nveda IN",
@@ -135159,38 +131302,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://rthsu.com/g/3jz0smt5cifa9e3fd878e3e2807c9a/",
     "storeLogoText": "COOLCREDITCZ",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_silverrushstyle_verified_baseline",
-    "storeSlug": "silverrushstyle",
-    "storeName": "SilverRushStyle",
-    "storeCategory": "Jewelry & Watches",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL: Verified SilverRushStyle Online Savings",
-    "description": "Claim verified exclusive deal on your next SilverRushStyle order. Redeem guaranteed savings on eligible plans and products with instant checkout confirmation.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-11260332-1783371517000",
-    "storeLogoText": "SILVERRUSHST",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_wristbandexpress_verified_baseline",
-    "storeSlug": "wristbandexpress",
-    "storeName": "WristbandExpress",
-    "storeCategory": "Business & Office",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL: Verified WristbandExpress Online Savings",
-    "description": "Claim verified exclusive deal on your next WristbandExpress order. Redeem guaranteed savings on eligible plans and products with instant checkout confirmation.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-10703611-1763521908000",
-    "storeLogoText": "WRISTBANDEXP",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
   {
@@ -135338,54 +131449,6 @@ export const COUPONS_DATA: Coupon[] = [
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
   {
-    "id": "deal_paternitylab_verified_baseline",
-    "storeSlug": "paternitylab",
-    "storeName": "PaternityLab",
-    "storeCategory": "Health & Pharmacy",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL: Verified PaternityLab Online Savings",
-    "description": "Claim verified exclusive deal on your next PaternityLab order. Redeem guaranteed savings on eligible plans and products with instant checkout confirmation.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-15214441-1651111940000",
-    "storeLogoText": "PATERNITYLAB",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_xplora-uk-affiliate-programme_verified_baseline",
-    "storeSlug": "xplora-uk-affiliate-programme",
-    "storeName": "Xplora UK Affiliate",
-    "storeCategory": "Kids & Toys",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL On Xplora UK Affiliate Educational Toys & Premium Kids Gear",
-    "description": "Shop tested, child-safe toys and learning essentials with fast doorstep delivery. Verified discount applied upon checkout.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-15766774",
-    "storeLogoText": "XPLORAUKAFFI",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_click-grow-10_verified_baseline",
-    "storeSlug": "click-grow-10",
-    "storeName": "Click & Grow",
-    "storeCategory": "Home & Living",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL On Click & Grow Modern Home Accents & Smart Living Essentials",
-    "description": "Upgrade your living space with functional home gadgets, cookware, and designer furnishings. Enjoy guaranteed partner markdowns with secure checkout and hassle-free returns.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-12620205-1691695777000",
-    "storeLogoText": "CLICKGROW10",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
     "id": "deal_kenwood-cz_verified_baseline",
     "storeSlug": "kenwood-cz",
     "storeName": "Kenwood CZ",
@@ -135418,38 +131481,6 @@ export const COUPONS_DATA: Coupon[] = [
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
   {
-    "id": "deal_surfshark_verified_baseline",
-    "storeSlug": "surfshark",
-    "storeName": "Surfshark VPN",
-    "storeCategory": "VPN & Security",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL On Surfshark VPN High-Speed Encryption & Privacy Protection",
-    "description": "Secure your connected devices with military-grade privacy and zero log guarantees. Enjoy verified exclusive deal with quick setup and unconditional money-back guarantees.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-15554494-1759355883000",
-    "storeLogoText": "SURFSHARKSTA",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_fragranceshop-com-payout-5_verified_baseline",
-    "storeSlug": "fragranceshop-com-payout-5",
-    "storeName": "FragranceShop",
-    "storeCategory": "Beauty & Fragrances",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL On FragranceShop Luxury Fragrances & Salon-Grade Care",
-    "description": "Discover 100% authentic designer scents, skincare, and beauty products. Verified promotion valid on official catalog inventory.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-16942202-1729654635000",
-    "storeLogoText": "FRAGRANCESHO",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
     "id": "deal_fragranceshop_verified_baseline",
     "storeSlug": "fragranceshop",
     "storeName": "FragranceShop",
@@ -135463,22 +131494,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.jdoqocy.com/click-101907236-16942202-1729654635000",
     "storeLogoText": "FRAGRANCESHO",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_treatmyuti_verified_baseline",
-    "storeSlug": "treatmyuti",
-    "storeName": "TreatMyUTI",
-    "storeCategory": "Health & Pharmacy",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL: Verified TreatMyUTI Online Savings",
-    "description": "Claim verified exclusive deal on your next TreatMyUTI order. Redeem guaranteed savings on eligible plans and products with instant checkout confirmation.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-15813416-1717484434000",
-    "storeLogoText": "TREATMYUTITE",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
   {
@@ -135498,22 +131513,6 @@ export const COUPONS_DATA: Coupon[] = [
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
   {
-    "id": "deal_tenergy-power_verified_baseline",
-    "storeSlug": "tenergy-power",
-    "storeName": "Tenergy Power",
-    "storeCategory": "Electronics & Gadgets",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL On Tenergy Power Certified Tech & Power Systems",
-    "description": "Get guaranteed manufacturer-backed hardware and smart accessories with direct warranty support. Apply this verified offer before checkout to save.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-13940239-1578380214000",
-    "storeLogoText": "TENERGYPOWER",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
     "id": "deal_biba-fashion_verified_baseline",
     "storeSlug": "biba-fashion",
     "storeName": "BIBA Fashion",
@@ -135527,86 +131526,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://www.tkqlhce.com/click-101907236-17243221-1788891721000",
     "storeLogoText": "BIBAFASHION",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_corel_verified_baseline",
-    "storeSlug": "corel",
-    "storeName": "Corel",
-    "storeCategory": "Software & Tools",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL: Verified Corel Online Savings",
-    "description": "Claim verified exclusive deal on your next Corel order. Redeem guaranteed savings on eligible plans and products with instant checkout confirmation.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-10504045-1745447364000",
-    "storeLogoText": "COREL",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_oojo_verified_baseline",
-    "storeSlug": "oojo",
-    "storeName": "Oojo Travel",
-    "storeCategory": "Travel & Vacations",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL On Oojo Travel Global Bookings & Travel Experiences",
-    "description": "Save on verified bookings, mobile eSIM data, and tour packages worldwide. Instant digital delivery straight to your email or smartphone.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-15789169-1737077193000",
-    "storeLogoText": "OOJODEFAULTP",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_pandahall_verified_baseline",
-    "storeSlug": "pandahall",
-    "storeName": "PandaHall",
-    "storeCategory": "Fashion & Apparel",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL On PandaHall Seasonal Apparel & Trending Collections",
-    "description": "Refresh your wardrobe with authentic PandaHall clothing and accessories. Enjoy verified savings with easy worldwide delivery and hassle-free returns.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-11896573-1718815191000",
-    "storeLogoText": "2024PANDAHAL",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_123-reg_verified_baseline",
-    "storeSlug": "123-reg",
-    "storeName": "123 Reg",
-    "storeCategory": "Web Hosting & Domains",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL On 123 Reg High-Performance Cloud & WordPress Hosting",
-    "description": "Deploy high-speed websites with free SSL, automated backups, and 99.9% uptime reliability. Verified checkout markdown applies instantly to eligible hosting terms.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-10466342-1777601109000",
-    "storeLogoText": "123REG",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_unice_verified_baseline",
-    "storeSlug": "unice",
-    "storeName": "UNice Hair",
-    "storeCategory": "Beauty & Cosmetics",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL On UNice Hair Luxury Fragrances & Salon-Grade Care",
-    "description": "Discover 100% authentic designer scents, skincare, and beauty products. Verified promotion valid on official catalog inventory.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-15509155-1789036178000",
-    "storeLogoText": "UNICEDEFAULT",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
   {
@@ -135866,22 +131785,6 @@ export const COUPONS_DATA: Coupon[] = [
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
   {
-    "id": "deal_admitad-onboarding-affiliate-offer_verified_baseline",
-    "storeSlug": "admitad-onboarding-affiliate-offer",
-    "storeName": "Admitad Onboarding Affiliate Offer",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL On Admitad Onboarding Affiliate Offer Factory-Direct Catalog & Global Sourcing",
-    "description": "Source authentic consumer electronics, gear, and trending goods directly from verified manufacturers. Enjoy volume tier discounts with tracked worldwide shipping.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://ytebb.com/g/h0cdgv41zqfa9e3fd87862c6909e0c/",
-    "storeLogoText": "ADMITADONBOA",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
     "id": "deal_dermazone-promo_verified_baseline",
     "storeSlug": "dermazone-promo",
     "storeName": "DermaZone & promo",
@@ -136055,38 +131958,6 @@ export const COUPONS_DATA: Coupon[] = [
     "expiryDate": "2026-12-31",
     "affiliateUrl": "https://ytebb.com/g/qnm425mmdmfa9e3fd87814c1d9cf3a/",
     "storeLogoText": "PUNISHERSHOP",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_bruno-marc-10-nortiv-8-10-dream-pairs-8-allswifit-10_verified_baseline",
-    "storeSlug": "bruno-marc-10-nortiv-8-10-dream-pairs-8-allswifit-10",
-    "storeName": "Dream Pairs & Bruno Marc",
-    "storeCategory": "Fashion & Apparel",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL On Dream Pairs & Bruno Marc Seasonal Apparel & Trending Collections",
-    "description": "Refresh your wardrobe with authentic Dream Pairs & Bruno Marc clothing and accessories. Enjoy verified savings with easy worldwide delivery and hassle-free returns.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-15369315-1778636363000",
-    "storeLogoText": "BRUNOMARC10N",
-    "terms": "Direct promotional pricing applied automatically at merchant checkout."
-  },
-  {
-    "id": "deal_nilight_verified_baseline",
-    "storeSlug": "nilight",
-    "storeName": "Nilight Automotive",
-    "storeCategory": "Automotive & Moto",
-    "discountBadge": "EXCLUSIVE DEAL",
-    "title": "EXCLUSIVE DEAL: Verified Nilight Automotive Online Savings",
-    "description": "Claim verified exclusive deal on your next Nilight Automotive order. Redeem guaranteed savings on eligible plans and products with instant checkout confirmation.",
-    "code": "",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-17267426-1776901534000",
-    "storeLogoText": "NILIGHTSTAND",
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
   {
@@ -137058,405 +132929,6 @@ export const COUPONS_DATA: Coupon[] = [
     "terms": "Enter PD45 at checkout and review the merchant page for offer eligibility."
   },
   {
-    "id": "cj_565703_1142580",
-    "storeName": "Pinemeadow Golf & Play PGX",
-    "storeSlug": "pinemeadow-golf-play-pgx",
-    "category": "Shopping & Deals",
-    "title": "Pinemeadow Golf & Play PGX: square1 gray",
-    "discountBadge": "DEAL",
-    "description": "Explore Pinemeadow Golf & Play PGX's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-1142580-1730335978000",
-    "storeLogoText": "PI",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_4686326_12644853",
-    "storeName": "ParagonSoftwareGroup_2024",
-    "storeSlug": "paragonsoftwaregroup-2024",
-    "category": "Shopping & Deals",
-    "title": "ParagonSoftwareGroup_2024: Paragon Partition Manager Advanced",
-    "discountBadge": "DEAL",
-    "description": "Explore ParagonSoftwareGroup_2024's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-12644853-1665539154000",
-    "storeLogoText": "PA",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_5305397_13992576",
-    "storeName": "Magzter Affiliate Network",
-    "storeSlug": "magzter-affiliate-network",
-    "category": "Shopping & Deals",
-    "title": "Magzter Affiliate Network: Magazines & Newspapers - 468x60 - IN",
-    "discountBadge": "DEAL",
-    "description": "Explore Magzter Affiliate Network's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-13992576-1586466993000",
-    "storeLogoText": "MA",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_5360120_14004288",
-    "storeName": "US Public Terms",
-    "storeSlug": "us-public-terms",
-    "category": "Shopping & Deals",
-    "title": "US Public Terms: Buy Now",
-    "discountBadge": "DEAL",
-    "description": "Explore US Public Terms's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-14004288-1732669857000",
-    "storeLogoText": "US",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_5683766_14453469",
-    "storeName": "Free Country 10%",
-    "storeSlug": "free-country-10",
-    "category": "Shopping & Deals",
-    "title": "Free Country 10%: Embrodiery Jackets",
-    "discountBadge": "DEAL",
-    "description": "Explore Free Country 10%'s listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-14453469-1709761386000",
-    "storeLogoText": "FR",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_6181451_15427393",
-    "storeName": "Dormity Standard 6%*",
-    "storeSlug": "dormity-standard-6",
-    "category": "Shopping & Deals",
-    "title": "Dormity Standard 6%*: Dormity ES: Homepage",
-    "discountBadge": "DEAL",
-    "description": "Explore Dormity Standard 6%*'s listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-15427393-1733869399000",
-    "storeLogoText": "DO",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_7016567_17075849",
-    "storeName": "5% + PFAS 8% | 14 Day Attribution | Kings Camo Affiliate Program",
-    "storeSlug": "5-pfas-8-14-day-attribution-kings-camo-affiliate-program",
-    "category": "Shopping & Deals",
-    "title": "DEAL at 5% + PFAS 8% | 14 Day Attribution | Kings Camo Affiliate",
-    "discountBadge": "DEAL",
-    "description": "Explore 5% + PFAS 8% | 14 Day Attribution | Kings Camo Affiliate Program's listed DEAL offer. Check the merchant page for eligibility and re",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-17075849-1768626000000",
-    "storeLogoText": "5%",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_7022813_15778664",
-    "storeName": "Urbanstar_4%",
-    "storeSlug": "urbanstar-4",
-    "category": "Shopping & Deals",
-    "title": "Urbanstar_4%: Neue Kollektion",
-    "discountBadge": "DEAL",
-    "description": "Explore Urbanstar_4%'s listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-15778664-1713209839000",
-    "storeLogoText": "UR",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_7221506_17097064",
-    "storeName": "StyleKorean - Terms Of Use_202509_Update",
-    "storeSlug": "stylekorean-terms-of-use-202509-update",
-    "category": "Shopping & Deals",
-    "title": "DEAL at StyleKorean - Terms Of Use_202509_Update",
-    "discountBadge": "DEAL",
-    "description": "Explore StyleKorean - Terms Of Use_202509_Update's listed DEAL offer. Check the merchant page for eligibility and redemption details before",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-17097064-1753233385000",
-    "storeLogoText": "ST",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_7455697_17056490",
-    "storeName": "VY Jewelry 8% | $1000 = 10% | $3000 = 13%",
-    "storeSlug": "vy-jewelry-8-1000-10-3000-13",
-    "category": "Shopping & Deals",
-    "title": "DEAL at VY Jewelry 8% | $1000 = 10% | $3000 = 13%",
-    "discountBadge": "DEAL",
-    "description": "Explore VY Jewelry 8% | $1000 = 10% | $3000 = 13%'s listed DEAL offer. Check the merchant page for eligibility and redemption details before",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-17056490-1747802991000",
-    "storeLogoText": "VY",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_8023201_17337054",
-    "storeName": "Creality-5%-10%",
-    "storeSlug": "creality-5-10",
-    "category": "Shopping & Deals",
-    "title": "Creality-5%-10%: Creality 3D Printers-US",
-    "discountBadge": "DEAL",
-    "description": "Explore Creality-5%-10%'s listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-17337054-1789564863000",
-    "storeLogoText": "CR",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_8031096_17367099",
-    "storeName": "easyShop Fixed Terms (F1)",
-    "storeSlug": "easyshop-fixed-terms-f1",
-    "category": "Shopping & Deals",
-    "title": "easyShop Fixed Terms (F1): easyShop PL",
-    "discountBadge": "DEAL",
-    "description": "Explore easyShop Fixed Terms (F1)'s listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-17367099-1795222202000",
-    "storeLogoText": "EA",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_8042071_17366591",
-    "storeName": "CJ Partner 8042071",
-    "storeSlug": "cj-partner-8042071",
-    "category": "Shopping & Deals",
-    "title": "CJ Partner 8042071: Sermorelin Therapy 160x600 Ad Graphic",
-    "discountBadge": "DEAL",
-    "description": "Explore CJ Partner 8042071's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-17366591-1792034948000",
-    "storeLogoText": "CJ",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_565703_17344179",
-    "storeName": "Pinemeadow Golf & Play PGX",
-    "storeSlug": "pinemeadow-golf-play-pgx",
-    "category": "Shopping & Deals",
-    "title": "Pinemeadow Golf & Play PGX: PlayPGX Gift Certificates",
-    "discountBadge": "DEAL",
-    "description": "Explore Pinemeadow Golf & Play PGX's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.anrdoezrs.net/click-101907236-17344179-1787876553000",
-    "storeLogoText": "PI",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_4686326_15179414",
-    "storeName": "ParagonSoftwareGroup_2024",
-    "storeSlug": "paragonsoftwaregroup-2024",
-    "category": "Shopping & Deals",
-    "title": "DEAL at ParagonSoftwareGroup_2024",
-    "discountBadge": "DEAL",
-    "description": "Explore ParagonSoftwareGroup_2024's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-15179414-1665539154000",
-    "storeLogoText": "PA",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_5305397_13992051",
-    "storeName": "Magzter Affiliate Network",
-    "storeSlug": "magzter-affiliate-network",
-    "category": "Shopping & Deals",
-    "title": "Magzter Affiliate Network: Magazines - 120x600 - CA",
-    "discountBadge": "DEAL",
-    "description": "Explore Magzter Affiliate Network's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-13992051-1586466994000",
-    "storeLogoText": "MA",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_5683766_15218534",
-    "storeName": "Free Country 10%",
-    "storeSlug": "free-country-10",
-    "category": "Shopping & Deals",
-    "title": "Free Country 10%: Men's Clearance",
-    "discountBadge": "DEAL",
-    "description": "Explore Free Country 10%'s listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-15218534-1709761386000",
-    "storeLogoText": "FR",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_7022813_15778671",
-    "storeName": "Urbanstar_4%",
-    "storeSlug": "urbanstar-4",
-    "category": "Shopping & Deals",
-    "title": "Urbanstar_4%: Frauen Neu In",
-    "discountBadge": "DEAL",
-    "description": "Explore Urbanstar_4%'s listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-15778671-1713209838000",
-    "storeLogoText": "UR",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_7624978_17232840",
-    "storeName": "OYO Vacation Homes EU Default (New)",
-    "storeSlug": "oyo-vacation-homes-eu-default-new",
-    "category": "Shopping & Deals",
-    "title": "OYO Vacation Homes EU Default (New): 300x250",
-    "discountBadge": "DEAL",
-    "description": "Explore OYO Vacation Homes EU Default (New)'s listed DEAL offer. Check the merchant page for eligibility and redemption details before check",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-17232840-1771289177000",
-    "storeLogoText": "OY",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_8023201_17365277",
-    "storeName": "Creality-5%-10%",
-    "storeSlug": "creality-5-10",
-    "category": "Shopping & Deals",
-    "title": "Creality-5%-10%: MX-Day of the Dead Sale-Up to 65% OFF",
-    "discountBadge": "DEAL",
-    "description": "Explore Creality-5%-10%'s listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-17365277-1791910635000",
-    "storeLogoText": "CR",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_8060577_17374393",
-    "storeName": "DUOTTS | Default CPS Commission | 6%",
-    "storeSlug": "duotts-default-cps-commission-6",
-    "category": "Shopping & Deals",
-    "title": "DUOTTS | Default CPS Commission | 6%: Best Seller! DUOTTS C29Pro",
-    "discountBadge": "DEAL",
-    "description": "Explore DUOTTS | Default CPS Commission | 6%'s listed DEAL offer. Check the merchant page for eligibility and redemption details before chec",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-17374393-1794574013000",
-    "storeLogoText": "DU",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
     "id": "net_625280",
     "storeSlug": "geekbuying",
     "storeName": "Geekbuying",
@@ -137473,101 +132945,6 @@ export const COUPONS_DATA: Coupon[] = [
     "affiliateUrl": "https://bywiola.com/g/gpghf8bsoafa9e3fd8780267b86f6e/?i=3",
     "storeLogoText": "GEEKBUYING",
     "terms": "Enter 8JALSXTY2C at checkout and review the merchant page for offer eligibility."
-  },
-  {
-    "id": "cj_5233286_13712692",
-    "storeName": "Padel Nuestro - 6% / When Coupon is used 3% - New",
-    "storeSlug": "padel-nuestro-6-when-coupon-is-used-3-new",
-    "category": "Shopping & Deals",
-    "title": "Padel Nuestro - 6% / When Coupon is used 3% - New: DE HOME",
-    "discountBadge": "DEAL",
-    "description": "Explore Padel Nuestro - 6% / When Coupon is used 3% - New's listed DEAL offer. Check the merchant page for eligibility and redemption detail",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-13712692-1709170047000",
-    "storeLogoText": "PA",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_6284907_15736465",
-    "storeName": "Georgia Boot 8 2025",
-    "storeSlug": "georgia-boot-8-2025",
-    "category": "Shopping & Deals",
-    "title": "Georgia Boot 8 2025: Evergreen Link for GeorgiaBoot.com",
-    "discountBadge": "DEAL",
-    "description": "Explore Georgia Boot 8 2025's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.kqzyfj.com/click-101907236-15736465",
-    "storeLogoText": "GE",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_7812925_17243221",
-    "storeName": "BIBA Fashion",
-    "storeSlug": "biba-fashion-10",
-    "category": "Fashion & Apparel",
-    "title": "BIBA Fashion (10%): get Extra 10% OFF at BIBA. Use code LNF10",
-    "discountBadge": "DEAL",
-    "description": "Explore BIBA Fashion's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.dpbolvw.net/click-101907236-17243221-1788891721000",
-    "storeLogoText": "BIBAFASHION1",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_4544498_16995963",
-    "storeName": "LawDepot 30% | $35 Inc | $6.50 Trial | $5 Notary | 120 Days | No Extensions | One Trial/Customer",
-    "storeSlug": "lawdepot-30-35-inc-6-50-trial-5-notary-120-days-no-extensions-one-trial-customer",
-    "category": "Shopping & Deals",
-    "title": "DEAL at LawDepot 30% | $35 Inc | $6.50 Trial | $5 Notary | 120 Da",
-    "discountBadge": "DEAL",
-    "description": "Explore LawDepot 30% | $35 Inc | $6.50 Trial | $5 Notary | 120 Days | No Extensions | One Trial/Customer's listed DEAL offer. Check the merc",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.tkqlhce.com/click-101907236-16995963-1740709865000",
-    "storeLogoText": "LA",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "cj_7437843_17065599",
-    "storeName": "KXKSHOP + JacketCustom",
-    "storeSlug": "kxkshop-jacketcustom",
-    "category": "Shopping & Deals",
-    "title": "KXKSHOP + JacketCustom: Best Selling Baseball Jerseys",
-    "discountBadge": "DEAL",
-    "description": "Explore KXKSHOP + JacketCustom's listed DEAL offer. Check the merchant page for eligibility and redemption details before checkout.",
-    "code": "",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "isEvergreen": true,
-    "status": "active",
-    "type": "deal",
-    "affiliateUrl": "https://www.jdoqocy.com/click-101907236-17065599-1773267924000",
-    "storeLogoText": "KX",
-    "terms": "Review the merchant page for offer eligibility and redemption instructions."
   },
   {
     "id": "net_973300",
