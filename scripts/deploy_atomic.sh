@@ -296,7 +296,15 @@ if [[ -f "${AUDIT_STATUS_FILE}" ]]; then
   node -e "
     try {
       const s = JSON.parse(require('fs').readFileSync('${AUDIT_STATUS_FILE}', 'utf8'));
-      console.log('  -> Existing Rule 12 audit status:', 'status=' + s.status, 'pass=' + (s.pass ?? s.passCount ?? '?'), 'warn=' + (s.warn ?? s.warnCount ?? '?'), 'failDead=' + (s.failDead ?? s.deadLinks ?? '?'), 'failRule5=' + (s.failRule5 ?? s.brandMismatches ?? '?'));
+      const failDead = s.failDead ?? s.deadLinks ?? 0;
+      const failRule5 = s.failRule5 ?? s.brandMismatches ?? 0;
+      console.log('  -> Existing Rule 12 audit status:', 'status=' + s.status, 'pass=' + (s.pass ?? s.passCount ?? '?'), 'warn=' + (s.warn ?? s.warnCount ?? '?'), 'failDead=' + failDead, 'failRule5=' + failRule5);
+      if (Number(failDead) > 0 || Number(failRule5) > 0) {
+        const list = Array.isArray(s.topFailures) ? s.topFailures.slice(0, 50) : [];
+        for (const f of list) {
+          console.log('[rule12-fail] ' + (f.type || '') + ' | ' + (f.storeSlug || '') + ' | ' + (f.reason || '') + ' | ' + (f.url || ''));
+        }
+      }
     } catch {}
   " 2>/dev/null || true
 fi
