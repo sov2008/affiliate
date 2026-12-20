@@ -1,6 +1,6 @@
 # Project Architecture & Operations Context (CONTEXT.md)
 
-*Generated: 2026-12-18 | Branch: `promoradar-portal` | Commit: `e855249`*
+*Generated: 2026-12-20 | Branch: `promoradar-portal` | Commit: `53736e1`*
 
 ---
 
