@@ -697,7 +697,11 @@ const baseUrl = "";
 
     // Reveal All Action
     document.getElementById('revealAllDealsBtn')?.addEventListener('click', async () => {
+      if (isLoadingChunk) return;
       const btn = document.getElementById('revealAllDealsBtn');
+      const startCategory = currentCategory;
+      const startSearch = searchQuery;
+      isLoadingChunk = true;
       if (btn) {
         btn.disabled = true;
         btn.style.pointerEvents = 'none';
@@ -707,14 +711,18 @@ const baseUrl = "";
       try {
         if (currentCategory === 'ALL' && !searchQuery) {
           while (currentLoadedPage < totalPagesCount) {
+            if (currentCategory !== startCategory || searchQuery !== startSearch) break;
             try {
               const nextPage = currentLoadedPage + 1;
               const res = await fetch(`/api/deals-chunks/${nextPage}.json`);
               if (!res.ok) break;
               const data = await res.json();
               if (data && data.html && gridContainer) {
+                if (currentCategory !== startCategory || searchQuery !== startSearch) break;
                 gridContainer.insertAdjacentHTML('beforeend', data.html);
                 currentLoadedPage = nextPage;
+                reinitializeGridInteractions();
+                updatePaginationUI(cards.length, totalCatalogDeals, false);
               } else {
                 break;
               }
@@ -725,14 +733,18 @@ const baseUrl = "";
         } else if (currentCategory !== 'ALL' && !searchQuery) {
           const catSlug = DATA_CAT_TO_SLUG[currentCategory];
           while (currentCategoryPage < currentCategoryTotalPages) {
+            if (currentCategory !== startCategory || searchQuery !== startSearch) break;
             try {
               const nextPage = currentCategoryPage + 1;
               const res = await fetch(`/api/category-chunks/${catSlug}/${nextPage}.json`);
               if (!res.ok) break;
               const data = await res.json();
               if (data && data.html && gridContainer) {
+                if (currentCategory !== startCategory || searchQuery !== startSearch) break;
                 gridContainer.insertAdjacentHTML('beforeend', data.html);
                 currentCategoryPage = nextPage;
+                reinitializeGridInteractions();
+                updatePaginationUI(cards.length, currentCategoryTotalDeals, true);
               } else {
                 break;
               }
@@ -749,13 +761,16 @@ const baseUrl = "";
           }
         }
 
-        reinitializeGridInteractions();
-        const currentTotal = searchQuery
-          ? searchMatchingDeals.length
-          : (currentCategory === 'ALL' ? totalCatalogDeals : currentCategoryTotalDeals);
-        updatePaginationUI(cards.length, currentTotal, currentCategory !== 'ALL' || Boolean(searchQuery));
-        showToast(`All ${cards.length} partner deals revealed!`);
+        if (currentCategory === startCategory && searchQuery === startSearch) {
+          reinitializeGridInteractions();
+          const currentTotal = searchQuery
+            ? searchMatchingDeals.length
+            : (currentCategory === 'ALL' ? totalCatalogDeals : currentCategoryTotalDeals);
+          updatePaginationUI(cards.length, currentTotal, currentCategory !== 'ALL' || Boolean(searchQuery));
+          showToast(`All ${cards.length} partner deals revealed!`);
+        }
       } finally {
+        isLoadingChunk = false;
         if (btn) {
           btn.disabled = false;
           btn.style.pointerEvents = '';
