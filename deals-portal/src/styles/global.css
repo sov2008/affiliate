@@ -527,7 +527,7 @@ html.dark .type-filter-btn:not(.is-active):hover {
 
 /* Micro-animation of cards and banners entrance using unified system */
 .animate-card-entrance {
-  animation: animFadeIn var(--dur-slow) var(--ease-smooth) both;
+  opacity: 1;
 }
 
 html:not(.dark) .deal-grid-card {
