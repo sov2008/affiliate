@@ -35,6 +35,16 @@ const baseUrl = "";
     let totalPagesCount = 56;
     let totalCatalogDeals = 1161;
     let isLoadingChunk = false;
+    let revealAllAbortController = null;
+    let revealAllRunId = 0;
+    function cancelRevealAll() {
+      if (revealAllAbortController) {
+        revealAllRunId++;
+        revealAllAbortController.abort();
+        revealAllAbortController = null;
+        isLoadingChunk = false;
+      }
+    }
 
     // Cache initial SSR Page 1 HTML (0ms instant switch back to 'ALL')
     let initialPage1Html = '';
@@ -586,6 +596,7 @@ const baseUrl = "";
 
     // Unified Filter Router
     function filterDeals() {
+      cancelRevealAll();
       const q = searchQuery.toLowerCase().trim();
       const isFiltered = currentCategory !== 'ALL' || (currentRegion !== 'ALL' && currentRegion !== 'GLOBAL') || currentType !== 'ALL' || !!currentStore || !!q;
 
@@ -701,6 +712,9 @@ const baseUrl = "";
       const btn = document.getElementById('revealAllDealsBtn');
       const startCategory = currentCategory;
       const startSearch = searchQuery;
+      const myRunId = ++revealAllRunId;
+      const ctrl = new AbortController();
+      revealAllAbortController = ctrl;
       isLoadingChunk = true;
       if (btn) {
         btn.disabled = true;
@@ -711,14 +725,14 @@ const baseUrl = "";
       try {
         if (currentCategory === 'ALL' && !searchQuery) {
           while (currentLoadedPage < totalPagesCount) {
-            if (currentCategory !== startCategory || searchQuery !== startSearch) break;
+            if (ctrl.signal.aborted || currentCategory !== startCategory || searchQuery !== startSearch) break;
             try {
               const nextPage = currentLoadedPage + 1;
-              const res = await fetch(`/api/deals-chunks/${nextPage}.json`);
+              const res = await fetch(`/api/deals-chunks/${nextPage}.json`, { signal: ctrl.signal });
               if (!res.ok) break;
               const data = await res.json();
               if (data && data.html && gridContainer) {
-                if (currentCategory !== startCategory || searchQuery !== startSearch) break;
+                if (ctrl.signal.aborted || currentCategory !== startCategory || searchQuery !== startSearch) break;
                 gridContainer.insertAdjacentHTML('beforeend', data.html);
                 currentLoadedPage = nextPage;
                 reinitializeGridInteractions();
@@ -733,14 +747,14 @@ const baseUrl = "";
         } else if (currentCategory !== 'ALL' && !searchQuery) {
           const catSlug = DATA_CAT_TO_SLUG[currentCategory];
           while (currentCategoryPage < currentCategoryTotalPages) {
-            if (currentCategory !== startCategory || searchQuery !== startSearch) break;
+            if (ctrl.signal.aborted || currentCategory !== startCategory || searchQuery !== startSearch) break;
             try {
               const nextPage = currentCategoryPage + 1;
-              const res = await fetch(`/api/category-chunks/${catSlug}/${nextPage}.json`);
+              const res = await fetch(`/api/category-chunks/${catSlug}/${nextPage}.json`, { signal: ctrl.signal });
               if (!res.ok) break;
               const data = await res.json();
               if (data && data.html && gridContainer) {
-                if (currentCategory !== startCategory || searchQuery !== startSearch) break;
+                if (ctrl.signal.aborted || currentCategory !== startCategory || searchQuery !== startSearch) break;
                 gridContainer.insertAdjacentHTML('beforeend', data.html);
                 currentCategoryPage = nextPage;
                 reinitializeGridInteractions();
@@ -761,7 +775,7 @@ const baseUrl = "";
           }
         }
 
-        if (currentCategory === startCategory && searchQuery === startSearch) {
+        if (!ctrl.signal.aborted && currentCategory === startCategory && searchQuery === startSearch) {
           reinitializeGridInteractions();
           const currentTotal = searchQuery
             ? searchMatchingDeals.length
@@ -770,7 +784,10 @@ const baseUrl = "";
           showToast(`All ${cards.length} partner deals revealed!`);
         }
       } finally {
-        isLoadingChunk = false;
+        if (revealAllRunId === myRunId) {
+          isLoadingChunk = false;
+          revealAllAbortController = null;
+        }
         if (btn) {
           btn.disabled = false;
           btn.style.pointerEvents = '';
