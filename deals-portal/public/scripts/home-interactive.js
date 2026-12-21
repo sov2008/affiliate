@@ -477,11 +477,11 @@ const baseUrl = "";
         }
       } catch (err) {
         console.error('Error loading next category chunk:', err);
+        if (labelSpan) labelSpan.textContent = originalText;
         showToast('Unable to load more category deals.');
       } finally {
         isLoadingChunk = false;
         if (btn) btn.style.pointerEvents = '';
-        if (labelSpan) labelSpan.textContent = originalText;
       }
     }
 
@@ -653,11 +653,11 @@ const baseUrl = "";
         }
       } catch (err) {
         console.error('Error loading deals chunk:', err);
+        if (labelSpan) labelSpan.textContent = originalText;
         showToast('Unable to load more deals. Please check your connection.');
       } finally {
         isLoadingChunk = false;
         if (btn) btn.style.pointerEvents = '';
-        if (labelSpan) labelSpan.textContent = originalText;
       }
     }
 
@@ -676,46 +676,70 @@ const baseUrl = "";
     // Reveal All Action
     document.getElementById('revealAllDealsBtn')?.addEventListener('click', async () => {
       const btn = document.getElementById('revealAllDealsBtn');
-      if (btn) btn.textContent = 'Loading all...';
-
-      if (currentCategory === 'ALL' && !searchQuery) {
-        while (currentLoadedPage < totalPagesCount) {
-          try {
-            const nextPage = currentLoadedPage + 1;
-            const res = await fetch(`/api/deals-chunks/${nextPage}.json`);
-            if (!res.ok) break;
-            const data = await res.json();
-            if (data && data.html && gridContainer) {
-              gridContainer.insertAdjacentHTML('beforeend', data.html);
-              currentLoadedPage = nextPage;
-            }
-          } catch (e) {
-            break;
-          }
-        }
-      } else if (currentCategory !== 'ALL' && !searchQuery) {
-        const catSlug = DATA_CAT_TO_SLUG[currentCategory];
-        while (currentCategoryPage < currentCategoryTotalPages) {
-          try {
-            const nextPage = currentCategoryPage + 1;
-            const res = await fetch(`/api/category-chunks/${catSlug}/${nextPage}.json`);
-            if (!res.ok) break;
-            const data = await res.json();
-            if (data && data.html && gridContainer) {
-              gridContainer.insertAdjacentHTML('beforeend', data.html);
-              currentCategoryPage = nextPage;
-            }
-          } catch (e) {
-            break;
-          }
-        }
+      if (btn) {
+        btn.disabled = true;
+        btn.style.pointerEvents = 'none';
+        btn.textContent = 'Loading all...';
       }
 
-      reinitializeGridInteractions();
-      const currentTotal = currentCategory === 'ALL' ? totalCatalogDeals : currentCategoryTotalDeals;
-      updatePaginationUI(cards.length, currentTotal, currentCategory !== 'ALL');
-      if (btn) btn.innerHTML = '<span>Reveal All</span><span class="text-[10px] text-slate-400 font-mono">⌘</span>';
-      showToast(`All ${cards.length} partner deals revealed!`);
+      try {
+        if (currentCategory === 'ALL' && !searchQuery) {
+          while (currentLoadedPage < totalPagesCount) {
+            try {
+              const nextPage = currentLoadedPage + 1;
+              const res = await fetch(`/api/deals-chunks/${nextPage}.json`);
+              if (!res.ok) break;
+              const data = await res.json();
+              if (data && data.html && gridContainer) {
+                gridContainer.insertAdjacentHTML('beforeend', data.html);
+                currentLoadedPage = nextPage;
+              } else {
+                break;
+              }
+            } catch (e) {
+              break;
+            }
+          }
+        } else if (currentCategory !== 'ALL' && !searchQuery) {
+          const catSlug = DATA_CAT_TO_SLUG[currentCategory];
+          while (currentCategoryPage < currentCategoryTotalPages) {
+            try {
+              const nextPage = currentCategoryPage + 1;
+              const res = await fetch(`/api/category-chunks/${catSlug}/${nextPage}.json`);
+              if (!res.ok) break;
+              const data = await res.json();
+              if (data && data.html && gridContainer) {
+                gridContainer.insertAdjacentHTML('beforeend', data.html);
+                currentCategoryPage = nextPage;
+              } else {
+                break;
+              }
+            } catch (e) {
+              break;
+            }
+          }
+        } else if (searchQuery && gridContainer && searchMatchingDeals.length > 0) {
+          const startIdx = searchCurrentPage * PAGE_SIZE;
+          const remaining = searchMatchingDeals.slice(startIdx);
+          if (remaining.length > 0) {
+            gridContainer.insertAdjacentHTML('beforeend', remaining.map((d, i) => renderCompactDealCard(d, startIdx + i)).join('\n'));
+            searchCurrentPage = Math.ceil(searchMatchingDeals.length / PAGE_SIZE);
+          }
+        }
+
+        reinitializeGridInteractions();
+        const currentTotal = searchQuery
+          ? searchMatchingDeals.length
+          : (currentCategory === 'ALL' ? totalCatalogDeals : currentCategoryTotalDeals);
+        updatePaginationUI(cards.length, currentTotal, currentCategory !== 'ALL' || Boolean(searchQuery));
+        showToast(`All ${cards.length} partner deals revealed!`);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.style.pointerEvents = '';
+          btn.innerHTML = '<span>Reveal All</span><span class="text-[10px] text-slate-600 dark:text-slate-300 font-mono">⌘</span>';
+        }
+      }
     });
 
 
@@ -728,6 +752,9 @@ const baseUrl = "";
     document.querySelectorAll('.main-cat-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         currentCategory = btn.getAttribute('data-cat') || 'ALL';
+        if (currentCategory === 'ALL') {
+          currentLoadedPage = 1;
+        }
         document.querySelectorAll('.main-cat-btn').forEach(b => {
           const isActive = b.getAttribute('data-cat') === currentCategory;
           b.classList.toggle('is-active', isActive);
@@ -1469,11 +1496,10 @@ const baseUrl = "";
     if (catParam) {
       currentCategory = catParam;
       document.querySelectorAll('.main-cat-btn').forEach(b => {
-        if (b.getAttribute('data-cat') === currentCategory) {
-          b.className = 'main-cat-btn shrink-0 h-10 px-3.5 inline-flex items-center rounded-xl text-xs font-bold bg-slate-900 text-white shadow-sm dark:bg-indigo-600 dark:text-white dark:border-indigo-500 transition cursor-pointer';
-        } else {
-          b.className = 'main-cat-btn shrink-0 h-10 px-3.5 inline-flex items-center rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200/80 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700 dark:hover:bg-slate-700 transition cursor-pointer';
-        }
+        const isActive = b.getAttribute('data-cat') === currentCategory;
+        b.classList.toggle('is-active', isActive);
+        b.classList.toggle('font-bold', isActive);
+        b.classList.toggle('font-semibold', !isActive);
       });
       filterDeals();
     }

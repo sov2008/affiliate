@@ -1083,80 +1083,79 @@ const homeSchemas = [
     <!-- Main Deals Filter & Grid Container -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
-      <!-- Filter Toolbar Bento Console: Compact Category Filter + Grid Search -->
-      <div id="filterConsoleWrapper" class="sticky top-[68px] z-30 backdrop-blur-xl bg-white/95 dark:bg-slate-900/95 border border-slate-200/90 dark:border-slate-800/90 p-3 mb-6 transition shadow-md rounded-2xl flex flex-col md:flex-row items-stretch md:items-center gap-3">
+      <!-- Filter Toolbar Bento Console: Compact Single-Row Category Filter + Grid Search -->
+      <div id="filterConsoleWrapper" class="relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 mb-6 shadow-sm rounded-2xl flex flex-col md:flex-row items-stretch md:items-center gap-3">
         <!-- Live Instant Filter Input for Deals Grid -->
-        <div class="relative shrink-0 md:w-72">
-          <Filter class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-300 pointer-events-none" />
+        <div class="relative shrink-0 w-full md:w-72 md:min-w-[260px]">
+          <Filter class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 pointer-events-none" />
           <input
             type="text"
             id="gridStoreFilterInput"
             placeholder="Filter by brand or code..."
-            class="w-full h-10 pl-9 pr-7 rounded-xl text-xs bg-slate-50 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 font-medium transition"
+            class="w-full h-10 pl-9 pr-7 rounded-xl text-xs bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 font-medium transition"
             autocomplete="off"
           />
           <button
             type="button"
             id="gridFilterClearBtn"
-            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-300 hover:text-slate-600 dark:hover:text-slate-200 text-xs font-bold"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 text-xs font-bold"
             title="Clear filter" aria-label="Clear filter"
           >✕</button>
         </div>
 
-        <!-- Core Verticals Category Filter Row -->
-        <div class="flex flex-wrap items-center gap-2 min-w-0 flex-1" id="catFilterRow">
-          <button type="button" data-cat="BLACK_FRIDAY" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-bold bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/30 transition cursor-pointer flex items-center gap-1.5"><Flame class="w-4 h-4" /><span>Black Friday Deals</span></button>
-          <button type="button" data-cat="ALL" class="main-cat-btn is-active shrink-0 h-10 px-3.5 rounded-xl text-xs font-bold transition cursor-pointer inline-flex items-center">
-            All Deals ({activeCouponsData.length})
-          </button>
-          <button type="button" data-cat="Privacy & Security" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center">
-            <span class="inline-flex items-center gap-1.5"><Shield class="w-4 h-4" /> <span>Privacy &amp; VPN</span></span>
-          </button>
-          <button type="button" data-cat="Gaming, Media & Software" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center">
-            <span class="inline-flex items-center gap-1.5"><Gamepad2 class="w-4 h-4" /> <span>Software &amp; AI</span></span>
-          </button>
-          <button type="button" data-cat="Web Hosting & Domains" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center">
-            <span class="inline-flex items-center gap-1.5"><Server class="w-4 h-4" /> <span>Hosting &amp; Cloud</span></span>
-          </button>
-          <button type="button" data-cat="Travel & Tours" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center">
-            <span class="inline-flex items-center gap-1.5"><Plane class="w-4 h-4" /> <span>Travel &amp; Flights</span></span>
-          </button>
-          <button type="button" data-cat="Electronics & Gadgets" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center">
-            <span class="inline-flex items-center gap-1.5"><Laptop class="w-4 h-4" /> <span>Electronics &amp; Power</span></span>
-          </button>
-          <button type="button" data-cat="Home & Living" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center">
-            <span class="inline-flex items-center gap-1.5"><Home class="w-4 h-4" /> <span>Home &amp; Furniture</span></span>
-          </button>
-          <button type="button" data-cat="Fashion & Apparel" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center">
-            <span class="inline-flex items-center gap-1.5"><Shirt class="w-4 h-4" /> <span>Fashion &amp; Shoes</span></span>
-          </button>
-          <button type="button" data-cat="Beauty & Fragrances" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center">
-            <span class="inline-flex items-center gap-1.5"><Sparkles class="w-4 h-4" /> <span>Beauty &amp; Fragrances</span></span>
-          </button>
-          <button type="button" data-cat="Eyewear & Health" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center">
-            <span class="inline-flex items-center gap-1.5"><Glasses class="w-4 h-4" /> <span>Eyewear &amp; Health</span></span>
-          </button>
-          <button type="button" data-cat="Auto, Dashcams & Mobility" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center">
-            <span class="inline-flex items-center gap-1.5"><Car class="w-4 h-4" /> <span>Auto &amp; Dashcams</span></span>
-          </button>
-          <button type="button" data-cat="Food, Beverage & Nutrition" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center">
-            <span class="inline-flex items-center gap-1.5"><Coffee class="w-4 h-4" /> <span>Food &amp; Nutrition</span></span>
-          </button>
-          <button type="button" data-cat="Insurance & Finance" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center">
-            <span class="inline-flex items-center gap-1.5"><HeartHandshake class="w-4 h-4" /> <span>Finance &amp; Insurance</span></span>
-          </button>
-          <button type="button" data-cat="Education & Learning" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center">
-            <span class="inline-flex items-center gap-1.5"><GraduationCap class="w-4 h-4" /> <span>Education &amp; Coding</span></span>
-          </button>
-          <button type="button" data-cat="Kids & Toys" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center">
-            <span class="inline-flex items-center gap-1.5"><Baby class="w-4 h-4" /> <span>Kids &amp; Toys</span></span>
-          </button>
-          <button type="button" data-cat="Dating & Lifestyle" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center">
-            <span class="inline-flex items-center gap-1.5"><Heart class="w-4 h-4" /> <span>Dating &amp; Lifestyle</span></span>
-          </button>
-          <button type="button" data-cat="E-Commerce & Wholesale" class="main-cat-btn shrink-0 h-10 px-3.5 rounded-xl text-xs font-semibold transition cursor-pointer inline-flex items-center">
-            <span class="inline-flex items-center gap-1.5"><Package class="w-4 h-4" /> <span>E-Commerce &amp; B2B</span></span>
-          </button>
+        <!-- Core Verticals Category Filter Row (Single Horizontal Scrollable Row with Edge Fade) -->
+        <div class="relative min-w-0 flex-1">
+          <div
+            class="flex items-center gap-2 overflow-x-auto scroll-smooth py-0.5 pr-6 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+            id="catFilterRow"
+            style="-webkit-mask-image: linear-gradient(to right, black 94%, transparent 100%); mask-image: linear-gradient(to right, black 94%, transparent 100%);"
+          >
+            <button type="button" data-cat="ALL" class="main-cat-btn is-active shrink-0 h-9 px-3.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 transition cursor-pointer inline-flex items-center whitespace-nowrap">
+              All Deals ({interleavedDeals.length})
+            </button>
+            {(() => {
+              const catCounts: Record<string, number> = {};
+              for (const d of interleavedDeals) {
+                const c = d.smartCategory || d.storeCategory;
+                if (c) catCounts[c] = (catCounts[c] || 0) + 1;
+              }
+              const catMeta: Record<string, { label: string; Icon: any }> = {
+                'Privacy & Security': { label: 'Privacy & VPN', Icon: Shield },
+                'Gaming, Media & Software': { label: 'Software & AI', Icon: Gamepad2 },
+                'Web Hosting & Domains': { label: 'Hosting & Cloud', Icon: Server },
+                'Travel & Tours': { label: 'Travel & Flights', Icon: Plane },
+                'Electronics & Gadgets': { label: 'Electronics & Power', Icon: Laptop },
+                'Home & Living': { label: 'Home & Furniture', Icon: Home },
+                'Fashion & Apparel': { label: 'Fashion & Shoes', Icon: Shirt },
+                'Beauty & Fragrances': { label: 'Beauty & Fragrances', Icon: Sparkles },
+                'Eyewear & Health': { label: 'Eyewear & Health', Icon: Glasses },
+                'Auto, Dashcams & Mobility': { label: 'Auto & Dashcams', Icon: Car },
+                'Food, Beverage & Nutrition': { label: 'Food & Nutrition', Icon: Coffee },
+                'Insurance & Finance': { label: 'Finance & Insurance', Icon: HeartHandshake },
+                'Education & Learning': { label: 'Education & Coding', Icon: GraduationCap },
+                'Kids & Toys': { label: 'Kids & Toys', Icon: Baby },
+                'Dating & Lifestyle': { label: 'Dating & Lifestyle', Icon: Heart },
+                'E-Commerce & Wholesale': { label: 'E-Commerce & B2B', Icon: Package },
+              };
+              return Object.entries(catCounts)
+                .filter(([, count]) => count > 0)
+                .sort((a, b) => b[1] - a[1])
+                .map(([cat, count]) => {
+                  const meta = catMeta[cat];
+                  const IconComp = meta?.Icon || Package;
+                  const label = meta?.label || cat;
+                  return (
+                    <button type="button" data-cat={cat} class="main-cat-btn shrink-0 h-9 px-3.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700/80 bg-slate-50/80 dark:bg-slate-800/60 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-600 transition cursor-pointer inline-flex items-center whitespace-nowrap">
+                      <span class="inline-flex items-center gap-1.5">
+                        <IconComp class="w-3.5 h-3.5" />
+                        <span>{label}</span>
+                        <span class="text-[10px] opacity-65 font-normal">({count})</span>
+                      </span>
+                    </button>
+                  );
+                });
+            })()}
+          </div>
         </div>
       </div>
 
