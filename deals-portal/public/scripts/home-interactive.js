@@ -656,11 +656,6 @@ const baseUrl = "";
             if (gridContainer.dataset) gridContainer.dataset.loadedPage = String(currentLoadedPage);
 
             reinitializeGridInteractions();
-            // Client guard: keep rendered rows strictly a multiple of 4 when >= 4
-            if (cards.length >= 4) {
-              const alignedCount = Math.floor(cards.length / 4) * 4;
-              cards.forEach((c, i) => { c.style.display = i < alignedCount ? '' : 'none'; });
-            }
             updatePaginationUI(cards.length, totalCatalogDeals, false);
             showToast(`Loaded ${data.itemsCount || PAGE_SIZE} more partner offers (${Math.min(currentLoadedPage * PAGE_SIZE, totalCatalogDeals)} of ${totalCatalogDeals})`);
           } catch (renderErr) {

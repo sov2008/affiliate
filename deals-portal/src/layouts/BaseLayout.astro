@@ -68,6 +68,19 @@ const isHolidaySeason = (utcMonth === 11 && utcDay >= 15) || (utcMonth === 0 && 
     <link rel="icon" type="image/png" sizes="32x32" href={`${base}/favicon-32x32.png`} />
     <link rel="apple-touch-icon" sizes="180x180" href={`${base}/apple-touch-icon.png`} />
     <meta name="theme-color" content="#4f46e5" />
+    <script is:inline>
+      try {
+        const d = new Date();
+        const m = d.getUTCMonth() + 1;
+        const day = d.getUTCDate();
+        const isHoliday = (m === 12 && day >= 15) || (m === 1 && day <= 5);
+        if (isHoliday) {
+          document.documentElement.dataset.season = 'holiday';
+        } else {
+          document.documentElement.removeAttribute('data-season');
+        }
+      } catch (e) {}
+    </script>
     <meta name="mitgo-verification" content="dcaf1a95-f2a7-42c8-b67f-4a463294ee43" />
     <meta name="admitad-verification" content="fa9e3fd878" />
     <meta name="mitgo-verification" content="fa9e3fd878" />

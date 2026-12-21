@@ -1197,11 +1197,7 @@ const homeSchemas = [
 
       <!-- Modern 4-Column Responsive Coupon Cards Grid -->
       <div id="dealsGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch" data-page-size={DEALS_PER_PAGE} data-total-deals={interleavedDeals.length} data-loaded-page="1" data-total-pages={Math.ceil(interleavedDeals.length / DEALS_PER_PAGE)}>
-        {(() => {
-          const initialSlice = interleavedDeals.slice(0, DEALS_PER_PAGE);
-          const alignedSlice = initialSlice.length >= 4 ? initialSlice.slice(0, Math.floor(initialSlice.length / 4) * 4) : initialSlice;
-          return alignedSlice;
-        })().map((deal, idx) => {
+        {interleavedDeals.slice(0, DEALS_PER_PAGE).map((deal, idx) => {
           const promoCode = isRealPromoCode(deal.code) ? deal.code : '';
           const isCode = Boolean(promoCode);
           const cleanName = cleanMerchantDisplayName(deal.cleanBrand);
