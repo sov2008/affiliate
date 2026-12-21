@@ -75,7 +75,7 @@ jobs:
           test -d deals-portal/dist/client/_astro || { echo "❌ dist/client/_astro missing"; exit 1; }
           find deals-portal/dist/client/_astro -maxdepth 1 -type f -name '*.css' -print -quit | grep -q . || { echo "❌ SSR client CSS missing"; exit 1; }
           test -f deals-portal/dist/client/stores/index.html || { echo "❌ dist/client/stores/index.html missing"; exit 1; }
-          test -f deals-portal/dist/client/blog/index.html || { echo "❌ dist/client/blog/index.html missing"; exit 1; }
+          find deals-portal/dist/server -type f -name '*blog*.mjs' -print -quit | grep -q . || { echo "❌ SSR blog route bundle missing"; exit 1; }
           test -f deals-portal/dist/client/llms.txt || { echo "❌ dist/client/llms.txt missing"; exit 1; }
           test -f deals-portal/dist/client/llms-full.txt || { echo "❌ dist/client/llms-full.txt missing"; exit 1; }
           test -f deals-portal/dist/client/scripts/webmcp-bridge.js || { echo "❌ dist/client/scripts/webmcp-bridge.js missing"; exit 1; }
