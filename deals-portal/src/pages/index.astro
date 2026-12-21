@@ -1388,7 +1388,7 @@ const homeSchemas = [
           >
             <span>Load Next {DEALS_PER_PAGE} Deals</span>
             <span class="px-2 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-bold">
-              +{Math.max(0, interleavedDeals.length - DEALS_PER_PAGE)}
+              +{Math.min(DEALS_PER_PAGE, Math.max(0, interleavedDeals.length - DEALS_PER_PAGE))}
             </span>
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
