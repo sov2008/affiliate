@@ -31,6 +31,10 @@ on:
       - '.github/workflows/promoradar-ci-cd.yml'
   workflow_dispatch:
 
+concurrency:
+  group: promoradar-ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   # ----------------------------------------------------
   # 1. CI: Test and build the Astro SSR application
@@ -82,65 +86,3 @@ jobs:
           find deals-portal/dist/server -type f -name '*sitemap*.mjs' -print -quit | grep -q . || { echo "❌ SSR sitemap route bundle missing"; exit 1; }
           node scripts/catalog_validator.cjs
           echo "✅ SSR entry, client assets, prerendered routes, sitemap route, and catalog validator passed."
-
-      - name: 📦 Archive Build Artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: promoradar-dist
-          path: deals-portal/dist/
-          retention-days: 7
-
-  # ----------------------------------------------------
-  # 2. CD: Automated Deployment to Contabo
-  # ----------------------------------------------------
-  deploy:
-    name: 🚀 Deploy to Contabo
-    needs: build-and-test
-    if: github.ref == 'refs/heads/promoradar-portal' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: 📥 Checkout Source Code
-        uses: actions/checkout@v4
-
-      - name: 📥 Download Build Artifacts
-        uses: actions/download-artifact@v4
-        with:
-          name: promoradar-dist
-          path: deals-portal/dist
-
-      - name: 🟢 Setup Node.js 22.x
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
-      - name: 📦 Install Deploy Dependencies
-        run: npm ci
-
-      # Runtime application secrets stay in /var/lib/promoradar/.env on the server.
-      - name: 🔐 Verify required Contabo deployment secrets
-        env:
-          PROMORADAR_SSH_HOST: ${{ secrets.DO_HOST }}
-          PROMORADAR_SSH_USER: ${{ secrets.DO_USER }}
-          PROMORADAR_SSH_KEY: ${{ secrets.DO_SSH_KEY }}
-        run: |
-          test -n "$PROMORADAR_SSH_HOST" || { echo "❌ Missing GitHub Secret DO_HOST"; exit 1; }
-          test -n "$PROMORADAR_SSH_USER" || { echo "❌ Missing GitHub Secret DO_USER"; exit 1; }
-          test -n "$PROMORADAR_SSH_KEY" || { echo "❌ Missing GitHub Secret DO_SSH_KEY"; exit 1; }
-
-      - name: 🔒 Prepare and Validate Production SSH Key
-        env:
-          PROMORADAR_SSH_PRIVATE_KEY: ${{ secrets.DO_SSH_KEY }}
-        run: |
-          node scripts/prepare_deploy_key.cjs "$RUNNER_TEMP/promoradar_deploy_key"
-          ssh-keygen -y -f "$RUNNER_TEMP/promoradar_deploy_key" >/dev/null
-
-      - name: 🚀 Deploy SSR build
-        env:
-          PROMORADAR_SSH_HOST: ${{ secrets.DO_HOST }}
-          PROMORADAR_SSH_USER: ${{ secrets.DO_USER }}
-          PROMORADAR_SSH_KEY_PATH: ${{ runner.temp }}/promoradar_deploy_key
-        run: |
-          test -f deals-portal/dist/server/entry.mjs
-          node scripts/direct_deploy_promoradar.cjs
