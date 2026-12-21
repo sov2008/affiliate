@@ -127,3 +127,4 @@ export function findCategoryBySlug(slug: string): CategoryDef | undefined {
   const norm = String(slug || '').trim().toLowerCase();
   return CATEGORIES_DEF.find((c) => c.slug === norm);
 }
+

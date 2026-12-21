@@ -114,3 +114,4 @@ test('IndexNow key file is 32-char lowercase hex and matches verification txt', 
   assert.equal(Buffer.byteLength(raw, 'utf8'), 32);
   assert.equal(fs.existsSync(path.resolve('deals-portal/public/e2d6b384a51e44f8b03046f890cf51a2.txt')), false);
 });
+
