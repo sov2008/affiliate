@@ -1,30 +1,18 @@
 import type { APIRoute } from 'astro';
 import { BLOG_ARTICLES } from '../data/blogArticles';
+import { CATEGORIES_DEF } from '../data/categories';
 import { COUPONS_DATA, STORES_DATA } from '../data/couponsData';
-import { findCanonicalStoreBySlug, getStoreCatalogSnapshot, isIndexableStore } from '../utils/dealNormalizer';
+import {
+  findCanonicalStoreBySlug,
+  getStoreCatalogSnapshot,
+  isIndexableStore,
+  resolveSmartCategory,
+} from '../utils/dealNormalizer';
 import { isLegacyRemovedSlug } from '../utils/legacySlugs';
 
 export const prerender = false;
 
 const SITE_ORIGIN = 'https://promoradar.store';
-const CATEGORY_SLUGS = [
-  'privacy-security',
-  'gaming-software',
-  'home-living',
-  'fashion-apparel',
-  'travel-tours',
-  'auto-mobility',
-  'food-nutrition',
-  'ecommerce-wholesale',
-  'electronics-gadgets',
-  'dating-lifestyle',
-  'education-learning',
-  'eyewear-health',
-  'kids-toys',
-  'beauty-fragrances',
-  'insurance-finance',
-  'web-hosting-domains'
-];
 const REGION_SLUGS = ['us', 'worldwide', 'eu', 'uae', 'ua'];
 
 function isValidArticle(article: (typeof BLOG_ARTICLES)[number]): boolean {
@@ -51,14 +39,23 @@ function escapeXml(value: string): string {
 
 export const GET: APIRoute = () => {
   const { cleanStores, activeDealsByStore } = getStoreCatalogSnapshot(STORES_DATA, COUPONS_DATA);
-  const activeStoreSlugs = cleanStores
-    .filter(store => {
-      if (isLegacyRemovedSlug(store.slug)) return false;
-      const canonical = findCanonicalStoreBySlug(cleanStores, store.slug);
-      if (!canonical || canonical.slug !== store.slug) return false;
-      return isIndexableStore(store, activeDealsByStore.get(store.slug) || []);
-    })
-    .map(store => store.slug);
+  const canonicalIndexableStores = cleanStores.filter(store => {
+    if (isLegacyRemovedSlug(store.slug)) return false;
+    const canonical = findCanonicalStoreBySlug(cleanStores, store.slug);
+    if (!canonical || canonical.slug !== store.slug) return false;
+    return isIndexableStore(store, activeDealsByStore.get(store.slug) || []);
+  });
+  const activeStoreSlugs = canonicalIndexableStores.map(store => store.slug);
+
+  const indexableCategoryCounts = new Map<string, number>();
+  for (const store of canonicalIndexableStores) {
+    const catName = resolveSmartCategory(store.category, store.canonicalBrand || store.name, '');
+    indexableCategoryCounts.set(catName, (indexableCategoryCounts.get(catName) || 0) + 1);
+  }
+  const activeCategorySlugs = CATEGORIES_DEF
+    .filter(cat => (indexableCategoryCounts.get(cat.categoryName) || 0) >= 1)
+    .map(cat => cat.slug);
+
   const articleSlugs = BLOG_ARTICLES.filter(isValidArticle).map(article => `blog/${article.slug}`);
 
   const paths = [
@@ -70,7 +67,7 @@ export const GET: APIRoute = () => {
     '/blog/',
     ...articleSlugs.map(slug => `/${slug}/`),
     ...REGION_SLUGS.map(slug => `/region/${slug}/`),
-    ...CATEGORY_SLUGS.map(slug => `/categories/${slug}/`),
+    ...activeCategorySlugs.map(slug => `/categories/${slug}/`),
     ...activeStoreSlugs.map(slug => `/stores/${encodeURIComponent(slug)}/`)
   ];
   const uniqueUrls = [...new Set(paths)].map(path => `${SITE_ORIGIN}${path}`);

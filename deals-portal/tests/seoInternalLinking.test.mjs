@@ -13,6 +13,11 @@ import {
   buildFaqPageSchema,
   getRelatedBlogPostsForStore,
   extractFeaturedCanonicalStores,
+  rankCategoryStores,
+  buildCategorySeoMeta,
+  buildCategoryJsonLd,
+  buildCategoryCommercialFaqs,
+  getRelatedBlogPostsForCategory,
   resetBlogLinkCacheForTests,
 } from '../src/lib/seoInternalLinking.ts';
 
@@ -96,9 +101,18 @@ describe('SEO Internal Linking & Commercial FAQ (Variant C)', () => {
     const mixedMeta = buildStoreSeoMeta({ brand: 'HostBrand', activeDeals: mixedDeals, now: fixedNow });
     assert.ok(mixedMeta.title.length <= 68);
     assert.ok(mixedMeta.description.length <= 160);
-    assert.match(mixedMeta.title, /1 Codes?/i);
+    assert.match(mixedMeta.title, /\(1 Code\)/);
+    assert.doesNotMatch(mixedMeta.title, /1 Codes/i);
     assert.match(mixedMeta.description, /1 verified promo code/i);
     assert.match(mixedMeta.description, /1 automatic deal/i);
+
+    const pluralCodeDeals = [
+      { title: 'Code 1', discountBadge: '10% OFF', code: 'SAVE10', isVerified: true },
+      { title: 'Code 2', discountBadge: '15% OFF', code: 'SAVE15', isVerified: true },
+    ];
+    const pluralMeta = buildStoreSeoMeta({ brand: 'HostBrand', activeDeals: pluralCodeDeals, now: fixedNow });
+    assert.match(pluralMeta.title, /\(2 Codes\)/);
+    assert.match(pluralMeta.description, /2 verified promo codes/i);
 
     const mixedFaqs = buildStoreCommercialFaqs({ brand: 'HostBrand', activeDeals: mixedDeals, now: fixedNow });
     assert.equal(mixedFaqs.length, 4);
@@ -222,4 +236,116 @@ describe('SEO Internal Linking & Commercial FAQ (Variant C)', () => {
     assert.match(blogPage, /extractFeaturedCanonicalStores/);
     assert.match(blogPage, /Featured Stores in This Guide/);
   });
+
+  it('rankCategoryStores, buildCategoryJsonLd, buildCategorySeoMeta, and buildCategoryCommercialFaqs stay canonical and factual', () => {
+    const fixedNow = new Date('2026-12-21T08:00:00Z');
+    const stores = [
+      { slug: 'thin-only', name: 'ThinOnly', category: 'Privacy & Security' },
+      { slug: 'auto-brand', name: 'AutoBrand', category: 'Privacy & Security' },
+      { slug: 'code-brand', name: 'CodeBrand', category: 'Privacy & Security' },
+      { slug: 'code-brand', name: 'CodeBrand Dup', category: 'Privacy & Security' },
+    ];
+    const dealsByStore = new Map([
+      ['thin-only', [{ code: '', isVerified: true, badge: 'DEAL' }]],
+      ['auto-brand', [{ code: '', isVerified: true, badge: 'DEAL' }, { code: 'NO CODE', isVerified: true, badge: '20% OFF' }]],
+      ['code-brand', [{ code: 'PRIV10', isVerified: true, badge: '10% OFF' }]],
+    ]);
+
+    const ranked = rankCategoryStores(stores, dealsByStore);
+    assert.deepEqual(
+      ranked.featuredIndexableStores.map((e) => e.store.slug),
+      ['code-brand', 'auto-brand'],
+      'real-code store ranks first and thin/duplicate stores excluded'
+    );
+    assert.deepEqual(ranked.thinStores.map((s) => s.slug), ['thin-only']);
+    assert.equal(ranked.indexableStoreCount, 2);
+
+    const meta = buildCategorySeoMeta({
+      categoryName: 'Privacy, VPN & Cybersecurity',
+      slug: 'privacy-security',
+      indexableStoreCount: 2,
+      totalOfferCount: 3,
+      realCodeCount: 1,
+      now: fixedNow,
+    });
+    assert.ok(meta.title.length <= 68, `category title too long: ${meta.title}`);
+    assert.ok(meta.description.length <= 160, `category desc too long: ${meta.description}`);
+    assert.doesNotMatch(meta.title, /1 Codes/i);
+    assert.match(meta.description, /1 promo code/i);
+
+    const schemas = buildCategoryJsonLd({
+      categoryName: 'Privacy, VPN & Cybersecurity',
+      canonicalUrl: 'https://promoradar.store/categories/privacy-security/',
+      description: meta.description,
+      featuredIndexableStores: ranked.featuredIndexableStores,
+    });
+    assert.deepEqual(schemas.map((s) => s['@type']), ['CollectionPage', 'ItemList', 'BreadcrumbList']);
+    const itemList = schemas.find((s) => s['@type'] === 'ItemList');
+    assert.equal(itemList.itemListElement.length, 2);
+    assert.ok(itemList.itemListElement.every((i) => !i.url.includes('thin-only')));
+
+    const faqs = buildCategoryCommercialFaqs({
+      categoryName: 'Privacy, VPN & Cybersecurity',
+      indexableStoreCount: 2,
+      totalOfferCount: 3,
+      realCodeCount: 1,
+      featuredIndexableStores: ranked.featuredIndexableStores,
+      now: fixedNow,
+    });
+    assert.equal(faqs.length, 3);
+    assert.doesNotMatch(faqs.map((f) => `${f.question} ${f.answer}`).join(' '), /undefined|null/i);
+    assert.match(faqs[0].answer, /1 promo code/i);
+    assert.match(faqs[1].answer, /CodeBrand/);
+
+    // Fewer than 2 indexable stores -> no category FAQ
+    assert.deepEqual(
+      buildCategoryCommercialFaqs({
+        categoryName: 'Tiny Category',
+        indexableStoreCount: 1,
+        totalOfferCount: 1,
+        realCodeCount: 0,
+        featuredIndexableStores: ranked.featuredIndexableStores.slice(0, 1),
+        now: fixedNow,
+      }),
+      []
+    );
+  });
+
+  it('getRelatedBlogPostsForCategory gracefully handles missing DB and category template preserves 404, tracking, and zero-JS FAQ', () => {
+    resetBlogLinkCacheForTests();
+    assert.deepEqual(
+      getRelatedBlogPostsForCategory({
+        categorySlug: 'privacy-security',
+        categoryName: 'Privacy & Security',
+        storeSlugs: ['expressvpn'],
+        dbPath: path.join(os.tmpdir(), 'missing-cat-blog.sqlite'),
+      }),
+      []
+    );
+
+    const catTemplate = readPortalFile('src/pages/categories/[category].astro');
+    assert.match(catTemplate, /export const prerender = false;/);
+    assert.match(catTemplate, /Astro\.response\.status = 404;/);
+    assert.match(catTemplate, /noindex, follow/);
+    assert.match(catTemplate, /data-track-outbound="true"/);
+    assert.match(catTemplate, /data-store-slug=\{storeSlug\}/);
+    assert.match(catTemplate, /data-deal-id=\{deal\.id\}/);
+    assert.match(catTemplate, /data-network=\{networkName\}/);
+    assert.match(catTemplate, /data-copy-code=\{promoCode\}/);
+    assert.match(catTemplate, /width="40"/);
+    assert.match(catTemplate, /height="40"/);
+    assert.match(catTemplate, /decoding="async"/);
+    assert.match(catTemplate, /<details[\s\S]*?<summary/);
+    assert.match(catTemplate, /buildCategoryJsonLd/);
+    assert.match(catTemplate, /getRelatedBlogPostsForCategory/);
+
+    const catIndex = readPortalFile('src/pages/categories/index.astro');
+    assert.match(catIndex, /from '\.\.\/\.\.\/data\/categories'/);
+    assert.match(catIndex, /rankCategoryStores/);
+
+    const catDefs = readPortalFile('src/data/categories.ts');
+    const slugs = [...catDefs.matchAll(/slug:\s*'([^']+)'/g)].map((m) => m[1]);
+    assert.equal(new Set(slugs).size, slugs.length, 'CATEGORIES_DEF must have zero duplicate slugs');
+  });
 });
+
