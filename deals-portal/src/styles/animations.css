@@ -207,9 +207,6 @@ html[data-perf="low"] .deal-card__fav {
   0% { background-position: 0 0, 0 0, 0 0, 0 0; }
   100% { background-position: 40px 220px, -20px 220px, 30px 220px, -15px 220px; }
 }
-:root[data-season="holiday"] .hero-holiday-badge {
-  display: inline-flex;
-}
 :root[data-season="holiday"] .spotlight-holiday-card {
   border-color: rgba(251, 191, 36, 0.22);
   box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.08);
