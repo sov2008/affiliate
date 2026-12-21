@@ -27,9 +27,10 @@ const renderedLatest = latest
 const latestPerks = latest ? resolveVerifiedPerks(latest.storeSlugs) : [];
 const dateModified = latest ? latest.updatedAt : new Date().toISOString();
 
-const pageTitle = latest
-  ? `Daily Deal Radar: ${latest.title} | PromoRadar`
-  : 'Daily Deal Radar — Live Verified Price Drops | PromoRadar';
+const rawRadarTitle = latest ? String(latest.title || '').replace(/^Daily Deal(?:s| Radar):\s*/i, '').trim() : '';
+const pageTitle = rawRadarTitle
+  ? `Daily Radar: ${rawRadarTitle}`.slice(0, 58).trimEnd() + ' | PromoRadar'
+  : 'Daily Deal Radar — Live Price Drops | PromoRadar';
 const pageDesc = latest
   ? latest.metaDescription || latest.excerpt
   : 'Rolling daily radar of the highest verified discounts and active partner offers across the PromoRadar catalog.';
@@ -46,7 +47,7 @@ const radarSchema = {
     '@type': 'Organization',
     name: 'PromoRadar',
     url: 'https://promoradar.store',
-    logo: 'https://promoradar.store/icons/icon-512x512.png',
+    logo: 'https://promoradar.store/favicon-192x192.png',
   },
   mainEntityOfPage: {
     '@type': 'WebPage',

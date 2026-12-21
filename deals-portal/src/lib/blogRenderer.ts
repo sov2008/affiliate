@@ -249,7 +249,7 @@ export function renderBlogContent(
       heading(this: any, token: Tokens.Heading) {
         const inner = this.parser.parseInline(token.tokens);
         const plain = stripTags(inner);
-        const depth = token.depth;
+        const depth = token.depth === 1 ? 2 : token.depth;
         if (depth === 2 || depth === 3) {
           const baseId = slugifyHeading(plain);
           const count = (usedIds.get(baseId) || 0) + 1;

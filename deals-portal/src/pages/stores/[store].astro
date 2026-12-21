@@ -28,10 +28,10 @@ const paramSlug = (Astro.params.store || '').toLowerCase();
 const matchedStoreSSR = cleanStoresSSR.find(s => s.slug === paramSlug || s.originalSlug === paramSlug);
 const isRemovedLegacyRoute = isLegacyRemovedSlug(paramSlug);
 const isUnknownStoreRoute = !isRemovedLegacyRoute && !matchedStoreSSR;
-if (isUnknownStoreRoute) {
-  return Astro.redirect('/stores/', 301);
+if (!isRemovedLegacyRoute && matchedStoreSSR && matchedStoreSSR.slug !== paramSlug) {
+  return Astro.redirect(`/stores/${matchedStoreSSR.slug}/`, 301);
 }
-Astro.response.status = isRemovedLegacyRoute ? 410 : 200;
+Astro.response.status = isRemovedLegacyRoute ? 410 : isUnknownStoreRoute ? 404 : 200;
 const fallbackStore = {
   canonicalBrand: paramSlug || 'Unknown store',
   domain: '',

@@ -87,12 +87,40 @@ const featuredCoupons = storeCouponsMap[featuredCanonKey] || [];
 const featuredMaxDiscount = getMaxDiscount(featuredCanonKey);
 const featuredCode = isRealPromoCode(featuredOffer.code) ? featuredOffer.code : '';
 const featuredMaskedCode = featuredCode ? `••• ${featuredCode.slice(-3)}` : 'NO CODE';
+const storesDirectorySchemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `Browse ${totalStores} Partner Stores & Merchant Hubs`,
+    description: `Browse ${totalStores} merchant stores and ${totalOffers} partner-listed offers across privacy, software, retail, and travel.`,
+    url: 'https://promoradar.store/stores/',
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: totalStores,
+      itemListElement: cleanStores.slice(0, 30).map((s, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        url: `https://promoradar.store/stores/${encodeURIComponent(s.slug)}/`,
+        name: s.canonicalBrand,
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://promoradar.store/' },
+      { '@type': 'ListItem', position: 2, name: 'Stores', item: 'https://promoradar.store/stores/' },
+    ],
+  },
+];
 ---
 
 <BaseLayout
   title={`Browse ${totalStores} Partner Stores & Merchant Hubs — PromoRadar`}
   description={`Browse ${totalStores} merchant stores and ${totalOffers} partner-listed offers across privacy, software, retail, and travel.`}
   activePath="/stores"
+  schemas={storesDirectorySchemas}
 >
   <Header activePath="/stores" />
 

@@ -44,7 +44,7 @@ const canonicalPath = canonicalPathInput === '/'
   ? '/'
   : `${canonicalPathInput.replace(/\/+$/, '')}/`;
 const fullCanonical = `${siteUrl}${canonicalPath}`;
-const defaultOgImage = `${siteUrl}/images/promoradar-og.png`;
+const defaultOgImage = `${siteUrl}/promoradar_brand_300x500.png`;
 const resolvedOgImage = ogImage ? (ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage.startsWith('/') ? '' : '/'}${ogImage}`) : defaultOgImage;
 ---
 
