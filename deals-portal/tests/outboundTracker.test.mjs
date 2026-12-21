@@ -10,7 +10,11 @@ import {
   classifySourceChannel,
   isBotUserAgent,
 } from '../src/lib/ops/collectors/trafficCollector.mjs';
-import { POST as trackClickPost, computeVisitorHash } from '../src/pages/api/track/click.ts';
+import {
+  POST as trackClickPost,
+  computeVisitorHash,
+  resolveOpsDbPath,
+} from '../src/pages/api/track/click.ts';
 
 function createTempOpsDb() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'promoradar-outbound-'));
@@ -185,6 +189,69 @@ test('14-day retention removes old ops_outbound_events', () => {
     } catch {
       // Windows may hold WAL file lock briefly
     }
+  }
+});
+
+test('resolveOpsDbPath uses PROMORADAR_ROOT / resolveRepoRoot when DB env vars are unset', () => {
+  const prevMetrics = process.env.OPS_METRICS_DB_PATH;
+  const prevSqlite = process.env.OPS_SQLITE_PATH;
+  const prevRoot = process.env.PROMORADAR_ROOT;
+  const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'promoradar-root-'));
+
+  try {
+    delete process.env.OPS_METRICS_DB_PATH;
+    delete process.env.OPS_SQLITE_PATH;
+    fs.mkdirSync(path.join(tempRoot, 'core/data'), { recursive: true });
+    process.env.PROMORADAR_ROOT = tempRoot;
+
+    assert.equal(resolveOpsDbPath(), path.join(tempRoot, 'core/data/ops_metrics.sqlite'));
+  } finally {
+    if (prevMetrics === undefined) delete process.env.OPS_METRICS_DB_PATH;
+    else process.env.OPS_METRICS_DB_PATH = prevMetrics;
+    if (prevSqlite === undefined) delete process.env.OPS_SQLITE_PATH;
+    else process.env.OPS_SQLITE_PATH = prevSqlite;
+    if (prevRoot === undefined) delete process.env.PROMORADAR_ROOT;
+    else process.env.PROMORADAR_ROOT = prevRoot;
+    try {
+      fs.rmSync(tempRoot, { recursive: true, force: true });
+    } catch {}
+  }
+});
+
+test('POST /api/track/click accepts application/json and isolates bot UA from clean_clicks', async () => {
+  const { dir, dbPath, db } = createTempOpsDb();
+  const prevDbPath = process.env.OPS_METRICS_DB_PATH;
+  process.env.OPS_METRICS_DB_PATH = dbPath;
+
+  try {
+    const req = makeRequest(
+      {
+        eventType: 'outbound_click',
+        storeSlug: 'blog-widget-store',
+        dealId: 'deal-99',
+        network: 'awin',
+        pagePath: '/blog/test-post/',
+      },
+      {
+        contentType: 'application/json',
+        ua: 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
+      }
+    );
+
+    const res = await trackClickPost({ request: req });
+    assert.equal(res.status, 204);
+
+    const agg = await collectTraffic({ opsDb: db, dryRun: false });
+    assert.equal(agg.status, 'ok');
+    assert.equal(agg.meta.rawClicks, 1);
+    assert.equal(agg.meta.cleanClicks, 0);
+  } finally {
+    if (prevDbPath === undefined) delete process.env.OPS_METRICS_DB_PATH;
+    else process.env.OPS_METRICS_DB_PATH = prevDbPath;
+    db.close();
+    try {
+      fs.rmSync(dir, { recursive: true, force: true });
+    } catch {}
   }
 });
 

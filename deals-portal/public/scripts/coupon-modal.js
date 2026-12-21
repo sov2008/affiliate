@@ -119,7 +119,18 @@
         const sep = finalUrl.includes('?') ? '&' : '?';
         finalUrl = `${finalUrl}${sep}subid1=${isMobile}&subid2=${dealType}&subid3=card_click`;
       }
-      document.getElementById('modalOutboundLink').href = finalUrl;
+      const modalOutboundEl = document.getElementById('modalOutboundLink');
+      if (modalOutboundEl) {
+        modalOutboundEl.href = finalUrl;
+        modalOutboundEl.setAttribute('data-store-slug', storeSlug || data.storeSlug || 'unknown');
+        modalOutboundEl.setAttribute('data-deal-id', data.id || '');
+        modalOutboundEl.setAttribute('data-network', data.network || 'unknown');
+      }
+      if (copyBtn) {
+        copyBtn.setAttribute('data-store-slug', storeSlug || data.storeSlug || 'unknown');
+        copyBtn.setAttribute('data-deal-id', data.id || '');
+        copyBtn.setAttribute('data-network', data.network || 'unknown');
+      }
 
       // Populate Cross-Sell recommendations for same store
       const dealsMap = typeof storeDealsMap !== 'undefined' ? storeDealsMap : (window.storeDealsMap || null);

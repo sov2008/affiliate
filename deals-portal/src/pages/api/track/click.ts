@@ -10,13 +10,47 @@ const MAX_BODY_BYTES = 2048;
 const ALLOWED_EVENTS = new Set(['outbound_click', 'code_copy', 'store_follow']);
 
 let dbInstance: DatabaseSync | null = null;
+let cachedDbPath: string | null = null;
 
-function getOpsDb(): DatabaseSync {
-  if (dbInstance) return dbInstance;
-  const dbPath =
+export function resolveRepoRoot(): string {
+  const candidates = [
+    process.env.PROMORADAR_ROOT,
+    process.cwd(),
+    path.resolve(process.cwd(), '..'),
+    path.resolve(process.cwd(), '../..'),
+    '/var/www/affiliate'
+  ].filter(Boolean) as string[];
+
+  for (const dir of candidates) {
+    if (
+      fs.existsSync(path.join(dir, 'scripts/ops_collect.mjs')) ||
+      fs.existsSync(path.join(dir, 'scripts/audit_affiliate_links.cjs')) ||
+      fs.existsSync(path.join(dir, 'core/data'))
+    ) {
+      return dir;
+    }
+  }
+  return path.resolve(process.cwd(), '..');
+}
+
+export function resolveOpsDbPath(): string {
+  return (
     process.env.OPS_METRICS_DB_PATH ||
     process.env.OPS_SQLITE_PATH ||
-    path.resolve(process.cwd(), '../core/data/ops_metrics.sqlite');
+    path.join(resolveRepoRoot(), 'core/data/ops_metrics.sqlite')
+  );
+}
+
+function getOpsDb(): DatabaseSync {
+  const dbPath = resolveOpsDbPath();
+  if (dbInstance && cachedDbPath === dbPath) return dbInstance;
+  if (dbInstance) {
+    try {
+      dbInstance.close();
+    } catch {}
+    dbInstance = null;
+    cachedDbPath = null;
+  }
   fs.mkdirSync(path.dirname(dbPath), { recursive: true });
   const db = new DatabaseSync(dbPath);
   db.exec('PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 3000;');
@@ -38,6 +72,7 @@ function getOpsDb(): DatabaseSync {
     CREATE INDEX IF NOT EXISTS idx_ops_outbound_created ON ops_outbound_events(created_at_utc);
   `);
   dbInstance = db;
+  cachedDbPath = dbPath;
   return db;
 }
 

@@ -83,7 +83,7 @@ function renderDealWidgetHtml(storeSlug: string, base: string, verifiedDate: str
   </div>
   <div class="flex items-center gap-2 shrink-0">
     <a href="${escapeHtml(storePageUrl)}" class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition whitespace-nowrap">Store Page</a>
-    <a href="${escapeHtml(ctaUrl)}" ${isExternal ? 'target="_blank" rel="nofollow sponsored noopener"' : ''} class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 transition whitespace-nowrap">Claim Deal ↗</a>
+    <a href="${escapeHtml(ctaUrl)}" ${isExternal ? 'target="_blank" rel="nofollow sponsored noopener"' : ''} data-track-outbound="true" data-store-slug="${escapeHtml(summary.slug)}" data-deal-id="${escapeHtml(topDeal?.id || '')}" data-network="${escapeHtml((topDeal as any)?.network || 'unknown')}" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 transition whitespace-nowrap">Claim Deal ↗</a>
   </div>
 </aside>`;
 }
@@ -118,7 +118,7 @@ function renderTopCategoryTableHtml(categorySlug: string, base: string): string 
           <span class="inline-flex items-center px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-[11px] font-extrabold uppercase">${escapeHtml(deal.discountBadge)}</span>
         </td>
         <td class="py-3 px-4 text-right whitespace-nowrap">
-          <a href="${escapeHtml(ctaUrl)}" ${isExternal ? 'target="_blank" rel="nofollow sponsored noopener"' : ''} class="inline-flex items-center px-3 py-1.5 rounded-lg text-[11px] font-bold text-white bg-indigo-600 hover:bg-indigo-700 transition">Get Offer ↗</a>
+          <a href="${escapeHtml(ctaUrl)}" ${isExternal ? 'target="_blank" rel="nofollow sponsored noopener"' : ''} data-track-outbound="true" data-store-slug="${escapeHtml(deal.storeSlug)}" data-deal-id="${escapeHtml((deal as any)?.id || '')}" data-network="${escapeHtml((deal as any)?.network || 'unknown')}" class="inline-flex items-center px-3 py-1.5 rounded-lg text-[11px] font-bold text-white bg-indigo-600 hover:bg-indigo-700 transition">Get Offer ↗</a>
         </td>
       </tr>`;
     })

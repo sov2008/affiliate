@@ -16,7 +16,7 @@ function getDbPath() {
   return (
     process.env.OPS_METRICS_DB_PATH ||
     process.env.OPS_SQLITE_PATH ||
-    path.resolve(process.cwd(), '../core/data/ops_metrics.sqlite')
+    path.join(resolveRepoRoot(), 'core/data/ops_metrics.sqlite')
   );
 }
 

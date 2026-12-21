@@ -265,7 +265,7 @@ const resolvedOgImage = ogImage ? (ogImage.startsWith('http') ? ogImage : `${sit
           if (e.type === 'click') {
             const copyEl = t.closest('[data-copy-code], .copy-code-btn') as HTMLElement | null;
             if (copyEl) { sendTrack('code_copy', copyEl); return; }
-            const followEl = t.closest('[data-follow-store], .follow-store-btn') as HTMLElement | null;
+            const followEl = t.closest('[data-follow-store], .follow-store-btn, .pr-follow-store-btn') as HTMLElement | null;
             if (followEl) { sendTrack('store_follow', followEl); }
           }
         };
