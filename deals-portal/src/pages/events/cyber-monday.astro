@@ -131,7 +131,7 @@ const pageSchemas = [eventSchema, breadcrumbSchema];
           <span class="text-white font-bold">Cyber Monday 2026</span>
         </nav>
 
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-black uppercase tracking-wider mb-4 animate-pulse">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-black uppercase tracking-wider mb-4">
           <span class="w-2 h-2 rounded-full bg-cyan-500"></span>
           Official 2026 Holiday Sale Hub
         </div>
@@ -180,7 +180,7 @@ const pageSchemas = [eventSchema, breadcrumbSchema];
           </p>
         </div>
         <div class="inline-flex items-center gap-2 text-xs font-bold text-emerald-400 bg-emerald-950/40 border border-emerald-800/60 px-3 py-1.5 rounded-xl">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
           {bfDeals.length} Live Doorbusters
         </div>
       </div>
@@ -193,7 +193,7 @@ const pageSchemas = [eventSchema, breadcrumbSchema];
           const initials = deal.cleanBrand.split(' ').map((w: string) => w[0]).join('').slice(0, 2).toUpperCase() || 'PR';
 
           return (
-            <article class="deal-grid-card rounded-2xl p-4 flex flex-col justify-between gap-3 bg-slate-800/90 border border-slate-700 hover:border-indigo-500/80 transition-all hover:-translate-y-0.5 shadow-lg group relative overflow-hidden">
+            <article class="deal-grid-card rounded-2xl p-4 flex flex-col justify-between gap-3 bg-slate-800/90 border border-slate-700 hover:border-indigo-500/80 anim-card hover:-translate-y-0.5 shadow-lg group relative overflow-hidden">
               <div>
                 <!-- Top Row: Logo & Brand Name -->
                 <div class="flex items-start gap-2.5 mb-2.5">

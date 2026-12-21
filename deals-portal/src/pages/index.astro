@@ -716,11 +716,11 @@ const homeSchemas = [
                 <!-- Hero Live Search Spotlight Dropdown (Directly tethered under search bar) -->
                 <div
                   id="heroSearchSpotlight"
-                  class="hidden absolute top-full left-0 right-0 mt-2 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 z-[120] overflow-hidden text-left animate-fadeIn max-h-[480px] flex flex-col ring-1 ring-black/10 dark:ring-white/15"
+                  class="hidden absolute top-full left-0 right-0 mt-2 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 z-[120] overflow-hidden text-left anim-fade-in max-h-[480px] flex flex-col ring-1 ring-black/10 dark:ring-white/15"
                 >
                   <div class="px-4 py-2.5 bg-slate-50/90 dark:bg-slate-800/80 border-b border-slate-200/70 dark:border-slate-700/80 flex items-center justify-between text-xs text-slate-500 dark:text-slate-600 dark:text-slate-300 shrink-0">
                     <div class="flex items-center gap-2">
-                      <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                      <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                       <span id="heroSpotlightStatus" class="font-bold uppercase tracking-wider text-[10px] text-slate-700 dark:text-slate-300">Live Search Results</span>
                     </div>
                     <span class="text-[10px] bg-slate-200/70 dark:bg-slate-700/80 px-2 py-0.5 rounded-md font-mono font-medium text-slate-600 dark:text-slate-300">ESC to close</span>
@@ -794,7 +794,7 @@ const homeSchemas = [
               </div>
 
               <!-- Animated Content Wrapper for Fluid Cross-fade -->
-              <div id="heroDealDynamicContent" class="flex-1 flex flex-col justify-between space-y-3 transition-all duration-300" style="will-change: transform, opacity; transform: translate3d(0, 0, 0); backface-visibility: hidden;">
+              <div id="heroDealDynamicContent" class="flex-1 flex flex-col justify-between space-y-3 transition-[opacity,transform] duration-200 ease-out" style="will-change: transform, opacity; transform: translate3d(0, 0, 0); backface-visibility: hidden;">
                 <!-- Merchant info -->
                 <div class="deal-stagger-item flex items-center gap-3 py-1 relative z-10 shrink-0">
                   <div id="heroDealLogoBox" class="deal-logo-box w-10 h-10 sm:w-11 sm:h-11 bg-transparent flex items-center justify-center p-0 shrink-0 overflow-hidden">
@@ -848,7 +848,7 @@ const homeSchemas = [
                   <button
                     type="button"
                     id="openFeaturedDealBtn"
-                    class="flex-1 w-full flex items-stretch rounded-xl overflow-hidden shadow-[0_0_25px_rgba(249,115,22,0.35)] group cursor-pointer border border-orange-500/40 hover:border-orange-400 transition-all"
+                    class="flex-1 w-full flex items-stretch rounded-xl overflow-hidden shadow-[0_0_25px_rgba(249,115,22,0.35)] group cursor-pointer border border-orange-500/40 hover:border-orange-400 anim-interactive"
                     data-reveal-deal={JSON.stringify({
                       id: featuredOffer.id,
                       title: featuredOffer.title,
@@ -864,7 +864,7 @@ const homeSchemas = [
                     })}
                   >
                     <!-- Left Coupon Body (Indigo -> Violet -> Orange gradient) -->
-                    <div class="bg-gradient-to-r from-indigo-600 via-violet-600 to-orange-500 hover:brightness-110 text-white px-4 py-3 font-bold text-xs flex items-center justify-center gap-2 flex-1 transition-all">
+                    <div class="bg-gradient-to-r from-indigo-600 via-violet-600 to-orange-500 hover:brightness-110 text-white px-4 py-3 font-bold text-xs flex items-center justify-center gap-2 flex-1 anim-interactive">
                       <span class="text-sm">✂</span>
                       <span id="heroDealClaimText">{featuredCode ? 'Reveal Code & Shop' : 'View Partner Offer'}</span>
                     </div>
@@ -908,8 +908,8 @@ const homeSchemas = [
             const isOpaqueBadge = /^(booking-com|bulk)$/i.test(store.slug);
             const isWordmarkOnly = /^bulk$/i.test(store.slug);
             const logoFilterClass = isOpaqueBadge
-              ? "grayscale contrast-125 opacity-85 transition-all duration-300 group-hover:grayscale-0 group-hover:contrast-100 group-hover:opacity-100 dark:brightness-110"
-              : "grayscale opacity-80 transition-all duration-300 group-hover:grayscale-0 group-hover:opacity-100 dark:brightness-0 dark:invert dark:opacity-90 dark:drop-shadow-[0_0_1px_rgba(255,255,255,0.25)] dark:group-hover:brightness-100 dark:group-hover:invert-0 dark:group-hover:opacity-100 dark:group-hover:drop-shadow-none";
+              ? "grayscale contrast-125 opacity-85 transition-[filter,opacity] duration-200 ease-out group-hover:grayscale-0 group-hover:contrast-100 group-hover:opacity-100 dark:brightness-110"
+              : "grayscale opacity-80 transition-[filter,opacity] duration-200 ease-out group-hover:grayscale-0 group-hover:opacity-100 dark:brightness-0 dark:invert dark:opacity-90 dark:drop-shadow-[0_0_1px_rgba(255,255,255,0.25)] dark:group-hover:brightness-100 dark:group-hover:invert-0 dark:group-hover:opacity-100 dark:group-hover:drop-shadow-none";
             return (
               <a
                 href={`${base}/stores/${store.slug}/`}
@@ -1976,30 +1976,16 @@ const homeSchemas = [
       transform: none !important;
     }
 
-    /* Animated Fire Text & Flame Icon (Fire gradient flow, zero pulsing/jumping) */
+    /* Static Fire Text & Flame Icon (no continuous pulsing/wiggling) */
     .deal-fire-text-group {
       position: relative;
     }
 
     .deal-fire-text {
-      background: linear-gradient(90deg, #ea580c, #f97316, #ef4444, #f59e0b, #ea580c);
-      background-size: 300% 100%;
+      background: linear-gradient(90deg, #ea580c, #f97316, #ef4444, #f59e0b);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: fireTextFlow 4s linear infinite;
-      filter: drop-shadow(0 1px 2px rgba(234, 88, 12, 0.25));
-    }
-
-    @keyframes fireTextFlow {
-      0% {
-        background-position: 0% 50%;
-      }
-      50% {
-        background-position: 100% 50%;
-      }
-      100% {
-        background-position: 0% 50%;
-      }
+      filter: drop-shadow(0 1px 2px rgba(234, 88, 12, 0.2));
     }
 
     /* Authentic Physical Voucher Ticket Styles */
@@ -2007,25 +1993,10 @@ const homeSchemas = [
       position: relative;
     }
 
-    /* Flickering Flame Icon */
     .deal-fire-icon {
       color: #ea580c;
       fill: #f59e0b;
       transform-origin: 50% 90%;
-      animation: flameWiggle 1.6s ease-in-out infinite alternate;
-      filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.6));
-    }
-
-    @keyframes flameWiggle {
-      0% {
-        transform: scale(1) rotate(-4deg);
-      }
-      50% {
-        transform: scale(1.15, 1.08) rotate(5deg);
-      }
-      100% {
-        transform: scale(0.95, 1.12) rotate(-3deg);
-      }
     }
 
     /* Vintage Mechanical Flip Clock (Clean Digit Display - No horizontal seam) */
@@ -2078,86 +2049,57 @@ const homeSchemas = [
       }
     }
 
-    /* Smooth Fluid Dual-Theme Animated Gradient Headline */
+    /* Dual-Theme Gradient Headline */
     .hero-headline-animated-gradient {
       background: linear-gradient(
         135deg,
         #0f172a 0%,
-        #312e81 25%,
-        #4338ca 50%,
-        #1e1b4b 75%,
-        #0f172a 100%
+        #312e81 35%,
+        #4338ca 65%,
+        #1e1b4b 100%
       );
-      background-size: 250% 250%;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: heroFlowGradient 9s ease infinite;
     }
 
     :global(.dark) .hero-headline-animated-gradient {
       background: linear-gradient(
         135deg,
         #f8fafc 0%,
-        #c7d2fe 25%,
-        #e0e7ff 50%,
-        #a5b4fc 75%,
-        #f8fafc 100%
+        #c7d2fe 35%,
+        #e0e7ff 65%,
+        #a5b4fc 100%
       );
-      background-size: 250% 250%;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: heroFlowGradient 9s ease infinite;
     }
 
     .hero-headline-savings-gradient {
       background: linear-gradient(
         135deg,
         #4f46e5 0%,
-        #7c3aed 30%,
-        #db2777 65%,
-        #ea580c 85%,
-        #4f46e5 100%
+        #7c3aed 35%,
+        #db2777 70%,
+        #ea580c 100%
       );
-      background-size: 250% 250%;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: heroFlowGradient 7s ease infinite;
     }
 
     :global(.dark) .hero-headline-savings-gradient {
       background: linear-gradient(
         135deg,
         #818cf8 0%,
-        #a78bfa 30%,
-        #f472b6 65%,
-        #fb923c 85%,
-        #818cf8 100%
+        #a78bfa 35%,
+        #f472b6 70%,
+        #fb923c 100%
       );
-      background-size: 250% 250%;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: heroFlowGradient 7s ease infinite;
     }
 
-    @keyframes heroFlowGradient {
-      0% {
-        background-position: 0% 50%;
-      }
-      50% {
-        background-position: 100% 50%;
-      }
-      100% {
-        background-position: 0% 50%;
-      }
-    }
-
-    /* Accessibility respect */
+    /* Keep hero stagger elements immediately visible when reduced motion is enabled */
     @media (prefers-reduced-motion: reduce) {
-      .hero-headline-animated-gradient,
-      .hero-headline-savings-gradient {
-        animation: none !important;
-        background-size: 100% 100% !important;
-      }
       .hero-stagger-item,
       .hero-trust-badge,
       .hero-trust-divider,
@@ -2166,54 +2108,7 @@ const homeSchemas = [
       .deal-gauge-circle {
         opacity: 1 !important;
         transform: none !important;
-        transition: none !important;
         stroke-dashoffset: 0 !important;
-      }
-    }
-  </style>
-  <style>
-    /* Tactile Micro-Animations (excluding Partner Brands Marquee & Hero) */
-    .reveal-section {
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 400ms cubic-bezier(0.22, 1, 0.36, 1), transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal-section.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .deal-card,
-    .guarantee-bento-card {
-      transition: transform 180ms ease-out, border-color 180ms ease-out, background-color 180ms ease-out;
-    }
-    .deal-card:hover,
-    .guarantee-bento-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(255, 255, 255, 0.2);
-    }
-
-    button,
-    .main-cat-btn,
-    a[role="button"] {
-      transition: transform 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
-    }
-    button:active,
-    .main-cat-btn:active,
-    a[role="button"]:active {
-      transform: scale(0.98);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .reveal-section,
-      .deal-card,
-      .guarantee-bento-card,
-      button,
-      .main-cat-btn,
-      a[role="button"] {
-        transition: none !important;
-        transform: none !important;
-        opacity: 1 !important;
       }
     }
   </style>

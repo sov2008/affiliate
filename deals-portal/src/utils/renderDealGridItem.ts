@@ -316,7 +316,7 @@ export function renderInGridBannerHtml(banner: InGridPartnerBannerItem, idx: num
     >
       <div class="flex items-center justify-between gap-2">
         <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300">
-          <span class="w-1.5 h-1.5 rounded-full bg-indigo-600 dark:bg-indigo-400 animate-pulse"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>
           Official Spotlight
         </span>
         <a

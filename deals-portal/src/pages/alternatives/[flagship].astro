@@ -324,7 +324,7 @@ const pageSchemas = [itemListSchema, breadcrumbSchema];
               const initials = deal.cleanBrand.split(' ').map((w: string) => w[0]).join('').slice(0, 2).toUpperCase() || 'PR';
 
               return (
-                <article class="rounded-2xl p-4 flex flex-col justify-between gap-3 bg-slate-800/90 border border-slate-700 hover:border-indigo-500/80 transition-all hover:-translate-y-0.5 shadow-md">
+                <article class="rounded-2xl p-4 flex flex-col justify-between gap-3 bg-slate-800/90 border border-slate-700 hover:border-indigo-500/80 anim-card hover:-translate-y-0.5 shadow-md">
                   <div>
                     <div class="flex items-start gap-2.5 mb-2.5">
                       <a href={`${base}/stores/${deal.canonicalSlug || deal.storeSlug}/`} class="shrink-0" title={deal.cleanBrand}>

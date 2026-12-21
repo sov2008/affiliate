@@ -83,7 +83,7 @@ const currentLocaleConfig = LOCALES[locale] || LOCALES[DEFAULT_LOCALE];
     <nav id="headerNavMenu" class="header-nav-menu hidden xl:flex items-center gap-0.5 2xl:gap-1 text-xs font-bold" aria-label="Main Navigation">
       <a
         href={`${base}/`}
-        class={`header-stagger-item flex items-center gap-1.5 px-2.5 2xl:px-3 py-2 rounded-xl border transition-all duration-200 whitespace-nowrap ${
+        class={`header-stagger-item flex items-center gap-1.5 px-2.5 2xl:px-3 py-2 rounded-xl border anim-interactive whitespace-nowrap ${
           activePath === '/' 
             ? 'bg-indigo-500/15 border-indigo-500/35 text-indigo-400 font-extrabold shadow-sm shadow-indigo-500/20' 
             : 'border-transparent text-slate-300 hover:text-white hover:bg-white/5 hover:border-white/15'
@@ -97,7 +97,7 @@ const currentLocaleConfig = LOCALES[locale] || LOCALES[DEFAULT_LOCALE];
         <a
           href={`${base}/stores/`}
           id="headerStoresNavBtn"
-          class={`flex items-center gap-1.5 px-2.5 2xl:px-3 py-2 rounded-xl border transition-all duration-200 whitespace-nowrap ${
+          class={`flex items-center gap-1.5 px-2.5 2xl:px-3 py-2 rounded-xl border anim-interactive whitespace-nowrap ${
             activePath.startsWith('/stores')
               ? 'bg-indigo-500/15 border-indigo-500/35 text-indigo-400 font-extrabold shadow-sm shadow-indigo-500/20' 
               : 'border-transparent text-slate-300 hover:text-white hover:bg-white/5 hover:border-white/15 group-hover/stores:bg-white/5 group-hover/stores:border-white/15 group-hover/stores:text-white'
@@ -125,7 +125,7 @@ const currentLocaleConfig = LOCALES[locale] || LOCALES[DEFAULT_LOCALE];
         <a
           href={`${base}/categories/`}
           id="headerCategoriesNavBtn"
-          class={`flex items-center gap-1.5 px-2.5 2xl:px-3 py-2 rounded-xl border transition-all duration-200 whitespace-nowrap ${
+          class={`flex items-center gap-1.5 px-2.5 2xl:px-3 py-2 rounded-xl border anim-interactive whitespace-nowrap ${
             activePath.startsWith('/categories') 
               ? 'bg-indigo-500/15 border-indigo-500/35 text-indigo-400 font-extrabold shadow-sm shadow-indigo-500/20' 
               : 'border-transparent text-slate-300 hover:text-white hover:bg-white/5 hover:border-white/15 group-hover/categories:bg-white/5 group-hover/categories:border-white/15 group-hover/categories:text-white'
@@ -151,12 +151,12 @@ const currentLocaleConfig = LOCALES[locale] || LOCALES[DEFAULT_LOCALE];
       <div class="relative group/more header-stagger-item">
         <button
           type="button"
-          class="flex items-center gap-1 px-2.5 py-2 rounded-xl border border-transparent text-slate-300 hover:text-white hover:bg-white/5 hover:border-white/15 transition-all duration-200 whitespace-nowrap"
+          class="flex items-center gap-1 px-2.5 py-2 rounded-xl border border-transparent text-slate-300 hover:text-white hover:bg-white/5 hover:border-white/15 anim-interactive whitespace-nowrap"
         >
           <span>More</span>
           <ChevronDown class="w-3.5 h-3.5 opacity-70" />
         </button>
-        <div class="invisible opacity-0 group-hover/more:visible group-hover/more:opacity-100 absolute left-0 top-full pt-2 w-44 z-50 transition-all duration-150">
+        <div class="invisible opacity-0 group-hover/more:visible group-hover/more:opacity-100 absolute left-0 top-full pt-2 w-44 z-50 transition-opacity duration-150">
           <div class="rounded-xl border border-white/10 bg-slate-900/95 backdrop-blur-xl p-1.5 shadow-2xl space-y-0.5">
             <a href={`${base}/compare/`} class="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10">
               <ArrowLeftRight class="w-3.5 h-3.5" />
@@ -222,7 +222,7 @@ const currentLocaleConfig = LOCALES[locale] || LOCALES[DEFAULT_LOCALE];
       <button
         id="headerSavedBtn"
         type="button"
-        class="header-stagger-item h-9 inline-flex items-center gap-1 px-2 rounded-xl border border-transparent hover:border-white/15 hover:bg-white/5 transition-all duration-200 shrink-0 cursor-pointer group select-none"
+        class="header-stagger-item h-9 inline-flex items-center gap-1 px-2 rounded-xl border border-transparent hover:border-white/15 hover:bg-white/5 anim-interactive shrink-0 cursor-pointer group select-none"
         title="Saved Deals"
         aria-label="0 Saved Deals"
       >

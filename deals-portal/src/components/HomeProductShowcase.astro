@@ -1,4 +1,4 @@
-﻿---
+---
 import { STORE_PRODUCTS, type StoreProduct } from '../data/productsData';
 import { selectDiverseProducts } from '../utils/productShowcase';
 
@@ -51,7 +51,7 @@ const productSchemaList = displayList.map((p, idx) => ({
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       {displayList.map(item => (
-        <article class="bg-slate-800/80 hover:bg-slate-800 rounded-2xl border border-slate-700/80 hover:border-indigo-500/50 p-4 transition-all duration-200 flex flex-col justify-between shadow-lg group">
+        <article class="bg-slate-800/80 hover:bg-slate-800 rounded-2xl border border-slate-700/80 hover:border-indigo-500/50 p-4 anim-card flex flex-col justify-between shadow-lg group">
           <div>
             <div class="relative w-full h-44 rounded-xl overflow-hidden bg-slate-900 mb-3 border border-slate-700/50">
               <img 

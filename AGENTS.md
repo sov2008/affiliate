@@ -92,3 +92,8 @@ Launch newly approved/active affiliate programs immediately through the full pip
 - **Minimum 1 active offer:** Active `/stores/[slug]/` pages must never render empty or display `There are no active offers listed for this store right now`.
 - **Evergreen fallback:** When `storeDeals.length === 0`, `deals-portal/src/pages/stores/[store].astro` and sync scripts (`promoradar_catalog_sync.cjs`, `ai_program_onboarder.cjs`) must auto-generate a baseline evergreen offer (`PARTNER OFFER`, `isVerified: true`) without fabricating fake discount percentages (Rule 2 compliance).
 - **Copy & link standards:** Fallback offers must use `storeAffiliateUrl` (Rule 5) and Bespoke Copy (Rule 4). Rebuild `deals-portal` after updates so SSR/static routes and counters stay in sync.
+
+## 16. Global Animation System (STRICT)
+- **Single source of truth:** Always read and reuse tokens/classes from `deals-portal/src/styles/animations.css` (`--ease-smooth`, `--dur-fast/base/slow`, `.anim-interactive`, `.anim-card`, `.anim-fade-in`).
+- **No ad-hoc motion:** Never add ad-hoc `@keyframes`, generic `animate-pulse`/`animate-bounce` clutter, or inconsistent inline `transition-all duration-*` utilities in components.
+- **Preserve signature mechanics:** Keep only functional/signature motion (split-flap board, inertial logo carousel, JS-driven scroll/progress bars) and respect `prefers-reduced-motion`.

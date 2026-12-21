@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./animations.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -520,24 +521,13 @@ html.dark .type-filter-btn:not(.is-active):hover {
 .in-grid-partner-banner {
   border-radius: 1rem !important;
   transform: translateZ(0) !important;
-  transition: box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transition: box-shadow var(--dur-base) var(--ease-smooth), border-color var(--dur-base) var(--ease-smooth) !important;
   will-change: opacity, transform;
 }
 
-/* Micro-animation of cards and banners entrance with GPU acceleration and subtle scale-up */
+/* Micro-animation of cards and banners entrance using unified system */
 .animate-card-entrance {
-  animation: dealCardReveal 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-@keyframes dealCardReveal {
-  0% {
-    opacity: 0;
-    transform: translateY(10px) scale(0.985);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  animation: animFadeIn var(--dur-slow) var(--ease-smooth) both;
 }
 
 html:not(.dark) .deal-grid-card {
@@ -735,7 +725,7 @@ html.dark .badge-cash-rebate {
   gap: 0.625rem;
   width: fit-content;
   max-width: 100%;
-  transition: all 0.2s ease-in-out;
+  transition: color var(--dur-fast) var(--ease-smooth), background-color var(--dur-fast) var(--ease-smooth), border-color var(--dur-fast) var(--ease-smooth), transform var(--dur-fast) var(--ease-smooth);
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
 }
 
@@ -1276,7 +1266,7 @@ html.dark #savedVouchersDrawerOverlay .bg-slate-50 {
 .code-peel {
   position: relative;
   background: linear-gradient(135deg, #4338ca 0%, #6366f1 50%, #4f46e5 100%);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform var(--dur-base) var(--ease-smooth), box-shadow var(--dur-base) var(--ease-smooth), background-color var(--dur-base) var(--ease-smooth);
   overflow: hidden;
 }
 .code-peel::after {
@@ -1300,7 +1290,7 @@ html.dark #savedVouchersDrawerOverlay .bg-slate-50 {
 
 /* Ultra Smooth Card Hover */
 .card-hover {
-  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform var(--dur-base) var(--ease-smooth), border-color var(--dur-base) var(--ease-smooth), box-shadow var(--dur-base) var(--ease-smooth);
   border: 1px solid rgba(226, 232, 240, 0.85);
 }
 .card-hover:hover {
@@ -1322,16 +1312,6 @@ html.dark #savedVouchersDrawerOverlay .bg-slate-50 {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--glass-dark-border);
-}
-
-/* Live Pulse Radar Ring */
-@keyframes radar-ping {
-  0% { transform: scale(0.95); opacity: 0.8; }
-  50% { transform: scale(1.15); opacity: 0.3; }
-  100% { transform: scale(0.95); opacity: 0.8; }
-}
-.radar-pulse {
-  animation: radar-ping 3s infinite ease-in-out;
 }
 
 /* Coupon Reveal Modal Dark Mode Polish & Contrast Hardening */
@@ -1454,17 +1434,7 @@ iframe {
   height: auto;
 }
 
-/* 3. Hardware Acceleration & Low-Power Smoothing for Low-End SoCs */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
+/* 3. Motion preferences are handled globally in src/styles/animations.css */
 
 /* 4. Touch Targets Standardization (WCAG 2.2 AAA >= 44x44px for finger tap) */
 @media (max-width: 640px) {
@@ -1529,7 +1499,7 @@ img {
 
 /* Image loading skeleton / shimmer & smooth transition */
 img:not([src=""]):not([src^="data:"]) {
-  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease-out;
+  transition: opacity var(--dur-slow) var(--ease-smooth), transform var(--dur-slow) var(--ease-smooth), filter var(--dur-base) var(--ease-smooth);
 }
 
 /* Images pending load have subtle soft opacity */
@@ -1562,24 +1532,6 @@ img.smooth-image-loaded {
 
 .product-media-stage.loaded::before {
   display: none;
-}
-
-@keyframes stageShimmer {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  img:not([src=""]):not([src^="data:"]) {
-    transition: none !important;
-  }
-  .product-media-stage::before {
-    animation: none !important;
-  }
 }
 
 /* 6. Custom Lightweight Mobile Scrollbar */

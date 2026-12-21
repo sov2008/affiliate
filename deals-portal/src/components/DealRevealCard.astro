@@ -32,7 +32,7 @@ const cardId = `deal-reveal-${Math.random().toString(36).slice(2, 9)}`;
 
 <div
   id={cardId}
-  class={`deal-card group bg-white border-2 border-slate-900 p-5 sm:p-6 shadow-[4px_4px_0px_0px_#0f172a] transition-all hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_#0f172a] flex flex-col justify-between not-prose relative overflow-hidden ${className}`}
+  class={`deal-card group bg-white border-2 border-slate-900 p-5 sm:p-6 shadow-[4px_4px_0px_0px_#0f172a] anim-card hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_#0f172a] flex flex-col justify-between not-prose relative overflow-hidden ${className}`}
   data-coupon-code={couponCode}
   data-outbound-url={outboundUrl}
   aria-label={`Deal Voucher: ${dealTitle}`}
@@ -104,7 +104,7 @@ const cardId = `deal-reveal-${Math.random().toString(36).slice(2, 9)}`;
       <!-- Reveal Button -->
       <button
         type="button"
-        class="reveal-trigger inline-flex items-center justify-center gap-2 px-5 py-3 bg-slate-900 hover:bg-rose-700 active:bg-rose-800 text-white font-mono font-bold text-xs uppercase tracking-wider transition-all border border-slate-900 shadow-[3px_3px_0px_0px_#0f172a] hover:shadow-none active:translate-x-0.5 active:translate-y-0.5 cursor-pointer shrink-0"
+        class="reveal-trigger inline-flex items-center justify-center gap-2 px-5 py-3 bg-slate-900 hover:bg-rose-700 active:bg-rose-800 text-white font-mono font-bold text-xs uppercase tracking-wider anim-interactive border border-slate-900 shadow-[3px_3px_0px_0px_#0f172a] hover:shadow-none active:translate-x-0.5 active:translate-y-0.5 cursor-pointer shrink-0"
       >
         <span class="text-amber-300 font-mono tracking-widest">{maskedCode}</span>
         <span class="border-l border-slate-700 pl-2">{couponCode ? 'REVEAL CODE & ACTIVATE ↗' : 'VIEW OFFER ↗'}</span>

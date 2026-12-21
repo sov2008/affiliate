@@ -169,7 +169,7 @@ const storesDirectorySchemas = [
               type="text"
               autocomplete="off"
               placeholder={`Search ${totalStores} partner stores by name, niche, or discount (e.g., '${featuredStore.name}', 'Apparel', '${featuredOffer.discountBadge}')...`}
-              class="w-full pl-12 pr-28 py-3 bg-slate-50 dark:bg-slate-800 rounded-xl text-sm font-medium text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-primary/20 transition-all border border-transparent focus:border-primary/30"
+              class="w-full pl-12 pr-28 py-3 bg-slate-50 dark:bg-slate-800 rounded-xl text-sm font-medium text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-primary/20 anim-interactive border border-transparent focus:border-primary/30"
             />
             <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
               <span class="font-mono text-[11px] font-bold text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-900 px-2 py-1 rounded shadow-sm border border-slate-200 dark:border-slate-800">⌘ STORE</span>
@@ -181,7 +181,7 @@ const storesDirectorySchemas = [
             <button
               type="button"
               data-cat="all"
-              class="store-cat-btn px-3.5 py-1.5 rounded-xl bg-primary text-white text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+              class="store-cat-btn px-3.5 py-1.5 rounded-xl bg-primary text-white text-xs font-bold anim-interactive shadow-sm flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
             >
               <span>All Stores</span>
               <span class="font-mono text-[10px] bg-white/20 px-1.5 py-0.2 rounded-full">{totalStores}</span>
@@ -190,7 +190,7 @@ const storesDirectorySchemas = [
               <button
                 type="button"
                 data-cat={cat}
-                class="store-cat-btn px-3.5 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:text-white hover:bg-surface-container text-xs font-semibold transition-all whitespace-nowrap cursor-pointer"
+                class="store-cat-btn px-3.5 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:text-white hover:bg-surface-container text-xs font-semibold anim-interactive whitespace-nowrap cursor-pointer"
               >
                 {cat}
               </button>
@@ -284,7 +284,7 @@ const storesDirectorySchemas = [
               <div class="flex flex-col sm:flex-row items-center gap-2.5">
                 <a
                   href={`${base}/stores/${featuredStore.slug}/`}
-                  class="w-full sm:flex-1 py-3 px-4 rounded-xl bg-primary hover:bg-primary-container text-white text-xs font-bold text-center transition-all shadow-md flex items-center justify-center gap-1.5"
+                  class="w-full sm:flex-1 py-3 px-4 rounded-xl bg-primary hover:bg-primary-container text-white text-xs font-bold text-center anim-interactive shadow-md flex items-center justify-center gap-1.5"
                 >
                   <span>View {featuredStore.name} offers ({featuredCoupons.length})</span>
                   <ArrowRight class="w-4 h-4" />
@@ -319,7 +319,7 @@ const storesDirectorySchemas = [
             
             return (
               <article
-                class="store-card-item bg-white dark:bg-slate-900 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md border border-slate-200 dark:border-slate-800 hover:border-indigo-500/40 transition-all group"
+                class="store-card-item bg-white dark:bg-slate-900 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md border border-slate-200 dark:border-slate-800 hover:border-indigo-500/40 anim-card group"
                 data-store-idx={idx}
                 data-name={store.canonicalBrand.toLowerCase()}
                 data-category={store.category}
@@ -485,7 +485,7 @@ const storesDirectorySchemas = [
         const href = esc(basePath + '/stores/' + st.s + '/');
         const linkAttrs = st.i ? '' : ' target="_blank" rel="nofollow sponsored noopener"';
         const linkLabel = st.i ? 'View Deals' : 'Claim Offer';
-        return '<article class="store-card-item bg-white dark:bg-slate-900 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md border border-slate-200 dark:border-slate-800 hover:border-indigo-500/40 transition-all group">' +
+        return '<article class="store-card-item bg-white dark:bg-slate-900 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md border border-slate-200 dark:border-slate-800 hover:border-indigo-500/40 anim-card group">' +
           '<div><div class="flex items-start justify-between gap-3 mb-3.5"><div class="flex items-center gap-3 min-w-0">' +
           '<div class="shrink-0 shadow-sm rounded-xl overflow-hidden w-12 h-12 flex items-center justify-center bg-transparent">' + logoHtml + '</div>' +
           '<div class="min-w-0"><h3 class="text-base font-extrabold text-slate-900 dark:text-white group-hover:text-primary transition-colors truncate">' + esc(st.n) + '</h3>' +
@@ -549,9 +549,9 @@ const storesDirectorySchemas = [
           state.activeCategory = btn.getAttribute('data-cat') || 'all';
           document.querySelectorAll('.store-cat-btn').forEach(b => {
             if (b.getAttribute('data-cat') === state.activeCategory) {
-              b.className = 'store-cat-btn px-3.5 py-1.5 rounded-xl bg-primary text-white text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 whitespace-nowrap cursor-pointer';
+              b.className = 'store-cat-btn px-3.5 py-1.5 rounded-xl bg-primary text-white text-xs font-bold anim-interactive shadow-sm flex items-center gap-1.5 whitespace-nowrap cursor-pointer';
             } else {
-              b.className = 'store-cat-btn px-3.5 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:text-white hover:bg-surface-container text-xs font-semibold transition-all whitespace-nowrap cursor-pointer';
+              b.className = 'store-cat-btn px-3.5 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:text-white hover:bg-surface-container text-xs font-semibold anim-interactive whitespace-nowrap cursor-pointer';
             }
           });
           applyFilter(true);

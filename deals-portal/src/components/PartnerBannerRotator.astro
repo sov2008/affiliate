@@ -18,7 +18,7 @@ const leaderboards = rawLeaderboards.slice(0, 6);
     <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
       <div class="flex items-center gap-2">
         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200/50 dark:border-indigo-800/40">
-          <span class="w-1.5 h-1.5 rounded-full bg-indigo-600 dark:bg-indigo-400 animate-pulse"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>
           Verified Partner Spotlight
         </span>
         <span class="text-xs text-slate-500 dark:text-slate-400 hidden sm:inline">• Official Direct Offers</span>
@@ -47,7 +47,7 @@ const leaderboards = rawLeaderboards.slice(0, 6);
               data-slide-index={i}
               aria-label={`Go to slide ${i + 1}`}
             >
-              <span class={`dot-inner block h-2 rounded-full transition-all duration-300 ${i === 0 ? 'bg-indigo-600 w-6' : 'bg-slate-300 dark:bg-slate-700 hover:bg-slate-400 w-2'}`}></span>
+              <span class={`dot-inner block h-2 rounded-full anim-interactive ${i === 0 ? 'bg-indigo-600 w-6' : 'bg-slate-300 dark:bg-slate-700 hover:bg-slate-400 w-2'}`}></span>
             </button>
           ))}
         </div>
@@ -77,7 +77,7 @@ const leaderboards = rawLeaderboards.slice(0, 6);
     <!-- Rotator Carousel Container with Visual Progress Bar -->
     <div
       id="rotatorCardContainer"
-      class="relative overflow-hidden rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 p-3.5 sm:p-4 shadow-sm transition-all"
+      class="relative overflow-hidden rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 p-3.5 sm:p-4 shadow-sm anim-card"
     >
       <!-- Subtle Visual Progress Bar showing exact countdown to next rotation -->
       <div class="absolute top-0 start-0 end-0 h-0.5 bg-slate-100 dark:bg-slate-800 overflow-hidden">
@@ -91,7 +91,7 @@ const leaderboards = rawLeaderboards.slice(0, 6);
       <div id="rotatorTrack" class="relative w-full">
         {leaderboards.map((item, idx) => (
           <div
-            class={`rotator-slide ${idx === 0 ? 'block' : 'hidden'} transition-all duration-300 ease-out`}
+            class={`rotator-slide ${idx === 0 ? 'block' : 'hidden'} anim-fade-in`}
             data-index={idx}
             data-partner-slug={item.partnerSlug}
             data-category={item.category}
@@ -121,7 +121,7 @@ const leaderboards = rawLeaderboards.slice(0, 6);
                   href={item.affiliateUrl}
                   target="_blank"
                   rel="nofollow sponsored"
-                  class="block w-full max-w-[620px] mx-auto hover:opacity-95 transition-all duration-200 group relative rounded-xl overflow-hidden bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-white/10 shadow-xs"
+                  class="block w-full max-w-[620px] mx-auto hover:opacity-95 anim-interactive group relative rounded-xl overflow-hidden bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-white/10 shadow-xs"
                   title={`${item.brand} Official Offer`}
                 >
                   <div class="relative flex items-center justify-center min-h-[70px] sm:min-h-[80px] p-1">

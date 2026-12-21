@@ -18,7 +18,7 @@ const sortedBanners = [...PROMOTIONAL_BANNERS].sort((a, b) => {
     <div class="flex items-center justify-between mb-3.5">
       <div class="flex items-center gap-2">
         <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-rose-500/10 text-rose-400 border border-rose-500/20">
-          <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+          <span class="w-2 h-2 rounded-full bg-rose-500"></span>
           <span>Seasonal Merchant Showcase</span>
         </span>
         <span class="text-xs text-slate-400 hidden sm:inline">• Official verified partner campaigns</span>
@@ -30,7 +30,7 @@ const sortedBanners = [...PROMOTIONAL_BANNERS].sort((a, b) => {
           {sortedBanners.map((_, i) => (
             <button
               type="button"
-              class={`carousel-dot w-2 h-2 rounded-full transition-all cursor-pointer ${i === 0 ? 'bg-indigo-500 w-5' : 'bg-slate-700 hover:bg-slate-500'}`}
+              class={`carousel-dot w-2 h-2 rounded-full anim-interactive cursor-pointer ${i === 0 ? 'bg-indigo-500 w-5' : 'bg-slate-700 hover:bg-slate-500'}`}
               data-slide-index={i}
               aria-label={`Go to slide ${i + 1}`}
             />

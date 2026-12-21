@@ -1,0 +1,82 @@
+/* ==========================================================================
+   PromoRadar Global Animation System
+   Single source of truth for motion tokens, utilities, and reduced-motion.
+   ========================================================================== */
+
+:root {
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;   /* pills, buttons, links */
+  --dur-base: 240ms;   /* cards, dropdowns, tooltips */
+  --dur-slow: 380ms;   /* reveals, modals */
+}
+
+/* Interactive controls: pills, buttons, links */
+.anim-interactive {
+  transition-property: color, background-color, border-color, opacity, box-shadow, transform;
+  transition-duration: var(--dur-fast);
+  transition-timing-function: var(--ease-smooth);
+}
+
+.anim-interactive:active {
+  transform: scale(0.98);
+}
+
+/* Cards: subtle hover elevation and border transition */
+.anim-card {
+  transition-property: transform, border-color, box-shadow, background-color;
+  transition-duration: var(--dur-base);
+  transition-timing-function: var(--ease-smooth);
+}
+
+.anim-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Entrance reveal: clean opacity + slight translateY */
+@keyframes animFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-fade-in {
+  animation: animFadeIn var(--dur-slow) var(--ease-smooth) both;
+}
+
+/* Scroll-triggered section reveal (used by IntersectionObserver on homepage) */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity var(--dur-slow) var(--ease-smooth),
+    transform var(--dur-slow) var(--ease-smooth);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respect user motion preferences globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .anim-fade-in,
+  .reveal-section {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
