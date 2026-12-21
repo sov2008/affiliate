@@ -91,24 +91,6 @@ const featuredCode = isRealPromoCode(featuredOffer.code) ? featuredOffer.code : 
 const featuredMaskedCode = featuredCode ? `••• ${featuredCode.slice(-3)}` : 'NO CODE';
 const INITIAL_SSR_STORES = 24;
 const ssrStores = cleanStores.slice(0, INITIAL_SSR_STORES);
-const storeDirectoryIndex = cleanStores.map((store) => {
-  const canonKey = store.canonicalBrand.toLowerCase().replace(/[^a-z0-9]/g, '');
-  const coupons = storeCouponsMap[canonKey] || [];
-  const firstLetter = store.canonicalBrand.charAt(0).toUpperCase();
-  const domain = getStoreDomain(store.name) || getStoreDomain(store.slug) || store.cleanDomain || '';
-  const localLogo = resolveLocalLogo(store.slug) || '';
-  return {
-    s: store.slug,
-    n: store.canonicalBrand,
-    c: store.category,
-    l: /^[0-9]/.test(firstLetter) ? '#' : firstLetter,
-    k: coupons.length,
-    d: getMaxDiscount(canonKey),
-    t: (store.shortDesc || '').slice(0, 140),
-    i: indexableStoreSlugs.has(store.slug) ? 1 : 0,
-    g: localLogo || (domain ? `https://www.google.com/s2/favicons?domain=${domain}&sz=96` : ''),
-  };
-});
 
 const storesDirectorySchemas = [
   {
@@ -419,8 +401,6 @@ const storesDirectorySchemas = [
           </button>
         </div>
 
-        <script id="storesDirectoryData" type="application/json" set:html={JSON.stringify(storeDirectoryIndex)} />
-
         <!-- No Results Fallback Notice -->
         <div id="noStoresNotice" class="hidden text-center py-16 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 mb-14 p-6">
           <Store class="w-10 h-10 text-slate-400 mb-2 stroke-[1.5]" />
@@ -453,8 +433,9 @@ const storesDirectorySchemas = [
         shown: PAGE_SIZE
       };
 
-      const dataEl = document.getElementById('storesDirectoryData');
-      const allStores = dataEl ? JSON.parse(dataEl.textContent || '[]') : [];
+      let allStores = null;
+      let directoryPromise = null;
+      const DIRECTORY_URL = basePath + '/stores/directory.json';
       const grid = document.getElementById('storesGridContainer');
       const searchInput = document.getElementById('storeSearchField');
       const countEl = document.getElementById('visibleStoresCount');
@@ -462,6 +443,35 @@ const storesDirectorySchemas = [
       const resetBtn = document.getElementById('resetFiltersBtn');
       const loadMoreWrap = document.getElementById('storesLoadMoreWrap');
       const loadMoreBtn = document.getElementById('storesLoadMoreBtn');
+
+      function loadDirectory() {
+        if (allStores) return Promise.resolve(allStores);
+        if (!directoryPromise) {
+          if (loadMoreBtn) {
+            loadMoreBtn.disabled = true;
+            loadMoreBtn.textContent = 'Loading stores...';
+          }
+          directoryPromise = fetch(DIRECTORY_URL, { credentials: 'same-origin' })
+            .then(res => {
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              return res.json();
+            })
+            .then(data => {
+              allStores = Array.isArray(data) ? data : [];
+              if (loadMoreBtn) loadMoreBtn.disabled = false;
+              return allStores;
+            })
+            .catch(err => {
+              directoryPromise = null;
+              if (loadMoreBtn) {
+                loadMoreBtn.disabled = false;
+                loadMoreBtn.textContent = 'Retry Loading Stores';
+              }
+              throw err;
+            });
+        }
+        return directoryPromise;
+      }
 
       function esc(str) {
         return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -490,6 +500,10 @@ const storesDirectorySchemas = [
       }
 
       function applyFilter(resetLimit) {
+        if (!allStores) {
+          loadDirectory().then(() => applyFilter(resetLimit)).catch(() => {});
+          return;
+        }
         if (resetLimit) state.shown = PAGE_SIZE;
         const q = state.searchQuery.toLowerCase().trim();
         const cat = state.activeCategory;

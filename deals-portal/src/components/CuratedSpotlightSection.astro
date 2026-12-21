@@ -33,8 +33,8 @@ const filteredProducts = allRawProducts.filter(p => {
   return true;
 });
 
-// Deduplicate and curate top verified store products
-const curatedProducts = selectDiverseProducts(deduplicateProducts(filteredProducts), 100, 4);
+// Deduplicate and curate top verified store products (cap SSR to 3 carousel pages = 12 cards)
+const curatedProducts = selectDiverseProducts(deduplicateProducts(filteredProducts), 12, 4);
 
 // 2. Tab 2: Expiring Soon Coupon Deals ({endingSoonDeals.length})
 
@@ -138,7 +138,7 @@ const softwareProducts = curatedProducts.filter(p => ['abelssoft', 'whokeys', 'n
                     data-slug={item.storeSlug}
                     width="300"
                     height="200"
-                    loading="eager"
+                    loading="lazy"
                     decoding="async"
                     onload="this.classList.remove('opacity-0')"
                     onerror="this.onerror=null; this.classList.add('opacity-0');"

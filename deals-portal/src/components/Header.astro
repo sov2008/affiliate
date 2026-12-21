@@ -16,129 +16,6 @@ const uniqueStores = getUniqueCleanStores(STORES_DATA);
 const storesCount = uniqueStores.length;
 const t = getTranslation(locale);
 const currentLocaleConfig = LOCALES[locale] || LOCALES[DEFAULT_LOCALE];
-
-// Prepare categorized stores for RetailMeNot-style Mega Menu
-const megaCategories = [
-  { name: 'Popular', key: 'popular', icon: Sparkles },
-  { name: 'Beauty & Fragrances', key: 'beauty', icon: Sparkles },
-  { name: 'Fashion & Apparel', key: 'fashion', icon: Shirt },
-  { name: 'Travel & Tours', key: 'travel', icon: Plane },
-  { name: 'E-Commerce & Wholesale', key: 'ecommerce', icon: ShoppingBag },
-  { name: 'Electronics & Gadgets', key: 'electronics', icon: Zap },
-  { name: 'Privacy & Security', key: 'privacy', icon: Shield },
-  { name: 'Web Hosting & Domains', key: 'hosting', icon: Globe },
-  { name: 'Home & Living', key: 'home', icon: Home },
-  { name: 'Gaming & Software', key: 'software', icon: Gamepad2 },
-  { name: 'Kids & Toys', key: 'kids', icon: Heart },
-  { name: 'Insurance & Finance', key: 'finance', icon: Percent },
-  { name: 'Education & Learning', key: 'education', icon: BookOpen },
-  { name: 'Food & Nutrition', key: 'food', icon: Coffee },
-  { name: 'Auto & Mobility', key: 'auto', icon: Car },
-  { name: 'Sports & Outdoors', key: 'sports', icon: Compass },
-  { name: 'Health & Pharmacy', key: 'health', icon: HeartHandshake }
-];
-
-// Popular priority stores (like Amazon, Best Buy, etc. on RetailMeNot)
-const popularStores = uniqueStores.filter(s => 
-  ['expressvpn', 'nordvpn', 'surfshark', 'target', 'walmart', 'best-buy', 'aliexpress', 'dhgate', 'temu', 'hostinger', 'namecheap', 'shein', 'wayfair', 'viator', 'qvc', 'macys'].some(slug => (s.slug || '').toLowerCase().includes(slug)) ||
-  (s.rating && s.rating >= 4.8)
-);
-
-
-// Smart Categories Data with verified deals counters, max discount & top stores
-const smartCategories = [
-  {
-    slug: 'privacy-security',
-    name: 'Privacy, VPN & Security',
-    key: 'privacy',
-    icon: Shield,
-    desc: 'Military-grade VPNs, encrypted zero-knowledge password vaults & proxies.',
-    discountBadge: 'Up to 82% OFF',
-    featuredStores: ['ExpressVPN', 'NordVPN', 'Surfshark']
-  },
-  {
-    slug: 'electronics-gadgets',
-    name: 'Electronics & Portable Power',
-    key: 'electronics',
-    icon: Zap,
-    desc: 'Power stations, solar generators, audio devices & smart accessories.',
-    discountBadge: 'Up to 45% OFF',
-    featuredStores: ['EcoFlow', 'Jackery', 'Bluetti', 'Baseus']
-  },
-  {
-    slug: 'fashion-apparel',
-    name: 'Fashion & Designer Apparel',
-    key: 'fashion',
-    icon: Shirt,
-    desc: 'Worldwide on-trend designer fashion, footwear, denim & luxury jewelry.',
-    discountBadge: 'Up to 60% OFF',
-    featuredStores: ['SHEIN', 'ChicMe', 'Zaful', 'ASOS']
-  },
-  {
-    slug: 'travel-tours',
-    name: 'Travel, Flights & Desert Safaris',
-    key: 'travel',
-    icon: Plane,
-    desc: 'Boutique hotel bookings, desert tours, Burj Khalifa tickets & flights.',
-    discountBadge: 'Up to 25% OFF',
-    featuredStores: ['Viator', 'Trip.com', 'Agoda', 'Klook']
-  },
-  {
-    slug: 'gaming-software',
-    name: 'Gaming & Digital Software',
-    key: 'software',
-    icon: Gamepad2,
-    desc: 'Software licenses, PC gaming keys, streaming media & AI tools.',
-    discountBadge: 'Up to 70% OFF',
-    featuredStores: ['G2A', 'Kinguin', 'Eneba', 'Hostinger']
-  },
-  {
-    slug: 'home-living',
-    name: 'Home, Furniture & 3D Print',
-    key: 'home',
-    icon: Home,
-    desc: 'Smart furniture, 3D printing equipment, modern organizers & decor.',
-    discountBadge: 'Up to 40% OFF',
-    featuredStores: ['Anycubic', 'Elegoo', 'Wayfair', 'Costway']
-  },
-  {
-    slug: 'ecommerce-wholesale',
-    name: 'E-Commerce & Wholesale Hubs',
-    key: 'ecommerce',
-    icon: ShoppingBag,
-    desc: 'Global B2B wholesale platforms, factory-direct sourcing & department stores.',
-    discountBadge: 'Up to $30 OFF',
-    featuredStores: ['AliExpress', 'DHgate', 'Temu', 'Target']
-  },
-  {
-    slug: 'auto-mobility',
-    name: 'Auto & 4K Dashcams',
-    key: 'auto',
-    icon: Car,
-    desc: 'Wireless CarPlay adapters, 4K night-vision dashcams & accessories.',
-    discountBadge: 'Up to 35% OFF',
-    featuredStores: ['VIOFO', 'Carlinkit', '70mai', 'Rexing']
-  }
-];
-const storesByCategory: Record<string, typeof uniqueStores> = {
-  popular: popularStores.length > 0 ? popularStores : uniqueStores,
-  beauty: uniqueStores.filter(s => (s.category || '').toLowerCase().includes('beauty') || (s.category || '').toLowerCase().includes('fragrance')),
-  hosting: uniqueStores.filter(s => (s.category || '').toLowerCase().includes('hosting') || (s.category || '').toLowerCase().includes('domain')),
-  kids: uniqueStores.filter(s => (s.category || '').toLowerCase().includes('kid') || (s.category || '').toLowerCase().includes('toy')),
-  finance: uniqueStores.filter(s => (s.category || '').toLowerCase().includes('insurance') || (s.category || '').toLowerCase().includes('finance')),
-  education: uniqueStores.filter(s => (s.category || '').toLowerCase().includes('education') || (s.category || '').toLowerCase().includes('learning')),
-  sports: uniqueStores.filter(s => (s.category || '').toLowerCase().includes('sport') || (s.category || '').toLowerCase().includes('outdoor')),
-  health: uniqueStores.filter(s => (s.category || '').toLowerCase().includes('health') || (s.category || '').toLowerCase().includes('pharmacy')),
-  privacy: uniqueStores.filter(s => (s.category || '').toLowerCase().includes('privacy') || (s.category || '').toLowerCase().includes('security')),
-  electronics: uniqueStores.filter(s => (s.category || '').toLowerCase().includes('electronic') || (s.category || '').toLowerCase().includes('gadget')),
-  home: uniqueStores.filter(s => (s.category || '').toLowerCase().includes('home') || (s.category || '').toLowerCase().includes('living')),
-  fashion: uniqueStores.filter(s => (s.category || '').toLowerCase().includes('fashion') || (s.category || '').toLowerCase().includes('apparel')),
-  travel: uniqueStores.filter(s => (s.category || '').toLowerCase().includes('travel') || (s.category || '').toLowerCase().includes('tour')),
-  software: uniqueStores.filter(s => (s.category || '').toLowerCase().includes('software') || (s.category || '').toLowerCase().includes('gaming')),
-  food: uniqueStores.filter(s => (s.category || '').toLowerCase().includes('food') || (s.category || '').toLowerCase().includes('nutrition') || (s.category || '').toLowerCase().includes('beverage')),
-  auto: uniqueStores.filter(s => (s.category || '').toLowerCase().includes('auto') || (s.category || '').toLowerCase().includes('mobility')),
-  ecommerce: uniqueStores.filter(s => (s.category || '').toLowerCase().includes('commerce') || (s.category || '').toLowerCase().includes('wholesale') || (s.category || '').toLowerCase().includes('department'))
-};
 ---
 
 <!-- Sticky Main Glass Header (h-[68px]) -->
@@ -234,97 +111,13 @@ const storesByCategory: Record<string, typeof uniqueStores> = {
           <ChevronDown class="w-3.5 h-3.5 text-slate-600 dark:text-slate-300 group-hover/stores:rotate-180 transition-transform duration-200" />
         </a>
 
-        <!-- 2-Column Split Dropdown (RetailMeNot Reverse-Engineered Architecture) -->
+        <!-- 2-Column Split Dropdown (Lazy-loaded via /nav-mega.json on desktop hover/focus) -->
         <div
           id="storesMegaDropdown"
           class="hidden group-hover/stores:flex absolute top-full start-0 mt-1 w-[540px] max-w-[92vw] max-h-[75vh] bg-[#0E131F] border border-white/10 rounded-2xl shadow-2xl z-50 overflow-hidden backdrop-blur-xl animate-in fade-in slide-in-from-top-2 duration-200"
+          data-mega-src={`${base}/nav-mega.json`}
         >
-          <template id="storesMegaTemplate">
-          <!-- Left Column: Categories List -->
-          <div class="w-[215px] bg-[#080B14] py-3 px-2 border-r border-white/10 shrink-0 space-y-0.5 overflow-y-auto max-h-[75vh]">
-            {megaCategories.map((cat, idx) => {
-              const IconComp = cat.icon;
-              return (
-                <button
-                  type="button"
-                  data-mega-cat={cat.key}
-                  class={`mega-cat-btn w-full text-start px-2.5 py-2 rounded-xl text-xs font-semibold transition-all duration-150 flex items-center justify-between gap-1.5 cursor-pointer ${
-                    idx === 0 
-                      ? 'bg-indigo-600/20 text-indigo-400 font-bold border border-indigo-500/30' 
-                      : 'text-slate-600 dark:text-slate-300 hover:text-white hover:bg-white/5 border border-transparent'
-                  }`}
-                >
-                  <span class="flex items-center gap-2 truncate">
-                    <IconComp class="w-3.5 h-3.5 shrink-0 opacity-80" />
-                    <span class="truncate">{cat.name}</span>
-                  </span>
-                  <span class="text-[10px] text-slate-500 font-mono shrink-0">{(storesByCategory[cat.key] || []).length}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <!-- Right Column: Stores List for the Selected Category (Width: 280px) -->
-          <div class="flex-1 p-3.5 flex flex-col justify-between bg-[#0E131F]">
-            <div>
-              <div class="flex items-center justify-between pb-2 mb-2 border-b border-white/10">
-                <span id="megaCurrentCatTitle" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">Popular Stores</span>
-                <a href={`${base}/stores/`} class="text-[11px] text-indigo-400 hover:text-indigo-300 font-bold transition flex items-center gap-1">
-                  View All {storesCount} Stores &rarr;
-                </a>
-              </div>
-
-              <!-- Store Items Container -->
-              {megaCategories.map((cat, idx) => (
-                <div
-                  id={`mega-store-list-${cat.key}`}
-                  class={`mega-store-panel ${idx === 0 ? 'grid' : 'hidden'} grid-cols-2 gap-x-2 gap-y-1.5 max-h-[420px] overflow-y-auto pr-1`}
-                >
-                  {(storesByCategory[cat.key] || []).slice(0, 14).map((store) => (
-                    <a
-                      href={`${base}/stores/${store.slug}/`}
-                      class="flex items-center gap-2 p-1.5 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white transition group/store truncate"
-                      title={store.name}
-                    >
-                      <img
-                        src={`${base}/logos/${store.slug}.png`}
-                        alt={store.name}
-                        width="20"
-                        height="20"
-                        loading="lazy"
-                        decoding="async"
-                        onerror="this.style.display='none'"
-                        class="w-5 h-5 object-contain shrink-0"
-                      />
-                      <span class="text-xs font-medium truncate group-hover/store:text-white">{store.name}</span>
-                    </a>
-                  ))}
-                  {(storesByCategory[cat.key] || []).length > 14 && (
-                    <a
-                      href={`${base}/stores/`}
-                      class="col-span-2 mt-1 py-1.5 text-center text-xs font-semibold text-indigo-400 hover:text-indigo-300 border-t border-white/10"
-                    >
-                      View all {(storesByCategory[cat.key] || []).length} stores →
-                    </a>
-                  )}
-                  {(storesByCategory[cat.key] || []).length === 0 && (
-                    <div class="col-span-2 py-4 text-center text-xs text-slate-500">
-                      Explore all partner stores in the directory.
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-
-            <!-- Bottom Promo Bar in Dropdown -->
-            <div class="pt-3 mt-3 border-t border-white/10 flex items-center justify-between text-[11px]">
-              <span class="text-slate-600 dark:text-slate-300">All codes verified today</span>
-              <a href={`${base}/stores/`} class="text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 px-3 py-1 rounded-lg transition shadow-sm">
-                View All {storesCount} Verified Stores &rarr;
-              </a>
-            </div>
-          </div>
-          </template>
+          <div class="w-full p-5 text-xs text-slate-400">Loading stores menu...</div>
         </div>
       </div>
       <!-- Smart Categories Mega Menu Dropdown (RetailMeNot Split Architecture) -->
@@ -345,108 +138,13 @@ const storesByCategory: Record<string, typeof uniqueStores> = {
           <ChevronDown class="w-3.5 h-3.5 text-slate-600 dark:text-slate-300 group-hover/categories:rotate-180 transition-transform duration-200" />
         </a>
 
-        <!-- 2-Column Split Dropdown for Smart Categories -->
+        <!-- 2-Column Split Dropdown for Smart Categories (Lazy-loaded via /nav-mega.json) -->
         <div
           id="categoriesMegaDropdown"
           class="hidden group-hover/categories:flex absolute top-full start-0 mt-1 w-[530px] bg-[#0E131F] border border-white/10 rounded-2xl shadow-2xl z-50 overflow-hidden backdrop-blur-xl animate-in fade-in slide-in-from-top-2 duration-200"
+          data-mega-src={`${base}/nav-mega.json`}
         >
-          <template id="categoriesMegaTemplate">
-          <!-- Left Column: Category Selector List (Width: 220px) -->
-          <div class="w-[220px] bg-[#080B14] py-3 px-2 border-r border-white/10 shrink-0 space-y-0.5">
-            {smartCategories.map((cat, idx) => {
-              const IconComponent = cat.icon;
-              return (
-                <button
-                  type="button"
-                  data-smart-cat={cat.key}
-                  class={`smart-cat-btn w-full text-start px-2.5 py-2 rounded-xl text-xs font-semibold transition-all duration-150 flex items-center justify-between gap-1.5 cursor-pointer ${
-                    idx === 0 
-                      ? 'bg-indigo-600/20 text-indigo-400 font-bold border border-indigo-500/30' 
-                      : 'text-slate-600 dark:text-slate-300 hover:text-white hover:bg-white/5 border border-transparent'
-                  }`}
-                >
-                  <span class="flex items-center gap-2 truncate">
-                    <IconComponent class="w-3.5 h-3.5 shrink-0 opacity-80" />
-                    <span class="truncate">{cat.name.split('&')[0]}</span>
-                  </span>
-                  <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 shrink-0">
-                    {cat.discountBadge.replace('Up to ', '')}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          <!-- Right Column: Smart Category Highlights, Stores & Quick Actions -->
-          <div class="flex-1 p-4 flex flex-col justify-between bg-[#0E131F]">
-            <div>
-              {smartCategories.map((cat, idx) => {
-                const CatIcon = cat.icon;
-                return (
-                  <div
-                    id={`smart-cat-panel-${cat.key}`}
-                    class={`smart-cat-panel ${idx === 0 ? 'block' : 'hidden'} space-y-3.5`}
-                  >
-                    <!-- Header with Icon & Verified Badge -->
-                    <div class="flex items-start justify-between gap-2 border-b border-white/10 pb-2.5">
-                      <div class="flex items-center gap-2">
-                        <div class="w-7 h-7 rounded-lg bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 shrink-0">
-                          <CatIcon class="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div class="text-xs font-extrabold text-white leading-tight">{cat.name}</div>
-                          <span class="text-[10px] text-emerald-400 font-semibold">{cat.discountBadge} verified savings</span>
-                        </div>
-                      </div>
-                      <a
-                        href={`${base}/categories/#${cat.slug}`}
-                        class="text-[11px] font-bold text-indigo-400 hover:text-indigo-300 transition flex items-center gap-0.5 shrink-0"
-                      >
-                        Explore &rarr;
-                      </a>
-                    </div>
-
-                    <!-- Description -->
-                    <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                      {cat.desc}
-                    </p>
-
-                    <!-- Featured Stores in Category -->
-                    <div>
-                      <div class="text-[10px] uppercase font-bold tracking-wider text-slate-500 mb-1.5">Top Partner Stores</div>
-                      <div class="flex flex-wrap gap-1.5">
-                        {cat.featuredStores.map((storeName) => (
-                          <a
-                            href={`${base}/stores/${storeName.toLowerCase().replace(/[^a-z0-9]/g, '-')}/`}
-                            class="text-xs px-2.5 py-1 rounded-lg bg-white/5 hover:bg-indigo-600/20 text-slate-300 hover:text-white border border-white/10 hover:border-indigo-500/30 transition flex items-center gap-1.5 font-medium"
-                          >
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                            <span>{storeName}</span>
-                          </a>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            <!-- Bottom Action Footer -->
-            <div class="pt-3 mt-3 border-t border-white/10 flex items-center justify-between text-[11px]">
-              <span class="text-slate-600 dark:text-slate-300 flex items-center gap-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>Active coupon feeds</span>
-              </span>
-              <a
-                href={`${base}/categories/`}
-                class="text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 px-3.5 py-1.5 rounded-lg transition shadow-md shadow-indigo-600/20 flex items-center gap-1"
-              >
-                <span>All Categories</span>
-                <span>&rarr;</span>
-              </a>
-            </div>
-          </div>
-          </template>
+          <div class="w-full p-5 text-xs text-slate-400">Loading categories menu...</div>
         </div>
       </div>
       <!-- Compact More Dropdown (Compare, Blog, FAQ) -->
@@ -491,86 +189,12 @@ const storesByCategory: Record<string, typeof uniqueStores> = {
           <span id="headerSelectedRegionText" class="inline-flex items-center gap-1.5"><Globe class="w-4 h-4 text-slate-500 dark:text-slate-600 dark:text-slate-300 shrink-0" /> <span class="hidden sm:inline">Worldwide</span></span>
           <ChevronDown class="w-3.5 h-3.5 text-slate-600 dark:text-slate-300" />
         </button>
-                <div
+        <div
           id="headerRegionMenu"
           class="hidden absolute top-full end-0 mt-2 w-52 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 z-50 p-1.5 text-start text-xs"
-        >
-          <div class="px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Target Region</div>
-          <button type="button" data-region-code="GLOBAL" class="header-region-item w-full text-start px-2.5 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold flex items-center justify-between cursor-pointer">
-            <span class="inline-flex items-center gap-2"><Globe class="w-4 h-4 text-slate-400 dark:text-slate-500" /> <span>Worldwide</span></span>
-            <span class="text-[10px] uppercase font-mono text-slate-400 dark:text-slate-500">ALL</span>
-          </button>
-          <button type="button" data-region-code="US" data-flag="/flags/us.svg" class="header-region-item w-full text-start px-2.5 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold flex items-center justify-between cursor-pointer">
-            <span class="inline-flex items-center gap-2">
-              <img src="/flags/us.svg" width="16" height="12" class="w-4 h-3 rounded-xs object-cover shrink-0 shadow-2xs" alt="US" />
-              <span>United States</span>
-            </span>
-            <span class="text-[10px] uppercase font-mono text-slate-400 dark:text-slate-500">US</span>
-          </button>
-          <button type="button" data-region-code="EU" data-flag="/flags/eu.svg" class="header-region-item w-full text-start px-2.5 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold flex items-center justify-between cursor-pointer">
-            <span class="inline-flex items-center gap-2">
-              <img src="/flags/eu.svg" width="16" height="12" class="w-4 h-3 rounded-xs object-cover shrink-0 shadow-2xs" alt="EU" />
-              <span>Europe</span>
-            </span>
-            <span class="text-[10px] uppercase font-mono text-slate-400 dark:text-slate-500">EU</span>
-          </button>
-          <button type="button" data-region-code="GCC" data-flag="/flags/ae.svg" class="header-region-item w-full text-start px-2.5 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold flex items-center justify-between cursor-pointer">
-            <span class="inline-flex items-center gap-2">
-              <img src="/flags/ae.svg" width="16" height="12" class="w-4 h-3 rounded-xs object-cover shrink-0 shadow-2xs" alt="GCC" />
-              <span>UAE &amp; GCC</span>
-            </span>
-            <span class="text-[10px] uppercase font-mono text-slate-400 dark:text-slate-500">GCC</span>
-          </button>
-          <button type="button" data-region-code="UA" data-flag="/flags/ua.svg" class="header-region-item w-full text-start px-2.5 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold flex items-center justify-between cursor-pointer">
-            <span class="inline-flex items-center gap-2">
-              <img src="/flags/ua.svg" width="16" height="12" class="w-4 h-3 rounded-xs object-cover shrink-0 shadow-2xs" alt="UA" />
-              <span>Ukraine</span>
-            </span>
-            <span class="text-[10px] uppercase font-mono text-slate-400 dark:text-slate-500">UA</span>
-          </button>
-          <button type="button" data-region-code="GB" data-flag="/flags/gb.svg" class="header-region-item w-full text-start px-2.5 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold flex items-center justify-between cursor-pointer">
-            <span class="inline-flex items-center gap-2">
-              <img src="/flags/gb.svg" width="16" height="12" class="w-4 h-3 rounded-xs object-cover shrink-0 shadow-2xs" alt="GB" />
-              <span>United Kingdom</span>
-            </span>
-            <span class="text-[10px] uppercase font-mono text-slate-400 dark:text-slate-500">GB</span>
-          </button>
-          <button type="button" data-region-code="IN" data-flag="/flags/in.svg" class="header-region-item w-full text-start px-2.5 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold flex items-center justify-between cursor-pointer">
-            <span class="inline-flex items-center gap-2">
-              <img src="/flags/in.svg" width="16" height="12" class="w-4 h-3 rounded-xs object-cover shrink-0 shadow-2xs" alt="IN" />
-              <span>India</span>
-            </span>
-            <span class="text-[10px] uppercase font-mono text-slate-400 dark:text-slate-500">IN</span>
-          </button>
-          <button type="button" data-region-code="MX" data-flag="/flags/mx.svg" class="header-region-item w-full text-start px-2.5 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold flex items-center justify-between cursor-pointer">
-            <span class="inline-flex items-center gap-2">
-              <img src="/flags/mx.svg" width="16" height="12" class="w-4 h-3 rounded-xs object-cover shrink-0 shadow-2xs" alt="MX" />
-              <span>Mexico</span>
-            </span>
-            <span class="text-[10px] uppercase font-mono text-slate-400 dark:text-slate-500">MX</span>
-          </button>
-          <button type="button" data-region-code="BR" data-flag="/flags/br.svg" class="header-region-item w-full text-start px-2.5 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold flex items-center justify-between cursor-pointer">
-            <span class="inline-flex items-center gap-2">
-              <img src="/flags/br.svg" width="16" height="12" class="w-4 h-3 rounded-xs object-cover shrink-0 shadow-2xs" alt="BR" />
-              <span>Brazil</span>
-            </span>
-            <span class="text-[10px] uppercase font-mono text-slate-400 dark:text-slate-500">BR</span>
-          </button>
-          <button type="button" data-region-code="CZ" data-flag="/flags/cz.svg" class="header-region-item w-full text-start px-2.5 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold flex items-center justify-between cursor-pointer">
-            <span class="inline-flex items-center gap-2">
-              <img src="/flags/cz.svg" width="16" height="12" class="w-4 h-3 rounded-xs object-cover shrink-0 shadow-2xs" alt="CZ" />
-              <span>Czechia</span>
-            </span>
-            <span class="text-[10px] uppercase font-mono text-slate-400 dark:text-slate-500">CZ</span>
-          </button>
-          <button type="button" data-region-code="PL" data-flag="/flags/pl.svg" class="header-region-item w-full text-start px-2.5 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold flex items-center justify-between cursor-pointer">
-            <span class="inline-flex items-center gap-2">
-              <img src="/flags/pl.svg" width="16" height="12" class="w-4 h-3 rounded-xs object-cover shrink-0 shadow-2xs" alt="PL" />
-              <span>Poland</span>
-            </span>
-            <span class="text-[10px] uppercase font-mono text-slate-400 dark:text-slate-500">PL</span>
-          </button>
-        </div>
+          role="menu"
+          aria-label="Target Region"
+        ></div>
       </div>
 
       <!-- Language Selector (Frameless) -->
@@ -588,22 +212,10 @@ const storesByCategory: Record<string, typeof uniqueStores> = {
         <div
           id="headerLangMenu"
           class="hidden absolute top-full end-0 mt-2 w-44 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 z-50 p-1.5 text-start text-xs"
-        >
-          <div class="px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">Available Languages</div>
-          {Object.values(LOCALES).map(loc => (
-            <button
-              type="button"
-              data-lang-code={loc.code}
-              class={`header-lang-item w-full text-start px-2.5 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold flex items-center justify-between cursor-pointer ${loc.code === locale ? 'bg-indigo-50/70 dark:bg-slate-800/90 text-indigo-600 dark:text-indigo-400' : ''}`}
-            >
-              <span class="flex items-center gap-2">
-                <img src={`/flags/${loc.countryCode}.svg`} width="16" height="12" class="w-4 h-3 rounded-xs object-cover shrink-0 shadow-2xs" alt={loc.name} />
-                <span>{loc.nativeName}</span>
-              </span>
-              <span class="text-[10px] uppercase font-mono text-slate-600 dark:text-slate-300">{loc.code}</span>
-            </button>
-          ))}
-        </div>
+          role="menu"
+          aria-label="Select Language"
+          data-active-lang={locale}
+        ></div>
       </div>
 
       <!-- Saved Deals Icon & Pure Number Counter -->

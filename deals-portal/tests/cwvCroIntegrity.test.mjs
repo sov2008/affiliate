@@ -74,11 +74,47 @@ test('stores/[store].astro fixes comparison logo dimensions, uses priority hero 
   assert.match(src, /pr-follow-store-btn/);
 });
 
-test('stores/index.astro paginates SSR cards instead of dumping all stores into HTML DOM', () => {
+test('stores/index.astro paginates SSR cards and offloads directory JSON to /stores/directory.json', () => {
   const src = read('src/pages/stores/index.astro');
   assert.match(src, /INITIAL_SSR_STORES\s*=\s*24/);
   assert.match(src, /ssrStores\.map/);
-  assert.match(src, /id="storesDirectoryData"/);
+  assert.doesNotMatch(src, /id="storesDirectoryData"/);
+  assert.match(src, /\/stores\/directory\.json/);
   assert.match(src, /id="storesLoadMoreBtn"/);
   assert.match(src, /<BrandLogo store=\{featuredStore\} size="md" priority=\{true\} \/>/);
 });
+
+test('Header.astro and BaseLayout.astro do not statically emit hundreds of hidden <img> tags into SSR HTML', () => {
+  const header = read('src/components/Header.astro');
+  const layout = read('src/layouts/BaseLayout.astro');
+  const headerImgs = header.match(/<img\b/gi) || [];
+  const layoutImgs = layout.match(/<img\b/gi) || [];
+  assert.ok(headerImgs.length <= 3, `Expected <=3 static <img> tags in Header.astro, found ${headerImgs.length}`);
+  assert.ok(layoutImgs.length <= 5, `Expected <=5 static <img> tags in BaseLayout.astro, found ${layoutImgs.length}`);
+  assert.doesNotMatch(header, /id="storesMegaTemplate"/);
+  assert.doesNotMatch(header, /id="categoriesMegaTemplate"/);
+  assert.match(header, /\/nav-mega\.json/);
+});
+
+test('stores/directory.json.ts and nav-mega.json.ts return compact cached JSON with X-Robots-Tag: noindex', () => {
+  const dir = read('src/pages/stores/directory.json.ts');
+  const nav = read('src/pages/nav-mega.json.ts');
+  for (const [name, src] of [['directory.json.ts', dir], ['nav-mega.json.ts', nav]]) {
+    assert.match(src, /application\/json; charset=utf-8/, `${name} missing JSON Content-Type`);
+    assert.match(src, /Cache-Control.*public, max-age=600/, `${name} missing Cache-Control`);
+    assert.match(src, /'X-Robots-Tag': 'noindex'/, `${name} missing X-Robots-Tag`);
+  }
+  const nginx = fs.readFileSync(path.join(root, '..', 'ops', 'nginx-promoradar.conf'), 'utf8');
+  assert.match(nginx, /location = \/stores\/directory\.json/);
+  assert.match(nginx, /location = \/nav-mega\.json/);
+});
+
+test('CuratedSpotlightSection and SplitFlapDealsBoard avoid excess eager images and empty decorative spans', () => {
+  const spot = read('src/components/CuratedSpotlightSection.astro');
+  assert.doesNotMatch(spot, /loading="eager"/);
+  assert.match(spot, /selectDiverseProducts\(deduplicateProducts\(filteredProducts\),\s*12,\s*4\)/);
+  const sf = read('src/components/SplitFlapDealsBoard.astro');
+  assert.doesNotMatch(sf, /class="sf-noise"/);
+  assert.doesNotMatch(sf, /class="sf-hinge/);
+});
+

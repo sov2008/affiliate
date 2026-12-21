@@ -62,10 +62,6 @@ const visibleInitial = items.slice(0, 16);
               <span class="sf-tile sf-brand-tile" data-char={ch} data-col={cIdx}>
                 <span class="sf-half sf-top"><span class="sf-glyph">{ch === ' ' ? '\u00A0' : ch}</span></span>
                 <span class="sf-half sf-bot"><span class="sf-glyph">{ch === ' ' ? '\u00A0' : ch}</span></span>
-                <span class="sf-noise" aria-hidden="true"></span>
-                <span class="sf-gap" aria-hidden="true"></span>
-                <span class="sf-hinge sf-hinge-l" aria-hidden="true"></span>
-                <span class="sf-hinge sf-hinge-r" aria-hidden="true"></span>
               </span>
             ))}
           </div>
@@ -75,10 +71,6 @@ const visibleInitial = items.slice(0, 16);
               <span class="sf-tile sf-disc-tile" data-char={ch} data-col={BRAND_SLOTS + cIdx}>
                 <span class="sf-half sf-top"><span class="sf-glyph">{ch === ' ' ? '\u00A0' : ch}</span></span>
                 <span class="sf-half sf-bot"><span class="sf-glyph">{ch === ' ' ? '\u00A0' : ch}</span></span>
-                <span class="sf-noise" aria-hidden="true"></span>
-                <span class="sf-gap" aria-hidden="true"></span>
-                <span class="sf-hinge sf-hinge-l" aria-hidden="true"></span>
-                <span class="sf-hinge sf-hinge-r" aria-hidden="true"></span>
               </span>
             ))}
           </div>
@@ -195,17 +187,8 @@ const visibleInitial = items.slice(0, 16);
     transform: translateY(-50%);
   }
 
-  .sf-noise {
-    position: absolute;
-    inset: 0;
-    border-radius: 2px;
-    pointer-events: none;
-    z-index: 2;
-    opacity: 0.05;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='64' height='64' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  }
-
-  .sf-gap {
+  .sf-tile::before {
+    content: '';
     position: absolute;
     left: 0;
     right: 0;
@@ -217,27 +200,30 @@ const visibleInitial = items.slice(0, 16);
     z-index: 3;
   }
 
-  :global(.dark) .sf-gap {
+  :global(.dark) .sf-tile::before {
     background: rgba(0, 0, 0, 0.78);
   }
 
-  .sf-hinge {
+  .sf-tile::after {
+    content: '';
     position: absolute;
+    left: 0;
+    right: 0;
     top: 50%;
-    width: 1.5px;
     height: 3px;
     margin-top: -1.5px;
-    background: rgba(15, 23, 42, 0.25);
     pointer-events: none;
     z-index: 4;
+    background:
+      linear-gradient(rgba(15, 23, 42, 0.25), rgba(15, 23, 42, 0.25)) left center / 1.5px 3px no-repeat,
+      linear-gradient(rgba(15, 23, 42, 0.25), rgba(15, 23, 42, 0.25)) right center / 1.5px 3px no-repeat;
   }
 
-  :global(.dark) .sf-hinge {
-    background: rgba(0, 0, 0, 0.75);
+  :global(.dark) .sf-tile::after {
+    background:
+      linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)) left center / 1.5px 3px no-repeat,
+      linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)) right center / 1.5px 3px no-repeat;
   }
-
-  .sf-hinge-l { left: 0; }
-  .sf-hinge-r { right: 0; }
 
   @keyframes sfFlipOut {
     0% { transform: rotateX(0deg); opacity: 1; }
