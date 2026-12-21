@@ -715,10 +715,26 @@ async function syncAndBuild() {
   }
 
   // 4.9. Restricted Legacy Purge Pass (confirmed RU/BY/KZ promo code pattern only)
+  const hasLegacyRuByKzCode = (coupon) => {
+    const code = String(coupon?.code || '');
+    if (/(?:^|[_-])(RU|KZ|RUS|BLR|KAZ)(?:$|[_-])/i.test(code)) return true;
+    if (/(?:^|[_-])BY(?:$|[_-])/i.test(code)) {
+      const ctx = [
+        coupon?.storeName,
+        coupon?.merchant,
+        coupon?.storeSlug,
+        coupon?.websiteUrl,
+        coupon?.affiliateUrl,
+        coupon?.terms,
+        coupon?.currency,
+        Array.isArray(coupon?.regions) ? coupon.regions.join(' ') : coupon?.region,
+      ].filter(Boolean).join(' ');
+      return /\.by\b|belarus|\bBYN\b|\bBYR\b/i.test(ctx);
+    }
+    return false;
+  };
   const beforeLegacyPurge = finalCouponsData.length;
-  finalCouponsData = finalCouponsData.filter(
-    coupon => !/(?:^|[_-])(RU|BY|KZ|RUS|BLR|KAZ)(?:$|[_-])/i.test(String(coupon?.code || ''))
-  );
+  finalCouponsData = finalCouponsData.filter(coupon => !hasLegacyRuByKzCode(coupon));
   const legacyPurgedCount = beforeLegacyPurge - finalCouponsData.length;
   if (legacyPurgedCount > 0) {
     log(`[legacy-purge] removed ${legacyPurgedCount} legacy RU/BY/KZ code offer(s)`);
