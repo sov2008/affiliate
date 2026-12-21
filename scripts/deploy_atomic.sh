@@ -401,6 +401,65 @@ if [[ -f "${APP_ROOT}/core/data/blog.sqlite" && -f "${APP_ROOT}/scripts/blog/cro
   fi
 fi
 
+# Non-secret content queue health summary (wrapped safely so it never breaks deploy)
+QUEUE_DB_FILE="${APP_ROOT}/core/data/content_queue.sqlite"
+if [[ -f "${QUEUE_DB_FILE}" ]]; then
+  node -e "
+    try {
+      const DB = require('better-sqlite3');
+      const db = new DB('${QUEUE_DB_FILE}', { readonly: true });
+      const tbls = new Set(db.prepare(\"SELECT name FROM sqlite_master WHERE type IN ('table','view')\").all().map(r => String(r.name)));
+      const tbl = tbls.has('content_queue_v2') ? 'content_queue_v2' : (tbls.has('content_queue') ? 'content_queue' : null);
+      if (!tbl) { db.close(); process.exit(0); }
+      const cols = new Set(db.prepare('PRAGMA table_info(' + tbl + ')').all().map(c => String(c.name)));
+      const rows = db.prepare('SELECT status, COUNT(*) AS cnt FROM ' + tbl + ' GROUP BY status').all();
+      let pending = 0, approved = 0, postedTotal = 0, failed = 0;
+      for (const r of rows) {
+        const st = String(r.status || '').toUpperCase();
+        const cnt = Number(r.cnt || 0);
+        if (st === 'PENDING' || st === 'PENDING_APPROVAL') pending += cnt;
+        else if (st === 'APPROVED') approved += cnt;
+        else if (st === 'DISPATCHED' || st === 'POSTED') postedTotal += cnt;
+        else if (st === 'FAILED') failed += cnt;
+      }
+      const tsCol = cols.has('updated_at') ? 'updated_at' : (cols.has('created_at') ? 'created_at' : null);
+      const toIso = (v) => {
+        if (!v) return 'none';
+        const n = Number(v);
+        const d = Number.isFinite(n) && n > 0 ? new Date(n < 1e12 ? n * 1000 : n) : new Date(String(v));
+        return Number.isNaN(d.getTime()) ? 'none' : d.toISOString();
+      };
+      let posted24h = 0, lastPostedAt = 'none', nextScheduledAt = 'none', lastError = 'none';
+      if (tsCol) {
+        const c24 = db.prepare(\"SELECT COUNT(*) AS cnt FROM \" + tbl + \" WHERE UPPER(status) IN ('DISPATCHED','POSTED') AND \" + tsCol + \" >= ?\").get(Date.now() - 86400000);
+        posted24h = Number(c24 ? c24.cnt : 0);
+        const lp = db.prepare(\"SELECT MAX(\" + tsCol + \") AS ts FROM \" + tbl + \" WHERE UPPER(status) IN ('DISPATCHED','POSTED')\").get();
+        lastPostedAt = toIso(lp ? lp.ts : null);
+      }
+      if (cols.has('scheduled_at')) {
+        const ns = db.prepare(\"SELECT MIN(scheduled_at) AS ts FROM \" + tbl + \" WHERE UPPER(status) = 'APPROVED' AND scheduled_at IS NOT NULL\").get();
+        nextScheduledAt = toIso(ns ? ns.ts : null);
+      }
+      if (cols.has('last_error')) {
+        const le = db.prepare(\"SELECT last_error FROM \" + tbl + \" WHERE last_error IS NOT NULL AND TRIM(last_error) != '' ORDER BY \" + (tsCol || 'rowid') + \" DESC LIMIT 1\").get();
+        if (le && le.last_error) {
+          lastError = String(le.last_error).replace(/(bot\\d+:[A-Za-z0-9_-]+|Bearer\\s+[A-Za-z0-9._-]+|token=[A-Za-z0-9._-]+)/gi, '[REDACTED]').replace(/\\s+/g, ' ').trim().slice(0, 120);
+        }
+      }
+      let chStr = '';
+      const chCol = cols.has('target_platform') ? 'target_platform' : (cols.has('platform') ? 'platform' : null);
+      if (chCol) {
+        const chRows = db.prepare(\"SELECT UPPER(COALESCE(\" + chCol + \", 'UNKNOWN')) AS ch, COUNT(*) AS cnt FROM \" + tbl + \" WHERE UPPER(status) = 'APPROVED' GROUP BY ch\").all();
+        chStr = chRows.map(r => r.ch + ':' + r.cnt).join(',');
+      }
+      db.close();
+      console.log('[queue-health] pending=' + pending + ' approved=' + approved + ' posted24h=' + posted24h + ' postedTotal=' + postedTotal + ' failed=' + failed + ' lastPostedAt=' + lastPostedAt + ' nextScheduledAt=' + nextScheduledAt + ' lastError=' + JSON.stringify(lastError) + (chStr ? ' channels=' + chStr : ''));
+    } catch (e) {
+      console.log('[queue-health] unavailable');
+    }
+  " 2>/dev/null || echo "[queue-health] unavailable"
+fi
+
 # Local blog & WebP OG smoke check
 BLOG_CODE="$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:${PORT}/blog/" || true)"
 OG_HDR="$(curl -sI "http://127.0.0.1:${PORT}/og/blog/best-vpn-deals-and-long-term-subscription-savings-2026.webp" || true)"

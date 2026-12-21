@@ -47,6 +47,8 @@ export interface ContentQueueItem {
   risk_score: number;
   status: QueueStatus;
   published_url?: string | null;
+  last_error?: string | null;
+  retry_count?: number;
   health_status?: PostHealthStatus;
   live_upvotes?: number;
   last_health_check_at?: number;
@@ -72,6 +74,8 @@ export interface EnqueueItemInput {
   risk_score?: number;
   status?: QueueStatus;
   published_url?: string | null;
+  last_error?: string | null;
+  retry_count?: number;
   health_status?: PostHealthStatus;
   live_upvotes?: number;
   last_health_check_at?: number;
@@ -238,6 +242,8 @@ export class ContentQueueRepository {
       try { this.db.exec(`ALTER TABLE content_queue_v2 ADD COLUMN health_status TEXT`); } catch {}
       try { this.db.exec(`ALTER TABLE content_queue_v2 ADD COLUMN live_upvotes INTEGER DEFAULT 0`); } catch {}
       try { this.db.exec(`ALTER TABLE content_queue_v2 ADD COLUMN last_health_check_at INTEGER`); } catch {}
+      try { this.db.exec(`ALTER TABLE content_queue_v2 ADD COLUMN last_error TEXT`); } catch {}
+      try { this.db.exec(`ALTER TABLE content_queue_v2 ADD COLUMN retry_count INTEGER DEFAULT 0`); } catch {}
       try { this.db.exec(`ALTER TABLE blog_conversions ADD COLUMN variant TEXT DEFAULT 'A'`); } catch {}
       try { this.db.exec(`ALTER TABLE blog_conversions ADD COLUMN trigger_source TEXT DEFAULT 'inline_quiz'`); } catch {}
       try { this.db.exec(`CREATE INDEX IF NOT EXISTS idx_blog_conv_variant ON blog_conversions (variant)`); } catch {}
@@ -382,6 +388,45 @@ export class ContentQueueRepository {
   }
 
   /**
+   * Marks item as FAILED and persists sanitized error message + retry counter
+   */
+  public recordFailure(id: string, errorMessage: string): boolean {
+    const sanitized = String(errorMessage || 'Unknown error')
+      .replace(/(bot\d+:[A-Za-z0-9_-]+|Bearer\s+[A-Za-z0-9._-]+|token=[A-Za-z0-9._-]+)/gi, '[REDACTED]')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 240);
+    const now = Date.now();
+    if (this.isSqlite && this.db) {
+      try {
+        const stmt = this.db.prepare(`
+          UPDATE content_queue_v2
+          SET status = 'FAILED', last_error = ?, retry_count = COALESCE(retry_count, 0) + 1, updated_at = ?
+          WHERE id = ?
+        `);
+        stmt.run(sanitized, now, id);
+        this.notifyChange('status_change', { id, status: 'FAILED', last_error: sanitized });
+        return true;
+      } catch {
+        // Fallback for older schema without last_error/retry_count columns
+        return this.updateStatus(id, 'FAILED');
+      }
+    }
+
+    const item = this.memoryItems.get(id);
+    if (item) {
+      item.status = 'FAILED';
+      item.last_error = sanitized;
+      item.retry_count = (item.retry_count || 0) + 1;
+      item.updated_at = now;
+      this.saveJsonDb();
+      this.notifyChange('status_change', { id, status: 'FAILED', last_error: sanitized });
+      return true;
+    }
+    return false;
+  }
+
+  /**
    * Marks item as FAILED
    */
   public markFailed(id: string): boolean {
@@ -489,10 +534,26 @@ export class ContentQueueRepository {
   }
 
   /**
-   * List all approved items ready for stealth dispatch
+   * List all approved items ready for stealth dispatch (FIFO: oldest first)
    */
   public listApproved(limit: number = 100): ContentQueueItem[] {
-    return this.listAll('APPROVED', limit);
+    if (this.isSqlite && this.db) {
+      try {
+        const stmt = this.db.prepare(`
+          SELECT * FROM content_queue_v2
+          WHERE status = 'APPROVED'
+          ORDER BY created_at ASC
+          LIMIT ?
+        `);
+        return stmt.all(limit) as unknown as ContentQueueItem[];
+      } catch (e: any) {
+        console.error('[ContentQueueRepository] SQLite listApproved error:', e.message);
+      }
+    }
+    return Array.from(this.memoryItems.values())
+      .filter((it) => it.status === 'APPROVED')
+      .sort((a, b) => a.created_at - b.created_at)
+      .slice(0, limit);
   }
 
   /**

@@ -52,6 +52,15 @@ export class SocialSyndicatorService {
     const minIntervalMs = minIntervalMinutes * 60 * 1000;
     const now = Date.now();
 
+    // Restart-safe cooldown: seed lastDispatchAt from latest dispatched SOCIAL_SNIPPET
+    if (this.lastDispatchAt === 0) {
+      const recent = this.queueRepo.listDispatched(now - minIntervalMs, 20)
+        .filter((it) => it.target_platform === 'SOCIAL_SNIPPET' || it.platform === 'SOCIAL_SNIPPET');
+      if (recent.length > 0) {
+        this.lastDispatchAt = Math.max(...recent.map((it) => Number(it.updated_at || 0)));
+      }
+    }
+
     // Spam / Flooding protection (unless explicitly forced from Dashboard UI)
     if (!options?.force && this.lastDispatchAt > 0) {
       const elapsed = now - this.lastDispatchAt;
@@ -88,10 +97,16 @@ export class SocialSyndicatorService {
       parsedPayload.url ||
       item.target_url ||
       item.tracking_url ||
-      'https://flirtcheck.site/blog/';
+      'https://promoradar.store/blog/';
 
     try {
       const urlObj = new URL(targetUrl);
+      const hostname = urlObj.hostname.toLowerCase();
+      if (hostname !== 'promoradar.store' && hostname !== 'www.promoradar.store') {
+        const msg = `Blocked non-promoradar.store URL (${hostname})`;
+        this.queueRepo.recordFailure(item.id, msg);
+        return { success: false, item, message: msg };
+      }
       if (!urlObj.searchParams.has('utm_source')) {
         urlObj.searchParams.set('utm_source', 'telegram');
       }
@@ -103,15 +118,16 @@ export class SocialSyndicatorService {
       }
       targetUrl = urlObj.toString();
     } catch {
-      const sep = targetUrl.includes('?') ? '&' : '?';
-      targetUrl += `${sep}utm_source=telegram&utm_medium=social_snippet&utm_campaign=syndication`;
+      const msg = 'Invalid target URL for syndication';
+      this.queueRepo.recordFailure(item.id, msg);
+      return { success: false, item, message: msg };
     }
 
-    const rawTitle = parsedPayload.title || item.hook || 'FlirtCheck Dating Safety Alert';
+    const rawTitle = parsedPayload.title || item.hook || 'PromoRadar Verified Deal Alert';
     const rawContent = parsedPayload.content || item.body || '';
     const tags = Array.isArray(parsedPayload.tags) && parsedPayload.tags.length > 0
       ? parsedPayload.tags
-      : ['DatingSafety', 'OnlineDating', 'FlirtCheck'];
+      : ['PromoRadar', 'VerifiedDeals', 'Coupons'];
 
     // Format post text
     const cleanTitle = rawTitle.replace(/^🧵\s*/, '').trim();
@@ -127,23 +143,16 @@ export class SocialSyndicatorService {
       .slice(0, 4)
       .join(' ');
 
-    const telegramMessage = `🛡️ <b>${escapeHtml(cleanTitle)}</b>\n\n${escapeHtml(bodyText)}\n\n👉 <a href="${targetUrl}">Read Full Breakdown ➔</a>\n\n${hashtagLine}`;
+    const telegramMessage = `🏷️ <b>${escapeHtml(cleanTitle)}</b>\n\n${escapeHtml(bodyText)}\n\n👉 <a href="${targetUrl}">Read Full Breakdown ➔</a>\n\n${hashtagLine}`;
 
-    // Dry-run mode if credentials are not configured
-    const isMock = !this.botToken || !this.channelId;
-
-    if (isMock) {
-      console.log(`⚠️ [SocialSyndicator] Dry-Run Mock Channel active (token=${Boolean(this.botToken)}, channel=${Boolean(this.channelId)}). Simulating syndication for snippet ${item.id}`);
-      const mockUrl = `mock://telegram/channel/post_${now}`;
-      this.queueRepo.updateStatus(item.id, 'DISPATCHED', mockUrl);
-      this.lastDispatchAt = now;
-
+    // Refuse mock/synthetic dispatch when credentials are missing (Rule 2: Zero Demo Data)
+    if (!this.botToken || !this.channelId) {
+      console.warn(`[SocialSyndicator] Skipping snippet ${item.id}: Telegram credentials missing (token=${Boolean(this.botToken)}, channel=${Boolean(this.channelId)}).`);
       return {
-        success: true,
+        success: false,
         item,
-        isMock: true,
-        publishedUrl: mockUrl,
-        message: 'Dispatched in Dry-Run Mock Channel mode (credentials missing).',
+        isMock: false,
+        message: 'Telegram credentials not configured; item left queued.',
       };
     }
 

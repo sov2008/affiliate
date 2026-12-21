@@ -7,6 +7,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { STORES_DATA, COUPONS_DATA } from '../../data/couponsData';
 import { checkOpsAuth, getOpsSecurityHeaders } from '../../lib/opsAuth';
 import { getOrSetSwr } from '../../lib/serverCache';
+import { readQueueTelemetry } from '../../lib/ops/queueTelemetry';
 
 export const prerender = false;
 
@@ -470,6 +471,16 @@ export const GET: APIRoute = async ({ request, url }) => {
       recentTransactions,
       coreStatus: await (async () => {
         const coreBaseUrl = (process.env.CORE_API_URL || 'http://127.0.0.1:5000').replace(/\/+$/, '');
+        const repoRoot = resolveRepoRoot();
+        const coreDataDir = path.join(repoRoot, 'core/data');
+        const queueDbPath = process.env.SQLITE_DB_PATH || path.join(coreDataDir, 'content_queue.sqlite');
+        const { queue: sqliteQueue, syndication } = readQueueTelemetry(queueDbPath);
+        const syndProc = (pm2Res.data || []).find((p: any) => p.name === 'affiliate-social-syndicator');
+        const blogSyndication = {
+          pm2Status: syndProc ? String(syndProc.status || 'unknown') : 'missing',
+          ...syndication,
+        };
+
         const fetchLocal = async (p: string) => {
           try {
             const r = await fetch(`${coreBaseUrl}${p}`, { signal: AbortSignal.timeout(1200) });
@@ -490,12 +501,28 @@ export const GET: APIRoute = async ({ request, url }) => {
           return {
             online: true,
             source: coreBaseUrl.replace(/^https?:\/\/127\.0\.0\.1/, ''),
-            queue: {
-              pending: Number(stats.pending ?? stats.pendingApproval ?? 0),
-              approved: Number(stats.approved ?? 0),
-              dispatched: Number(stats.dispatched ?? 0),
-              total: Number(stats.total ?? 0),
-            },
+            queue: sqliteQueue
+              ? {
+                  ...sqliteQueue,
+                  pending: Number(stats.pending ?? stats.pendingApproval ?? sqliteQueue.pending),
+                  approved: Number(stats.approved ?? sqliteQueue.approved),
+                  dispatched: Number(stats.dispatched ?? sqliteQueue.dispatched),
+                  total: Number(stats.total ?? sqliteQueue.total),
+                }
+              : {
+                  pending: Number(stats.pending ?? stats.pendingApproval ?? 0),
+                  approved: Number(stats.approved ?? 0),
+                  dispatched: Number(stats.dispatched ?? 0),
+                  posted24h: 0,
+                  postedTotal: Number(stats.dispatched ?? 0),
+                  failed: Number(stats.failed ?? 0),
+                  total: Number(stats.total ?? 0),
+                  lastPostedAt: null,
+                  nextScheduledAt: null,
+                  lastError: null,
+                  channels: {},
+                },
+            blogSyndication,
             scheduler: schedulerRaw
               ? {
                   enabled: Boolean(sch.isRunning ?? sch.enabled ?? sch.running ?? sch.status === 'RUNNING'),
@@ -513,41 +540,12 @@ export const GET: APIRoute = async ({ request, url }) => {
         }
 
         // Fallback: read live SQLite content_queue_v2, EMERGENCY_STOP.lock, and PM2 scheduler status directly
-        const repoRoot = resolveRepoRoot();
-        const coreDataDir = path.join(repoRoot, 'core/data');
-        const queueDbPath = process.env.SQLITE_DB_PATH || path.join(coreDataDir, 'content_queue.sqlite');
         const estopCandidates = [
           path.join(coreDataDir, 'EMERGENCY_STOP.lock'),
           path.join(coreDataDir, 'halt.flag'),
         ];
         const schedulerProc = (pm2Res.data || []).find((p: any) => p.name === 'affiliate-scheduler');
         const schedulerOnline = schedulerProc?.status === 'online';
-
-        let queueStats: { pending: number; approved: number; dispatched: number; total: number } | null = null;
-        if (fs.existsSync(queueDbPath)) {
-          try {
-            const qdb = new DatabaseSync(queueDbPath, { readOnly: true });
-            qdb.exec('PRAGMA busy_timeout = 3000;');
-            const rows = qdb
-              .prepare(`SELECT status, COUNT(*) AS count FROM content_queue_v2 GROUP BY status`)
-              .all() as Array<{ status: string; count: number }>;
-            qdb.close();
-            let pending = 0;
-            let approved = 0;
-            let dispatched = 0;
-            let total = 0;
-            for (const r of rows) {
-              const cnt = Number(r.count || 0);
-              total += cnt;
-              if (r.status === 'PENDING' || r.status === 'PENDING_APPROVAL') pending += cnt;
-              else if (r.status === 'APPROVED') approved += cnt;
-              else if (r.status === 'DISPATCHED') dispatched += cnt;
-            }
-            queueStats = { pending, approved, dispatched, total };
-          } catch {
-            queueStats = null;
-          }
-        }
 
         let estopTriggered = false;
         for (const f of estopCandidates) {
@@ -569,11 +567,12 @@ export const GET: APIRoute = async ({ request, url }) => {
           }
         }
 
-        const fallbackOnline = Boolean(queueStats || schedulerOnline);
+        const fallbackOnline = Boolean(sqliteQueue || schedulerOnline);
         return {
           online: fallbackOnline,
           source: fallbackOnline ? 'DB/PM2' : null,
-          queue: queueStats,
+          queue: sqliteQueue,
+          blogSyndication,
           scheduler: schedulerProc
             ? {
                 enabled: schedulerOnline,

@@ -335,6 +335,12 @@ export class DistributionScheduler {
         continue; // Reddit distribution explicitly stopped
       }
 
+      // Anti-spam URL guard: never dispatch legacy non-promoradar.store social/blog items
+      const itemUrl = String(item.target_url || item.tracking_url || '');
+      if (itemUrl && /flirtcheck\.site/i.test(itemUrl)) {
+        continue;
+      }
+
       if (options.forcePlatform && item.target_platform !== options.forcePlatform) {
         continue;
       }
@@ -453,7 +459,7 @@ export class DistributionScheduler {
       this.recordDispatch(candidateItem.target_platform);
       this.state.totalDispatched++;
     } else {
-      repo.updateStatus(candidateItem.id, 'FAILED');
+      repo.recordFailure(candidateItem.id, postingResult.error || 'Dispatch failed');
       this.state.totalFailed++;
     }
     this.saveState();
