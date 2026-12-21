@@ -35,14 +35,136 @@ const baseUrl = "";
     let totalPagesCount = 56;
     let totalCatalogDeals = 1161;
     let isLoadingChunk = false;
+    let activeLoadRunId = 0;
     let revealAllAbortController = null;
     let revealAllRunId = 0;
     function cancelRevealAll() {
+      revealAllRunId++;
+      activeLoadRunId++;
       if (revealAllAbortController) {
-        revealAllRunId++;
         revealAllAbortController.abort();
         revealAllAbortController = null;
-        isLoadingChunk = false;
+      }
+      isLoadingChunk = false;
+    }
+
+    function beginLoadLock(btn, loadingText) {
+      const runId = ++activeLoadRunId;
+      isLoadingChunk = true;
+      const labelSpan = btn?.querySelector('span:nth-child(1)');
+      const originalText = labelSpan ? labelSpan.textContent : `Load Next ${PAGE_SIZE} Deals`;
+      if (labelSpan && loadingText) labelSpan.textContent = loadingText;
+      if (btn) {
+        btn.disabled = true;
+        btn.setAttribute('aria-busy', 'true');
+        btn.style.pointerEvents = 'none';
+      }
+      return { runId, originalText, labelSpan };
+    }
+
+    function endLoadLock(runId, btn, restoreText) {
+      if (activeLoadRunId !== runId) return;
+      isLoadingChunk = false;
+      if (btn) {
+        btn.disabled = false;
+        btn.removeAttribute('aria-busy');
+        btn.style.pointerEvents = '';
+        if (restoreText) {
+          const labelSpan = btn.querySelector('span:nth-child(1)');
+          if (labelSpan) labelSpan.textContent = restoreText;
+        }
+      }
+    }
+
+    async function fetchChunkJson(url, signal) {
+      let res;
+      try {
+        res = await fetch(url, signal ? { signal } : undefined);
+      } catch (err) {
+        if (err && err.name === 'AbortError') throw err;
+        console.error('[Pagination] Network/blocked fetch error:', { url, error: err?.message || String(err) });
+        const blockedErr = new Error(err?.message || 'Network error');
+        blockedErr.userMessage = 'Request blocked by browser extension or offline. Disable adblocker or retry.';
+        throw blockedErr;
+      }
+      const contentType = res.headers.get('content-type') || '';
+      if (!res.ok) {
+        console.error('[Pagination] HTTP error:', { url, status: res.status, contentType });
+        const httpErr = new Error(`HTTP ${res.status} for ${url}`);
+        httpErr.userMessage = (res.status === 403 || res.status === 429 || res.status === 503)
+          ? `Access temporarily blocked (${res.status}). Please retry.`
+          : `Unable to load offers (HTTP ${res.status}).`;
+        throw httpErr;
+      }
+      if (!contentType.includes('application/json')) {
+        console.error('[Pagination] Non-JSON response:', { url, status: res.status, contentType });
+        const challengeErr = new Error(`Unexpected content-type "${contentType}" for ${url}`);
+        challengeErr.userMessage = 'Verification challenge or HTML returned. Please retry.';
+        throw challengeErr;
+      }
+      return res.json();
+    }
+
+    function appendUniqueChunkHtml(html) {
+      if (!gridContainer || !html) return 0;
+      const existingIds = new Set(
+        Array.from(gridContainer.querySelectorAll('.deal-grid-card'))
+          .map(el => el.getAttribute('data-deal-id') || el.id)
+          .filter(Boolean)
+      );
+      const temp = document.createElement('div');
+      temp.innerHTML = html;
+      let added = 0;
+      Array.from(temp.children).forEach(child => {
+        const id = child.getAttribute('data-deal-id') || child.id;
+        if (!id || !existingIds.has(id)) {
+          if (id) existingIds.add(id);
+          gridContainer.appendChild(child);
+          added++;
+        }
+      });
+      return added;
+    }
+
+    function getVisibleCardsCount() {
+      return cards.filter(c =>
+        !c.classList.contains('hidden') &&
+        c.dataset.contextHidden !== 'true' &&
+        c.dataset.baseHidden !== 'true'
+      ).length;
+    }
+
+    async function backfillGeoSlots(targetVisible, isCategory, runId) {
+      if (searchQuery.trim()) return;
+      let extraChunks = 0;
+      const MAX_EXTRA_CHUNKS = 3;
+      while (extraChunks < MAX_EXTRA_CHUNKS && getVisibleCardsCount() < targetVisible) {
+        if (runId !== activeLoadRunId) break;
+        if (isCategory) {
+          const catSlug = DATA_CAT_TO_SLUG[currentCategory];
+          if (!catSlug || currentCategoryPage >= currentCategoryTotalPages) break;
+          const nextPage = currentCategoryPage + 1;
+          const cacheKey = `${catSlug}-${nextPage}`;
+          let chunkData = categoryChunksCache.get(cacheKey);
+          if (!chunkData) {
+            chunkData = await fetchChunkJson(`/api/category-chunks/${catSlug}/${nextPage}.json`);
+            categoryChunksCache.set(cacheKey, chunkData);
+          }
+          if (!chunkData || !chunkData.html) break;
+          appendUniqueChunkHtml(chunkData.html);
+          currentCategoryPage = nextPage;
+          reinitializeGridInteractions();
+        } else {
+          if (currentLoadedPage >= totalPagesCount) break;
+          const nextPage = currentLoadedPage + 1;
+          const data = await fetchChunkJson(`/api/deals-chunks/${nextPage}.json`);
+          if (!data || !data.html) break;
+          appendUniqueChunkHtml(data.html);
+          currentLoadedPage = nextPage;
+          if (gridContainer?.dataset) gridContainer.dataset.loadedPage = String(currentLoadedPage);
+          reinitializeGridInteractions();
+        }
+        extraChunks++;
       }
     }
 
@@ -439,7 +561,15 @@ const baseUrl = "";
         currentCategoryTotalDeals = chunkData.totalCategoryDeals || 0;
 
         reinitializeGridInteractions();
-        updatePaginationUI(chunkData.shownCount || cards.length, currentCategoryTotalDeals, true);
+        if (getVisibleCardsCount() < PAGE_SIZE && currentCategoryPage < currentCategoryTotalPages) {
+          const backfillRunId = activeLoadRunId;
+          try {
+            await backfillGeoSlots(PAGE_SIZE, true, backfillRunId);
+          } catch (bfErr) {
+            console.warn('[Pagination] Category backfill skipped:', bfErr?.message || bfErr);
+          }
+        }
+        updatePaginationUI(cards.length, currentCategoryTotalDeals, true);
         showToast(`Showing ${chunkData.totalCategoryDeals} deals in ${chunkData.categoryName || catName}`);
       } catch (err) {
         console.error('Error loading category chunk:', err);
@@ -458,11 +588,8 @@ const baseUrl = "";
       }
 
       const btn = document.getElementById('loadMoreDealsBtn');
-      const labelSpan = btn?.querySelector('span:nth-child(1)');
-      const originalText = labelSpan ? labelSpan.textContent : `Load Next ${PAGE_SIZE} Deals`;
-      isLoadingChunk = true;
-      if (labelSpan) labelSpan.textContent = 'Loading category deals...';
-      if (btn) btn.style.pointerEvents = 'none';
+      const { runId, originalText } = beginLoadLock(btn, 'Loading category deals...');
+      const beforeVisible = getVisibleCardsCount();
 
       try {
         const nextPage = currentCategoryPage + 1;
@@ -473,36 +600,38 @@ const baseUrl = "";
           chunkData = categoryChunksCache.get(cacheKey);
         } else {
           const chunkUrl = `/api/category-chunks/${catSlug}/${nextPage}.json`;
-          const res = await fetch(chunkUrl);
-          if (!res.ok) throw new Error(`HTTP ${res.status} for ${chunkUrl}`);
-          const contentType = res.headers.get('content-type') || '';
-          if (!contentType.includes('application/json')) {
-            throw new Error(`Unexpected content-type "${contentType}" for ${chunkUrl}`);
-          }
-          chunkData = await res.json();
+          chunkData = await fetchChunkJson(chunkUrl);
           categoryChunksCache.set(cacheKey, chunkData);
         }
 
         if (chunkData && chunkData.html) {
           try {
-            gridContainer.insertAdjacentHTML('beforeend', chunkData.html);
+            appendUniqueChunkHtml(chunkData.html);
             currentCategoryPage = nextPage;
             reinitializeGridInteractions();
+            if (getVisibleCardsCount() < beforeVisible + PAGE_SIZE && currentCategoryPage < currentCategoryTotalPages) {
+              try {
+                await backfillGeoSlots(beforeVisible + PAGE_SIZE, true, runId);
+              } catch (bfErr) {
+                console.warn('[Pagination] Category backfill skipped:', bfErr?.message || bfErr);
+              }
+            }
             updatePaginationUI(cards.length, currentCategoryTotalDeals, true);
             showToast(`Loaded more deals in ${chunkData.categoryName || currentCategory}!`);
           } catch (renderErr) {
             console.error('Error rendering category chunk:', renderErr);
+            endLoadLock(runId, btn, originalText);
             showToast('Unable to render additional category deals.');
             return;
           }
         }
       } catch (err) {
         console.error('Error loading next category chunk:', err);
-        if (labelSpan) labelSpan.textContent = originalText;
-        showToast('Unable to load more category deals.');
+        endLoadLock(runId, btn, originalText);
+        showToast(err?.userMessage || 'Unable to load more category deals.');
+        return;
       } finally {
-        isLoadingChunk = false;
-        if (btn) btn.style.pointerEvents = '';
+        endLoadLock(runId, btn);
       }
     }
 
@@ -565,15 +694,25 @@ const baseUrl = "";
         }
       }
 
+      applyContextFilters();
+      const visibleShown = getVisibleCardsCount();
+
       const showingCountEl = document.getElementById('paginationShowingCount');
-      if (showingCountEl) showingCountEl.textContent = String(actuallyShown);
+      if (showingCountEl) showingCountEl.textContent = String(visibleShown);
 
       const totalCountEl = document.getElementById('paginationTotalCount');
-      if (totalCountEl) totalCountEl.textContent = String(totalCount);
+      if (totalCountEl) {
+        totalCountEl.textContent = String(totalCount);
+        if (visibleShown < cards.length) {
+          totalCountEl.title = 'Total catalog offers (regional filters may hide unavailable offers)';
+        } else {
+          totalCountEl.removeAttribute('title');
+        }
+      }
 
       const progressBar = document.getElementById('paginationProgressBar');
       if (progressBar && totalCount > 0) {
-        const pct = Math.min(100, Math.round((actuallyShown / totalCount) * 100));
+        const pct = Math.min(100, Math.round((visibleShown / totalCount) * 100));
         progressBar.style.width = `${pct}%`;
       }
 
@@ -591,7 +730,6 @@ const baseUrl = "";
       } else {
         emptyState?.classList.add('hidden');
       }
-      applyContextFilters();
     }
 
     // Unified Filter Router
@@ -641,36 +779,33 @@ const baseUrl = "";
       }
 
       const btn = document.getElementById('loadMoreDealsBtn');
-      const labelSpan = btn?.querySelector('span:nth-child(1)');
-      const badgeSpan = btn?.querySelector('span:nth-child(2)');
-      const originalText = labelSpan ? labelSpan.textContent : `Load Next ${PAGE_SIZE} Deals`;
-
-      isLoadingChunk = true;
-      if (labelSpan) labelSpan.textContent = 'Loading partner offers...';
-      if (btn) btn.style.pointerEvents = 'none';
+      const { runId, originalText } = beginLoadLock(btn, 'Loading partner offers...');
+      const beforeVisible = getVisibleCardsCount();
 
       try {
         const nextPage = currentLoadedPage + 1;
         const chunkUrl = `/api/deals-chunks/${nextPage}.json`;
-        const res = await fetch(chunkUrl);
-        if (!res.ok) throw new Error(`HTTP ${res.status} for ${chunkUrl}`);
-        const contentType = res.headers.get('content-type') || '';
-        if (!contentType.includes('application/json')) {
-          throw new Error(`Unexpected content-type "${contentType}" for ${chunkUrl}`);
-        }
-        const data = await res.json();
+        const data = await fetchChunkJson(chunkUrl);
 
         if (data && data.html && gridContainer) {
           try {
-            gridContainer.insertAdjacentHTML('beforeend', data.html);
+            appendUniqueChunkHtml(data.html);
             currentLoadedPage = nextPage;
             if (gridContainer.dataset) gridContainer.dataset.loadedPage = String(currentLoadedPage);
 
             reinitializeGridInteractions();
+            if (getVisibleCardsCount() < beforeVisible + PAGE_SIZE && currentLoadedPage < totalPagesCount) {
+              try {
+                await backfillGeoSlots(beforeVisible + PAGE_SIZE, false, runId);
+              } catch (bfErr) {
+                console.warn('[Pagination] Catalog backfill skipped:', bfErr?.message || bfErr);
+              }
+            }
             updatePaginationUI(cards.length, totalCatalogDeals, false);
             showToast(`Loaded ${data.itemsCount || PAGE_SIZE} more partner offers (${Math.min(currentLoadedPage * PAGE_SIZE, totalCatalogDeals)} of ${totalCatalogDeals})`);
           } catch (renderErr) {
             console.error('Error rendering deals chunk:', renderErr);
+            endLoadLock(runId, btn, originalText);
             showToast('Unable to render additional deals.');
             return;
           }
@@ -686,11 +821,11 @@ const baseUrl = "";
         }
       } catch (err) {
         console.error('Error loading deals chunk:', err);
-        if (labelSpan) labelSpan.textContent = originalText;
-        showToast('Unable to load more deals. Please check your connection.');
+        endLoadLock(runId, btn, originalText);
+        showToast(err?.userMessage || 'Unable to load more deals. Please check your connection.');
+        return;
       } finally {
-        isLoadingChunk = false;
-        if (btn) btn.style.pointerEvents = '';
+        endLoadLock(runId, btn);
       }
     }
 
@@ -2696,6 +2831,19 @@ const baseUrl = "";
         handleInfiniteWrap();
         updateCenterLensZoom();
       });
+    })();
+
+    // Initial GEO-filter backfill if regional filtering hid slots on page 1
+    (async function initGeoBackfill() {
+      if (currentCategory === 'ALL' && !searchQuery.trim() && getVisibleCardsCount() < PAGE_SIZE && currentLoadedPage < totalPagesCount) {
+        const initRunId = activeLoadRunId;
+        try {
+          await backfillGeoSlots(PAGE_SIZE, false, initRunId);
+          updatePaginationUI(cards.length, totalCatalogDeals, false);
+        } catch (e) {
+          console.warn('[Pagination] Initial GEO backfill skipped:', e?.message || e);
+        }
+      }
     })();
 
   
