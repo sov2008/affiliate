@@ -46,6 +46,12 @@ const baseUrl = "";
         revealAllAbortController = null;
       }
       isLoadingChunk = false;
+      const loadBtn = document.getElementById('loadMoreDealsBtn');
+      if (loadBtn) {
+        loadBtn.disabled = false;
+        loadBtn.removeAttribute('aria-busy');
+        loadBtn.style.pointerEvents = '';
+      }
     }
 
     function beginLoadLock(btn, loadingText) {
