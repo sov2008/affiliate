@@ -6,12 +6,16 @@ const ARTIFACTS_DIR = path.resolve(__dirname, '../artifacts_admitad');
 const STATE_FILE = path.resolve(ARTIFACTS_DIR, 'blog_syndication_state.json');
 const LOG_FILE = path.resolve(ARTIFACTS_DIR, 'blog_syndication_worker.log');
 const BLOG_TS_PATH = path.resolve(__dirname, '../deals-portal/src/data/blogArticles.ts');
+const BLOG_SQLITE_PATH = process.env.BLOG_DB_PATH
+  ? path.resolve(process.env.BLOG_DB_PATH)
+  : path.resolve(__dirname, '../core/data/blog.sqlite');
 const BASE_URL = 'https://promoradar.store';
 
 const DEVTO_API_KEY = process.env.DEVTO_API_KEY;
 const HASHNODE_TOKEN = process.env.HASHNODE_TOKEN;
 const HASHNODE_PUBLICATION_ID = process.env.HASHNODE_PUBLICATION_ID;
-const MAX_PER_RUN = parseInt(process.env.SYNDICATION_BATCH_SIZE || '2', 10);
+// Anti-burst guard: strictly cap to 1 article per cooldown cycle
+const MAX_PER_RUN = 1;
 const DAEMON_MODE = process.argv.includes('--daemon') || process.env.SYNDICATION_DAEMON === 'true';
 const DAEMON_INTERVAL_MS = parseInt(process.env.SYNDICATION_INTERVAL_MS || String(6 * 60 * 60 * 1000), 10);
 const DISCOVERED_PLATFORMS_FILE = path.resolve(ARTIFACTS_DIR, 'discovered_publishing_platforms.json');
@@ -29,7 +33,7 @@ function loadState() {
   try {
     if (fs.existsSync(STATE_FILE)) return JSON.parse(fs.readFileSync(STATE_FILE, 'utf8'));
   } catch {}
-  return { telegraphToken: null, articles: {} };
+  return { telegraphToken: null, lastRunAt: 0, articles: {} };
 }
 
 function saveState(state) {
@@ -37,7 +41,76 @@ function saveState(state) {
   fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2), 'utf8');
 }
 
+function isValidPromoradarBlogUrl(rawUrl) {
+  try {
+    const u = new URL(String(rawUrl || ''));
+    const host = u.hostname.toLowerCase();
+    return (host === 'promoradar.store' || host === 'www.promoradar.store') && u.pathname.startsWith('/blog/');
+  } catch {
+    return false;
+  }
+}
+
+function canRunSyndication(state, now = Date.now(), intervalMs = DAEMON_INTERVAL_MS) {
+  const last = Number(state?.lastRunAt || 0);
+  if (!last) return { allowed: true, remainingMs: 0 };
+  const elapsed = now - last;
+  if (elapsed >= intervalMs) return { allowed: true, remainingMs: 0 };
+  return { allowed: false, remainingMs: intervalMs - elapsed };
+}
+
+function openSqliteReadonly(dbPath) {
+  try {
+    const { DatabaseSync } = require('node:sqlite');
+    return { kind: 'node', db: new DatabaseSync(dbPath, { readOnly: true }) };
+  } catch {}
+  const candidates = [
+    process.env.PROMORADAR_NODE_MODULES ? path.join(process.env.PROMORADAR_NODE_MODULES, 'better-sqlite3') : '',
+    '/var/www/promoradar.store/ssr/node_modules/better-sqlite3',
+    path.resolve(__dirname, '../deals-portal/node_modules/better-sqlite3'),
+    'better-sqlite3',
+  ].filter(Boolean);
+  for (const c of candidates) {
+    try {
+      const DB = require(c);
+      return { kind: 'better', db: new DB(dbPath, { readonly: true }) };
+    } catch {}
+  }
+  return null;
+}
+
+function loadPublishedPostsFromSqlite(dbPath = BLOG_SQLITE_PATH) {
+  if (!fs.existsSync(dbPath)) return null;
+  const conn = openSqliteReadonly(dbPath);
+  if (!conn) return null;
+  try {
+    const rows = conn.db.prepare(`
+      SELECT slug, title, excerpt, content_md AS content, published_at AS pubDate
+      FROM blog_posts
+      WHERE status = 'published'
+        AND slug IS NOT NULL
+        AND TRIM(slug) != ''
+      ORDER BY published_at DESC
+    `).all();
+    return (Array.isArray(rows) ? rows : []).filter((r) => {
+      const canonical = `${BASE_URL}/blog/${r.slug}/`;
+      return isValidPromoradarBlogUrl(canonical);
+    });
+  } finally {
+    try { conn.db.close(); } catch {}
+  }
+}
+
 function loadBlogArticles() {
+  const fromSqlite = loadPublishedPostsFromSqlite(BLOG_SQLITE_PATH);
+  if (Array.isArray(fromSqlite) && fromSqlite.length > 0) {
+    log(`Loaded ${fromSqlite.length} published articles from SQLite: ${BLOG_SQLITE_PATH}`);
+    return fromSqlite;
+  }
+  if (!fs.existsSync(BLOG_TS_PATH)) {
+    log('No blog.sqlite posts or blogArticles.ts found.');
+    return [];
+  }
   const esbuildPath = path.resolve(__dirname, '../deals-portal/node_modules/esbuild');
   const esbuild = require(esbuildPath);
   const res = esbuild.buildSync({
@@ -51,7 +124,9 @@ function loadBlogArticles() {
   const mod = { exports: {} };
   const fn = new Function('exports', 'require', 'module', code);
   fn(mod.exports, require, mod);
-  return mod.exports.BLOG_ARTICLES || [];
+  const fallback = mod.exports.BLOG_ARTICLES || [];
+  log(`Loaded ${fallback.length} articles from legacy fallback blogArticles.ts`);
+  return fallback;
 }
 
 async function ensureTelegraphToken(state) {
@@ -197,16 +272,26 @@ async function discoverNewPublishingPlatforms() {
 
 async function runOnce() {
   log('Starting blog syndication cycle...');
+  const state = loadState();
+  state.articles = state.articles || {};
+
+  // Restart-safe cooldown guard: never burst after process restart
+  const cooldown = canRunSyndication(state, Date.now(), DAEMON_INTERVAL_MS);
+  if (!cooldown.allowed) {
+    log(`Cooldown active. Next syndication allowed in ${Math.ceil(cooldown.remainingMs / 60000)}m.`);
+    return;
+  }
+
   await discoverNewPublishingPlatforms();
   const articles = loadBlogArticles();
-  log(`Loaded ${articles.length} articles from blogArticles.ts`);
-  const state = loadState();
   const telegraphToken = await ensureTelegraphToken(state);
 
   let processed = 0;
   for (const article of articles) {
     if (processed >= MAX_PER_RUN) break;
     if (!article.slug || !article.title) continue;
+    const canonical = `${BASE_URL}/blog/${article.slug}/`;
+    if (!isValidPromoradarBlogUrl(canonical)) continue;
 
     state.articles[article.slug] = state.articles[article.slug] || {};
     const entry = state.articles[article.slug];
@@ -261,6 +346,7 @@ async function runOnce() {
     }
 
     if (changed) {
+      state.lastRunAt = Date.now();
       saveState(state);
       processed++;
     }
@@ -279,8 +365,19 @@ async function main() {
   }
 }
 
-main().catch(err => {
-  log(`Fatal error: ${err.message}`);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch(err => {
+    log(`Fatal error: ${err.message}`);
+    process.exit(1);
+  });
+}
+
+module.exports = {
+  BLOG_SQLITE_PATH,
+  BASE_URL,
+  MAX_PER_RUN,
+  isValidPromoradarBlogUrl,
+  canRunSyndication,
+  loadPublishedPostsFromSqlite,
+};
 

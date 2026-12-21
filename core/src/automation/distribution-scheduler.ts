@@ -187,16 +187,36 @@ export class DistributionScheduler {
   }
 
   /**
-   * Checks if platform cooldown has elapsed
+   * Checks if platform cooldown has elapsed (restart-safe: seeds from SQLite if state lacks timestamp)
    */
   public canDispatchPlatform(platform: string): { allowed: boolean; remainingCooldownMs: number } {
     const platKey = platform.toLowerCase();
-    const last = this.state.lastPlatformDispatch[platKey];
+    const config = this.cooldownConfigs[platKey] || { minDelayMs: 30 * 60 * 1000, maxDelayMs: 60 * 60 * 1000 };
+    const now = Date.now();
+    let last = this.state.lastPlatformDispatch[platKey];
+
+    // Restart-safe cooldown initialization from SQLite content_queue_v2
+    if (!last || !last.nextAllowedAt) {
+      try {
+        const repo = ContentQueueRepository.getInstance();
+        const recent = repo.listDispatched(now - config.maxDelayMs, 50)
+          .filter((it) => String(it.target_platform || it.platform || '').toLowerCase() === platKey);
+        if (recent.length > 0) {
+          const latestTs = Math.max(...recent.map((it) => Number(it.updated_at || it.created_at || 0)));
+          if (latestTs > 0) {
+            const nextAllowedAt = latestTs + config.minDelayMs;
+            last = { timestamp: latestTs, nextAllowedAt };
+            this.state.lastPlatformDispatch[platKey] = last;
+            this.saveState();
+          }
+        }
+      } catch {}
+    }
+
     if (!last || !last.nextAllowedAt) {
       return { allowed: true, remainingCooldownMs: 0 };
     }
 
-    const now = Date.now();
     if (now >= last.nextAllowedAt) {
       return { allowed: true, remainingCooldownMs: 0 };
     }
@@ -327,12 +347,22 @@ export class DistributionScheduler {
     }
 
     // 4. Find first item whose platform cooldown has elapsed
+    // Platforms handled by dedicated workers or explicitly halted (never route to Playwright reddit.com fallback)
+    const SKIPPED_PLATFORMS = new Set([
+      'reddit',
+      'social_snippet',
+      'twitter',
+      'bluesky',
+      'mastodon',
+    ]);
     let candidateItem: ContentQueueItem | null = null;
     let remainingCooldownMs = 0;
 
     for (const item of approvedItems) {
-      if (item.target_platform?.toLowerCase() === 'reddit' || item.platform?.toLowerCase() === 'reddit') {
-        continue; // Reddit distribution explicitly stopped
+      const targetPlat = String(item.target_platform || '').toLowerCase();
+      const itemPlat = String(item.platform || '').toLowerCase();
+      if (SKIPPED_PLATFORMS.has(targetPlat) || SKIPPED_PLATFORMS.has(itemPlat)) {
+        continue;
       }
 
       // Anti-spam URL guard: never dispatch legacy non-promoradar.store social/blog items

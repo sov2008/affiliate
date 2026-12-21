@@ -6,9 +6,13 @@ on:
       - promoradar-portal
     paths:
       - 'deals-portal/**'
+      - 'core/**'
       - 'scripts/deploy_atomic.sh'
       - 'scripts/ops_collect.mjs'
       - 'scripts/audit_affiliate_links.cjs'
+      - 'scripts/audit_content_queue.cjs'
+      - 'scripts/blog_syndication_worker.cjs'
+      - 'scripts/submit_promoradar_indexnow.cjs'
       - 'scripts/lib/catalogHygiene.cjs'
       - 'scripts/blog/**'
       - 'scripts/migrate_blog_to_sqlite.cjs'
@@ -33,8 +37,15 @@ jobs:
         working-directory: deals-portal
         run: npm ci
 
+      - name: Install core dependencies & build core/dist
+        working-directory: core
+        run: |
+          npm ci --no-audit --no-fund
+          npm run typecheck
+          npm run build
+
       - name: Run unit tests
-        run: node --test deals-portal/tests/*.test.mjs
+        run: node --test deals-portal/tests/*.test.mjs scripts/catalog_*.test.cjs
 
       - name: Build deals-portal
         working-directory: deals-portal
@@ -50,9 +61,12 @@ jobs:
           mkdir -p /tmp/promoradar-pkg/scripts /tmp/promoradar-pkg/ops-lib
           cp scripts/ops_collect.mjs scripts/deploy_atomic.sh /tmp/promoradar-pkg/scripts/
           cp -r deals-portal/src/lib/ops/* /tmp/promoradar-pkg/ops-lib/
-          mkdir -p /tmp/promoradar-pkg/bundle/scripts/lib /tmp/promoradar-pkg/bundle/ops /tmp/promoradar-pkg/bundle/deals-portal/src/lib /tmp/promoradar-pkg/bundle/deals-portal/src/data
+          mkdir -p /tmp/promoradar-pkg/bundle/scripts/lib /tmp/promoradar-pkg/bundle/ops /tmp/promoradar-pkg/bundle/deals-portal/src/lib /tmp/promoradar-pkg/bundle/deals-portal/src/data /tmp/promoradar-pkg/bundle/core
+          cp -r core/dist /tmp/promoradar-pkg/bundle/core/dist
           cp -r scripts/blog /tmp/promoradar-pkg/bundle/scripts/blog
           cp scripts/audit_affiliate_links.cjs /tmp/promoradar-pkg/bundle/scripts/audit_affiliate_links.cjs
+          cp scripts/audit_content_queue.cjs /tmp/promoradar-pkg/bundle/scripts/audit_content_queue.cjs
+          cp scripts/blog_syndication_worker.cjs /tmp/promoradar-pkg/bundle/scripts/blog_syndication_worker.cjs
           cp scripts/lib/catalogHygiene.cjs /tmp/promoradar-pkg/bundle/scripts/lib/catalogHygiene.cjs
           cp scripts/migrate_blog_to_sqlite.cjs /tmp/promoradar-pkg/bundle/scripts/migrate_blog_to_sqlite.cjs
           cp ecosystem.config.cjs /tmp/promoradar-pkg/bundle/ecosystem.config.cjs

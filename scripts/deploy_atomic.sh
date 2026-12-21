@@ -147,6 +147,28 @@ if [[ -d "${BUNDLE_DIR}" ]]; then
     mkdir -p "${APP_ROOT}/scripts"
     cp "${BUNDLE_DIR}/scripts/audit_affiliate_links.cjs" "${APP_ROOT}/scripts/audit_affiliate_links.cjs"
   fi
+  if [[ -f "${BUNDLE_DIR}/scripts/audit_content_queue.cjs" ]]; then
+    mkdir -p "${APP_ROOT}/scripts"
+    cp "${BUNDLE_DIR}/scripts/audit_content_queue.cjs" "${APP_ROOT}/scripts/audit_content_queue.cjs"
+  fi
+  if [[ -f "${BUNDLE_DIR}/scripts/blog_syndication_worker.cjs" ]]; then
+    mkdir -p "${APP_ROOT}/scripts"
+    cp "${BUNDLE_DIR}/scripts/blog_syndication_worker.cjs" "${APP_ROOT}/scripts/blog_syndication_worker.cjs"
+  fi
+  if [[ -d "${BUNDLE_DIR}/core/dist" ]]; then
+    echo "  -> Atomically syncing core/dist into ${APP_ROOT}/core/dist..."
+    CORE_DIST_TARGET="${APP_ROOT}/core/dist"
+    CORE_DIST_STAGING="${APP_ROOT}/core/dist.staging.${UTC_TS}"
+    CORE_DIST_OLD="${APP_ROOT}/core/dist.old.${UTC_TS}"
+    mkdir -p "${APP_ROOT}/core"
+    rm -rf "${CORE_DIST_STAGING}"
+    cp -r "${BUNDLE_DIR}/core/dist" "${CORE_DIST_STAGING}"
+    if [[ -d "${CORE_DIST_TARGET}" ]]; then
+      mv "${CORE_DIST_TARGET}" "${CORE_DIST_OLD}"
+    fi
+    mv "${CORE_DIST_STAGING}" "${CORE_DIST_TARGET}"
+    rm -rf "${CORE_DIST_OLD}"
+  fi
   if [[ -f "${BUNDLE_DIR}/scripts/lib/catalogHygiene.cjs" ]]; then
     mkdir -p "${APP_ROOT}/scripts/lib"
     cp "${BUNDLE_DIR}/scripts/lib/catalogHygiene.cjs" "${APP_ROOT}/scripts/lib/catalogHygiene.cjs"
@@ -400,6 +422,60 @@ if [[ -f "${APP_ROOT}/core/data/blog.sqlite" && -f "${APP_ROOT}/scripts/blog/cro
     echo "  -> Blog already has ${DAILY_CNT} published daily post(s); skipping auto-seed."
   fi
 fi
+
+# Non-secret distribution env presence diagnostic (prints ONLY VAR=set or VAR=missing)
+node -e "
+  const fs = require('fs');
+  const vars = [
+    'TELEGRAM_BOT_TOKEN',
+    'TELEGRAM_CHANNEL_ID',
+    'TELEGRAM_ALERT_CHAT_ID',
+    'TELEGRAM_CHAT_ID',
+    'ADMIN_CHAT_ID',
+    'DEVTO_API_KEY',
+    'HASHNODE_TOKEN',
+    'HASHNODE_PUBLICATION_ID',
+    'BLUESKY_HANDLE',
+    'BLUESKY_APP_PASSWORD',
+    'TWITTER_API_KEY',
+    'MASTODON_ACCESS_TOKEN',
+    'MASTODON_INSTANCE_URL'
+  ];
+  const present = new Set();
+  for (const k of vars) {
+    if (process.env[k] && String(process.env[k]).trim()) present.add(k);
+  }
+  for (const f of ['${APP_ROOT}/.env', '${APP_ROOT}/core/.env']) {
+    if (!fs.existsSync(f)) continue;
+    try {
+      const lines = fs.readFileSync(f, 'utf8').split(/\r?\n/);
+      for (const line of lines) {
+        const m = line.match(/^\s*(?:export\s+)?([A-Z0-9_]+)\s*=\s*(.+?)\s*$/);
+        if (!m) continue;
+        const val = m[2].replace(/^['\"]|['\"]$/g, '').trim();
+        if (val) present.add(m[1]);
+      }
+    } catch {}
+  }
+  const out = vars.map((k) => k + '=' + (present.has(k) ? 'set' : 'missing'));
+  const hasCookies = fs.existsSync('${APP_ROOT}/twitter_cookies.json') && fs.statSync('${APP_ROOT}/twitter_cookies.json').size > 2;
+  out.push('TWITTER_COOKIES=' + (hasCookies ? 'set' : 'missing'));
+  console.log('[dist-env] ' + out.join(' '));
+" 2>/dev/null || echo "[dist-env] unavailable"
+
+# Idempotent legacy queue hygiene audit (quarantines ONLY flirtcheck.site rows)
+if [[ -f "${APP_ROOT}/scripts/audit_content_queue.cjs" && -f "${APP_ROOT}/core/data/content_queue.sqlite" ]]; then
+  PROMORADAR_NODE_MODULES="${SSR_LINK}/node_modules" node "${APP_ROOT}/scripts/audit_content_queue.cjs" --db="${APP_ROOT}/core/data/content_queue.sqlite" || \
+    echo "[queue-audit] skipped"
+fi
+
+# Restart ONLY distribution workers that already exist in PM2 (never touch affiliate-telegram-bot or cron apps)
+for WAPP in affiliate-scheduler affiliate-social-syndicator blog-syndication; do
+  if pm2 describe "${WAPP}" >/dev/null 2>&1; then
+    echo "  -> Restarting PM2 worker: ${WAPP}"
+    pm2 restart "${WAPP}" --update-env || echo "  -> WARNING: failed restarting ${WAPP}"
+  fi
+done
 
 # Non-secret content queue health summary (wrapped safely so it never breaks deploy)
 QUEUE_DB_FILE="${APP_ROOT}/core/data/content_queue.sqlite"
