@@ -714,6 +714,16 @@ async function syncAndBuild() {
     log(`[hygiene] samples: ${hygieneResult.sampleReasons.slice(0, 5).join(', ')}`);
   }
 
+  // 4.9. Restricted Legacy Purge Pass (confirmed RU/BY/KZ promo code pattern only)
+  const beforeLegacyPurge = finalCouponsData.length;
+  finalCouponsData = finalCouponsData.filter(
+    coupon => !/(?:^|[_-])(RU|BY|KZ|RUS|BLR|KAZ)(?:$|[_-])/i.test(String(coupon?.code || ''))
+  );
+  const legacyPurgedCount = beforeLegacyPurge - finalCouponsData.length;
+  if (legacyPurgedCount > 0) {
+    log(`[legacy-purge] removed ${legacyPurgedCount} legacy RU/BY/KZ code offer(s)`);
+  }
+
   if (finalCouponsData.length === 0) {
     throw new Error('Catalog validation rejected every active coupon; refusing to replace the current catalog.');
   }

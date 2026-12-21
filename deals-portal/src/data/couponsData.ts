@@ -130077,22 +130077,6 @@ export const COUPONS_DATA: Coupon[] = [
     "terms": "Direct promotional pricing applied automatically at merchant checkout."
   },
   {
-    "id": "net_875519",
-    "storeSlug": "prohoster",
-    "storeName": "ProHoster",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "50% OFF",
-    "title": "50% OFF Verified Promo on ProHoster Official Orders",
-    "description": "Unlock verified savings and direct manufacturer promotions on official orders. Verified for active discounts, buyer protection, and prompt fulfillment.",
-    "code": "VPS_SSD_RU",
-    "isExclusive": true,
-    "isVerified": true,
-    "expiryDate": "2026-12-31",
-    "affiliateUrl": "https://ntzgd.com/g/j4wkfaq2gkfa9e3fd878934d4157fe/?i=3",
-    "storeLogoText": "PROHOSTER",
-    "terms": "Apply promo code VPS_SSD_RU at cart checkout to claim discount."
-  },
-  {
     "id": "net_875518",
     "storeSlug": "prohoster",
     "storeName": "ProHoster",
