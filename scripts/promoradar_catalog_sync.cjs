@@ -206,10 +206,16 @@ function isBannedRuByProgram(camp = {}) {
   const site = String(camp.site_url || camp.websiteUrl || '').trim();
   const slug = String(camp.slug || '').trim();
   const desc = String(camp.description || camp.raw_description || '').trim();
+  const code = String(camp.code || '').trim();
+  const terms = String(camp.terms || '').trim();
   const regs = Array.isArray(camp.regions) ? camp.regions.map(r => typeof r === 'string' ? r : r.region) : [];
 
   // TLD check (.ru, .by, .kz, .su, .рф, .бел)
   if (/\.(ru|by|kz|su|xn--p1ai)(\/|$)/i.test(site)) return true;
+
+  // Boundary-safe RU/BY/KZ marker check on promo code & terms (e.g. VPS_SSD_RU, .ru, Cyrillic)
+  if (/(?:^|[_-])(RU|BY|KZ|RUS|BLR|KAZ)(?:$|[_-])/i.test(code)) return true;
+  if (/\.(ru|by|kz|su|xn--p1ai)(\/|$)/i.test(terms) || /[а-яА-ЯёЁ]/.test(terms)) return true;
 
   // Name patterns
   if (/\b(BY|RU|KZ|RUS|BLR|KAZ|Belarus|Russia|Kazakhstan|Казахстан)\b/i.test(name) && !/\b(BUY|TRUST|RUBY)\b/i.test(name)) return true;
