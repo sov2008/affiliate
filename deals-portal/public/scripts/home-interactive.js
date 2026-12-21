@@ -761,9 +761,61 @@ const baseUrl = "";
           b.classList.toggle('font-bold', isActive);
           b.classList.toggle('font-semibold', !isActive);
         });
+        btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
         filterDeals();
       });
     });
+
+    // Category Pill Bar Horizontal Navigation (Desktop Chevrons, Wheel-to-Horizontal, Theme-Safe Mask)
+    (function initCategoryBarNavigation() {
+      const track = document.getElementById('catFilterRow');
+      const leftBtn = document.getElementById('catScrollLeftBtn');
+      const rightBtn = document.getElementById('catScrollRightBtn');
+      if (!track) return;
+
+      const updateCatNavState = () => {
+        const canScrollLeft = track.scrollLeft > 2;
+        const canScrollRight = track.scrollLeft + track.clientWidth < track.scrollWidth - 2;
+
+        if (leftBtn) {
+          leftBtn.classList.toggle('opacity-0', !canScrollLeft);
+          leftBtn.classList.toggle('pointer-events-none', !canScrollLeft);
+        }
+        if (rightBtn) {
+          rightBtn.classList.toggle('opacity-0', !canScrollRight);
+          rightBtn.classList.toggle('pointer-events-none', !canScrollRight);
+        }
+
+        let mask = 'none';
+        if (canScrollLeft && canScrollRight) {
+          mask = 'linear-gradient(to right, transparent 0%, black 28px, black calc(100% - 28px), transparent 100%)';
+        } else if (canScrollRight) {
+          mask = 'linear-gradient(to right, black 0%, black calc(100% - 28px), transparent 100%)';
+        } else if (canScrollLeft) {
+          mask = 'linear-gradient(to right, transparent 0%, black 28px, black 100%)';
+        }
+        track.style.webkitMaskImage = mask;
+        track.style.maskImage = mask;
+      };
+
+      leftBtn?.addEventListener('click', () => {
+        track.scrollBy({ left: -260, behavior: 'smooth' });
+      });
+      rightBtn?.addEventListener('click', () => {
+        track.scrollBy({ left: 260, behavior: 'smooth' });
+      });
+
+      track.addEventListener('scroll', updateCatNavState, { passive: true });
+      window.addEventListener('resize', updateCatNavState, { passive: true });
+      track.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && track.scrollWidth > track.clientWidth) {
+          e.preventDefault();
+          track.scrollLeft += e.deltaY;
+        }
+      }, { passive: false });
+
+      requestAnimationFrame(updateCatNavState);
+    })();
 
     const regionHtmlMap = {
       'ALL': '<svg class="w-4 h-4 text-slate-500 mr-1 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> <span>Worldwide</span>',
@@ -1500,6 +1552,9 @@ const baseUrl = "";
         b.classList.toggle('is-active', isActive);
         b.classList.toggle('font-bold', isActive);
         b.classList.toggle('font-semibold', !isActive);
+        if (isActive) {
+          b.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
       });
       filterDeals();
     }
