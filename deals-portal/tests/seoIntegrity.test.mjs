@@ -88,4 +88,26 @@ describe('SEO Integrity & Crawlability Regression Suite', () => {
     const renderer = readRepoFile('deals-portal/src/lib/blogRenderer.ts');
     assert.match(renderer, /token\.depth === 1 \? 2 : token\.depth/);
   });
+
+  it('sitemap.xml.ts and [store].astro share getStoreCatalogSnapshot and findCanonicalStoreBySlug to avoid redirect drift', () => {
+    const sitemap = readRepoFile('deals-portal/src/pages/sitemap.xml.ts');
+    const storePage = readRepoFile('deals-portal/src/pages/stores/[store].astro');
+    const normalizer = readRepoFile('deals-portal/src/utils/dealNormalizer.ts');
+    assert.match(normalizer, /export function findCanonicalStoreBySlug/);
+    assert.match(normalizer, /export function getStoreCatalogSnapshot/);
+    assert.match(sitemap, /getStoreCatalogSnapshot\(STORES_DATA,\s*COUPONS_DATA\)/);
+    assert.match(storePage, /getStoreCatalogSnapshot\(STORES_DATA,\s*COUPONS_DATA\)/);
+    assert.match(sitemap, /findCanonicalStoreBySlug\(cleanStores,\s*store\.slug\)/);
+    assert.match(sitemap, /canonical\.slug !== store\.slug/);
+    assert.match(storePage, /findCanonicalStoreBySlug\(cleanStoresSSR,\s*paramSlug\)/);
+    assert.match(sitemap, /isIndexableStore\(store,\s*activeDealsByStore\.get\(store\.slug\)/);
+    assert.match(storePage, /!storeIndexable\s*\?\s*'noindex, follow'/);
+  });
+
+  it('deploy workflow runs non-blocking IndexNow submission after smoke test succeeds', () => {
+    const workflow = readRepoFile('.github/workflows/deploy-promoradar.yml');
+    assert.match(workflow, /Submit sitemaps to IndexNow/);
+    assert.match(workflow, /continue-on-error:\s*true/);
+    assert.match(workflow, /node scripts\/submit_promoradar_indexnow\.cjs/);
+  });
 });

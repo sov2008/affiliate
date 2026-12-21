@@ -7,7 +7,7 @@ import PartnerBanners from '../../components/PartnerBanners.astro';
 import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
 import { STORES_DATA, COUPONS_DATA, type StoreProfile } from '../../data/couponsData';
 import allBrandsBannersMapRaw from '../../data/allBrandsBannersMap.json';
-import { resolveMerchantIdentity, extractSmartDiscountBadge, getUniqueCleanStores, getStoreDealsBySlug, getCanonicalStoreSlug, getOfferExpiryTimestamp, isIndexableStore, isOfferActive, isRealPromoCode } from '../../utils/dealNormalizer';
+import { resolveMerchantIdentity, extractSmartDiscountBadge, findCanonicalStoreBySlug, getStoreCatalogSnapshot, getCanonicalStoreSlug, getOfferExpiryTimestamp, isIndexableStore, isOfferActive, isRealPromoCode } from '../../utils/dealNormalizer';
 import { isLegacyRemovedSlug } from '../../utils/legacySlugs';
 
 import { getStoreDomain } from '../../data/storeDomains';
@@ -22,10 +22,13 @@ interface Props {
   storeDeals?: (typeof COUPONS_DATA)[number][];
 }
 
-const cleanStoresSSR = getUniqueCleanStores(STORES_DATA, COUPONS_DATA);
-const dealsByStoreSSR = getStoreDealsBySlug(cleanStoresSSR, COUPONS_DATA);
+const {
+  activeOffers: activeCoupons,
+  cleanStores: cleanStoresSSR,
+  activeDealsByStore: dealsByStoreSSR
+} = getStoreCatalogSnapshot(STORES_DATA, COUPONS_DATA);
 const paramSlug = (Astro.params.store || '').toLowerCase();
-const matchedStoreSSR = cleanStoresSSR.find(s => s.slug === paramSlug || s.originalSlug === paramSlug);
+const matchedStoreSSR = findCanonicalStoreBySlug(cleanStoresSSR, paramSlug);
 const isRemovedLegacyRoute = isLegacyRemovedSlug(paramSlug);
 const isUnknownStoreRoute = !isRemovedLegacyRoute && !matchedStoreSSR;
 if (!isRemovedLegacyRoute && matchedStoreSSR && matchedStoreSSR.slug !== paramSlug) {
@@ -49,7 +52,6 @@ const allCleanStores = Astro.props?.allCleanStores || cleanStoresSSR;
 const rawStoreDeals = isRemovedLegacyRoute || isUnknownStoreRoute
   ? []
   : Astro.props?.storeDeals || dealsByStoreSSR.get(store.slug) || [];
-const activeCoupons = COUPONS_DATA.filter(offer => isOfferActive(offer));
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 // Clean store identity

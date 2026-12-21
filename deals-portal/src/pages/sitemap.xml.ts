@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { BLOG_ARTICLES } from '../data/blogArticles';
 import { COUPONS_DATA, STORES_DATA } from '../data/couponsData';
-import { getStoreDealsBySlug, getUniqueCleanStores, isIndexableStore, isOfferActive } from '../utils/dealNormalizer';
+import { findCanonicalStoreBySlug, getStoreCatalogSnapshot, isIndexableStore } from '../utils/dealNormalizer';
 import { isLegacyRemovedSlug } from '../utils/legacySlugs';
 
 export const prerender = false;
@@ -50,14 +50,14 @@ function escapeXml(value: string): string {
 }
 
 export const GET: APIRoute = () => {
-  const activeOffers = COUPONS_DATA.filter(offer => isOfferActive(offer));
-  const cleanStores = getUniqueCleanStores(STORES_DATA, activeOffers);
-  const dealsByStore = getStoreDealsBySlug(cleanStores, activeOffers);
+  const { cleanStores, activeDealsByStore } = getStoreCatalogSnapshot(STORES_DATA, COUPONS_DATA);
   const activeStoreSlugs = cleanStores
-    .filter(store =>
-      !isLegacyRemovedSlug(store.slug)
-      && isIndexableStore(store, dealsByStore.get(store.slug) || [])
-    )
+    .filter(store => {
+      if (isLegacyRemovedSlug(store.slug)) return false;
+      const canonical = findCanonicalStoreBySlug(cleanStores, store.slug);
+      if (!canonical || canonical.slug !== store.slug) return false;
+      return isIndexableStore(store, activeDealsByStore.get(store.slug) || []);
+    })
     .map(store => store.slug);
   const articleSlugs = BLOG_ARTICLES.filter(isValidArticle).map(article => `blog/${article.slug}`);
 

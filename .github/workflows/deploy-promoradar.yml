@@ -100,6 +100,11 @@ jobs:
           done
           exit 1
 
+      - name: Submit sitemaps to IndexNow
+        if: success()
+        continue-on-error: true
+        run: node scripts/submit_promoradar_indexnow.cjs
+
       - name: Auto-rollback on smoke test failure
         if: failure()
         uses: appleboy/ssh-action@v1.0.3

@@ -506,6 +506,26 @@ export function isIndexableStore(
     && (activeDeals.length >= 2 || activeDeals.some(deal => isRealPromoCode(deal.code)));
 }
 
+export function findCanonicalStoreBySlug<T extends { slug: string; originalSlug?: string }>(
+  stores: readonly T[],
+  paramSlug: string
+): T | undefined {
+  const normalized = (paramSlug || '').toLowerCase();
+  if (!normalized) return undefined;
+  return stores.find(s => s.slug === normalized || s.originalSlug === normalized);
+}
+
+export function getStoreCatalogSnapshot(
+  storesData = STORES_DATA,
+  couponsData = COUPONS_DATA,
+  now: Date | number = new Date()
+) {
+  const activeOffers = couponsData.filter(offer => isOfferActive(offer, now));
+  const cleanStores = getUniqueCleanStores(storesData, couponsData);
+  const activeDealsByStore = getStoreDealsBySlug(cleanStores, activeOffers);
+  return { activeOffers, cleanStores, activeDealsByStore };
+}
+
 export const isValidPromoCode = isRealPromoCode;
 
 export function getOfferExpiryTimestamp(expiryDate?: string | null): number | null {
