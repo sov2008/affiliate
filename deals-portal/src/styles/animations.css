@@ -5,9 +5,12 @@
 
 :root {
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 150ms;   /* pills, buttons, links */
-  --dur-base: 240ms;   /* cards, dropdowns, tooltips */
-  --dur-slow: 380ms;   /* reveals, modals */
+  --dur-fast: 150ms;
+  /* pills, buttons, links */
+  --dur-base: 240ms;
+  /* cards, dropdowns, tooltips */
+  --dur-slow: 380ms;
+  /* reveals, modals */
   --reveal-offset: 8px;
 }
 
@@ -50,6 +53,7 @@
     opacity: 0;
     translate: 0 var(--reveal-offset);
   }
+
   to {
     opacity: 1;
     translate: 0 0;
@@ -96,6 +100,34 @@ html[data-perf="low"] .anim-fade-in {
   translate: none;
 }
 
+/* Disable heavy backdrop-blur on low-end devices */
+html[data-perf="low"] .backdrop-blur-md,
+html[data-perf="low"] .backdrop-blur-lg,
+html[data-perf="low"] .backdrop-blur-xl,
+html[data-perf="low"] .backdrop-blur-2xl,
+html[data-perf="low"] .backdrop-blur-3xl,
+html[data-perf="low"] .glass-panel,
+html[data-perf="low"] .glass-panel-dark {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+@media (max-width: 767px) {
+  .glass-panel {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(255, 255, 255, 0.94);
+  }
+  html.dark .glass-panel {
+    background: rgba(15, 23, 42, 0.94);
+  }
+  .glass-panel-dark {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(15, 23, 42, 0.94);
+  }
+}
+
 /* No-JS fallback */
 @media (scripting: none) {
   .reveal-section {
@@ -106,6 +138,7 @@ html[data-perf="low"] .anim-fade-in {
 
 /* Respect user motion preferences globally */
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
