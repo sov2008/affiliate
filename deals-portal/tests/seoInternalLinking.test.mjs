@@ -18,6 +18,11 @@ import {
   buildCategoryJsonLd,
   buildCategoryCommercialFaqs,
   getRelatedBlogPostsForCategory,
+  rankRegionStores,
+  buildRegionSeoMeta,
+  buildRegionJsonLd,
+  buildRegionCommercialFaqs,
+  getRelatedBlogPostsForRegion,
   resetBlogLinkCacheForTests,
 } from '../src/lib/seoInternalLinking.ts';
 
@@ -346,6 +351,117 @@ describe('SEO Internal Linking & Commercial FAQ (Variant C)', () => {
     const catDefs = readPortalFile('src/data/categories.ts');
     const slugs = [...catDefs.matchAll(/slug:\s*'([^']+)'/g)].map((m) => m[1]);
     assert.equal(new Set(slugs).size, slugs.length, 'CATEGORIES_DEF must have zero duplicate slugs');
+  });
+
+  it('rankRegionStores, buildRegionJsonLd, buildRegionSeoMeta, and buildRegionCommercialFaqs stay canonical and factual', () => {
+    const fixedNow = new Date('2026-12-21T08:00:00Z');
+    const stores = [
+      { slug: 'thin-us', name: 'ThinUS', category: 'Software' },
+      { slug: 'auto-us', name: 'AutoUS', category: 'Software' },
+      { slug: 'code-us', name: 'CodeUS', category: 'Software' },
+      { slug: 'code-us', name: 'CodeUS Dup', category: 'Software' },
+    ];
+    const dealsByStore = new Map([
+      ['thin-us', [{ code: '', isVerified: true, badge: 'DEAL' }]],
+      ['auto-us', [{ code: '', isVerified: true, badge: 'DEAL' }, { code: 'NO CODE', isVerified: true, badge: '20% OFF' }]],
+      ['code-us', [{ code: 'US10', isVerified: true, badge: '10% OFF' }]],
+    ]);
+
+    const ranked = rankRegionStores(stores, dealsByStore);
+    assert.deepEqual(
+      ranked.featuredIndexableStores.map((e) => e.store.slug),
+      ['code-us', 'auto-us']
+    );
+    assert.equal(ranked.indexableStoreCount, 2);
+
+    const meta = buildRegionSeoMeta({
+      regionName: 'United States',
+      regionCode: 'US',
+      slug: 'us',
+      indexableStoreCount: 2,
+      totalOfferCount: 3,
+      realCodeCount: 1,
+      now: fixedNow,
+    });
+    assert.ok(meta.title.length <= 68, `region title too long: ${meta.title}`);
+    assert.ok(meta.description.length <= 160, `region desc too long: ${meta.description}`);
+    assert.doesNotMatch(meta.title, /1 Codes/i);
+    assert.match(meta.description, /1 promo code/i);
+
+    const schemas = buildRegionJsonLd({
+      regionName: 'United States',
+      canonicalUrl: 'https://promoradar.store/region/us/',
+      description: meta.description,
+      featuredIndexableStores: ranked.featuredIndexableStores,
+    });
+    assert.deepEqual(schemas.map((s) => s['@type']), ['CollectionPage', 'ItemList', 'BreadcrumbList']);
+    const itemList = schemas.find((s) => s['@type'] === 'ItemList');
+    assert.equal(itemList.itemListElement.length, 2);
+    assert.ok(itemList.itemListElement.every((i) => !i.url.includes('thin-us')));
+
+    const faqs = buildRegionCommercialFaqs({
+      regionName: 'United States',
+      indexableStoreCount: 2,
+      totalOfferCount: 3,
+      realCodeCount: 1,
+      featuredIndexableStores: ranked.featuredIndexableStores,
+      now: fixedNow,
+    });
+    assert.equal(faqs.length, 3);
+    assert.doesNotMatch(faqs.map((f) => `${f.question} ${f.answer}`).join(' '), /undefined|null/i);
+    assert.match(faqs[0].answer, /1 promo code/i);
+    assert.match(faqs[1].answer, /CodeUS/);
+
+    assert.deepEqual(
+      buildRegionCommercialFaqs({
+        regionName: 'Tiny Region',
+        indexableStoreCount: 1,
+        totalOfferCount: 1,
+        realCodeCount: 0,
+        featuredIndexableStores: ranked.featuredIndexableStores.slice(0, 1),
+        now: fixedNow,
+      }),
+      []
+    );
+  });
+
+  it('region template enforces SSR 404, canonical regions.ts registry, sitemap parity, and click-tracking', () => {
+    resetBlogLinkCacheForTests();
+    assert.deepEqual(
+      getRelatedBlogPostsForRegion({
+        regionSlug: 'us',
+        regionName: 'United States',
+        storeSlugs: ['hostinger'],
+        dbPath: path.join(os.tmpdir(), 'missing-region-blog.sqlite'),
+      }),
+      []
+    );
+
+    const regionTemplate = readPortalFile('src/pages/region/[geo].astro');
+    assert.match(regionTemplate, /export const prerender = false;/);
+    assert.match(regionTemplate, /Astro\.response\.status = 404;/);
+    assert.match(regionTemplate, /noindex, follow/);
+    assert.match(regionTemplate, /from '\.\.\/\.\.\/data\/regions'/);
+    assert.match(regionTemplate, /data-track-outbound="true"/);
+    assert.match(regionTemplate, /data-store-slug=\{storeSlug\}/);
+    assert.match(regionTemplate, /data-deal-id=\{deal\.id\}/);
+    assert.match(regionTemplate, /data-network=\{networkName\}/);
+    assert.match(regionTemplate, /data-copy-code=\{promoCode\}/);
+    assert.match(regionTemplate, /width="40"/);
+    assert.match(regionTemplate, /height="40"/);
+    assert.match(regionTemplate, /decoding="async"/);
+    assert.match(regionTemplate, /<details[\s\S]*?<summary/);
+    assert.match(regionTemplate, /buildRegionJsonLd/);
+    assert.match(regionTemplate, /getRelatedBlogPostsForRegion/);
+
+    const sitemap = readPortalFile('src/pages/sitemap.xml.ts');
+    assert.match(sitemap, /from '\.\.\/data\/regions'/);
+    assert.match(sitemap, /rankRegionStores/);
+
+    const regionDefs = readPortalFile('src/data/regions.ts');
+    const slugs = [...regionDefs.matchAll(/slug:\s*'([^']+)'/g)].map((m) => m[1]);
+    assert.equal(new Set(slugs).size, slugs.length, 'REGIONS_DEF must have zero duplicate slugs');
+    assert.ok(!slugs.includes('ru') && !slugs.includes('by') && !slugs.includes('kz'), 'REGIONS_DEF must exclude RU/BY/KZ');
   });
 });
 

@@ -920,3 +920,248 @@ export function getRelatedBlogPostsForCategory(options: {
   return results;
 }
 
+export interface RankedRegionStores<T extends IndexableStoreCandidate = IndexableStoreCandidate> {
+  featuredIndexableStores: RelatedStoreResult<T>[];
+  thinStores: T[];
+  indexableStoreCount: number;
+  totalStoreCount: number;
+}
+
+export function rankRegionStores<T extends IndexableStoreCandidate>(
+  regionStores: readonly T[],
+  dealsByStore: Map<string, readonly DealLike[]>,
+  options: {
+    isCodeFn?: (code?: string | null) => boolean;
+  } = {}
+): RankedRegionStores<T> {
+  return rankCategoryStores(regionStores, dealsByStore, options);
+}
+
+export function buildRegionSeoMeta(params: {
+  regionName: string;
+  regionCode?: string;
+  slug?: string;
+  indexableStoreCount: number;
+  totalOfferCount: number;
+  realCodeCount: number;
+  now?: Date;
+}): { title: string; description: string } {
+  const regionName = String(params.regionName || '').trim() || 'Region';
+  const now = params.now ?? new Date();
+  const monthShort = now.toLocaleString('en-US', { month: 'short' });
+  const monthLong = now.toLocaleString('en-US', { month: 'long' });
+  const year = now.getFullYear();
+
+  const storeCount = Math.max(0, Math.floor(params.indexableStoreCount || 0));
+  const offerCount = Math.max(0, Math.floor(params.totalOfferCount || 0));
+  const codeCount = Math.max(0, Math.floor(params.realCodeCount || 0));
+
+  const storeWord = storeCount === 1 ? 'Store' : 'Stores';
+  const offerWord = offerCount === 1 ? 'Offer' : 'Offers';
+  const codeWord = codeCount === 1 ? 'Code' : 'Codes';
+
+  const titleCandidates =
+    codeCount > 0
+      ? [
+          `${regionName} Promo Codes (${codeCount} ${codeWord}) – ${monthShort} ${year} | PromoRadar`,
+          `${regionName} Promo Codes – ${monthShort} ${year} | PromoRadar`,
+          `${regionName} Deals (${year}) | PromoRadar`,
+          `${regionName} Deals | PromoRadar`,
+        ]
+      : [
+          `${regionName} Deals (${offerCount} ${offerWord}) – ${monthShort} ${year} | PromoRadar`,
+          `${regionName} Deals – ${monthShort} ${year} | PromoRadar`,
+          `${regionName} Deals (${year}) | PromoRadar`,
+          `${regionName} Deals | PromoRadar`,
+        ];
+
+  const rawTitle = titleCandidates.find((t) => t.length <= 68) || `${regionName} | PromoRadar`;
+  const title = rawTitle.length <= 68 ? rawTitle : `${rawTitle.slice(0, 65).trimEnd()}...`;
+
+  let descBody = '';
+  if (offerCount === 0) {
+    descBody = `Browse ${regionName} on PromoRadar for ${monthLong} ${year}. No active partner offers are currently listed for this region.`;
+  } else if (codeCount > 0) {
+    descBody = `${regionName} in ${monthLong} ${year}: ${offerCount} active ${offerWord.toLowerCase()} across ${storeCount} verified ${storeWord.toLowerCase()}, including ${codeCount} promo ${codeWord.toLowerCase()}. Compare terms and redeem directly.`;
+  } else {
+    descBody = `${regionName} in ${monthLong} ${year}: ${offerCount} verified automatic ${offerWord.toLowerCase()} across ${storeCount} ${storeWord.toLowerCase()} (no promo code required). Activate partner deals directly.`;
+  }
+  const description = descBody.length <= 160 ? descBody : `${descBody.slice(0, 157).trimEnd()}...`;
+  return { title, description };
+}
+
+export function buildRegionJsonLd(params: {
+  regionName: string;
+  canonicalUrl: string;
+  description: string;
+  featuredIndexableStores: readonly RelatedStoreResult[];
+  siteOrigin?: string;
+}): Array<Record<string, any>> {
+  const siteOrigin = (params.siteOrigin || 'https://promoradar.store').replace(/\/+$/, '');
+  const canonicalUrl = params.canonicalUrl;
+  const topStores = (params.featuredIndexableStores || []).slice(0, 12);
+
+  const itemListElements = topStores.map((entry, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: entry.store.canonicalBrand || entry.store.name,
+    url: `${siteOrigin}/stores/${encodeURIComponent(entry.store.slug)}/`,
+  }));
+
+  const collectionPage: Record<string, any> = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `${params.regionName} Promo Codes & Verified Deals`,
+    description: params.description,
+    url: canonicalUrl,
+  };
+
+  const itemList: Record<string, any> = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `Featured Verified Stores in ${params.regionName}`,
+    numberOfItems: itemListElements.length,
+    itemListElement: itemListElements,
+  };
+
+  const breadcrumbList: Record<string, any> = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteOrigin}/` },
+      { '@type': 'ListItem', position: 2, name: params.regionName, item: canonicalUrl },
+    ],
+  };
+
+  return topStores.length > 0 ? [collectionPage, itemList, breadcrumbList] : [collectionPage, breadcrumbList];
+}
+
+export function buildRegionCommercialFaqs(params: {
+  regionName: string;
+  indexableStoreCount: number;
+  totalOfferCount: number;
+  realCodeCount: number;
+  featuredIndexableStores: readonly RelatedStoreResult[];
+  now?: Date;
+}): CommercialFaqItem[] {
+  const regionName = String(params.regionName || '').trim();
+  const storeCount = Math.max(0, Math.floor(params.indexableStoreCount || 0));
+  if (!regionName || storeCount < 2) return [];
+
+  const now = params.now ?? new Date();
+  const monthLong = now.toLocaleString('en-US', { month: 'long' });
+  const year = now.getFullYear();
+
+  const offerCount = Math.max(0, Math.floor(params.totalOfferCount || 0));
+  const codeCount = Math.max(0, Math.floor(params.realCodeCount || 0));
+  const autoCount = Math.max(0, offerCount - codeCount);
+
+  const brandWord = storeCount === 1 ? 'brand' : 'brands';
+  const offerWord = offerCount === 1 ? 'offer' : 'offers';
+  const codeWord = codeCount === 1 ? 'promo code' : 'promo codes';
+  const autoWord = autoCount === 1 ? 'automatic deal' : 'automatic deals';
+
+  const q1Answer =
+    codeCount > 0
+      ? `For ${monthLong} ${year}, PromoRadar lists ${offerCount} active ${offerWord} across ${storeCount} verified ${brandWord} serving ${regionName}: ${codeCount} ${codeWord} to enter at checkout and ${autoCount} ${autoWord} that apply directly.`
+      : `For ${monthLong} ${year}, PromoRadar lists ${offerCount} verified ${offerWord} across ${storeCount} ${brandWord} serving ${regionName}. All currently listed offers apply automatically through the partner link without requiring a checkout code.`;
+
+  const topNames = (params.featuredIndexableStores || [])
+    .slice(0, 5)
+    .map((entry) => entry.store.canonicalBrand || entry.store.name)
+    .filter(Boolean);
+  const q2Answer =
+    topNames.length > 0
+      ? `Top active brands available in ${regionName} on PromoRadar include ${topNames.join(', ')}. Each brand page shows current offer terms and direct partner links.`
+      : `Browse the verified brand links on this page to compare currently active merchants and terms for ${regionName}.`;
+
+  const q3Answer = `PromoRadar syncs ${regionName} offers from official merchant and partner network feeds and runs automated daily link-health audits to confirm destination pages resolve cleanly without dead links or expired listings.`;
+
+  return [
+    {
+      question: `How many verified brands and promo codes are active for ${regionName}?`,
+      answer: q1Answer,
+    },
+    {
+      question: `Which brands are currently active in ${regionName} on PromoRadar?`,
+      answer: q2Answer,
+    },
+    {
+      question: `How does PromoRadar verify ${regionName} deals and links?`,
+      answer: q3Answer,
+    },
+  ];
+}
+
+export function getRelatedBlogPostsForRegion(options: {
+  regionSlug: string;
+  regionName?: string;
+  storeSlugs?: readonly string[];
+  limit?: number;
+  dbPath?: string;
+  nowMs?: number;
+}): StoreBlogLink[] {
+  const limit = Math.max(1, options.limit ?? 3);
+  const dbPath = options.dbPath ? path.resolve(options.dbPath) : resolveDefaultBlogDbPath();
+  const nowMs = options.nowMs ?? Date.now();
+
+  const posts = loadPublishedBlogPostsCached(dbPath, nowMs);
+  if (posts.length === 0) return [];
+
+  const chosen = new Set<string>();
+  const results: StoreBlogLink[] = [];
+
+  const pushPost = (p: CachedBlogRow) => {
+    if (results.length >= limit || chosen.has(p.slug)) return;
+    chosen.add(p.slug);
+    results.push({
+      slug: p.slug,
+      title: p.title,
+      postType: p.postType,
+      categorySlug: p.categorySlug,
+      publishedDate: p.publishedDate,
+    });
+  };
+
+  // Priority 1: explicit mention of any featured store in this region
+  const normalizedStoreSlugs = Array.from(
+    new Set((options.storeSlugs || []).map((s) => String(s || '').trim().toLowerCase()).filter(Boolean))
+  );
+  if (normalizedStoreSlugs.length > 0) {
+    const slugRegexes = normalizedStoreSlugs.map((slug) => {
+      const escaped = slug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return {
+        slug,
+        widgetRe: new RegExp(`\\{\\{\\s*deal_widget\\s*:\\s*${escaped}\\s*\\}\\}`, 'i'),
+        linkRe: new RegExp(`/stores/${escaped}(?:/|\\b)`, 'i'),
+      };
+    });
+    for (const p of posts) {
+      if (results.length >= limit) break;
+      const matched = slugRegexes.some(
+        ({ slug, widgetRe, linkRe }) =>
+          p.storeSlugs.includes(slug) || widgetRe.test(p.contentMd) || linkRe.test(p.contentMd)
+      );
+      if (matched) pushPost(p);
+    }
+  }
+
+  // Priority 2: latest published daily/weekly roundups
+  if (results.length < limit) {
+    for (const p of posts) {
+      if (p.postType === 'daily' || p.postType === 'weekly' || /daily-radar|weekly-deals/i.test(p.slug)) {
+        pushPost(p);
+      }
+    }
+  }
+
+  // Priority 3: any latest published guide
+  if (results.length < limit) {
+    for (const p of posts) {
+      pushPost(p);
+    }
+  }
+
+  return results;
+}
+

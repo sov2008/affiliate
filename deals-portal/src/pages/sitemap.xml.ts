@@ -2,10 +2,13 @@ import type { APIRoute } from 'astro';
 import { BLOG_ARTICLES } from '../data/blogArticles';
 import { CATEGORIES_DEF } from '../data/categories';
 import { COUPONS_DATA, STORES_DATA } from '../data/couponsData';
+import { doesStoreMatchRegion, REGIONS_DEF } from '../data/regions';
+import { rankRegionStores } from '../lib/seoInternalLinking';
 import {
   findCanonicalStoreBySlug,
   getStoreCatalogSnapshot,
   isIndexableStore,
+  isRealPromoCode,
   resolveSmartCategory,
 } from '../utils/dealNormalizer';
 import { isLegacyRemovedSlug } from '../utils/legacySlugs';
@@ -13,7 +16,6 @@ import { isLegacyRemovedSlug } from '../utils/legacySlugs';
 export const prerender = false;
 
 const SITE_ORIGIN = 'https://promoradar.store';
-const REGION_SLUGS = ['us', 'worldwide', 'eu', 'uae', 'ua'];
 
 function isValidArticle(article: (typeof BLOG_ARTICLES)[number]): boolean {
   const validDate = (date: string) => {
@@ -56,6 +58,15 @@ export const GET: APIRoute = () => {
     .filter(cat => (indexableCategoryCounts.get(cat.categoryName) || 0) >= 1)
     .map(cat => cat.slug);
 
+  const activeRegionSlugs = REGIONS_DEF
+    .filter(region => {
+      const regionStores = cleanStores.filter(store =>
+        doesStoreMatchRegion(store.slug, store.canonicalBrand || store.name, region.code)
+      );
+      return rankRegionStores(regionStores, activeDealsByStore, { isCodeFn: isRealPromoCode }).indexableStoreCount >= 1;
+    })
+    .map(region => region.slug);
+
   const articleSlugs = BLOG_ARTICLES.filter(isValidArticle).map(article => `blog/${article.slug}`);
 
   const paths = [
@@ -66,7 +77,7 @@ export const GET: APIRoute = () => {
     '/faq/',
     '/blog/',
     ...articleSlugs.map(slug => `/${slug}/`),
-    ...REGION_SLUGS.map(slug => `/region/${slug}/`),
+    ...activeRegionSlugs.map(slug => `/region/${slug}/`),
     ...activeCategorySlugs.map(slug => `/categories/${slug}/`),
     ...activeStoreSlugs.map(slug => `/stores/${encodeURIComponent(slug)}/`)
   ];
