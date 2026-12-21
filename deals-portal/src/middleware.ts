@@ -99,6 +99,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   const storePageWithoutSlash = /^\/stores\/([^/]+)$/.exec(url.pathname);
   if (
     storePageWithoutSlash &&
+    storePageWithoutSlash[1] !== 'directory.json' &&
     (context.request.method === 'GET' || context.request.method === 'HEAD')
   ) {
     let storeSlug = storePageWithoutSlash[1].toLowerCase();

@@ -107,6 +107,8 @@ test('stores/directory.json.ts and nav-mega.json.ts return compact cached JSON w
   const nginx = fs.readFileSync(path.join(root, '..', 'ops', 'nginx-promoradar.conf'), 'utf8');
   assert.match(nginx, /location = \/stores\/directory\.json/);
   assert.match(nginx, /location = \/nav-mega\.json/);
+  const mw = read('src/middleware.ts');
+  assert.match(mw, /directory\.json/);
 });
 
 test('CuratedSpotlightSection and SplitFlapDealsBoard avoid excess eager images and empty decorative spans', () => {
