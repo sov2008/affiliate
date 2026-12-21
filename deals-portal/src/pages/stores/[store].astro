@@ -12,7 +12,13 @@ import { isLegacyRemovedSlug } from '../../utils/legacySlugs';
 
 import { getStoreDomain } from '../../data/storeDomains';
 import { getStorePolicy } from '../../data/storePolicies';
-import { getPostsByStoreSlug } from '../../lib/blogDb';
+import {
+  selectRelatedIndexableStores,
+  buildStoreSeoMeta,
+  buildStoreCommercialFaqs,
+  buildFaqPageSchema,
+  getRelatedBlogPostsForStore,
+} from '../../lib/seoInternalLinking';
 
 export const prerender = false;
 
@@ -61,9 +67,6 @@ const storeCanonicalSlug = store.slug || getCanonicalStoreSlug(storeCleanBrand);
 
 // Resolve genuine affiliate URL: raw store profile > clean store > top deal
 const rawStoreEntry = STORES_DATA.find(s => s.slug === store.slug || s.name === store.name || s.slug === store.originalSlug);
-const relatedBlogPosts = isRemovedLegacyRoute || isUnknownStoreRoute
-  ? []
-  : getPostsByStoreSlug(store.slug, 6);
 const storeAffiliateUrl = rawStoreEntry?.primaryAffiliateUrl || store.primaryAffiliateUrl || store.websiteUrl || `https://${storeCleanDomain || 'parallels.com'}`;
 
 // Current date variables for dynamic SEO titles & descriptions
@@ -116,6 +119,14 @@ if (!isRemovedLegacyRoute && !isUnknownStoreRoute && storeDeals.length === 0 && 
 }
 
 const storeIndexable = isIndexableStore(store, storeDeals);
+const relatedBlogPosts = isRemovedLegacyRoute || isUnknownStoreRoute
+  ? []
+  : getRelatedBlogPostsForStore({
+      storeSlug: store.slug,
+      storeCategory: store.category,
+      isIndexable: storeIndexable,
+      limit: 3,
+    });
 const codesCount = storeDeals.filter(d => isRealPromoCode(d.code)).length;
 const dealsCount = storeDeals.filter(d => !isRealPromoCode(d.code)).length;
 
@@ -151,11 +162,15 @@ function parseDiscountValue(badge: string): number {
   return 0;
 }
 
-const otherStores = allCleanStores.filter((s: any) => s.slug !== store.slug).slice(0, 4);
-
-// Alternative & Similar Stores in the same category for link equity
-const categoryAlternatives = allCleanStores.filter((s: any) => s.slug !== store.slug && s.category === store.category);
-const similarStores = categoryAlternatives.length > 0 ? categoryAlternatives : otherStores;
+// Crawl-budget-safe related/alternative stores: ONLY canonical indexable peers
+const relatedIndexablePeers = selectRelatedIndexableStores(
+  { slug: store.slug, category: store.category },
+  allCleanStores,
+  dealsByStoreSSR,
+  { limit: 6, isCodeFn: isRealPromoCode }
+);
+const otherStores = relatedIndexablePeers.slice(0, 4).map((p) => p.store);
+const similarStores = relatedIndexablePeers;
 
 // Safe fallbacks for store metadata properties
 const storeHowToApply = store.howToApply || [
@@ -163,20 +178,14 @@ const storeHowToApply = store.howToApply || [
   `Proceed to the checkout page and find the promo code or coupon input box.`,
   `Paste your verified coupon code from PromoRadar and click Apply to claim your instant discount.`
 ];
-const storeFaqs = storeDeals.length === 0 ? [] : store.faqs || [
-  {
-    question: `How to apply a ${storeCleanBrand} promo code?`,
-    answer: `Copy the verified code from PromoRadar, visit ${storeCleanBrand}, and paste it into the promo code field during checkout to immediately claim your verified discount.`
-  },
-  {
-    question: `How current are the listed ${storeCleanBrand} offers?`,
-    answer: `The ${storeDeals.length} active ${storeCleanBrand} offers shown here are available in the current catalog. Check the merchant's checkout for final eligibility and terms.`
-  },
-  {
-    question: `What is the best ${storeCleanBrand} discount in ${currentMonth} ${currentYear}?`,
-    answer: `Currently, the highest verified promotion for ${storeCleanBrand} offers up to ${maxDiscount} off on eligible orders and plans.`
-  }
-];
+const storeFaqs = storeIndexable && storeDeals.length > 0
+  ? buildStoreCommercialFaqs({
+      brand: storeCleanBrand,
+      activeDeals: storeDeals,
+      now,
+      isCodeFn: isRealPromoCode,
+    })
+  : [];
 
 // Current Store metrics for comparison matrix
 const currentStoreMetrics = {
@@ -188,35 +197,15 @@ const currentStoreMetrics = {
   compareUrl: null
 };
 
-// Sibling competitors in category (or fallback to top general stores)
-const topCategoryCompetitors = (categoryAlternatives.length >= 2
-  ? categoryAlternatives
-  : [...categoryAlternatives, ...otherStores.filter(s => !categoryAlternatives.some(c => c.slug === s.slug))]
-).slice(0, 3).map(comp => {
-  const deals = activeCoupons.filter(d => d.storeSlug === comp.slug);
-  const compCodesCount = deals.filter(d => isRealPromoCode(d.code)).length;
-  let best = comp.bestDiscount || '';
-  if (!best && deals.length > 0) {
-    let maxVal = -1;
-    deals.forEach(d => {
-      const val = parseDiscountValue(d.discountBadge);
-      if (val > maxVal) {
-        maxVal = val;
-        best = d.discountBadge;
-      }
-    });
-  }
-  if (!best) best = 'Partner Offer';
-
-  return {
-    store: comp,
-    isCurrent: false,
-    dealsCount: deals.length,
-    codesCount: compCodesCount,
-    bestDiscount: best,
-    compareUrl: null
-  };
-});
+// Sibling competitors strictly from canonical indexable peers
+const topCategoryCompetitors = relatedIndexablePeers.slice(0, 3).map((peer) => ({
+  store: peer.store,
+  isCurrent: false,
+  dealsCount: peer.dealsCount,
+  codesCount: peer.codeCount,
+  bestDiscount: peer.bestDiscount,
+  compareUrl: null
+}));
 
 const comparisonMatrixList = [currentStoreMetrics, ...topCategoryCompetitors];
 
@@ -290,19 +279,8 @@ const breadcrumbSchema = {
   ]
 };
 
-// FAQPage Schema with accordion items
-const faqSchema = (storeFaqs && storeFaqs.length > 0) ? {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": storeFaqs.map(faq => ({
-    "@type": "Question",
-    "name": faq.question,
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": faq.answer
-    }
-  }))
-} : null;
+// FAQPage Schema matching visible native <details>/<summary> FAQ 1-to-1 (indexable stores only)
+const faqSchema = storeIndexable ? buildFaqPageSchema(storeFaqs) : null;
 
 // Organization + Offer List Schema on /stores/[slug]
 const offersListSchema = {
@@ -365,19 +343,15 @@ const currentStoreDealsMap: Record<string, Array<{ id: string; title: string; co
 
 const pageSchemas = [storeOrgSchema, storeSchema, breadcrumbSchema, ...(faqSchema ? [faqSchema] : []), offersListSchema, howToSaveSchema];
 
-// High-CTR Dynamic Title & Meta Description Construction
-const hasNumericDiscount = topDiscountValue > 0 || /\d+%|\$\d+/.test(maxDiscount);
-const discountSnippet = hasNumericDiscount ? `${maxDiscount} Off` : 'Partner Offers';
-const titleDiscountPrefix = hasNumericDiscount ? `Up to ${discountSnippet}` : discountSnippet;
-const totalDeals = storeDeals.length;
-const dealsPlural = totalDeals === 1 ? 'deal' : 'deals';
-const codesSnippet = codesCount > 0 
-  ? `${codesCount} Active Code${codesCount > 1 ? 's' : ''}` 
-  : `${totalDeals} Partner Offer${totalDeals > 1 ? 's' : ''}`;
-const pageSeoTitle = `${storeCleanBrand} Promo Codes & Coupons (${currentYear}) | PromoRadar`;
-const pageSeoDescription = totalDeals > 0
-  ? `Get ${storeCleanBrand} coupons and promo codes for ${currentMonth} ${currentYear}. Browse ${totalDeals} active ${dealsPlural} and review their available savings and terms.`
-  : `There are no active offers listed for ${storeCleanBrand} right now. Browse other current merchant offers on PromoRadar.`;
+// Factual Dynamic Title & Meta Description Construction (derived strictly from live catalog)
+const seoMeta = buildStoreSeoMeta({
+  brand: storeCleanBrand,
+  activeDeals: storeDeals,
+  now,
+  isCodeFn: isRealPromoCode,
+});
+const pageSeoTitle = seoMeta.title;
+const pageSeoDescription = seoMeta.description;
 ---
 
 <BaseLayout
@@ -1457,24 +1431,32 @@ const pageSeoDescription = totalDeals > 0
             </div>
           </section>
 
-          <!-- Brand FAQs -->
-          {storeFaqs && storeFaqs.length > 0 && (
-            <div class="bg-white dark:bg-slate-900/90 rounded-2xl p-6 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-4">
+          <!-- Brand FAQs (zero-JS native details/summary, indexable stores only) -->
+          {storeIndexable && storeFaqs && storeFaqs.length > 0 && (
+            <section aria-label={`${storeCleanBrand} frequently asked questions`} class="bg-white dark:bg-slate-900/90 rounded-2xl p-6 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-4">
               <h3 class="text-base font-extrabold text-slate-900 dark:text-white">
-                {storeCleanBrand} Promo Code FAQ
+                {storeCleanBrand} Promo Code &amp; Deal FAQ
               </h3>
-              <div class="space-y-3">
-                {storeFaqs.map(faq => (
-                  <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700/60">
-                    <h4 class="text-xs font-bold text-slate-900 dark:text-white mb-1">{faq.question}</h4>
-                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{faq.answer}</p>
-                  </div>
+              <div class="space-y-2.5">
+                {storeFaqs.map((faq, idx) => (
+                  <details
+                    open={idx === 0}
+                    class="group rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/60 overflow-hidden"
+                  >
+                    <summary class="cursor-pointer list-none min-h-[44px] px-4 py-3 flex items-center justify-between gap-3 text-xs sm:text-sm font-bold text-slate-900 dark:text-white hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-colors">
+                      <span>{faq.question}</span>
+                      <span aria-hidden="true" class="text-slate-400 text-sm font-normal shrink-0 transition-transform group-open:rotate-45">+</span>
+                    </summary>
+                    <div class="px-4 pb-3.5 pt-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-200/60 dark:border-slate-700/50">
+                      {faq.answer}
+                    </div>
+                  </details>
                 ))}
               </div>
-            </div>
+            </section>
           )}
 
-          <!-- Similar Stores & Best Alternatives (Link Equity & Internal Flow) -->
+          <!-- Similar Stores & Best Alternatives (Crawl-Budget-Safe Canonical Indexable Peers) -->
           {similarStores && similarStores.length > 0 && (
             <div class="bg-slate-50/80 dark:bg-slate-900/90 rounded-3xl p-6 sm:p-7 border border-slate-200/90 dark:border-slate-800 shadow-sm">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
@@ -1485,36 +1467,39 @@ const pageSeoDescription = totalDeals > 0
                       {store.category}
                     </span>
                   </h3>
-                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Compare active checkout codes across related verified merchants</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Compare active offers across verified indexable merchants</p>
                 </div>
                 <a href={`${base}/stores/`} class="text-xs font-bold text-indigo-600 hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300 transition shrink-0">
                   Browse All Stores →
                 </a>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                {similarStores.slice(0, 6).map(alt => (
-                  <a
-                    href={`${base}/stores/${alt.slug}/`}
-                    class="group p-4 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 hover:border-indigo-400 dark:hover:border-indigo-500/60 hover:shadow-md transition flex items-center gap-3.5"
-                  >
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-700 to-indigo-900 dark:from-indigo-600 dark:to-indigo-800 text-white font-extrabold text-xs flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform">
-                      {alt.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()}
-                    </div>
-                    <div class="min-w-0 flex-1">
-                      <div class="flex items-center justify-between gap-1">
-                        <span class="text-xs font-extrabold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 truncate transition-colors">
-                          {alt.name}
-                        </span>
-                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200/60 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30">
-                          {alt.couponsCount} deals
-                        </span>
+                {similarStores.slice(0, 6).map(peer => {
+                  const alt = peer.store;
+                  return (
+                    <a
+                      href={`${base}/stores/${alt.slug}/`}
+                      class="group p-4 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 hover:border-indigo-400 dark:hover:border-indigo-500/60 hover:shadow-md transition flex items-center gap-3.5"
+                    >
+                      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-700 to-indigo-900 dark:from-indigo-600 dark:to-indigo-800 text-white font-extrabold text-xs flex items-center justify-center shrink-0 shadow-sm">
+                        {(alt.canonicalBrand || alt.name).split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()}
                       </div>
-                      <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
-                        {alt.bestDiscount ? `Up to ${alt.bestDiscount}` : alt.category}
-                      </p>
-                    </div>
-                  </a>
-                ))}
+                      <div class="min-w-0 flex-1">
+                        <div class="flex items-center justify-between gap-1">
+                          <span class="text-xs font-extrabold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 truncate transition-colors">
+                            {alt.canonicalBrand || alt.name}
+                          </span>
+                          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200/60 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30 whitespace-nowrap">
+                            {peer.dealsCount} {peer.dealsCount === 1 ? 'deal' : 'deals'}
+                          </span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                          {peer.codeCount > 0 ? `${peer.codeCount} promo ${peer.codeCount === 1 ? 'code' : 'codes'} · ` : ''}{peer.bestDiscount || alt.category}
+                        </p>
+                      </div>
+                    </a>
+                  );
+                })}
               </div>
             </div>
           )}
@@ -1524,15 +1509,15 @@ const pageSeoDescription = totalDeals > 0
     </div>
 
     {relatedBlogPosts.length > 0 && (
-      <section aria-label={`Guides and digests featuring ${storeCleanBrand}`} class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
+      <section aria-label={`Related deal guides and roundups for ${storeCleanBrand}`} class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
         <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-5 sm:p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
-                Featured in Guides &amp; Digests
+                Related Deal Guides &amp; Roundups
               </h2>
               <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                Editorial benchmarks and buying guides referencing {storeCleanBrand}.
+                Editorial benchmarks and buying guides relevant to {storeCleanBrand}.
               </p>
             </div>
             <a
@@ -1551,14 +1536,14 @@ const pageSeoDescription = totalDeals > 0
                 <div class="space-y-1.5">
                   <div class="flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     <span class="text-indigo-600 dark:text-indigo-400">{post.postType}</span>
-                    <span>{(post.verifiedAt || post.publishedAt || post.updatedAt || '').slice(0, 10)}</span>
+                    <span>{post.publishedDate}</span>
                   </div>
                   <h3 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition line-clamp-2 leading-snug">
                     {post.title}
                   </h3>
                 </div>
                 <span class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">
-                  Read report →
+                  Read guide →
                 </span>
               </a>
             ))}

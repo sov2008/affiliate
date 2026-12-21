@@ -10,6 +10,9 @@ import {
   ensureSubid,
 } from '../../lib/blogCatalogAdapter';
 import { renderBlogContent } from '../../lib/blogRenderer';
+import { STORES_DATA, COUPONS_DATA } from '../../data/couponsData';
+import { getStoreCatalogSnapshot, isRealPromoCode } from '../../utils/dealNormalizer';
+import { extractFeaturedCanonicalStores } from '../../lib/seoInternalLinking';
 import {
   Calendar,
   Clock,
@@ -79,10 +82,29 @@ const bestDealCtaUrl = bestDealStore
   ? ensureSubid(bestDealStore.topDeals[0]?.affiliateUrl || `${base}/stores/${bestDealStore.slug}/`)
   : null;
 
+const catalogSnapshot = getStoreCatalogSnapshot(STORES_DATA, COUPONS_DATA);
+const canonicalSlugMap = new Map<string, string>();
+for (const s of catalogSnapshot.cleanStores) {
+  const canon = String(s.slug || '').toLowerCase();
+  if (canon) canonicalSlugMap.set(canon, s.slug);
+  const orig = String(s.originalSlug || '').toLowerCase();
+  if (orig && !canonicalSlugMap.has(orig)) canonicalSlugMap.set(orig, s.slug);
+}
+
+const featuredCanonicalStores = extractFeaturedCanonicalStores({
+  contentMd: post.contentMd,
+  storeSlugs: post.storeSlugs,
+  allCleanStores: catalogSnapshot.cleanStores,
+  dealsByStore: catalogSnapshot.activeDealsByStore,
+  limit: 8,
+  isCodeFn: isRealPromoCode,
+});
+
 const rendered = renderBlogContent(post.contentMd, {
   storeSlugs: post.storeSlugs,
   base,
   verifiedDate,
+  canonicalSlugMap,
 });
 
 // Related posts: same category first, then newest
@@ -332,6 +354,29 @@ const articleSchema = {
             class="prose prose-slate dark:prose-invert max-w-none prose-headings:font-black prose-headings:tracking-tight prose-a:text-indigo-600 dark:prose-a:text-indigo-400 prose-a:font-semibold prose-img:rounded-xl"
             set:html={rendered.html}
           />
+          {featuredCanonicalStores.length > 0 && (
+            <section
+              aria-label="Featured stores in this guide"
+              class="mt-8 pt-6 border-t border-slate-200/80 dark:border-slate-800 space-y-3"
+            >
+              <h2 class="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                Featured Stores in This Guide
+              </h2>
+              <div class="flex flex-wrap gap-2">
+                {featuredCanonicalStores.map((fs) => (
+                  <a
+                    href={`${base}/stores/${fs.slug}/`}
+                    class="inline-flex items-center gap-2 px-3 py-1.5 min-h-[36px] rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 hover:border-indigo-400 dark:hover:border-indigo-500 text-xs font-semibold text-slate-800 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 transition"
+                  >
+                    <span>{fs.name}</span>
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800">
+                      {fs.activeDealsCount} {fs.activeDealsCount === 1 ? 'offer' : 'offers'}
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
         </article>
 
         <!-- Sticky Sidebar -->

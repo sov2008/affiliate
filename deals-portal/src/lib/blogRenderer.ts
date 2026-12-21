@@ -40,14 +40,26 @@ function stripTags(html: string): string {
   return html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 }
 
-function renderDealWidgetHtml(storeSlug: string, base: string, verifiedDate: string): string {
+function resolveCanonicalSlug(rawSlug: string, canonicalSlugMap?: Map<string, string>): string {
+  const key = String(rawSlug || '').trim().toLowerCase();
+  if (!key) return '';
+  return canonicalSlugMap?.get(key) || rawSlug;
+}
+
+function renderDealWidgetHtml(
+  storeSlug: string,
+  base: string,
+  verifiedDate: string,
+  canonicalSlugMap?: Map<string, string>
+): string {
   const summary = getLiveStoreSummary(storeSlug, 1);
   if (!summary || summary.activeDealsCount === 0) return '';
 
   const topDeal = summary.topDeals[0];
-  const ctaUrl = ensureSubid(topDeal?.affiliateUrl || `${base}/stores/${summary.slug}/`);
+  const canonicalSlug = resolveCanonicalSlug(summary.slug, canonicalSlugMap);
+  const ctaUrl = ensureSubid(topDeal?.affiliateUrl || `${base}/stores/${canonicalSlug}/`);
   const isExternal = /^https?:\/\//i.test(ctaUrl);
-  const storePageUrl = `${base}/stores/${encodeURIComponent(summary.slug)}/`;
+  const storePageUrl = `${base}/stores/${encodeURIComponent(canonicalSlug)}/`;
   const logoHtml = summary.logo
     ? `<img src="${escapeHtml(summary.logo)}" alt="${escapeHtml(summary.name)} logo" width="44" height="44" loading="lazy" decoding="async" class="w-11 h-11 rounded-xl object-contain bg-white border border-slate-200 dark:border-slate-700 p-1 shrink-0" />`
     : `<div class="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 flex items-center justify-center text-sm font-black text-indigo-700 dark:text-indigo-300 shrink-0">${escapeHtml(summary.name.slice(0, 2).toUpperCase())}</div>`;
@@ -88,7 +100,11 @@ function renderDealWidgetHtml(storeSlug: string, base: string, verifiedDate: str
 </aside>`;
 }
 
-function renderTopCategoryTableHtml(categorySlug: string, base: string): string {
+function renderTopCategoryTableHtml(
+  categorySlug: string,
+  base: string,
+  canonicalSlugMap?: Map<string, string>
+): string {
   const deals = getTopCategoryDeals(categorySlug, 5);
   if (deals.length === 0) return '';
 
@@ -100,7 +116,8 @@ function renderTopCategoryTableHtml(categorySlug: string, base: string): string 
 
   const rows = deals
     .map((deal) => {
-      const storePageUrl = `${base}/stores/${encodeURIComponent(deal.storeSlug)}/`;
+      const canonicalSlug = resolveCanonicalSlug(deal.storeSlug, canonicalSlugMap);
+      const storePageUrl = `${base}/stores/${encodeURIComponent(canonicalSlug)}/`;
       const ctaUrl = ensureSubid(deal.affiliateUrl);
       const isExternal = /^https?:\/\//i.test(ctaUrl);
       const logoCell = deal.logo
@@ -151,7 +168,12 @@ function renderTopCategoryTableHtml(categorySlug: string, base: string): string 
  * Auto-links the first plain-text mention of each linked store slug inside HTML
  * without altering existing <a>, <h1-h6>, <code>, <pre>, or <aside> blocks.
  */
-function autoLinkStoreMentions(html: string, storeSlugs: string[], base: string): string {
+function autoLinkStoreMentions(
+  html: string,
+  storeSlugs: string[],
+  base: string,
+  canonicalSlugMap?: Map<string, string>
+): string {
   const candidates: Array<{ slug: string; name: string }> = [];
   const seen = new Set<string>();
   for (const rawSlug of storeSlugs) {
@@ -160,7 +182,7 @@ function autoLinkStoreMentions(html: string, storeSlugs: string[], base: string)
     seen.add(slug);
     const summary = getLiveStoreSummary(slug, 0);
     if (!summary || summary.name.length < 3) continue;
-    candidates.push({ slug: summary.slug, name: summary.name });
+    candidates.push({ slug: resolveCanonicalSlug(summary.slug, canonicalSlugMap), name: summary.name });
   }
   if (candidates.length === 0) return html;
 
@@ -215,11 +237,13 @@ export function renderBlogContent(
     storeSlugs?: string[];
     base?: string;
     verifiedDate?: string;
+    canonicalSlugMap?: Map<string, string>;
   } = {}
 ): RenderedBlogContent {
   const base = (options.base || '').replace(/\/$/, '');
   const verifiedDate = (options.verifiedDate || '').slice(0, 10);
   const storeSlugs = options.storeSlugs || [];
+  const canonicalSlugMap = options.canonicalSlugMap;
   const toc: TocItem[] = [];
   const usedIds = new Map<string, number>();
 
@@ -233,8 +257,8 @@ export function renderBlogContent(
       const token = `PRWIDGET${injectedWidgets++}TOKEN`;
       const rendered =
         kind === 'deal_widget'
-          ? renderDealWidgetHtml(arg, base, verifiedDate)
-          : renderTopCategoryTableHtml(arg, base);
+          ? renderDealWidgetHtml(arg, base, verifiedDate, canonicalSlugMap)
+          : renderTopCategoryTableHtml(arg, base, canonicalSlugMap);
       widgetMap.set(token, rendered);
       return `\n\n${token}\n\n`;
     }
@@ -281,7 +305,7 @@ export function renderBlogContent(
   let html = marked.parse(prepped) as string;
 
   // Auto-link first plain-text store mentions BEFORE injecting widget HTML
-  html = autoLinkStoreMentions(html, storeSlugs, base);
+  html = autoLinkStoreMentions(html, storeSlugs, base, canonicalSlugMap);
 
   // Swap widget tokens back (handling <p>TOKEN</p> wrappers created by marked)
   for (const [token, widgetHtml] of widgetMap.entries()) {
