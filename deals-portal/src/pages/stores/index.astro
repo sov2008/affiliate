@@ -5,6 +5,8 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import BrandLogo from '../../components/BrandLogo.astro';
 import { STORES_DATA, COUPONS_DATA } from '../../data/couponsData';
+import { resolveLocalLogo } from '../../lib/logoResolver';
+import { getStoreDomain } from '../../data/storeDomains';
 import { resolveMerchantIdentity, isJunkTestOffer, isIndexableStore, isOfferActive, resolveSmartCategory, getUniqueCleanStores, getCanonicalStoreSlug, isRealPromoCode } from '../../utils/dealNormalizer';
 
 export const prerender = true;
@@ -87,6 +89,27 @@ const featuredCoupons = storeCouponsMap[featuredCanonKey] || [];
 const featuredMaxDiscount = getMaxDiscount(featuredCanonKey);
 const featuredCode = isRealPromoCode(featuredOffer.code) ? featuredOffer.code : '';
 const featuredMaskedCode = featuredCode ? `••• ${featuredCode.slice(-3)}` : 'NO CODE';
+const INITIAL_SSR_STORES = 24;
+const ssrStores = cleanStores.slice(0, INITIAL_SSR_STORES);
+const storeDirectoryIndex = cleanStores.map((store) => {
+  const canonKey = store.canonicalBrand.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const coupons = storeCouponsMap[canonKey] || [];
+  const firstLetter = store.canonicalBrand.charAt(0).toUpperCase();
+  const domain = getStoreDomain(store.name) || getStoreDomain(store.slug) || store.cleanDomain || '';
+  const localLogo = resolveLocalLogo(store.slug) || '';
+  return {
+    s: store.slug,
+    n: store.canonicalBrand,
+    c: store.category,
+    l: /^[0-9]/.test(firstLetter) ? '#' : firstLetter,
+    k: coupons.length,
+    d: getMaxDiscount(canonKey),
+    t: (store.shortDesc || '').slice(0, 140),
+    i: indexableStoreSlugs.has(store.slug) ? 1 : 0,
+    g: localLogo || (domain ? `https://www.google.com/s2/favicons?domain=${domain}&sz=96` : ''),
+  };
+});
+
 const storesDirectorySchemas = [
   {
     '@context': 'https://schema.org',
@@ -234,7 +257,7 @@ const storesDirectorySchemas = [
 
               <div class="flex items-center gap-3.5 my-1">
                 <div class="w-14 h-14 rounded-2xl bg-white flex items-center justify-center p-2 shadow-md shrink-0">
-                  <BrandLogo store={featuredStore} size="md" />
+                  <BrandLogo store={featuredStore} size="md" priority={true} />
                 </div>
                 <div>
                   <div class="flex items-center gap-2">
@@ -303,9 +326,9 @@ const storesDirectorySchemas = [
           </div>
         </div>
 
-        <!-- Stores Bento Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-14" id="storesGridContainer">
-          {cleanStores.map((store, idx) => {
+        <!-- Stores Bento Grid (SSR top 24 for fast TTFB/LCP, client-paginated index for remaining stores) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-8" id="storesGridContainer">
+          {ssrStores.map((store, idx) => {
             const canonKey = store.canonicalBrand.toLowerCase().replace(/[^a-z0-9]/g, '');
             const coupons = storeCouponsMap[canonKey] || [];
             const maxDiscount = getMaxDiscount(canonKey);
@@ -314,7 +337,7 @@ const storesDirectorySchemas = [
             
             return (
               <article
-                class={`store-card-item bg-white dark:bg-slate-900 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md border border-slate-200 dark:border-slate-800 hover:border-indigo-500/40 transition-all group ${idx >= 24 ? 'hidden' : ''}`}
+                class="store-card-item bg-white dark:bg-slate-900 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md border border-slate-200 dark:border-slate-800 hover:border-indigo-500/40 transition-all group"
                 data-store-idx={idx}
                 data-name={store.canonicalBrand.toLowerCase()}
                 data-category={store.category}
@@ -386,6 +409,18 @@ const storesDirectorySchemas = [
           })}
         </div>
 
+        <div id="storesLoadMoreWrap" class={`mb-14 text-center ${totalStores <= INITIAL_SSR_STORES ? 'hidden' : ''}`}>
+          <button
+            id="storesLoadMoreBtn"
+            type="button"
+            class="min-h-[44px] px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white text-xs font-bold shadow-sm transition cursor-pointer"
+          >
+            Load More Stores ({totalStores - INITIAL_SSR_STORES} remaining)
+          </button>
+        </div>
+
+        <script id="storesDirectoryData" type="application/json" set:html={JSON.stringify(storeDirectoryIndex)} />
+
         <!-- No Results Fallback Notice -->
         <div id="noStoresNotice" class="hidden text-center py-16 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 mb-14 p-6">
           <Store class="w-10 h-10 text-slate-400 mb-2 stroke-[1.5]" />
@@ -407,58 +442,94 @@ const storesDirectorySchemas = [
 
   <Footer />
 
-  <!-- Dynamic Filter State Machine -->
-  <script is:inline>
+  <!-- Dynamic Filter & Pagination State Machine -->
+  <script is:inline define:vars={{ basePath: base }}>
     (function() {
+      const PAGE_SIZE = 24;
       const state = {
         searchQuery: '',
         activeCategory: 'all',
-        activeLetter: 'ALL'
+        activeLetter: 'ALL',
+        shown: PAGE_SIZE
       };
 
+      const dataEl = document.getElementById('storesDirectoryData');
+      const allStores = dataEl ? JSON.parse(dataEl.textContent || '[]') : [];
+      const grid = document.getElementById('storesGridContainer');
       const searchInput = document.getElementById('storeSearchField');
-      const cards = Array.from(document.querySelectorAll('.store-card-item'));
       const countEl = document.getElementById('visibleStoresCount');
       const noStoresNotice = document.getElementById('noStoresNotice');
       const resetBtn = document.getElementById('resetFiltersBtn');
+      const loadMoreWrap = document.getElementById('storesLoadMoreWrap');
+      const loadMoreBtn = document.getElementById('storesLoadMoreBtn');
 
-      function applyFilter() {
+      function esc(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function renderCard(st) {
+        const initials = esc((st.n || 'PR').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase());
+        const logoHtml = st.g
+          ? '<img src="' + esc(st.g) + '" alt="' + esc(st.n) + ' logo" width="48" height="48" loading="lazy" decoding="async" class="w-12 h-12 object-contain" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'flex\';" /><div class="hidden w-12 h-12 rounded-xl bg-slate-800 text-white font-black text-xs items-center justify-center">' + initials + '</div>'
+          : '<div class="flex w-12 h-12 rounded-xl bg-slate-800 text-white font-black text-xs items-center justify-center">' + initials + '</div>';
+        const href = esc(basePath + '/stores/' + st.s + '/');
+        const linkAttrs = st.i ? '' : ' target="_blank" rel="nofollow sponsored noopener"';
+        const linkLabel = st.i ? 'View Deals' : 'Claim Offer';
+        return '<article class="store-card-item bg-white dark:bg-slate-900 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md border border-slate-200 dark:border-slate-800 hover:border-indigo-500/40 transition-all group">' +
+          '<div><div class="flex items-start justify-between gap-3 mb-3.5"><div class="flex items-center gap-3 min-w-0">' +
+          '<div class="shrink-0 shadow-sm rounded-xl overflow-hidden w-12 h-12 flex items-center justify-center bg-transparent">' + logoHtml + '</div>' +
+          '<div class="min-w-0"><h3 class="text-base font-extrabold text-slate-900 dark:text-white group-hover:text-primary transition-colors truncate">' + esc(st.n) + '</h3>' +
+          '<div class="flex items-center gap-1.5 font-mono text-[11px] text-slate-600 dark:text-slate-300"><span>' + st.k + ' offers</span></div></div></div>' +
+          '<span class="font-mono text-[11px] px-2 py-0.5 rounded-lg bg-discount-rose/10 text-discount-rose font-bold shrink-0">' + esc(st.d) + '</span></div>' +
+          '<div class="flex flex-wrap items-center gap-1.5 mb-3"><span class="text-[11px] font-semibold bg-surface-container px-2.5 py-0.5 rounded-full text-slate-900 dark:text-white">' + esc(st.c) + '</span>' +
+          '<span class="text-[11px] font-semibold bg-badge-verified-fill text-badge-verified-text px-2 py-0.5 rounded-full">Partner listing</span></div>' +
+          '<p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed mb-4">' + esc(st.t) + '</p></div>' +
+          '<div class="pt-3.5 bg-slate-50 dark:bg-slate-800/70 -mx-5 -mb-5 px-5 py-3 rounded-b-2xl border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">' +
+          '<div class="flex items-center gap-1.5 font-mono text-xs text-slate-900 dark:text-white"><span><strong>' + st.k + '</strong> active offers</span></div>' +
+          '<a href="' + href + '"' + linkAttrs + ' class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 flex items-center gap-1 hover:underline transition-colors"><span>' + linkLabel + ' →</span></a></div></article>';
+      }
+
+      function applyFilter(resetLimit) {
+        if (resetLimit) state.shown = PAGE_SIZE;
         const q = state.searchQuery.toLowerCase().trim();
         const cat = state.activeCategory;
         const letter = state.activeLetter;
-        let visible = 0;
 
-        cards.forEach(card => {
-          const name = card.getAttribute('data-name') || '';
-          const cardCat = card.getAttribute('data-category') || '';
-          const cardLetter = card.getAttribute('data-letter') || '';
-          const discount = card.getAttribute('data-discount') || '';
-
-          const matchSearch = !q || name.includes(q) || cardCat.toLowerCase().includes(q) || discount.toLowerCase().includes(q);
-          const matchCat = cat === 'all' || cardCat === cat;
-          const matchLetter = letter === 'ALL' || (letter === '#' ? /^[0-9]/.test(cardLetter) : cardLetter === letter);
-
-          if (matchSearch && matchCat && matchLetter) {
-            card.classList.remove('hidden');
-            visible++;
-          } else {
-            card.classList.add('hidden');
-          }
+        const matched = allStores.filter(st => {
+          const matchSearch = !q || st.n.toLowerCase().includes(q) || st.c.toLowerCase().includes(q) || st.d.toLowerCase().includes(q);
+          const matchCat = cat === 'all' || st.c === cat;
+          const matchLetter = letter === 'ALL' || (letter === '#' ? st.l === '#' : st.l === letter);
+          return matchSearch && matchCat && matchLetter;
         });
 
-        if (countEl) countEl.innerText = visible;
+        if (grid) {
+          grid.innerHTML = matched.slice(0, state.shown).map(renderCard).join('');
+        }
+        if (countEl) countEl.innerText = String(matched.length);
         if (noStoresNotice) {
-          if (visible === 0) noStoresNotice.classList.remove('hidden');
-          else noStoresNotice.classList.add('hidden');
+          noStoresNotice.classList.toggle('hidden', matched.length > 0);
+        }
+        const remaining = matched.length - state.shown;
+        if (loadMoreWrap && loadMoreBtn) {
+          if (remaining > 0) {
+            loadMoreWrap.classList.remove('hidden');
+            loadMoreBtn.textContent = 'Load More Stores (' + remaining + ' remaining)';
+          } else {
+            loadMoreWrap.classList.add('hidden');
+          }
         }
       }
 
-      searchInput?.addEventListener('input', (e) => {
-        state.searchQuery = e.target.value;
-        applyFilter();
+      loadMoreBtn?.addEventListener('click', () => {
+        state.shown += PAGE_SIZE;
+        applyFilter(false);
       });
 
-      // Category filter buttons
+      searchInput?.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        applyFilter(true);
+      });
+
       document.querySelectorAll('.store-cat-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.activeCategory = btn.getAttribute('data-cat') || 'all';
@@ -469,11 +540,10 @@ const storesDirectorySchemas = [
               b.className = 'store-cat-btn px-3.5 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:text-white hover:bg-surface-container text-xs font-semibold transition-all whitespace-nowrap cursor-pointer';
             }
           });
-          applyFilter();
+          applyFilter(true);
         });
       });
 
-      // Letter filter buttons
       document.querySelectorAll('.store-letter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.activeLetter = btn.getAttribute('data-letter') || 'ALL';
@@ -484,7 +554,7 @@ const storesDirectorySchemas = [
               b.className = 'store-letter-btn px-2.5 py-1 text-center font-mono text-xs rounded-lg transition-colors cursor-pointer bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white hover:bg-surface-container font-semibold';
             }
           });
-          applyFilter();
+          applyFilter(true);
         });
       });
 
@@ -493,7 +563,6 @@ const storesDirectorySchemas = [
         state.searchQuery = '';
         state.activeCategory = 'all';
         state.activeLetter = 'ALL';
-        
         document.querySelector('.store-cat-btn[data-cat="all"]')?.click();
         document.querySelector('.store-letter-btn[data-letter="ALL"]')?.click();
       });

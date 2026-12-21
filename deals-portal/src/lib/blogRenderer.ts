@@ -49,7 +49,7 @@ function renderDealWidgetHtml(storeSlug: string, base: string, verifiedDate: str
   const isExternal = /^https?:\/\//i.test(ctaUrl);
   const storePageUrl = `${base}/stores/${encodeURIComponent(summary.slug)}/`;
   const logoHtml = summary.logo
-    ? `<img src="${escapeHtml(summary.logo)}" alt="${escapeHtml(summary.name)} logo" width="44" height="44" loading="lazy" class="w-11 h-11 rounded-xl object-contain bg-white border border-slate-200 dark:border-slate-700 p-1 shrink-0" />`
+    ? `<img src="${escapeHtml(summary.logo)}" alt="${escapeHtml(summary.name)} logo" width="44" height="44" loading="lazy" decoding="async" class="w-11 h-11 rounded-xl object-contain bg-white border border-slate-200 dark:border-slate-700 p-1 shrink-0" />`
     : `<div class="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 flex items-center justify-center text-sm font-black text-indigo-700 dark:text-indigo-300 shrink-0">${escapeHtml(summary.name.slice(0, 2).toUpperCase())}</div>`;
 
   const offersLabel =
@@ -81,9 +81,9 @@ function renderDealWidgetHtml(storeSlug: string, base: string, verifiedDate: str
       </div>
     </div>
   </div>
-  <div class="flex items-center gap-2 shrink-0">
-    <a href="${escapeHtml(storePageUrl)}" class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition whitespace-nowrap">Store Page</a>
-    <a href="${escapeHtml(ctaUrl)}" ${isExternal ? 'target="_blank" rel="nofollow sponsored noopener"' : ''} data-track-outbound="true" data-store-slug="${escapeHtml(summary.slug)}" data-deal-id="${escapeHtml(topDeal?.id || '')}" data-network="${escapeHtml((topDeal as any)?.network || 'unknown')}" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 transition whitespace-nowrap">Claim Deal ↗</a>
+  <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
+    <a href="${escapeHtml(storePageUrl)}" class="min-h-[44px] inline-flex items-center justify-center px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition whitespace-nowrap">Store Page</a>
+    <a href="${escapeHtml(ctaUrl)}" ${isExternal ? 'target="_blank" rel="nofollow sponsored noopener"' : ''} data-track-outbound="true" data-store-slug="${escapeHtml(summary.slug)}" data-deal-id="${escapeHtml(topDeal?.id || '')}" data-network="${escapeHtml((topDeal as any)?.network || 'unknown')}" class="min-h-[44px] inline-flex items-center justify-center px-4 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-xs transition whitespace-nowrap">Claim Deal ↗</a>
   </div>
 </aside>`;
 }
@@ -104,7 +104,7 @@ function renderTopCategoryTableHtml(categorySlug: string, base: string): string 
       const ctaUrl = ensureSubid(deal.affiliateUrl);
       const isExternal = /^https?:\/\//i.test(ctaUrl);
       const logoCell = deal.logo
-        ? `<img src="${escapeHtml(deal.logo)}" alt="${escapeHtml(deal.storeName)}" width="28" height="28" loading="lazy" class="w-7 h-7 rounded-lg object-contain bg-white border border-slate-200 dark:border-slate-700 p-0.5 shrink-0" />`
+        ? `<img src="${escapeHtml(deal.logo)}" alt="${escapeHtml(deal.storeName)}" width="28" height="28" loading="lazy" decoding="async" class="w-7 h-7 rounded-lg object-contain bg-white border border-slate-200 dark:border-slate-700 p-0.5 shrink-0" />`
         : `<span class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0">${escapeHtml(deal.storeName.slice(0, 2).toUpperCase())}</span>`;
       return `<tr class="border-t border-slate-100 dark:border-slate-800 hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
         <td class="py-3 px-4">
@@ -118,7 +118,7 @@ function renderTopCategoryTableHtml(categorySlug: string, base: string): string 
           <span class="inline-flex items-center px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-[11px] font-extrabold uppercase">${escapeHtml(deal.discountBadge)}</span>
         </td>
         <td class="py-3 px-4 text-right whitespace-nowrap">
-          <a href="${escapeHtml(ctaUrl)}" ${isExternal ? 'target="_blank" rel="nofollow sponsored noopener"' : ''} data-track-outbound="true" data-store-slug="${escapeHtml(deal.storeSlug)}" data-deal-id="${escapeHtml((deal as any)?.id || '')}" data-network="${escapeHtml((deal as any)?.network || 'unknown')}" class="inline-flex items-center px-3 py-1.5 rounded-lg text-[11px] font-bold text-white bg-indigo-600 hover:bg-indigo-700 transition">Get Offer ↗</a>
+          <a href="${escapeHtml(ctaUrl)}" ${isExternal ? 'target="_blank" rel="nofollow sponsored noopener"' : ''} data-track-outbound="true" data-store-slug="${escapeHtml(deal.storeSlug)}" data-deal-id="${escapeHtml((deal as any)?.id || '')}" data-network="${escapeHtml((deal as any)?.network || 'unknown')}" class="inline-flex items-center justify-center min-h-[36px] sm:min-h-[40px] px-3.5 py-1.5 rounded-lg text-[11px] font-bold text-white bg-indigo-600 hover:bg-indigo-700 transition">Get Offer ↗</a>
         </td>
       </tr>`;
     })
@@ -130,7 +130,7 @@ function renderTopCategoryTableHtml(categorySlug: string, base: string): string 
     <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Live catalog snapshot</span>
   </div>
   <div class="overflow-x-auto">
-    <table class="w-full text-left text-xs border-collapse">
+    <table class="w-full min-w-[520px] text-left text-xs border-collapse">
       <thead class="bg-slate-50/50 dark:bg-slate-800/40 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
         <tr>
           <th class="py-2 px-4 font-bold">Store</th>

@@ -12,9 +12,10 @@ interface Props {
   };
   size?: 'sm' | 'md' | 'lg' | 'xl';
   class?: string;
+  priority?: boolean;
 }
 
-const { store, size = 'md', class: className = '' } = Astro.props;
+const { store, size = 'md', class: className = '', priority = false } = Astro.props;
 
 // Multi-Tier Domain resolution using authoritative store registry, cleanDomain, or websiteUrl
 let domain = getStoreDomain(store.name) || getStoreDomain(store.slug) || '';
@@ -82,7 +83,8 @@ const secondaryFallback = googleFaviconUrl || duckFaviconUrl;
       width={dims.w}
       height={dims.h}
       class="w-full h-full object-contain filter group-hover:scale-105 transition-transform duration-200"
-      loading="lazy"
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : undefined}
       decoding="async"
       data-fallback-google={googleFaviconUrl}
       data-fallback-duck={secondaryFallback}

@@ -426,7 +426,7 @@ const pageSeoDescription = totalDeals > 0
 
   <main class="flex-1">
     <!-- Breadcrumbs & Quick Switcher -->
-    <div class="border-b border-slate-200 dark:border-slate-800/80 bg-white dark:bg-slate-900/90 py-3">
+    <div class="border-b border-slate-200 dark:border-slate-800/80 bg-white dark:bg-slate-900/90 py-2">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <nav class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400" aria-label="Breadcrumb">
@@ -456,11 +456,11 @@ const pageSeoDescription = totalDeals > 0
 
     <!-- Store Hero Header -->
     <div class="bg-white dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-        <div class="bg-slate-50 dark:bg-slate-900/90 rounded-3xl p-6 sm:p-8 border border-slate-200/90 dark:border-slate-800 shadow-sm relative overflow-hidden">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
-            <div class="flex items-start sm:items-center gap-5">
-              <BrandLogo store={store} size="xl" />
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+        <div class="bg-slate-50 dark:bg-slate-900/90 rounded-3xl p-4 sm:p-6 border border-slate-200/90 dark:border-slate-800 shadow-sm relative overflow-hidden">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6 relative z-10">
+            <div class="flex items-start sm:items-center gap-4 sm:gap-5">
+              <BrandLogo store={store} size="xl" priority={true} />
               <div>
                 <div class="flex flex-wrap items-center gap-2 mb-1.5">
                   <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
@@ -514,7 +514,7 @@ const pageSeoDescription = totalDeals > 0
     </div>
 
     <!-- Main Content Grid (8 cols Deals + 4 cols Sidebar) -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
         
         <!-- Left Sidebar (4 cols) -->
@@ -945,7 +945,7 @@ const pageSeoDescription = totalDeals > 0
                         {isCode ? (
                           <button
                             type="button"
-                            class="code-peel text-white rounded-xl px-4 py-2.5 text-xs font-bold flex items-center justify-center gap-2 shrink-0 shadow-sm cursor-pointer"
+                            class="code-peel min-h-[44px] text-white rounded-xl px-4 py-2.5 text-xs font-bold flex items-center justify-center gap-2 shrink-0 shadow-sm cursor-pointer"
                             data-reveal-deal={JSON.stringify({
                               id: deal.id,
                               title: deal.title,
@@ -967,7 +967,7 @@ const pageSeoDescription = totalDeals > 0
                         ) : (
                           <button
                             type="button"
-                            class="bg-slate-900 hover:bg-indigo-600 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white rounded-xl px-4 py-2.5 text-xs font-bold flex items-center justify-center gap-1.5 shrink-0 transition shadow-sm cursor-pointer"
+                            class="min-h-[44px] bg-slate-900 hover:bg-indigo-600 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white rounded-xl px-4 py-2.5 text-xs font-bold flex items-center justify-center gap-1.5 shrink-0 transition shadow-sm cursor-pointer"
                             data-reveal-deal={JSON.stringify({
                               id: deal.id,
                               title: deal.title,
@@ -1078,10 +1078,15 @@ const pageSeoDescription = totalDeals > 0
                               <img
                                 src={`https://logo.clearbit.com/${compDomain}`}
                                 alt={`${item.store.name} logo`}
+                                width="40"
+                                height="40"
                                 class="w-full h-full object-contain filter hover:scale-105 transition-transform duration-200"
                                 loading="lazy"
-                                onerror="this.onerror=null; this.src='https://www.google.com/s2/favicons?domain=' + this.alt + '&sz=64';"
+                                decoding="async"
+                                data-domain={compDomain}
+                                onerror="var d=this.getAttribute('data-domain');if(d&&!this.dataset.fb){this.dataset.fb='1';this.src='https://www.google.com/s2/favicons?domain='+encodeURIComponent(d)+'&sz=64';}else{this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';}"
                               />
+                              <span class="hidden w-full h-full rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-black text-[10px] items-center justify-center">{item.store.name.slice(0, 2).toUpperCase()}</span>
                             </div>
                             <div class="min-w-0">
                               <div class="flex items-center gap-1.5">
@@ -1189,10 +1194,15 @@ const pageSeoDescription = totalDeals > 0
                           <img
                             src={`https://logo.clearbit.com/${compDomain}`}
                             alt={`${item.store.name} logo`}
+                            width="44"
+                            height="44"
                             class="w-full h-full object-contain filter hover:scale-105 transition-transform duration-200"
                             loading="lazy"
-                            onerror="this.onerror=null; this.src='https://www.google.com/s2/favicons?domain=' + this.alt + '&sz=64';"
+                            decoding="async"
+                            data-domain={compDomain}
+                            onerror="var d=this.getAttribute('data-domain');if(d&&!this.dataset.fb){this.dataset.fb='1';this.src='https://www.google.com/s2/favicons?domain='+encodeURIComponent(d)+'&sz=64';}else{this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';}"
                           />
+                          <span class="hidden w-full h-full rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-black text-[11px] items-center justify-center">{item.store.name.slice(0, 2).toUpperCase()}</span>
                         </div>
                         <div>
                           <div class="flex items-center gap-1.5">
@@ -1578,7 +1588,7 @@ const pageSeoDescription = totalDeals > 0
 
   <Footer />
 
-  <script is:inline define:vars={{ rawDeals: storeDeals, storeName: store.name, storeAffiliateUrl }}>
+  <script is:inline define:vars={{ rawDeals: storeDeals.map(d => ({ id: d.id, code: d.code || '', discountBadge: d.discountBadge || '', title: d.title || '', affiliateUrl: d.affiliateUrl || '' })), storeName: store.name, storeAffiliateUrl }}>
     const switcher = document.getElementById('brandSwitcherSelect');
     switcher?.addEventListener('change', (e) => {
       window.location.href = e.target.value;
