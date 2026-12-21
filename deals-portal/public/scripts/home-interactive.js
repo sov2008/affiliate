@@ -462,18 +462,29 @@ const baseUrl = "";
         if (categoryChunksCache.has(cacheKey)) {
           chunkData = categoryChunksCache.get(cacheKey);
         } else {
-          const res = await fetch(`/api/category-chunks/${catSlug}/${nextPage}.json`);
-          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const chunkUrl = `/api/category-chunks/${catSlug}/${nextPage}.json`;
+          const res = await fetch(chunkUrl);
+          if (!res.ok) throw new Error(`HTTP ${res.status} for ${chunkUrl}`);
+          const contentType = res.headers.get('content-type') || '';
+          if (!contentType.includes('application/json')) {
+            throw new Error(`Unexpected content-type "${contentType}" for ${chunkUrl}`);
+          }
           chunkData = await res.json();
           categoryChunksCache.set(cacheKey, chunkData);
         }
 
         if (chunkData && chunkData.html) {
-          gridContainer.insertAdjacentHTML('beforeend', chunkData.html);
-          currentCategoryPage = nextPage;
-          reinitializeGridInteractions();
-          updatePaginationUI(cards.length, currentCategoryTotalDeals, true);
-          showToast(`Loaded more deals in ${chunkData.categoryName || currentCategory}!`);
+          try {
+            gridContainer.insertAdjacentHTML('beforeend', chunkData.html);
+            currentCategoryPage = nextPage;
+            reinitializeGridInteractions();
+            updatePaginationUI(cards.length, currentCategoryTotalDeals, true);
+            showToast(`Loaded more deals in ${chunkData.categoryName || currentCategory}!`);
+          } catch (renderErr) {
+            console.error('Error rendering category chunk:', renderErr);
+            showToast('Unable to render additional category deals.');
+            return;
+          }
         }
       } catch (err) {
         console.error('Error loading next category chunk:', err);
@@ -629,18 +640,34 @@ const baseUrl = "";
 
       try {
         const nextPage = currentLoadedPage + 1;
-        const res = await fetch(`/api/deals-chunks/${nextPage}.json`);
-        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const chunkUrl = `/api/deals-chunks/${nextPage}.json`;
+        const res = await fetch(chunkUrl);
+        if (!res.ok) throw new Error(`HTTP ${res.status} for ${chunkUrl}`);
+        const contentType = res.headers.get('content-type') || '';
+        if (!contentType.includes('application/json')) {
+          throw new Error(`Unexpected content-type "${contentType}" for ${chunkUrl}`);
+        }
         const data = await res.json();
 
         if (data && data.html && gridContainer) {
-          gridContainer.insertAdjacentHTML('beforeend', data.html);
-          currentLoadedPage = nextPage;
-          if (gridContainer.dataset) gridContainer.dataset.loadedPage = String(currentLoadedPage);
+          try {
+            gridContainer.insertAdjacentHTML('beforeend', data.html);
+            currentLoadedPage = nextPage;
+            if (gridContainer.dataset) gridContainer.dataset.loadedPage = String(currentLoadedPage);
 
-          reinitializeGridInteractions();
-          updatePaginationUI(cards.length, totalCatalogDeals, false);
-          showToast(`Loaded ${data.itemsCount || PAGE_SIZE} more partner offers (${Math.min(currentLoadedPage * PAGE_SIZE, totalCatalogDeals)} of ${totalCatalogDeals})`);
+            reinitializeGridInteractions();
+            // Client guard: keep rendered rows strictly a multiple of 4 when >= 4
+            if (cards.length >= 4) {
+              const alignedCount = Math.floor(cards.length / 4) * 4;
+              cards.forEach((c, i) => { c.style.display = i < alignedCount ? '' : 'none'; });
+            }
+            updatePaginationUI(cards.length, totalCatalogDeals, false);
+            showToast(`Loaded ${data.itemsCount || PAGE_SIZE} more partner offers (${Math.min(currentLoadedPage * PAGE_SIZE, totalCatalogDeals)} of ${totalCatalogDeals})`);
+          } catch (renderErr) {
+            console.error('Error rendering deals chunk:', renderErr);
+            showToast('Unable to render additional deals.');
+            return;
+          }
 
           if (currentLoadedPage < totalPagesCount) {
             const prefetchUrl = `/api/deals-chunks/${currentLoadedPage + 1}.json`;

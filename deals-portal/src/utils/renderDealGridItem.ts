@@ -218,7 +218,7 @@ export function renderDealCardHtml(deal: EnrichedDealItem, idx: number, base: st
     <article
       data-deal-card
       data-deal-slug="${targetSlug}"
-      class="deal-grid-card rounded-2xl p-4 flex flex-col justify-between gap-3 h-full card-hover relative overflow-hidden ${hiddenClass}"
+      class="deal-card deal-grid-card rounded-2xl p-4 flex flex-col justify-between gap-3 h-full card-hover relative overflow-hidden ${hiddenClass}"
       data-store="${escapeHtml(cleanName)}"
       data-category="${escapeHtml(deal.smartCategory || deal.storeCategory)}"
       data-type="${isCode ? 'code' : 'deal'}"
@@ -247,7 +247,7 @@ export function renderDealCardHtml(deal: EnrichedDealItem, idx: number, base: st
 
               <button
                 type="button"
-                class="deal-save-btn w-7 h-7 rounded-xl border border-slate-200 dark:border-slate-700/80 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition cursor-pointer shrink-0 text-xs"
+                class="deal-card__fav deal-save-btn w-7 h-7 rounded-xl border border-slate-200 dark:border-slate-700/80 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition cursor-pointer shrink-0 text-xs"
                 data-save-id="${deal.id}"
                 title="Save Voucher"
                 aria-label="Save Voucher"

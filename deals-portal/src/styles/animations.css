@@ -136,6 +136,98 @@ html[data-perf="low"] .glass-panel-dark {
   }
 }
 
+/* 1. Hover heart icon (.deal-card / .deal-card__fav) */
+.deal-card__fav {
+  opacity: 0;
+  transform: translateY(-4px) scale(0.88);
+  pointer-events: none;
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms ease, background-color 150ms ease;
+}
+.deal-card:hover .deal-card__fav,
+.deal-card:focus-within .deal-card__fav,
+.deal-card__fav[aria-pressed="true"],
+.deal-card__fav.is-saved {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+@media (hover: none), (pointer: coarse) {
+  .deal-card__fav {
+    opacity: 0.78;
+    transform: none;
+    pointer-events: auto;
+  }
+}
+html[data-perf="low"] .deal-card__fav {
+  transition-duration: 120ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .deal-card__fav {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* 3. Holiday decor (Xmas & NY 2027, dark palette) */
+:root[data-season="holiday"] body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 60;
+  pointer-events: none;
+  background: linear-gradient(90deg, #f59e0b, #38bdf8, #fbbf24, #7dd3fc, #f59e0b);
+  animation: holiday-garland-shimmer 6s ease-in-out infinite;
+}
+@keyframes holiday-garland-shimmer {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.95; }
+}
+:root[data-season="holiday"] .hero-holiday-glow {
+  background: radial-gradient(ellipse at 25% 15%, rgba(251, 191, 36, 0.10), transparent 55%),
+              radial-gradient(ellipse at 80% 25%, rgba(56, 189, 248, 0.08), transparent 50%);
+}
+:root[data-season="holiday"] .hero-holiday-snow {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.24;
+  background-image:
+    radial-gradient(1.5px 1.5px at 18% 22%, rgba(226, 232, 240, 0.85) 50%, transparent 100%),
+    radial-gradient(1px 1px at 42% 68%, rgba(253, 230, 138, 0.7) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 74% 34%, rgba(186, 230, 253, 0.8) 50%, transparent 100%),
+    radial-gradient(1px 1px at 88% 78%, rgba(226, 232, 240, 0.75) 50%, transparent 100%);
+  background-size: 220px 220px;
+  animation: holiday-snow-drift 18s linear infinite;
+}
+@keyframes holiday-snow-drift {
+  0% { background-position: 0 0, 0 0, 0 0, 0 0; }
+  100% { background-position: 40px 220px, -20px 220px, 30px 220px, -15px 220px; }
+}
+:root[data-season="holiday"] .hero-holiday-badge {
+  display: inline-flex;
+}
+:root[data-season="holiday"] .spotlight-holiday-card {
+  border-color: rgba(251, 191, 36, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.08);
+}
+html[data-perf="low"][data-season="holiday"] body::before,
+html[data-perf="low"][data-season="holiday"] .hero-holiday-snow {
+  animation: none;
+}
+html[data-perf="low"][data-season="holiday"] .hero-holiday-snow {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-season="holiday"] body::before,
+  :root[data-season="holiday"] .hero-holiday-snow {
+    animation: none;
+  }
+}
+
 /* Respect user motion preferences globally */
 @media (prefers-reduced-motion: reduce) {
 

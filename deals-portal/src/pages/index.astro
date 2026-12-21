@@ -565,6 +565,8 @@ const homeSchemas = [
     <section class="relative overflow-visible z-30 bg-slate-100/70 dark:bg-[#0B0F19] text-slate-900 dark:text-white border-b border-slate-200/90 dark:border-slate-800/80 py-8 lg:py-10 transition-colors">
       <!-- Subtle tactile texture overlay for Light Theme (dot-grid matrix + subtle vignette) -->
       <div class="absolute inset-0 pointer-events-none opacity-60 dark:opacity-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:18px_18px] [mask-image:radial-gradient(ellipse_at_center,black_60%,transparent_100%)]"></div>
+      <div class="hero-holiday-glow absolute inset-0 pointer-events-none"></div>
+      <div class="hero-holiday-snow hidden" aria-hidden="true"></div>
       
       <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-indigo-500/10 dark:bg-primary/20 blur-3xl pointer-events-none"></div>
       <div class="absolute -left-20 -bottom-20 w-80 h-80 rounded-full bg-rose-500/10 dark:bg-tertiary-container/15 blur-3xl pointer-events-none"></div>
@@ -574,6 +576,10 @@ const homeSchemas = [
           
           <!-- Left Column (7 cols): Hero Value Proposition & Search with Atmospheric Glow -->
           <div id="heroLeftContainer" class="lg:col-span-7 relative rounded-3xl p-4 sm:p-6 lg:p-8 bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] dark:from-indigo-950/30 dark:via-transparent dark:to-transparent from-white/80 via-white/40 to-transparent border border-white/60 dark:border-transparent shadow-xs dark:shadow-none space-y-6">
+            <div class="hero-holiday-badge hidden items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-[11px] font-bold tracking-wide w-fit mx-auto lg:mx-0">
+              <span>✨</span>
+              <span>Holiday &amp; New Year 2027 Deals</span>
+            </div>
             <h1 id="heroH1Title" class="hero-stagger-item text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.15] max-w-2xl text-center lg:text-left">
               <span id="heroH1Main" data-i18n="heroHeadlineMain" class="hero-headline-animated-gradient">Verified Promo Codes &amp;</span> <span id="heroH1Highlight" data-i18n="heroHeadlineHighlight" class="hero-headline-savings-gradient">Instant Checkout Savings</span>
             </h1>
@@ -1195,7 +1201,11 @@ const homeSchemas = [
 
       <!-- Modern 4-Column Responsive Coupon Cards Grid -->
       <div id="dealsGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch" data-page-size={DEALS_PER_PAGE} data-total-deals={interleavedDeals.length} data-loaded-page="1" data-total-pages={Math.ceil(interleavedDeals.length / DEALS_PER_PAGE)}>
-        {interleavedDeals.slice(0, DEALS_PER_PAGE).map((deal, idx) => {
+        {(() => {
+          const initialSlice = interleavedDeals.slice(0, DEALS_PER_PAGE);
+          const alignedSlice = initialSlice.length >= 4 ? initialSlice.slice(0, Math.floor(initialSlice.length / 4) * 4) : initialSlice;
+          return alignedSlice;
+        })().map((deal, idx) => {
           const promoCode = isRealPromoCode(deal.code) ? deal.code : '';
           const isCode = Boolean(promoCode);
           const cleanName = cleanMerchantDisplayName(deal.cleanBrand);
@@ -1215,7 +1225,7 @@ const homeSchemas = [
           return (<article
               data-deal-card
               data-deal-slug={deal.canonicalSlug || deal.storeSlug}
-              class={`deal-grid-card rounded-2xl p-4 flex flex-col justify-between gap-3 h-full card-hover relative overflow-hidden animate-card-entrance ${isTopDeal ? 'ring-1 ring-amber-400/30' : ''}`}
+              class={`deal-card deal-grid-card rounded-2xl p-4 flex flex-col justify-between gap-3 h-full card-hover relative overflow-hidden animate-card-entrance ${isTopDeal ? 'ring-1 ring-amber-400/30' : ''}`}
               data-store={cleanName}
               data-category={deal.smartCategory || deal.storeCategory}
               data-type={isCode ? 'code' : 'deal'}
@@ -1264,7 +1274,7 @@ const homeSchemas = [
 
                       <button
                         type="button"
-                        class="deal-save-btn w-7 h-7 rounded-xl border border-slate-200 dark:border-slate-700/80 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition cursor-pointer shrink-0 text-xs"
+                        class="deal-card__fav deal-save-btn w-7 h-7 rounded-xl border border-slate-200 dark:border-slate-700/80 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition cursor-pointer shrink-0 text-xs"
                         data-save-id={deal.id}
                         title="Save Voucher"
                         aria-label="Save Voucher"

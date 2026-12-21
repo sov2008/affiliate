@@ -46,10 +46,14 @@ const canonicalPath = canonicalPathInput === '/'
 const fullCanonical = `${siteUrl}${canonicalPath}`;
 const defaultOgImage = `${siteUrl}/promoradar_brand_300x500.png`;
 const resolvedOgImage = ogImage ? (ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage.startsWith('/') ? '' : '/'}${ogImage}`) : defaultOgImage;
+const nowUtc = new Date();
+const utcMonth = nowUtc.getUTCMonth(); // 0-indexed: 11 = Dec, 0 = Jan
+const utcDay = nowUtc.getUTCDate();
+const isHolidaySeason = (utcMonth === 11 && utcDay >= 15) || (utcMonth === 0 && utcDay <= 5);
 ---
 
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth bg-slate-50 text-slate-900 antialiased selection:bg-indigo-600 selection:text-white">
+<html lang="en" data-season={isHolidaySeason ? 'holiday' : undefined} class="scroll-smooth bg-slate-50 text-slate-900 antialiased selection:bg-indigo-600 selection:text-white">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
