@@ -143,7 +143,7 @@ const baseUrl = "";
     async function backfillGeoSlots(targetVisible, isCategory, runId) {
       if (searchQuery.trim()) return;
       let extraChunks = 0;
-      const MAX_EXTRA_CHUNKS = 3;
+      const MAX_EXTRA_CHUNKS = 1;
       while (extraChunks < MAX_EXTRA_CHUNKS && getVisibleCardsCount() < targetVisible) {
         if (runId !== activeLoadRunId) break;
         if (isCategory) {
