@@ -22,12 +22,38 @@ for (const fullPath of Object.keys(logoModules)) {
   }
 }
 
-export function resolveLogoEntry(slug: string | undefined | null): LogoEntry | null {
-  if (!slug) return null;
-  const key = slug.toLowerCase();
+const SAFE_TRAILING_SUFFIXES = [
+  '-stores-and',
+  '-and',
+  '-stores',
+  '-official',
+  '-global',
+  '-shop',
+  '-online',
+];
+
+function lookupExact(key: string): LogoEntry | null {
   if (MANIFEST[key]) return MANIFEST[key];
   const globSrc = GLOB_MAP.get(key);
   return globSrc ? { src: globSrc, tone: 'color-transparent' } : null;
+}
+
+export function resolveLogoEntry(slug: string | undefined | null): LogoEntry | null {
+  if (!slug) return null;
+  const key = slug.toLowerCase();
+  const exact = lookupExact(key);
+  if (exact) return exact;
+
+  for (const suffix of SAFE_TRAILING_SUFFIXES) {
+    if (key.endsWith(suffix)) {
+      const trimmed = key.slice(0, -suffix.length);
+      if (trimmed.length >= 4) {
+        const match = lookupExact(trimmed);
+        if (match) return match;
+      }
+    }
+  }
+  return null;
 }
 
 /**

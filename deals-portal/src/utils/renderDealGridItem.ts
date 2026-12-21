@@ -1,6 +1,7 @@
 // deals-portal/src/utils/renderDealGridItem.ts
 import { getBrandGradient, isValidPromoCode } from './dealNormalizer';
 import { detectDealLanguage, getStoreAllowedRegions } from './regionFilter';
+import { resolveLocalLogo } from '../lib/logoResolver';
 
 export interface EnrichedDealItem {
   id: string;
@@ -171,15 +172,20 @@ export function renderDealCardHtml(deal: EnrichedDealItem, idx: number, base: st
   const hiddenClass = isInitiallyHidden ? 'deal-item-collapsed hidden' : 'animate-card-entrance';
   const logoLoading = idx < 8 ? 'eager' : 'lazy';
 
-  const logoBlock = brandDomain ? `
+  const localLogo = resolveLocalLogo(targetSlug);
+  const googleFallback = brandDomain ? `https://www.google.com/s2/favicons?domain=${brandDomain}&amp;sz=128` : '';
+  const duckFallback = brandDomain ? `https://icons.duckduckgo.com/ip3/${brandDomain}.ico` : '';
+  const primaryLogoSrc = localLogo || googleFallback;
+
+  const logoBlock = primaryLogoSrc ? `
     <div class="brand-logo-container brand-logo-box w-11 h-11 rounded-xl bg-transparent border-0 p-0.5 flex items-center justify-center shrink-0 overflow-hidden">
       <img
-        src="/logos/${targetSlug}.png" alt="${escapeHtml(cleanName)} logo" width="36" height="36"
+        src="${primaryLogoSrc}" alt="${escapeHtml(cleanName)} logo" width="36" height="36"
         class="w-full h-full object-contain filter drop-shadow-xs"
         loading="${logoLoading}"
         decoding="async"
-        data-google-fallback="https://www.google.com/s2/favicons?domain=${brandDomain}&amp;sz=128"
-        data-duck-fallback="https://icons.duckduckgo.com/ip3/${brandDomain}.ico"
+        data-google-fallback="${googleFallback}"
+        data-duck-fallback="${duckFallback}"
         onerror="if(this.getAttribute('data-google-fallback') &amp;&amp; this.src !== this.getAttribute('data-google-fallback')){ this.src = this.getAttribute('data-google-fallback'); } else if(this.getAttribute('data-duck-fallback') &amp;&amp; this.src !== this.getAttribute('data-duck-fallback')){ this.src = this.getAttribute('data-duck-fallback'); } else { this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex'; }"
       />
       <span class="hidden w-full h-full rounded-xl bg-gradient-to-br ${brandGradient} text-white font-extrabold text-[12px] items-center justify-center shadow-inner">

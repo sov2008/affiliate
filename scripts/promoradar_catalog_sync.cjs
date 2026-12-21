@@ -215,7 +215,12 @@ function isBannedRuByProgram(camp = {}) {
 
   // Boundary-safe RU/BY/KZ marker check on promo code & terms (e.g. VPS_SSD_RU, .ru, Cyrillic)
   if (/(?:^|[_-])(RU|BY|KZ|RUS|BLR|KAZ)(?:$|[_-])/i.test(code)) return true;
-  if (/\.(ru|by|kz|su|xn--p1ai)(\/|$)/i.test(terms) || /[а-яА-ЯёЁ]/.test(terms)) return true;
+  if (/\.(ru|by|kz|su|xn--p1ai)(\/|$)/i.test(terms)) return true;
+  if (!/[іїєґІЇЄҐ]/.test(terms)) {
+    if (/(?:\.(?:ru|by|kz|рф)|россия|россии|рф|руб|₽|BYN|KZT|беларус|казахстан|москв|спб)/i.test(terms) || /[ёыэъЁЫЭЪ]/.test(terms)) {
+      return true;
+    }
+  }
 
   // Name patterns
   if (/\b(BY|RU|KZ|RUS|BLR|KAZ|Belarus|Russia|Kazakhstan|Казахстан)\b/i.test(name) && !/\b(BUY|TRUST|RUBY)\b/i.test(name)) return true;
