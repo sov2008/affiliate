@@ -1,5 +1,5 @@
 // Auto-generated unified catalog for PromoRadar
-// Generated on: 2026-12-22T13:50:05.121Z
+// Generated on: 2026-12-22T22:55:43.930Z
 
 export interface Store {
   slug: string;
@@ -135385,5 +135385,23 @@ export const COUPONS_DATA: Coupon[] = [
     "affiliateUrl": "https://rzekl.com/g/41qyph91kqfa9e3fd87816525dc3e8/?i=3",
     "storeLogoText": "ALIEXPRESS -",
     "terms": "Enter BDNWE02 at checkout and review the merchant page for offer eligibility."
+  },
+  {
+    "id": "net_974170",
+    "storeSlug": "answear",
+    "storeName": "Answear",
+    "storeCategory": "Fashion & Apparel",
+    "discountBadge": "50% OFF",
+    "title": "ЗИМОВИЙ РОЗПРОДАЖ ДО -50%",
+    "description": "Use code НЕ НУЖЕН at Answear checkout for the listed 50% OFF offer. Check the merchant page for eligibility and redemption details.",
+    "code": "",
+    "isExclusive": false,
+    "isVerified": true,
+    "expiryDate": "2027-01-06",
+    "status": "active",
+    "type": "deal",
+    "affiliateUrl": "https://hxbok.com/g/ta80qroobofa9e3fd878a76d99edd2/?i=3",
+    "storeLogoText": "ANSWEAR",
+    "terms": "Enter НЕ НУЖЕН at checkout and review the merchant page for offer eligibility."
   }
 ];
