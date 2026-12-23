@@ -1,5 +1,5 @@
 // Auto-generated unified catalog for PromoRadar
-// Generated on: 2026-12-23T05:45:26.705Z
+// Generated on: 2026-12-23T13:32:14.438Z
 
 export interface Store {
   slug: string;
@@ -135367,5 +135367,41 @@ export const COUPONS_DATA: Coupon[] = [
     "affiliateUrl": "https://hxbok.com/g/ta80qroobofa9e3fd878a76d99edd2/?i=3",
     "storeLogoText": "ANSWEAR",
     "terms": "Enter НЕ НУЖЕН at checkout and review the merchant page for offer eligibility."
+  },
+  {
+    "id": "net_974210",
+    "storeSlug": "newbalance",
+    "storeName": "New Balance",
+    "storeCategory": "E-Commerce & Wholesale",
+    "discountBadge": "11% OFF",
+    "title": "11% from already discounted products",
+    "description": "Use code NBSALE11 at New Balance checkout for the listed 11% OFF offer. Check the merchant page for eligibility and redemption details.",
+    "code": "NBSALE11",
+    "isExclusive": false,
+    "isVerified": true,
+    "expiryDate": "2027-02-07",
+    "status": "active",
+    "type": "coupon",
+    "affiliateUrl": "https://uhtkc.com/g/dubu92m77jfa9e3fd878d04f993eab/?i=3",
+    "storeLogoText": "NEW BALANCE",
+    "terms": "Enter NBSALE11 at checkout and review the merchant page for offer eligibility."
+  },
+  {
+    "id": "net_974198",
+    "storeSlug": "lenovo",
+    "storeName": "Lenovo",
+    "storeCategory": "E-Commerce & Wholesale",
+    "discountBadge": "5% OFF",
+    "title": "Hasta un 5% de descuento en Lenovo México",
+    "description": "Use code LNVOFF at Lenovo checkout for the listed 5% OFF offer. Check the merchant page for eligibility and redemption details.",
+    "code": "LNVOFF",
+    "isExclusive": false,
+    "isVerified": true,
+    "expiryDate": "2027-04-05",
+    "status": "active",
+    "type": "coupon",
+    "affiliateUrl": "https://bednari.com/g/38d3ir7qs6fa9e3fd878cc01b591a8/?i=3",
+    "storeLogoText": "LENOVO",
+    "terms": "Enter LNVOFF at checkout and review the merchant page for offer eligibility."
   }
 ];
