@@ -1,5 +1,5 @@
 // Auto-generated unified catalog for PromoRadar
-// Generated on: 2026-12-22T22:55:43.930Z
+// Generated on: 2026-12-23T05:45:26.705Z
 
 export interface Store {
   slug: string;
@@ -134809,42 +134809,6 @@ export const COUPONS_DATA: Coupon[] = [
     "affiliateUrl": "https://hxbok.com/g/czypm7cbkofa9e3fd878a76d99edd2/?i=3",
     "storeLogoText": "ANSWEAR",
     "terms": "Enter DECEMBER at checkout and review the merchant page for offer eligibility."
-  },
-  {
-    "id": "net_973048",
-    "storeSlug": "parallels",
-    "storeName": "Parallels",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "35% OFF",
-    "title": "35% off - Business Edition",
-    "description": "Use code PD35 at Parallels checkout for the listed 35% OFF offer. Check the merchant page for eligibility and redemption details.",
-    "code": "PD35",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-22",
-    "status": "active",
-    "type": "coupon",
-    "affiliateUrl": "https://ficca2021.com/g/68ida4xb9kfa9e3fd878ad29faedc4/?i=3",
-    "storeLogoText": "PARALLELS",
-    "terms": "Enter PD35 at checkout and review the merchant page for offer eligibility."
-  },
-  {
-    "id": "net_973047",
-    "storeSlug": "parallels",
-    "storeName": "Parallels",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "45% OFF",
-    "title": "Standard Edition и Pro Edition - 45%",
-    "description": "Use code PD45 at Parallels checkout for the listed 45% OFF offer. Check the merchant page for eligibility and redemption details.",
-    "code": "PD45",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-22",
-    "status": "active",
-    "type": "coupon",
-    "affiliateUrl": "https://ficca2021.com/g/hhylhbinsxfa9e3fd878ad29faedc4/?i=3",
-    "storeLogoText": "PARALLELS",
-    "terms": "Enter PD45 at checkout and review the merchant page for offer eligibility."
   },
   {
     "id": "net_625280",
