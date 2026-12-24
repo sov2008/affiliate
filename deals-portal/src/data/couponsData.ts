@@ -1,5 +1,5 @@
 // Auto-generated unified catalog for PromoRadar
-// Generated on: 2026-12-24T13:39:34.194Z
+// Generated on: 2026-12-24T22:43:06.595Z
 
 export interface Store {
   slug: string;
@@ -193,7 +193,7 @@ export const STORES_DATA: Store[] = [
     "fullDesc": "ChicMe is a globally recognized online fast-fashion retailer offering accessible, on-trend women’s clothing, accessories, and shoes. With international shipping and regular markdown sales, shoppers frequently apply verified promo codes to secure double-digit basket discounts. ChicMe is known for contemporary design trends, durable textile craftsmanship, inclusive size ranges, and versatile wardrobe styling. Our deal verification desk tests checkout coupons and direct seasonal markdown offers across partner channels to ensure shoppers save effortlessly without encountering expired codes.",
     "websiteUrl": "https://www.chicme.com",
     "cleanDomain": "chicme.com",
-    "primaryAffiliateUrl": "https://rzekl.com/g/gf807z8tar367099d2cc312b8f391a/",
+    "primaryAffiliateUrl": "https://rzekl.com/g/gf807z8tarfa9e3fd878312b8f391a/",
     "howToApply": [
       "Select your desired items on ChicMe and proceed to checkout.",
       "Locate the promotional voucher or coupon code field on the payment screen.",
@@ -229,7 +229,7 @@ export const STORES_DATA: Store[] = [
     "fullDesc": "Glasseslit delivers affordable prescription optical frames, bifocals, progressive lenses, and stylish sunglasses directly to consumers worldwide. Bypassing middleman retail markups, shoppers benefit from factory-direct pricing with additional promo voucher savings. Glasseslit is known for verified service reliability, transparent customer support, and direct manufacturer pricing. Our deal verification desk tests checkout coupons and direct seasonal markdown offers across partner channels to ensure shoppers save effortlessly without encountering expired codes.",
     "websiteUrl": "https://www.glasseslit.com",
     "cleanDomain": "glasseslit.com",
-    "primaryAffiliateUrl": "https://codeaven.com/g/mmjnepjawo367099d2ccde0721ef8d/",
+    "primaryAffiliateUrl": "https://codeaven.com/g/mmjnepjawofa9e3fd878de0721ef8d/",
     "howToApply": [
       "Select your desired items on Glasseslit and proceed to checkout.",
       "Locate the promotional voucher or coupon code field on the payment screen.",
@@ -301,7 +301,7 @@ export const STORES_DATA: Store[] = [
     "fullDesc": "Airalo eSIM provides market-leading solutions in travel & tours, emphasizing verified itinerary booking, flexible cancellation policies, direct operator coordination, and transparent pricing. Shoppers choose Airalo eSIM to secure flights, luxury stays, car rentals, and guided local excursions with guaranteed partner reservations. Our deal verification desk monitors active promotions, seasonal campaigns, and checkout vouchers daily to guarantee that every listed coupon works reliably in live shopping carts.",
     "websiteUrl": "https://www.airalo.com",
     "cleanDomain": "airalo.com",
-    "primaryAffiliateUrl": "https://dhwnh.com/g/sdqlzm1v6b367099d2cc0471e42028/",
+    "primaryAffiliateUrl": "https://ewwhk.com/g/olpcjo8eywfa9e3fd87854343a3e29/",
     "howToApply": [
       "Select your desired items on Airalo eSIM and proceed to checkout.",
       "Locate the promotional voucher or coupon code field on the payment screen.",
@@ -341,7 +341,7 @@ export const STORES_DATA: Store[] = [
     "fullDesc": "ALLPOWERS provides market-leading solutions in electronics & gadgets, emphasizing hardware innovation, certified component reliability, factory direct warranty backing, and seamless peripheral compatibility. Shoppers choose ALLPOWERS to upgrade home, office, and travel setups with precision-engineered equipment at manufacturer direct rates. Our deal verification desk monitors active promotions, seasonal campaigns, and checkout vouchers daily to guarantee that every listed coupon works reliably in live shopping carts.",
     "websiteUrl": "https://allpowersukraine.com/",
     "cleanDomain": "iallpowers.com",
-    "primaryAffiliateUrl": "https://zmgig.com/g/muqldz8qwc367099d2ccc628098d9a/",
+    "primaryAffiliateUrl": "https://zmgig.com/g/muqldz8qwcfa9e3fd878c628098d9a/",
     "howToApply": [
       "Select your desired items on ALLPOWERS and proceed to checkout.",
       "Locate the promotional voucher or coupon code field on the payment screen.",
@@ -377,7 +377,7 @@ export const STORES_DATA: Store[] = [
     "fullDesc": "The Deal Outlet provides market-leading solutions in fashion & apparel, emphasizing contemporary design trends, durable textile craftsmanship, inclusive size ranges, and versatile wardrobe styling. Shoppers choose The Deal Outlet to refresh everyday looks and seasonal staples with premium fabrics without paying traditional department store retail markups. Our deal verification desk monitors active promotions, seasonal campaigns, and checkout vouchers daily to guarantee that every listed coupon works reliably in live shopping carts.",
     "websiteUrl": "https://thedealoutlet.com",
     "cleanDomain": "thedealoutlet.com",
-    "primaryAffiliateUrl": "https://bywiola.com/g/wjw0v6sq2u367099d2ccb6c5579bcf/",
+    "primaryAffiliateUrl": "https://bywiola.com/g/wjw0v6sq2ufa9e3fd878b6c5579bcf/",
     "howToApply": [
       "Select your desired items on The Deal Outlet and proceed to checkout.",
       "Locate the promotional voucher or coupon code field on the payment screen.",
@@ -485,7 +485,7 @@ export const STORES_DATA: Store[] = [
     "fullDesc": "PureVPN provides market-leading solutions in privacy & security, emphasizing encrypted data transmission, zero-log bandwidth, multi-device cross-platform apps, and automated DNS leak protection. Shoppers choose PureVPN to safeguard private communications, evade regional throttling, and browse securely on public WiFi networks. Our deal verification desk monitors active promotions, seasonal campaigns, and checkout vouchers daily to guarantee that every listed coupon works reliably in live shopping carts.",
     "websiteUrl": "https://www.purevpn.com",
     "cleanDomain": "purevpn.com",
-    "primaryAffiliateUrl": "https://plrvq.com/g/ayvzzawv40367099d2ccdd63dd688c/",
+    "primaryAffiliateUrl": "https://plrvq.com/g/ayvzzawv40fa9e3fd878dd63dd688c/",
     "howToApply": [
       "Select your desired items on PureVPN and proceed to checkout.",
       "Locate the promotional voucher or coupon code field on the payment screen.",
@@ -597,7 +597,7 @@ export const STORES_DATA: Store[] = [
     "fullDesc": "Qustodio provides market-leading solutions in privacy & security, emphasizing encrypted data transmission, zero-log bandwidth, multi-device cross-platform apps, and automated DNS leak protection. Shoppers choose Qustodio to safeguard private communications, evade regional throttling, and browse securely on public WiFi networks. Our deal verification desk monitors active promotions, seasonal campaigns, and checkout vouchers daily to guarantee that every listed coupon works reliably in live shopping carts.",
     "websiteUrl": "https://www.qustodio.com",
     "cleanDomain": "qustodio.com",
-    "primaryAffiliateUrl": "https://zejcl.com/g/zgsaevrb3a367099d2cc2411861ed1/",
+    "primaryAffiliateUrl": "https://zejcl.com/g/zgsaevrb3afa9e3fd8782411861ed1/",
     "howToApply": [
       "Select your desired items on Qustodio and proceed to checkout.",
       "Locate the promotional voucher or coupon code field on the payment screen.",
@@ -673,7 +673,7 @@ export const STORES_DATA: Store[] = [
     "fullDesc": "Alibaba provides market-leading solutions in e-commerce & wholesale, emphasizing verified service reliability, transparent customer support, and direct manufacturer pricing. Shoppers choose Alibaba to access premium solutions tailored to everyday consumer needs with full merchant order protection. Our deal verification desk monitors active promotions, seasonal campaigns, and checkout vouchers daily to guarantee that every listed coupon works reliably in live shopping carts.",
     "websiteUrl": "https://www.alibaba.com",
     "cleanDomain": "alibaba.com",
-    "primaryAffiliateUrl": "https://rzekl.com/g/pm1aev55cl367099d2cc219aa26f6f/",
+    "primaryAffiliateUrl": "https://rzekl.com/g/pm1aev55clfa9e3fd878219aa26f6f/",
     "howToApply": [
       "Select your desired items on Alibaba and proceed to checkout.",
       "Locate the promotional voucher or coupon code field on the payment screen.",
@@ -709,7 +709,7 @@ export const STORES_DATA: Store[] = [
     "fullDesc": "Jashanmal provides market-leading solutions in e-commerce & wholesale, emphasizing verified service reliability, transparent customer support, and direct manufacturer pricing. Shoppers choose Jashanmal to access premium solutions tailored to everyday consumer needs with full merchant order protection. Our deal verification desk monitors active promotions, seasonal campaigns, and checkout vouchers daily to guarantee that every listed coupon works reliably in live shopping carts.",
     "websiteUrl": "https://www.jashanmal.com",
     "cleanDomain": "jashanmal.com",
-    "primaryAffiliateUrl": "https://codeaven.com/g/pdanpp6uu2367099d2cc62651c44e1/",
+    "primaryAffiliateUrl": "https://codeaven.com/g/pdanpp6uu2fa9e3fd87862651c44e1/",
     "howToApply": [
       "Select your desired items on Jashanmal and proceed to checkout.",
       "Locate the promotional voucher or coupon code field on the payment screen.",
@@ -781,7 +781,7 @@ export const STORES_DATA: Store[] = [
     "fullDesc": "Vperfumes provides market-leading solutions in beauty & fragrances, emphasizing authentic formulation guarantees, dermatologist-tested ingredients, curated olfactory profiles, and luxury cosmetic care. Shoppers choose Vperfumes to invest in trusted personal grooming, skincare essentials, and designer fragrances directly from authorized merchants. Our deal verification desk monitors active promotions, seasonal campaigns, and checkout vouchers daily to guarantee that every listed coupon works reliably in live shopping carts.",
     "websiteUrl": "https://vperfumes.com",
     "cleanDomain": "vperfumes.com",
-    "primaryAffiliateUrl": "https://wbbsv.com/g/ax1gp3o9dz367099d2ccbe59cac899/",
+    "primaryAffiliateUrl": "https://wbbsv.com/g/ax1gp3o9dzfa9e3fd878be59cac899/",
     "howToApply": [
       "Select your desired items on Vperfumes and proceed to checkout.",
       "Locate the promotional voucher or coupon code field on the payment screen.",
@@ -853,7 +853,7 @@ export const STORES_DATA: Store[] = [
     "fullDesc": "EliteDate provides market-leading solutions in dating & lifestyle, emphasizing verified profile authentications, smart preference-matching algorithms, privacy-first messaging, and global social communities. Shoppers choose EliteDate to meet genuine compatible partners locally or internationally with streamlined sign-up steps. Our deal verification desk monitors active promotions, seasonal campaigns, and checkout vouchers daily to guarantee that every listed coupon works reliably in live shopping carts.",
     "websiteUrl": "https://www.elitedate.cz",
     "cleanDomain": "elitedate.com",
-    "primaryAffiliateUrl": "https://ypetp.com/g/vvdd5k8qbw367099d2cceea6df302f/",
+    "primaryAffiliateUrl": "https://ypetp.com/g/vvdd5k8qbwfa9e3fd878eea6df302f/",
     "howToApply": [
       "Select your desired items on EliteDate and proceed to checkout.",
       "Locate the promotional voucher or coupon code field on the payment screen.",
@@ -925,7 +925,7 @@ export const STORES_DATA: Store[] = [
     "fullDesc": "Huawei provides market-leading solutions in electronics & gadgets, emphasizing hardware innovation, certified component reliability, factory direct warranty backing, and seamless peripheral compatibility. Shoppers choose Huawei to upgrade home, office, and travel setups with precision-engineered equipment at manufacturer direct rates. Our deal verification desk monitors active promotions, seasonal campaigns, and checkout vouchers daily to guarantee that every listed coupon works reliably in live shopping carts.",
     "websiteUrl": "https://consumer.huawei.com",
     "cleanDomain": "consumer.huawei.com",
-    "primaryAffiliateUrl": "https://ogsib.com/g/mdqug3zf25367099d2cc25829bc3a0/",
+    "primaryAffiliateUrl": "https://lsuix.com/g/vg5a5px7gyfa9e3fd87821c22008e4/",
     "howToApply": [
       "Select your desired items on Huawei and proceed to checkout.",
       "Locate the promotional voucher or coupon code field on the payment screen.",
@@ -965,7 +965,7 @@ export const STORES_DATA: Store[] = [
     "fullDesc": "Nazih Cosmetics provides market-leading solutions in beauty & fragrances, emphasizing authentic formulation guarantees, dermatologist-tested ingredients, curated olfactory profiles, and luxury cosmetic care. Shoppers choose Nazih Cosmetics to invest in trusted personal grooming, skincare essentials, and designer fragrances directly from authorized merchants. Our deal verification desk monitors active promotions, seasonal campaigns, and checkout vouchers daily to guarantee that every listed coupon works reliably in live shopping carts.",
     "websiteUrl": "https://nazih.sa",
     "cleanDomain": "nazih.sa",
-    "primaryAffiliateUrl": "https://wpmsx.com/g/ymc795qmu0367099d2cc6cde95af8d/",
+    "primaryAffiliateUrl": "https://wpmsx.com/g/ymc795qmu0fa9e3fd8786cde95af8d/",
     "howToApply": [
       "Select your desired items on Nazih Cosmetics and proceed to checkout.",
       "Locate the promotional voucher or coupon code field on the payment screen.",
@@ -1001,7 +1001,7 @@ export const STORES_DATA: Store[] = [
     "fullDesc": "Touch provides market-leading solutions in electronics & gadgets, emphasizing hardware innovation, certified component reliability, factory direct warranty backing, and seamless peripheral compatibility. Shoppers choose Touch to upgrade home, office, and travel setups with precision-engineered equipment at manufacturer direct rates. Our deal verification desk monitors active promotions, seasonal campaigns, and checkout vouchers daily to guarantee that every listed coupon works reliably in live shopping carts.",
     "websiteUrl": "https://touch.com.ua",
     "cleanDomain": "touch.com.ua",
-    "primaryAffiliateUrl": "https://wbbsv.com/g/ynys1f2mjp367099d2cc0e81904d8b/",
+    "primaryAffiliateUrl": "https://plrvq.com/g/gp8po8i1u7fa9e3fd87845d8e108c6/",
     "howToApply": [
       "Select your desired items on Touch and proceed to checkout.",
       "Locate the promotional voucher or coupon code field on the payment screen.",
