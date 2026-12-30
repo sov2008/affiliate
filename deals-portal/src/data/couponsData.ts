@@ -1,5 +1,5 @@
 // Auto-generated unified catalog for PromoRadar
-// Generated on: 2026-12-30T14:00:05.412Z
+// Generated on: 2026-12-30T23:29:19.150Z
 
 export interface Store {
   slug: string;
@@ -135493,5 +135493,23 @@ export const COUPONS_DATA: Coupon[] = [
     "affiliateUrl": "https://rzekl.com/g/aw70enslaifa9e3fd87816525dc3e8/?i=3",
     "storeLogoText": "ALIEXPRESS -",
     "terms": "Enter OTNY02 at checkout and review the merchant page for offer eligibility."
+  },
+  {
+    "id": "net_975856",
+    "storeSlug": "glasseslit",
+    "storeName": "Glasseslit",
+    "storeCategory": "Eyewear & Health",
+    "discountBadge": "50% OFF",
+    "title": "Free frame when purchasing 2 frames",
+    "description": "Use code NY2027 at Glasseslit checkout for the listed 50% OFF offer. Check the merchant page for eligibility and redemption details.",
+    "code": "NY2027",
+    "isExclusive": false,
+    "isVerified": true,
+    "expiryDate": "2027-01-11",
+    "status": "active",
+    "type": "coupon",
+    "affiliateUrl": "https://codeaven.com/g/7tuxy5otqwfa9e3fd878de0721ef8d/?i=3",
+    "storeLogoText": "GLASSESLIT",
+    "terms": "Enter NY2027 at checkout and review the merchant page for offer eligibility."
   }
 ];

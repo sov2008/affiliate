@@ -1,25 +1,24 @@
 # PromoRadar & FlirtCheck — Production Server Live Status Snapshot
-*Generated automatically by `sync_ecosystem_state.cjs` at: 2026-12-30T19:22:50.003Z*
+*Generated automatically by `sync_ecosystem_state.cjs` at: 2026-12-30T23:29:50.093Z*
 
 ---
 
 ## 1. High-Level System Architecture & Live Releases
 - **Target Host:** DigitalOcean Droplet `77.216.184.165` (Frankfurt / Ubuntu 24.04 LTS)
-- **Active Git Commit:** `5b45b4ff193d19aa407556aa5646dd4ecc2d6d1a` (Branch: `promoradar-portal`)
+- **Active Git Commit:** `169d50a27ab9a3ca34c8fdec73521bb96d29db59` (Branch: `promoradar-portal`)
 - **PromoRadar Active Release:** `none`
-- **FlirtCheck Active Release:** `/var/www/flirtcheck.site/releases/rel_1798631062079`
-- **Local Working Tree:** `?? blog/public/images/posts/ghost-banning-and-feed-throttling-forensic-analysis-of-shadowban--3388.webp
-?? blog/src/content/posts/ghost-banning-and-feed-throttling-forensic-analysis-of-shadowban--3388.md`
+- **FlirtCheck Active Release:** `/var/www/flirtcheck.site/releases/rel_1798658559247`
+- **Local Working Tree:** `M deals-portal/src/data/couponsData.ts`
 
 ---
 
 ## 2. HTTPS Availability & Latency Matrix
 | Service | Target URL | HTTP Status | Response Time | Content Size |
 |---|---|:---:|:---:|:---:|
-| **PromoRadar** | `https://promoradar.store/` | **200** | 4250ms | 528.5 KB |
-| **PromoRadar** | `https://promoradar.store/llms.txt` | **200** | 621ms | 6.9 KB |
-| **FlirtCheck** | `https://flirtcheck.site/` | **200** | 1605ms | 523.1 KB |
-| **FlirtCheck** | `https://flirtcheck.site/llms.txt` | **200** | 1039ms | 44.5 KB |
+| **PromoRadar** | `https://promoradar.store/` | **200** | 7752ms | 528.5 KB |
+| **PromoRadar** | `https://promoradar.store/llms.txt` | **200** | 420ms | 6.9 KB |
+| **FlirtCheck** | `https://flirtcheck.site/` | **200** | 898ms | 526.1 KB |
+| **FlirtCheck** | `https://flirtcheck.site/llms.txt` | **200** | 600ms | 44.8 KB |
 
 ---
 
@@ -27,7 +26,7 @@
 ### RAM Allocation (`free -m`)
 ```text
 total        used        free      shared  buff/cache   available
-Mem:           11960        1481       10307          39         471       10478
+Mem:           11960        1650       10112          39         500       10310
 Swap:           2047           0        2047
 ```
 
@@ -42,21 +41,21 @@ Filesystem      Size  Used Avail Use% Mounted on
 ## 4. PM2 Daemon Fleet Status
 | Daemon Name | Status | Uptime | Restarts | Memory | CPU |
 |---|:---:|:---:|:---:|:---:|:---:|
-| `pm2-logrotate` | **ONLINE** | 629m | 0 | 79.7MB | 1.1% |
-| `affiliate-scheduler` | **ONLINE** | 629m | 0 | 125.9MB | 0.7% |
-| `affiliate-health-monitor` | **WAITING RESTART** | 0m | 2483 | 0MB | 0% |
-| `cpa-keepalive` | **ONLINE** | 629m | 0 | 120.4MB | 1.5% |
-| `blog-syndication` | **ONLINE** | 0m | 11927 | 64.6MB | 0% |
-| `cj-promoradar-sync` | **ONLINE** | 629m | 0 | 71.3MB | 0.8% |
-| `admitad-auto-applier` | **STOPPED** | 23m | 0 | 0MB | 0% |
-| `awin-auto-applier` | **STOPPED** | 23m | 0 | 0MB | 0% |
-| `awin-promoradar-sync` | **STOPPED** | 23m | 1 | 0MB | 0% |
-| `promoradar-ssr` | **ONLINE** | 25m | 3 | 161.1MB | 18.9% |
-| `promoradar-blog-daily` | **STOPPED** | 2183m | 1 | 0MB | 0% |
-| `promoradar-blog-weekly` | **ONLINE** | 629m | 0 | 73.0MB | 0.8% |
-| `promoradar-blog-monthly` | **STOPPED** | 14292m | 11 | 0MB | 0% |
-| `promoradar-blog-guide` | **STOPPED** | 563m | 0 | 0MB | 0% |
-| `promoradar-link-audit` | **ONLINE** | 629m | 0 | 70.7MB | 1.1% |
+| `pm2-logrotate` | **ONLINE** | 876m | 0 | 80.6MB | 0.5% |
+| `affiliate-scheduler` | **ONLINE** | 876m | 0 | 125.9MB | 0.3% |
+| `affiliate-health-monitor` | **WAITING RESTART** | 0m | 3452 | 0MB | 0% |
+| `cpa-keepalive` | **ONLINE** | 876m | 0 | 120.8MB | 0.4% |
+| `blog-syndication` | **ONLINE** | 0m | 16537 | 61.8MB | 0% |
+| `cj-promoradar-sync` | **ONLINE** | 876m | 0 | 71.6MB | 0.3% |
+| `admitad-auto-applier` | **STOPPED** | 30m | 0 | 0MB | 0% |
+| `awin-auto-applier` | **STOPPED** | 30m | 0 | 0MB | 0% |
+| `awin-promoradar-sync` | **STOPPED** | 30m | 1 | 0MB | 0% |
+| `promoradar-ssr` | **ONLINE** | 272m | 3 | 206.4MB | 10.8% |
+| `promoradar-blog-daily` | **STOPPED** | 2430m | 1 | 0MB | 0% |
+| `promoradar-blog-weekly` | **ONLINE** | 876m | 0 | 73.1MB | 0.2% |
+| `promoradar-blog-monthly` | **STOPPED** | 14539m | 11 | 0MB | 0% |
+| `promoradar-blog-guide` | **STOPPED** | 810m | 0 | 0MB | 0% |
+| `promoradar-link-audit` | **ONLINE** | 876m | 0 | 70.7MB | 0.2% |
 
 ---
 
@@ -68,6 +67,7 @@ Filesystem      Size  Used Avail Use% Mounted on
 
 ## 6. Recent Git Commits on `promoradar-portal`
 ```text
+169d50a2 feat(blog): publish autonomous investigative articles & forensic assets [skip ci]
 5b45b4ff chore(catalog): automated continuous CPA multi-network catalog sync [skip ci]
 0ba622b1 feat(blog): publish autonomous investigative articles & forensic assets [skip ci]
 7290bf49 chore(catalog): automated continuous CPA multi-network catalog sync [skip ci]
@@ -77,7 +77,6 @@ fb0d09b4 chore(catalog): automated continuous CPA multi-network catalog sync [sk
 9d6be66e feat(blog): publish autonomous investigative articles & forensic assets [skip ci]
 e8a4b523 feat(blog): publish autonomous investigative articles & forensic assets [skip ci]
 ef9fb557 chore(catalog): automated continuous CPA multi-network catalog sync [skip ci]
-0fbf378c feat(blog): publish autonomous investigative articles & forensic assets [skip ci]
 ```
 
 ---
