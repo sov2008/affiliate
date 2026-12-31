@@ -1,5 +1,5 @@
 // Auto-generated unified catalog for PromoRadar
-// Generated on: 2026-12-30T23:29:19.150Z
+// Generated on: 2026-12-31T05:57:35.481Z
 
 export interface Store {
   slug: string;
@@ -129674,24 +129674,6 @@ export const COUPONS_DATA: Coupon[] = [
     "affiliateUrl": "https://naiawork.com/g/193tyo7v8gfa9e3fd878e403a0fd30/?i=3",
     "storeLogoText": "MYHERITAGEDN",
     "terms": "Review the merchant page for offer eligibility and redemption instructions."
-  },
-  {
-    "id": "net_893411",
-    "storeSlug": "corsair",
-    "storeName": "Corsair",
-    "storeCategory": "E-Commerce & Wholesale",
-    "discountBadge": "20% OFF",
-    "title": "Use code EE-WINTER20 to save 20% off Components at Corsair",
-    "description": "Use code EE-WINTER20 at Corsair checkout for the listed 20% OFF offer. Check the merchant page for eligibility and redemption details.",
-    "code": "EE-WINTER20",
-    "isExclusive": false,
-    "isVerified": true,
-    "expiryDate": "2026-12-30",
-    "status": "active",
-    "type": "coupon",
-    "affiliateUrl": "https://ntzgd.com/g/ay6rkc48ajfa9e3fd87845cfa0a3aa/?i=3",
-    "storeLogoText": "CORSAIR",
-    "terms": "Enter EE-WINTER20 at checkout and review the merchant page for offer eligibility."
   },
   {
     "id": "net_884630",
